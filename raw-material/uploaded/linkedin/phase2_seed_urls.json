@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-23T21:46:31Z",
-  "total_urls": 59,
-  "primary_anchor_urls": 13,
+  "generated_utc": "2026-12-23T23:04:22Z",
+  "total_urls": 213,
+  "primary_anchor_urls": 81,
   "urls": [
     {
       "url": "https://dl.acm.org/doi/10.1145/3079856.3080246",
@@ -25,6 +25,13 @@
       ]
     },
     {
+      "url": "https://ieeexplore.ieee.org/abstract/document/10992791",
+      "category": "academic_paper",
+      "cited_in": [
+        "2025-09-10-vijay-janapa-reddi-955328155648.md"
+      ]
+    },
+    {
       "url": "https://ieeexplore.ieee.org/abstract/document/9153088",
       "category": "academic_paper",
       "cited_in": [
@@ -32,17 +39,138 @@
       ]
     },
     {
-      "url": "https://ieeexplore.ieee.org/document/11816030/",
+      "url": "https://ieeexplore.ieee.org/document/11456828/authors#authors",
       "category": "academic_paper",
       "cited_in": [
-        "2026-12-08-partha-ranganathan-day08-535204155393.md"
+        "2026-04-03-stephanie-gil-237414764544.md"
+      ]
+    },
+    {
+      "url": "https://openreview.net/forum?id=oaKd1fVgWc",
+      "category": "academic_paper",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "http://arxiv.org/abs/2602.03837",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-02-11-yossi-matias-768537292800.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.01005",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-02-06-emilio-andere-161989861376.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2502.10517",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2502.14752",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-02-07-ritik-kumar-pathak-700185178112.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2503.13657",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.18574",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-09-10-vijay-janapa-reddi-955328155648.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.18705",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-12-chao-huang-910230458368.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.13131",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2508.20258",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.07506",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
       ]
     },
     {
       "url": "https://arxiv.org/abs/2510.06189",
       "category": "arxiv",
       "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md",
+        "2026-06-11-adrs-937957101568.md",
         "2026-12-23-partha-ranganathan-730281971712.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.14861",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-10-19-mengdi-wang-877695586304.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.04427v3",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-28-hao-he-920891928578.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.11581",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-21-emilio-andere-271186866176.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2512.02551",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2512.04123v1",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-12-05-melissa-pan-487816912896.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2512.14806",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-02-04-ion-stoica-974718574593.md"
       ]
     },
     {
@@ -60,6 +188,76 @@
       ]
     },
     {
+      "url": "https://arxiv.org/abs/2605.15237",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-15-partha-ranganathan-day15-181666902017.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.12113",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-07-20-rafael-ferreira-da-silva-329185275905.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.18235",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-07-21-akshat-gupta-240747241472.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.19644",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-09-18-tomas-pfister-522067980288.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.31562",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-09-28-nenad-toma-ev-938242838528.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.17184",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-05-vahab-mirrokni-196785741824.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.18933",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-10-15-david-ha-833548738562.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.10469",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-11-16-mohamed-abdelfattah-377060642816.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.13042",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-11-11-gy-rgy-eigner-216087859200.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.38125",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-07-abbas-hosseini-582181302272.md"
+      ]
+    },
+    {
       "url": "https://arxiv.org/html/2503.23076v1",
       "category": "arxiv",
       "cited_in": [
@@ -67,10 +265,236 @@
       ]
     },
     {
+      "url": "https://arxiv.org/pdf/2609.37693",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-10-ricky-dev-582973075456.md"
+      ]
+    },
+    {
       "url": "https://arxiv.org/pdf/2611.32217",
       "category": "arxiv",
       "cited_in": [
         "2026-12-23-partha-ranganathan-730281971712.md"
+      ]
+    },
+    {
+      "url": "https://www.arxiv.org/abs/2602.11000",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-02-12-mohamed-abdelfattah-137681883136.md"
+      ]
+    },
+    {
+      "url": "https://github.com/HKUDS/AI-Researcher",
+      "category": "github",
+      "cited_in": [
+        "2025-09-08-chao-huang-243410321408.md",
+        "2026-01-12-chao-huang-910230458368.md"
+      ]
+    },
+    {
+      "url": "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models",
+      "category": "github",
+      "cited_in": [
+        "2026-09-29-rajesh-mane-384830795776.md"
+      ]
+    },
+    {
+      "url": "https://github.com/JulianKemmerer/PipelineC",
+      "category": "github",
+      "cited_in": [
+        "2026-12-15-partha-ranganathan-day15-181666902017.md"
+      ]
+    },
+    {
+      "url": "https://github.com/KalyanM45/AI-Project-Gallery",
+      "category": "github",
+      "cited_in": [
+        "2026-02-03-stanislav-beliaev-105637515264.md"
+      ]
+    },
+    {
+      "url": "https://github.com/SakanaAI/AI-Scientist-v3",
+      "category": "github",
+      "cited_in": [
+        "2026-10-15-david-ha-833548738562.md"
+      ]
+    },
+    {
+      "url": "https://github.com/SakanaAI/robust-kbench",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://github.com/ScalingIntelligence/KernelBench",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://github.com/UCB-ADRS/ADRS",
+      "category": "github",
+      "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md",
+        "2026-06-11-adrs-937957101568.md"
+      ]
+    },
+    {
+      "url": "https://github.com/akshat57/harness-generalization",
+      "category": "github",
+      "cited_in": [
+        "2026-07-21-akshat-gupta-240747241472.md"
+      ]
+    },
+    {
+      "url": "https://github.com/flashinfer-ai/flashinfer",
+      "category": "github",
+      "cited_in": [
+        "2026-02-06-emilio-andere-161989861376.md"
+      ]
+    },
+    {
+      "url": "https://github.com/flashinfer-ai/flashinfer-bench",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://github.com/fpga2K/RTL-Studio",
+      "category": "github",
+      "cited_in": [
+        "2026-12-15-partha-ranganathan-day15-181666902017.md"
+      ]
+    },
+    {
+      "url": "https://github.com/goabiaryan/awesome-gpu-engineering/tree/main/notes",
+      "category": "github",
+      "cited_in": [
+        "2025-10-26-abi-aryan-475373002752.md"
+      ]
+    },
+    {
+      "url": "https://github.com/google-deepmind/superhuman/blob/main/aletheia/Aletheia.pdf",
+      "category": "github",
+      "cited_in": [
+        "2026-02-11-yossi-matias-768537292800.md"
+      ]
+    },
+    {
+      "url": "https://github.com/gpu-mode/lectures",
+      "category": "github",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md"
+      ]
+    },
+    {
+      "url": "https://github.com/harvard-edge/cs249r_book",
+      "category": "github",
+      "cited_in": [
+        "2025-10-20-stanislav-beliaev-650746679297.md"
+      ]
+    },
+    {
+      "url": "https://github.com/harvard-edge/cs249r_book/",
+      "category": "github",
+      "cited_in": [
+        "2025-10-29-adnan-akhunzada-ph-d-463387967489.md"
+      ]
+    },
+    {
+      "url": "https://github.com/jamwithai/local-rag-system",
+      "category": "github",
+      "cited_in": [
+        "2025-10-18-shirin-khosravi-jam-423923580928.md"
+      ]
+    },
+    {
+      "url": "https://github.com/karpathy/autoresearch",
+      "category": "github",
+      "cited_in": [
+        "2026-03-10-ld-eos-900973109249.md"
+      ]
+    },
+    {
+      "url": "https://github.com/kuanlinhuang/Biomni-AD",
+      "category": "github",
+      "cited_in": [
+        "2026-03-17-kuan-lin-huang-802168172544.md"
+      ]
+    },
+    {
+      "url": "https://github.com/leandrolcampos/flash-attention/",
+      "category": "github",
+      "cited_in": [
+        "2025-12-02-leandro-lacerda-campos-066653810689.md"
+      ]
+    },
+    {
+      "url": "https://github.com/meta-pytorch/BackendBench",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://github.com/nvidia/compute-eval",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "category": "github",
+      "cited_in": [
+        "2026-09-28-stanislav-beliaev-456670769152.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sharar-project/hibana",
+      "category": "github",
+      "cited_in": [
+        "2026-11-16-mohamed-abdelfattah-377060642816.md"
+      ]
+    },
+    {
+      "url": "https://github.com/thunlp/TritonBench",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://github.com/triton-lang/triton/issues/156",
+      "category": "github",
+      "cited_in": [
+        "2026-04-07-max-buckley-829816864769.md"
+      ]
+    },
+    {
+      "url": "https://github.com/ucb-bar/autocomp",
+      "category": "github",
+      "cited_in": [
+        "2026-02-12-mohamed-abdelfattah-137681883136.md"
+      ]
+    },
+    {
+      "url": "https://github.com/wzzll123/MultiKernelBench",
+      "category": "github",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-02-11-yossi-matias-768537292800.md"
       ]
     },
     {
@@ -88,10 +512,45 @@
       ]
     },
     {
+      "url": "https://deepmind.google/public-policy/conjecture-machines-ai-agents-and-the-new-validation-bottleneck-in-science/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-07-18-thang-luong-398719070208.md"
+      ]
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/run-high-performance-llm-inference-kernels-from-nvidia-using-flashinfer/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-02-06-emilio-andere-161989861376.md"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/facebook/KernelLLM",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/triton/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-04-07-max-buckley-829816864769.md"
+      ]
+    },
+    {
       "url": "https://research.google.com/pubs/pub43838.html",
       "category": "industrial_lab",
       "cited_in": [
         "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/blog/engineering/infrastructure/liger-kernel-towards-a-multi-dsl-kernel-library",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2026-12-02-linkedin-engineering-887135850496.md"
       ]
     },
     {
@@ -277,10 +736,94 @@
       ]
     },
     {
+      "url": "https://www.linkedin.com/posts/shahryar-qureshi-21998075_the-reproducibility-crisis-has-a-solution-activity-7366183982012506113-2TwE?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA_7xTUBmOFUWZGAwF1oQQhRa84s5EGUsyo",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-10-19-mengdi-wang-877695586304.md"
+      ]
+    },
+    {
       "url": "https://www.linkedin.com/posts/truty_the-anatomy-of-a-large-scale-hypertextual-activity-7401276682306949120-r99p?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
       "category": "linkedin_or_shortlink",
       "cited_in": [
         "2025-12-02-partha-ranganathan-120651571202.md"
+      ]
+    },
+    {
+      "url": "http://people.cs.uchicago.edu/~aachien/lssg/research/zccloud/Cold_UTES_eEnergy26.pdf",
+      "category": "pdf",
+      "cited_in": [
+        "2026-03-11-shaolei-ren-828174843905.md"
+      ]
+    },
+    {
+      "url": "https://agra.informatik.uni-bremen.de/doc/konf/ETS2025_CKJ.pdf",
+      "category": "pdf",
+      "cited_in": [
+        "2025-09-10-vijay-janapa-reddi-955328155648.md"
+      ]
+    },
+    {
+      "url": "https://mlforsystems.org/assets/papers/neurips2024/paper32.pdf",
+      "category": "pdf",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf",
+      "category": "pdf",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "http://mlsysbook.ai",
+      "category": "web",
+      "cited_in": [
+        "2026-09-08-vijay-janapa-reddi-116968022016.md"
+      ]
+    },
+    {
+      "url": "http://tinytorch.ai",
+      "category": "web",
+      "cited_in": [
+        "2026-09-08-vijay-janapa-reddi-116968022016.md"
+      ]
+    },
+    {
+      "url": "https://GetFluently.app/",
+      "category": "web",
+      "cited_in": [
+        "2025-09-26-stanislav-beliaev-398604034048.md"
+      ]
+    },
+    {
+      "url": "https://Trentorch.com",
+      "category": "web",
+      "cited_in": [
+        "2026-09-11-maanas-tyagi-300096987136.md"
+      ]
+    },
+    {
+      "url": "https://adrs-ucb.notion.site/mast",
+      "category": "web",
+      "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md"
+      ]
+    },
+    {
+      "url": "https://alexarmbr.github.io/2024/08/10/How-To-Write-A-Fast-Matrix-Multiplication-From-Scratch-With-Tensor-Cores.html",
+      "category": "web",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md"
+      ]
+    },
+    {
+      "url": "https://algorithmsbook.com/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
       ]
     },
     {
@@ -291,10 +834,52 @@
       ]
     },
     {
+      "url": "https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork",
+      "category": "web",
+      "cited_in": [
+        "2026-12-05-vahab-mirrokni-196785741824.md"
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/awstv/watch/d33eda30e60/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-24-gaurav-sen-774406877184.md"
+      ]
+    },
+    {
+      "url": "https://blog.se.com/datacenter/2026/09/03/new-nanofluid-delivers-measurable-improvements-data-center-cooling-tests/",
+      "category": "web",
+      "cited_in": [
+        "2026-10-16-nirupa-chander-366789926912.md"
+      ]
+    },
+    {
+      "url": "https://bradpierce.ai/xls.html",
+      "category": "web",
+      "cited_in": [
+        "2026-12-15-partha-ranganathan-day15-181666902017.md"
+      ]
+    },
+    {
+      "url": "https://cichicago.substack.com/p/the-mirage-of-autonomous-ai-scientists",
+      "category": "web",
+      "cited_in": [
+        "2025-10-23-chenhao-tan-247718395904.md"
+      ]
+    },
+    {
       "url": "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone",
       "category": "web",
       "cited_in": [
         "2026-07-11-partha-ranganathan-134673817600.md"
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/how-google-cloud-uses-ai-to-diagnose-and-repair-hardware-faster",
+      "category": "web",
+      "cited_in": [
+        "2026-12-02-vahab-mirrokni-971859529729.md"
       ]
     },
     {
@@ -305,6 +890,35 @@
       ]
     },
     {
+      "url": "https://cognition.ai/blog/kevin-32b",
+      "category": "web",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://crfm.stanford.edu/2025/05/28/fast-kernels.html",
+      "category": "web",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md",
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://cs.nyu.edu/~mohri/mlbook/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog",
+      "category": "web",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md"
+      ]
+    },
+    {
       "url": "https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/",
       "category": "web",
       "cited_in": [
@@ -312,10 +926,38 @@
       ]
     },
     {
+      "url": "https://direct.mit.edu/books/oa-monograph/5590/Distributional-Reinforcement-Learning",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://direct.mit.edu/books/oa-monograph/5833/Agents-in-the-Long-Game-of-AIComputational",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphafold-3",
       "category": "web",
       "cited_in": [
         "2026-08-20-partha-ranganathan-867103518720.md"
+      ]
+    },
+    {
+      "url": "https://docs.flashinfer.ai",
+      "category": "web",
+      "cited_in": [
+        "2026-02-06-emilio-andere-161989861376.md"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.1836866",
+      "category": "web",
+      "cited_in": [
+        "2026-01-28-hao-he-920891928578.md"
       ]
     },
     {
@@ -340,6 +982,76 @@
       ]
     },
     {
+      "url": "https://drive.google.com/file/d/1jYdZR_s9FJgN0ltgL7o6SU4xOyFma4EA/view",
+      "category": "web",
+      "cited_in": [
+        "2026-09-07-ps-lee-365231112193.md"
+      ]
+    },
+    {
+      "url": "https://fairmlbook.org/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://flashinfer.ai/2024/02/02/cascade-inference.html",
+      "category": "web",
+      "cited_in": [
+        "2026-02-06-emilio-andere-161989861376.md"
+      ]
+    },
+    {
+      "url": "https://gevernova.com/electrification/industries/data-centers#strategic-alliance",
+      "category": "web",
+      "cited_in": [
+        "2026-12-02-maria-brucoli-547729948672.md"
+      ]
+    },
+    {
+      "url": "https://goo.gle/4CAQN7T",
+      "category": "web",
+      "cited_in": [
+        "2026-12-02-vahab-mirrokni-971859529729.md"
+      ]
+    },
+    {
+      "url": "https://gpumode.com",
+      "category": "web",
+      "cited_in": [
+        "2026-01-03-emilio-andere-846217306112.md"
+      ]
+    },
+    {
+      "url": "https://harvard-edge.github.io/cs249r_fall2025/",
+      "category": "web",
+      "cited_in": [
+        "2025-09-10-vijay-janapa-reddi-955328155648.md"
+      ]
+    },
+    {
+      "url": "https://interviewready.io/course-page/system-design-course",
+      "category": "web",
+      "cited_in": [
+        "2025-12-24-gaurav-sen-774406877184.md"
+      ]
+    },
+    {
+      "url": "https://jamwithai.substack.com/",
+      "category": "web",
+      "cited_in": [
+        "2025-10-18-shirin-khosravi-jam-423923580928.md"
+      ]
+    },
+    {
+      "url": "https://kapilsh.github.io/posts/learn-cutlass-the-hard-way/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md"
+      ]
+    },
+    {
       "url": "https://link.springer.com/book/10.1007/978-3-031-99489-0",
       "category": "web",
       "cited_in": [
@@ -361,6 +1073,48 @@
       ]
     },
     {
+      "url": "https://marl-book.com/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://mast-ucb.notion.site/improve-agents-with-mast",
+      "category": "web",
+      "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md"
+      ]
+    },
+    {
+      "url": "https://meta-pytorch.org/tritonparse/?json_url=https%3A%2F%2Fmeta-pytorch.org%2Ftritonparse%2Fdedicated_log_triton_trace_findhao__mapped.ndjson.gz&view=ir_code_comparison",
+      "category": "web",
+      "cited_in": [
+        "2026-01-21-emilio-andere-271186866176.md"
+      ]
+    },
+    {
+      "url": "https://metr.org/blog/2025-02-14-measuring-automated-kernel-engineering/",
+      "category": "web",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://mlsysbook.ai/vol1/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://newsletter.systemdesign.one/join",
+      "category": "web",
+      "cited_in": [
+        "2026-08-15-neo-kim-179560644608.md"
+      ]
+    },
+    {
       "url": "https://notebooklm.google.com/notebook/5b7f9f40-145c-4202-82a6-3a400a3f2498?artifactId=517e1767-222c-4f2f-81a2-e46e9eaf6f1c",
       "category": "web",
       "cited_in": [
@@ -375,10 +1129,143 @@
       ]
     },
     {
+      "url": "https://novix.science",
+      "category": "web",
+      "cited_in": [
+        "2025-09-08-chao-huang-243410321408.md"
+      ]
+    },
+    {
+      "url": "https://novix.science/",
+      "category": "web",
+      "cited_in": [
+        "2026-01-12-chao-huang-910230458368.md"
+      ]
+    },
+    {
+      "url": "https://nvda.ws/4oPLxa4",
+      "category": "web",
+      "cited_in": [
+        "2026-06-22-nvidia-652194652161.md"
+      ]
+    },
+    {
+      "url": "https://on.jci.com/4t8Z0La",
+      "category": "web",
+      "cited_in": [
+        "2026-07-16-alex-vise-pmp-408979202048.md"
+      ]
+    },
+    {
+      "url": "https://open.substack.com/pub/datacenterrichness/p/nvidia-unveils-data-center-design?r=5q9v&amp;utm_campaign=post&amp;utm_medium=web&amp;showWelcomeOnShare=true",
+      "category": "web",
+      "cited_in": [
+        "2025-10-29-rich-miller-737675620353.md"
+      ]
+    },
+    {
+      "url": "https://pantheonsim.com/",
+      "category": "web",
+      "cited_in": [
+        "2026-09-27-lewis-won-185033355264.md"
+      ]
+    },
+    {
       "url": "https://partcl.com/blog/synthesis-is-not-all-you-need",
       "category": "web",
       "cited_in": [
         "2026-12-09-partha-ranganathan-day09-105591476224.md"
+      ]
+    },
+    {
+      "url": "https://pritishkamath.github.io/ai-tcs-stoc-2026?ref=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-05-11-pritish-kamath-235339759616.md"
+      ]
+    },
+    {
+      "url": "https://prker.co/4g1bmSb",
+      "category": "web",
+      "cited_in": [
+        "2026-06-24-parker-hannifin-416765276160.md"
+      ]
+    },
+    {
+      "url": "https://probml.github.io/pml-book/book1.html",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://probml.github.io/pml-book/book2.html",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://pub.sakana.ai/agentic-scientist/",
+      "category": "web",
+      "cited_in": [
+        "2026-10-15-david-ha-833548738562.md"
+      ]
+    },
+    {
+      "url": "https://pytorch.org/blog/triton-kernel-compilation-stages/",
+      "category": "web",
+      "cited_in": [
+        "2026-01-21-emilio-andere-271186866176.md"
+      ]
+    },
+    {
+      "url": "https://reproducible.science/",
+      "category": "web",
+      "cited_in": [
+        "2026-10-15-david-ha-833548738562.md"
+      ]
+    },
+    {
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/kernel-development-optimizations-with-triton-on-/README.html",
+      "category": "web",
+      "cited_in": [
+        "2026-01-21-emilio-andere-271186866176.md"
+      ]
+    },
+    {
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/triton-kernel-ai/README.html",
+      "category": "web",
+      "cited_in": [
+        "2026-01-06-emilio-andere-800822013952.md"
+      ]
+    },
+    {
+      "url": "https://scientist-two.github.io/",
+      "category": "web",
+      "cited_in": [
+        "2026-09-18-tomas-pfister-522067980288.md"
+      ]
+    },
+    {
+      "url": "https://sharar-project.github.io",
+      "category": "web",
+      "cited_in": [
+        "2026-11-16-mohamed-abdelfattah-377060642816.md"
+      ]
+    },
+    {
+      "url": "https://siboehm.com/articles/22/CUDA-MMM",
+      "category": "web",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md"
+      ]
+    },
+    {
+      "url": "https://simonguo.tech/blog/2025-10-automated-gpu-kernels.html",
+      "category": "web",
+      "cited_in": [
+        "2025-12-31-emilio-andere-663791140864.md"
       ]
     },
     {
@@ -388,6 +1275,49 @@
         "2025-12-02-partha-ranganathan-120651571202.md",
         "2025-12-07-partha-ranganathan-130530578433.md",
         "2025-12-09-partha-ranganathan-534863187968.md"
+      ]
+    },
+    {
+      "url": "https://triton-lang.org/main/dialects/TritonOps.html",
+      "category": "web",
+      "cited_in": [
+        "2026-01-21-emilio-andere-271186866176.md"
+      ]
+    },
+    {
+      "url": "https://ucbskyadrs.github.io/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md",
+        "2026-06-11-adrs-937957101568.md"
+      ]
+    },
+    {
+      "url": "https://ucbskyadrs.github.io/blog/makora/",
+      "category": "web",
+      "cited_in": [
+        "2026-06-11-adrs-937957101568.md"
+      ]
+    },
+    {
+      "url": "https://udlbook.github.io/udlbook/",
+      "category": "web",
+      "cited_in": [
+        "2025-09-26-stanislav-beliaev-398604034048.md"
+      ]
+    },
+    {
+      "url": "https://udlbook.github.io/udlbook/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://verify-agents-workshop.github.io/",
+      "category": "web",
+      "cited_in": [
+        "2026-12-07-abbas-hosseini-582181302272.md"
       ]
     },
     {
@@ -409,6 +1339,161 @@
       "category": "web",
       "cited_in": [
         "2026-11-18-partha-ranganathan-744236957696.md"
+      ]
+    },
+    {
+      "url": "https://www.crodox.com/",
+      "category": "web",
+      "cited_in": [
+        "2026-01-28-hao-he-920891928578.md"
+      ]
+    },
+    {
+      "url": "https://www.deeplearningbook.org/?utm_source=linkedin",
+      "category": "web",
+      "cited_in": [
+        "2026-06-05-stanislav-beliaev-495752568832.md"
+      ]
+    },
+    {
+      "url": "https://www.fastwayengineering.com/blog/netenergy-case-study",
+      "category": "web",
+      "cited_in": [
+        "2026-08-14-said-al-hallaj-547421945858.md"
+      ]
+    },
+    {
+      "url": "https://www.fierce-network.com/cloud/ai-data-centers-need-new-control-plane-power-cooling-and-compute",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-wannie-park-816063168512.md"
+      ]
+    },
+    {
+      "url": "https://www.gevernova.com/electrification/blogs/solving-power-stability-gigawatt-scale-co-design-approach-nvidia-and-ge-vernova",
+      "category": "web",
+      "cited_in": [
+        "2026-12-02-maria-brucoli-547729948672.md"
+      ]
+    },
+    {
+      "url": "https://www.mercuryeng.com/2025/11/23/how-mercury-is-designing-data-centres-for-ai-readiness/",
+      "category": "web",
+      "cited_in": [
+        "2026-08-20-mercury-062337531905.md"
+      ]
+    },
+    {
+      "url": "https://www.mirantis.com/resources/mirantis-ai-factory-reference-architecture/",
+      "category": "web",
+      "cited_in": [
+        "2025-10-29-rich-miller-737675620353.md"
+      ]
+    },
+    {
+      "url": "https://www.nvent.com/en-us/data-solutions",
+      "category": "web",
+      "cited_in": [
+        "2026-03-03-david-wood-160971444224.md"
+      ]
+    },
+    {
+      "url": "https://www.together.ai/blog/road-to-together-compiler",
+      "category": "web",
+      "cited_in": [
+        "2026-12-15-emilio-andere-955671617536.md"
+      ]
+    },
+    {
+      "url": "https://www.vertiv.com/en-in/solutions/ai-hub/design/",
+      "category": "web",
+      "cited_in": [
+        "2026-03-11-shaolei-ren-828174843905.md"
+      ]
+    },
+    {
+      "url": "https://www.ycombinator.com/launches/OhT-sciloop-the-ai-scientific-researcher",
+      "category": "web",
+      "cited_in": [
+        "2025-11-02-y-combinator-133555646464.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-Scb_4ZIPBk",
+      "category": "web",
+      "cited_in": [
+        "2026-10-16-nirupa-chander-366789926912.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JYmu1eNvfNQ",
+      "category": "web",
+      "cited_in": [
+        "2026-03-11-shaolei-ren-828174843905.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=K8Q7GyR56iE",
+      "category": "web",
+      "cited_in": [
+        "2026-03-17-kuan-lin-huang-802168172544.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=NXehLy7IiPM",
+      "category": "web",
+      "cited_in": [
+        "2025-12-24-gaurav-sen-774406877184.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dEZP1qUNTOk",
+      "category": "web",
+      "cited_in": [
+        "2026-10-03-mayank-pratap-singh-501703462913.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jGg_1h0qzaM&amp;t=1s",
+      "category": "web",
+      "cited_in": [
+        "2026-03-26-women-who-do-data-w2d2-623309701120.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sBxRbIPmXUA",
+      "category": "web",
+      "cited_in": [
+        "2025-10-23-chenhao-tan-247718395904.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ua40OZhjIrw",
+      "category": "web",
+      "cited_in": [
+        "2026-04-03-stephanie-gil-237414764544.md"
+      ]
+    },
+    {
+      "url": "https://x.com/DynamicWebPaige/status/2009411515754139775",
+      "category": "web",
+      "cited_in": [
+        "2026-02-04-ion-stoica-974718574593.md"
+      ]
+    },
+    {
+      "url": "https://x.com/ai4research_ucb",
+      "category": "web",
+      "cited_in": [
+        "2025-12-15-mert-cemri-885179731969.md",
+        "2026-06-11-adrs-937957101568.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/25j4kMGhKGw",
+      "category": "web",
+      "cited_in": [
+        "2026-06-28-vu-thoai-le-289976967168.md"
       ]
     },
     {

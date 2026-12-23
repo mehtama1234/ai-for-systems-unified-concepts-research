@@ -1,149 +1,179 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "repository": "ai-for-systems-unified-concepts-research",
-  "generated_utc": "2026-12-23T20:08:00Z",
+  "generated_utc": "2026-12-23T23:14:58Z",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "counts": {
-    "frontier_source_excerpts": 8,
+    "frontier_source_excerpts": 12,
     "uploaded_primary_screenshots": 11,
-    "total_pinned_sources": 19
+    "mined_linkedin_posts": 124,
+    "total_pinned_sources": 147
   },
   "frontier_sources": [
     {
-      "path": "raw-material/frontier-sources/ai-native-revision-authority-2026.md",
+      "path": "raw-material\\frontier-sources\\ai-native-revision-authority-2026.md",
       "filename": "ai-native-revision-authority-2026.md",
       "category": "frontier_source_excerpt",
-      "bytes": 4960,
-      "sha256": "d2733634ce3c38d8d06329ab10b889f022af07a722dc096ad3295bf7cf96583d"
+      "bytes": 5015,
+      "sha256": "6f03bb22e7f78b1ffb3b4a241055dbd43173a68a20dd397aa85f30fd617ef77e"
     },
     {
-      "path": "raw-material/frontier-sources/berkeley-adrs-barbarians-2025.md",
+      "path": "raw-material\\frontier-sources\\berkeley-adrs-barbarians-2025.md",
       "filename": "berkeley-adrs-barbarians-2025.md",
       "category": "frontier_source_excerpt",
-      "bytes": 5523,
-      "sha256": "ee75fe691760a2b728247a3f6097e9dd0b3f58b8177dfbe1c891e6039afd1aeb"
+      "bytes": 5571,
+      "sha256": "35871aeb683a4432ef0851c8ccbe06ff180f69067df3eacbe7559261d56192a3"
     },
     {
-      "path": "raw-material/frontier-sources/google-archagent-alphaevolve-2026.md",
+      "path": "raw-material\\frontier-sources\\duodiscover-concorde-coco-2026.md",
+      "filename": "duodiscover-concorde-coco-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 4593,
+      "sha256": "cb40ec8cba71fd50fc9d9f776f4e723f1fd5233a0fb42d32114c52d2117ec08a"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\google-archagent-alphaevolve-2026.md",
       "filename": "google-archagent-alphaevolve-2026.md",
       "category": "frontier_source_excerpt",
-      "bytes": 4269,
-      "sha256": "fc51dcec4b2732f6c661b6053a1d8f1e69807ecb703c4f32d97f3cf3c177932a"
+      "bytes": 4311,
+      "sha256": "390d4eeb80e076625a28a61368c5dc27c56386aa81c43a9cc631989372bd184c"
     },
     {
-      "path": "raw-material/frontier-sources/google-enterprise-swe-and-tf-to-jax-2026.md",
+      "path": "raw-material\\frontier-sources\\google-enterprise-swe-and-tf-to-jax-2026.md",
       "filename": "google-enterprise-swe-and-tf-to-jax-2026.md",
       "category": "frontier_source_excerpt",
-      "bytes": 5441,
-      "sha256": "fb42bb0385668daadf20178069ad8dfc9cd77b2a59c6e5a33585600efd60208c"
+      "bytes": 5486,
+      "sha256": "92b65c7b7ae876e0f072ded7334d8586e532774b09b55ad775de4b555de392ed"
     },
     {
-      "path": "raw-material/frontier-sources/harvard-cs249r-genai-for-systems-2026.md",
+      "path": "raw-material\\frontier-sources\\gpu-megakernels-liger-vx-local-ai-2026.md",
+      "filename": "gpu-megakernels-liger-vx-local-ai-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 4089,
+      "sha256": "0520aa00370c8fcc69dc9eedde24396c5754ec1ac98c0571f8a48956839d87ca"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\hardwaredx-prometheus-grid-codesign-2026.md",
+      "filename": "hardwaredx-prometheus-grid-codesign-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 3612,
+      "sha256": "5e2b0b1f206f3431e5ff08c4dc897551f1dd63972e6f8d13489ac75d3ff07032"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\harvard-cs249r-genai-for-systems-2026.md",
       "filename": "harvard-cs249r-genai-for-systems-2026.md",
       "category": "frontier_source_excerpt",
-      "bytes": 5060,
-      "sha256": "0746cf508207d4946bea5ba4d0b87d6a2d709c436df814f042815dd02e4c3e40"
+      "bytes": 5104,
+      "sha256": "9124c63e3f9c798c51dd979e975194c88fa49b1989a674ba1d0bc4bd99f45f82"
     },
     {
-      "path": "raw-material/frontier-sources/iiswc-2026-architecture-2-0-and-kernels.md",
+      "path": "raw-material\\frontier-sources\\iiswc-2026-architecture-2-0-and-kernels.md",
       "filename": "iiswc-2026-architecture-2-0-and-kernels.md",
       "category": "frontier_source_excerpt",
-      "bytes": 5499,
-      "sha256": "0d4cd09877e497bcc20c55f90bfc52f32a4c3c560847bc5c757df3f5503dae73"
+      "bytes": 5549,
+      "sha256": "3dd75f92763315697fcd27437199b30768817cea1047fc6a57e650b4a958e346"
     },
     {
-      "path": "raw-material/frontier-sources/partha-ranganathan-ai4systems-series-and-ocp-2026.md",
+      "path": "raw-material\\frontier-sources\\partha-ranganathan-ai4systems-series-and-ocp-2026.md",
       "filename": "partha-ranganathan-ai4systems-series-and-ocp-2026.md",
       "category": "frontier_source_excerpt",
-      "bytes": 8766,
-      "sha256": "32939af3bbd31f7a6c07a0d372114cb01ca8c27b3fce7e396444508a67415583"
+      "bytes": 8843,
+      "sha256": "b475bc770a3262a2fe05dc7056423efa6e93fa3f952d5f14c6f278b89dd6fef7"
     },
     {
-      "path": "raw-material/frontier-sources/weathernext-3-and-alphagenome-2-2026.md",
+      "path": "raw-material\\frontier-sources\\scientist-one-two-co-scientist-verification-2026.md",
+      "filename": "scientist-one-two-co-scientist-verification-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 3774,
+      "sha256": "ca4b9b9f136f4e49ffb829dce9cd8e16f33fe1f4188bd593dcc449586f35fd94"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\weathernext-3-and-alphagenome-2-2026.md",
       "filename": "weathernext-3-and-alphagenome-2-2026.md",
       "category": "frontier_source_excerpt",
-      "bytes": 5438,
-      "sha256": "c6c4a03ee22ba401d674f77090c557d9f3341b07987b67eb43a6789ef5ee2242"
+      "bytes": 5487,
+      "sha256": "eaf4007f1ae1aafe705b18dd3869090b6477e4cd417424ad2781b7ed96bdef1c"
     }
   ],
   "uploaded_screenshots": [
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115455_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115455_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 406987,
       "sha256": "7ac8ae87a7e871f5b83f435776fbaf4b730bad7f64e8086b43e21da657114238"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115501_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115501_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 350629,
       "sha256": "9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115505_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115505_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 314880,
       "sha256": "d15444f0473dc2555550cfa0fc2b2dc6d0cbc3e659f9e04d8b5312c7b663cbd3"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115801_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115801_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115801_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 316099,
       "sha256": "a1a1f9163c3ea62e8a1b6adf0fdef0ed2b6491d379cd9a53ec7269317f7d9821"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115806_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115806_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115806_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 319902,
       "sha256": "c568371b30636d3cabeca9af649b2945df01ac8c06e8f51de10c3d39bd9a3693"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115809_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115809_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115809_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 347148,
       "sha256": "e9adf0c0151154b314362fed43b4c50915b46294d63f8342768643ee1161abac"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115812_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115812_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115812_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 340201,
       "sha256": "41b2198de88aee928ef59a56ab1c24f2090d240b3d93086eff1b7b9572e780b8"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115817_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115817_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115817_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 283169,
       "sha256": "b1f0e598e9a3acf6f2a255453075cbe46ff30ca8c6ce1f7a2ba7c2133d04e0a4"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115821_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115821_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115821_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 329202,
       "sha256": "4e39fa21c7b15e85c84310457a7151c3bf112507e116e642f252c7ea52e17be1"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115824_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115824_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115824_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 351684,
       "sha256": "cd90246de3c858114c029e706905bec864d69216f97dbafaaf2fe68c0779e7b1"
     },
     {
-      "path": "raw-material/uploaded/Screenshot_20261223_115828_LinkedIn.jpg",
+      "path": "raw-material\\uploaded\\Screenshot_20261223_115828_LinkedIn.jpg",
       "filename": "Screenshot_20261223_115828_LinkedIn.jpg",
       "category": "uploaded_primary_screenshot",
       "bytes": 344568,
       "sha256": "b1532c290238e57f5d51e9b399a524e08dcf93f3deaf5baed4165dc680b6fcba"
     }
-  ]
+  ],
+  "linkedin_pack_manifest": "raw-material/uploaded/linkedin/index.json"
 }

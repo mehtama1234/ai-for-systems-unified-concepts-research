@@ -61,6 +61,7 @@ Fast surrogate pre-screening filters thousands of candidates down to a small set
 | Active Learning Workbench | [`site/learn.html`](site/learn.html) | Interactive Mental-Model-Lab (MML) briefs, 5-Rung Why-Ladders, and transfer quizzes |
 | Unified 8-Week Syllabus | [`analysis/syllabus/unified-course-lecture-structure.md`](analysis/syllabus/unified-course-lecture-structure.md) | Week-by-week lecture breakdown and reading map |
 | 3-Lens Research Survey | [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) | Academia, industrial lab, and industry deployment comparison |
+| 32-Subtheme First-Principles Frontier Atlas | [`analysis/survey/sota-themes-and-subthemes-first-principles.md`](analysis/survey/sota-themes-and-subthemes-first-principles.md) | 8 themes x 4 subthemes (32 first-principles writeups) synthesizing Nov–Dec 2026 LinkedIn posts, 12 frontier briefs, and 8 labs |
 
 ---
 
@@ -104,24 +105,29 @@ All metrics below come directly from [`data/exports/lab-verification-results.jso
 
 ---
 
-## 19 SHA-256 Pinned Primary Sources
+## 147 SHA-256 Pinned Primary Sources
 
-Every claim in this repository pins exact local files and SHA-256 hashes in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).
+Every claim in this repository pins exact local files and SHA-256 hashes in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json) and [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json).
 
-### 8 Frontier Source Excerpts (`raw-material/frontier-sources/`)
+### 12 Frontier Source Excerpts (`raw-material/frontier-sources/`)
 
-1. `ai-native-revision-authority-2026.md` (`d2733634...`) — Cheng Tan decision hierarchy and revision authority (`arXiv:2607.21659`).
-2. `berkeley-adrs-barbarians-2025.md` (`ee75fe69...`) — UC Berkeley ADRS evolutionary systems discovery (`arXiv:2510.06189`, `arXiv:2512.14806`).
-3. `google-archagent-alphaevolve-2026.md` (`fc51dcec...`) — ArchAgent and AlphaEvolve microarchitecture search (`arXiv:2602.22425`).
-4. `google-enterprise-swe-and-tf-to-jax-2026.md` (`fb42bb03...`) — Gemini for Google, Efficient Code Optimization (ECO), and TensorFlow-to-JAX migration (`arXiv:2605.16517`, `arXiv:2603.27296`).
-5. `harvard-cs249r-genai-for-systems-2026.md` (`0746cf50...`) — Harvard CS249r Architecture 2.0 survey (`arXiv:2602.15241`).
-6. `iiswc-2026-architecture-2-0-and-kernels.md` (`0d4cd098...`) — International Symposium on Workload Characterization (IISWC) 2026 tutorial, CHIA (`arXiv:2606.27350`), and Kernel Foundry (`arXiv:2605.30359`).
-7. `partha-ranganathan-ai4systems-series-and-ocp-2026.md` (`32939af3...`) — Partha Ranganathan `#AI4Systems` Days 21–23 and OCP Global Summit 2026 keynote.
-8. `weathernext-3-and-alphagenome-2-2026.md` (`c6c4a03e...`) — WeatherNext 3 (`arXiv:2609.03582`) and AlphaGenome 2 (`arXiv:2611.13941`).
+1. `ai-native-revision-authority-2026.md` — Cheng Tan decision hierarchy and revision authority (`arXiv:2607.21659`).
+2. `berkeley-adrs-barbarians-2025.md` — UC Berkeley ADRS evolutionary systems discovery (`arXiv:2510.06189`, `arXiv:2512.14806`).
+3. `duodiscover-concorde-coco-2026.md` — DuoDiscover (`arXiv:2610.17184`), Concorde (`arXiv:2503.23076`), CoCo (NeurIPS 2026), confidence calibration, and automated RTL (`arXiv:2605.15237`).
+4. `google-archagent-alphaevolve-2026.md` — ArchAgent and AlphaEvolve microarchitecture search (`arXiv:2602.22425`).
+5. `google-enterprise-swe-and-tf-to-jax-2026.md` — Gemini for Google, Efficient Code Optimization (ECO), and TensorFlow-to-JAX migration (`arXiv:2605.16517`, `arXiv:2603.27296`).
+6. `gpu-megakernels-liger-vx-local-ai-2026.md` — Stanford Megakernel, Liger-Kernel multi-model GPU stack, FP32-pair FP64 emulation (`arXiv:2609.37693`), Vx (`arXiv:2611.32217`), design-doc regeneration, and Local AI Hibana (`arXiv:2611.10469`).
+7. `hardwaredx-prometheus-grid-codesign-2026.md` — HardwareDx (NeurIPS 2026), Prometheus (ISCA 2026), Gemini 0.24 Wh environmental accounting, and gigawatt power-to-rack grid co-design.
+8. `harvard-cs249r-genai-for-systems-2026.md` — Harvard CS249r Architecture 2.0 survey (`arXiv:2602.15241`).
+9. `iiswc-2026-architecture-2-0-and-kernels.md` — International Symposium on Workload Characterization (IISWC) 2026 tutorial, CHIA (`arXiv:2606.27350`), and Kernel Foundry (`arXiv:2605.30359`).
+10. `partha-ranganathan-ai4systems-series-and-ocp-2026.md` — Partha Ranganathan `#AI4Systems` Days 21–23 and OCP Global Summit 2026 keynote.
+11. `scientist-one-two-co-scientist-verification-2026.md` — DeepMind AI Co-Scientist, ScientistOne and ScientistTwo Chain-of-Evidence, production benchmarks, and agentic reward hacking (`arXiv:2611.38125`).
+12. `weathernext-3-and-alphagenome-2-2026.md` — WeatherNext 3 (`arXiv:2609.03582`) and AlphaGenome 2 (`arXiv:2611.13941`).
 
-### 11 Uploaded Primary Screenshots (`raw-material/uploaded/`)
+### 124 Mined LinkedIn Posts + 11 Uploaded Primary Screenshots (`raw-material/uploaded/`)
 
-All 11 uploaded Partha Ranganathan LinkedIn screenshots (`Screenshot_20261223_115455_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`) are stored locally and SHA-256 pinned in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).
+- **124 SHA-256-pinned LinkedIn posts** (including **30 posts from Nov–Dec 2026** and **213 extracted / 168 resolved seed URLs**) in [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json) and [`phase2_seed_urls.json`](raw-material/uploaded/linkedin/phase2_seed_urls.json).
+- **11 uploaded Partha Ranganathan LinkedIn screenshots** (`Screenshot_20261223_115455_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`) SHA-256 pinned in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).
 
 ---
 
