@@ -1,0 +1,110 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "ai_for_systems:ai-native-revision-authority-and-maturity-stages",
+  "kind": "domain_synthesis",
+  "domain_id": "ai-for-systems-unified-concepts-research",
+  "title": "AI-Native Revision Authority and Maturity Stages",
+  "question_and_purpose": "How much live control should an automated system earn, and what stops a sudden traffic shock from turning a smart policy into an outage?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "ladder",
+    "shock",
+    "delay",
+    "fallback",
+    "guard"
+  ],
+  "layer_1_plain_answer": "An automated system must climb a clear ladder of control instead of jumping straight to live changes. When a sudden traffic shock breaks a learned rule, total damage grows directly with detection delay. A fast automatic guard switches to a tested fallback rule before queues explode. This answer changes if the fallback shares the same broken memory or lock, because switching rules then fails to restore service.",
+  "why_ladder": {
+    "what_changed": "Cheng Tan's L1-L4 Revision Authority (arXiv:2607.21659: design, implementation, policy, runtime) paired with Partha Ranganathan's 4-stage adoption ladder (Replicate, Recombine, Reimagine, Reinvent) replaces all-or-nothing automation with scoped authority matched to independent verifiers and automatic deterministic fallback.",
+    "why_it_helps": "Bounding what an AI controller can revise at each maturity stage keeps blast radius aligned with verification speed, and pairing live L4 runtime policies with sub-second watchdog detection and deterministic fallback caps queue buildup during out-of-distribution workload spikes.",
+    "why_that_matters": "Under overload, queue backlog and recovery drain time scale linearly with detection-plus-rollback delay; shrinking feedback delay from human paging minutes to automated sub-second fallback prevents transient workload spikes from cascading into full outages.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "An airplane autopilot flies smoothly in normal air, but an instant disconnect guard hands control back to tested basic flight laws the moment a wind shear pushes sensors outside safe limits.",
+    "disproof_test": "If an unguarded L4 runtime policy with human-only paging rollback suffers no larger queue backlog or SLA violation duration than an automated watchdog-plus-fallback loop during an out-of-distribution traffic spike, this explanation is wrong."
+  },
+  "familiar_situation": {
+    "example": "A city traffic system uses smart adaptive lights during normal rush hour, but a hardware timer automatically reverts intersections to a fixed green-wave cycle within seconds if a parade or sensor fault causes queues to back up.",
+    "what_analogy_does_not_preserve": "Traffic intersections are physically isolated across city blocks, whereas software microservices share memory pools, thread locks, and retry storms that can corrupt even a fixed fallback if isolation is missing."
+  },
+  "concepts": [
+    {
+      "word": "ladder",
+      "meaning": "Ordered stages of earned authority from offline drafts up to live runtime control."
+    },
+    {
+      "word": "shock",
+      "meaning": "An unexpected traffic pattern outside what a learned policy was trained to handle."
+    },
+    {
+      "word": "delay",
+      "meaning": "The elapsed time between a live policy failing and the system switching back to safety."
+    },
+    {
+      "word": "fallback",
+      "meaning": "A simple, pre-verified deterministic rule that keeps service stable during a shock."
+    },
+    {
+      "word": "guard",
+      "meaning": "An independent monitor that watches live latency or queue depth and triggers fallback automatically."
+    }
+  ],
+  "relationships": [
+    "Advancing up the authority ladder requires faster verification and smaller rollback delay at each higher level.",
+    "During an overload shock, peak queue backlog and recovery drain time grow linearly with feedback delay.",
+    "Automatic deterministic fallback keeps outage duration bounded as long as the fallback remains isolated from corrupted state."
+  ],
+  "mechanism": [
+    "Assign the AI system an explicit revision scope (L1 design, L2 implementation, L3 policy, or L4 runtime) matched to organizational maturity (Replicate to Reinvent).",
+    "Attach an independent verifier or runtime guard that monitors invariant bounds such as tail latency and queue depth.",
+    "Trigger automatic fallback to a pre-verified deterministic policy with cooldown hysteresis whenever an out-of-distribution shock breaches the guard threshold."
+  ],
+  "boundary": "If the fallback policy shares exhausted memory, deadlocked threads, or corrupted state with the failed learned policy, or if the guard re-enables the learned policy without cooldown hysteresis, service still collapses or oscillates.",
+  "precise_terms": [
+    {
+      "term": "L1-L4 Revision Authority",
+      "plain_anchor": "four scoped levels of permitted system modification: design, implementation, policy, and runtime (arXiv:2607.21659)"
+    },
+    {
+      "term": "4-Stage Adoption Ladder (Replicate -> Recombine -> Reimagine -> Reinvent)",
+      "plain_anchor": "Partha Ranganathan's maturity progression matching verification discipline to system redesign"
+    },
+    {
+      "term": "Out-of-Distribution (OOD) Workload Spike",
+      "plain_anchor": "a live traffic shock outside the learned policy's training distribution"
+    },
+    {
+      "term": "Automatic Deterministic Fallback with Hysteresis",
+      "plain_anchor": "a fast guard that switches to a tested safe rule and waits for stability before re-enabling learned control"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/ai-native-revision-authority-and-maturity-stages.md",
+    "source_sha256": "931a57e2f0b857ffd7fa0d781b43dcafcb0b7bf20b36e37ca3169e2f46ebfe71",
+    "inspection_scope": "complete_source_read",
+    "primary_citations": [
+      "arXiv:2607.21659",
+      "arXiv:2602.15241",
+      "arXiv:2609.03582",
+      "raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg",
+      "raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg",
+      "raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg"
+    ],
+    "verification_script": "labs/lab08_revision_authority_guardrails.py",
+    "what_proof_does_not_establish": "Latency-watchdog fallback proofs do not establish protection against silent data corruption or subtle semantic bugs that do not trigger queue buildup."
+  },
+  "challenge": "An operator argues that alerting an on-call human engineer is safer than automatic fallback because humans understand context. Check the overload queue equation: a five-minute human response delay lets thousands of queued requests pile up and trigger cascading timeouts, whereas a one-second automated guard bounds the queue before saturation.",
+  "transfer": {
+    "scenario": "A power grid deploys an automated battery-dispatch controller that saves money during normal sunny weeks. When an unexpected substation line trips, the controller keeps draining reserve batteries for ten minutes while waiting for a human operator to click override, causing a regional blackout.",
+    "question": "Which fundamental limit caused the blackout, and what runtime guard prevents it?"
+  },
+  "rubric": {
+    "strong": "Identifies feedback-and-rollback delay during an out-of-distribution grid shock, and proposes an automated local frequency/reserve guard that switches immediately to a deterministic reserve-protection fallback with cooldown hysteresis.",
+    "partial": "Suggests retraining the battery controller on more substation faults without adding an automatic runtime fallback guard.",
+    "misconception": "Assumes human-in-the-loop approval is always safer than automated deterministic fallback during fast physical shocks."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

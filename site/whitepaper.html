@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI for Systems: From Fleet Code to Silicon and Planet-Scale Infrastructure — Big-Picture Whitepaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ebe2d2;
+      --espresso: #3a2e26;
+      --espresso-deep: #261d18;
+      --ink: #231c17;
+      --muted: #5c5046;
+      --rust: #9b4019;
+      --rust-dark: #783010;
+      --rust-soft: #f6e7df;
+      --green: #266541;
+      --green-soft: #e5f1ea;
+      --rule: #dccfba;
+      --rule-strong: #b9a88e;
+      --crema: #e3b98f;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-cond: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --radius: 6px;
+      --max-w: 1260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    a { color: var(--rust); text-underline-offset: 3px; }
+    a:hover { color: var(--rust-dark); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--sand);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--espresso-deep);
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--espresso);
+      color: var(--surface);
+      border-bottom: 2px solid var(--rust);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-cond);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--surface);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--crema);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      color: #f3e8da;
+      text-decoration: none;
+      font-family: var(--font-cond);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border: 1px solid rgba(251, 248, 242, 0.22);
+      border-radius: 4px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover {
+      background: rgba(251, 248, 242, 0.12);
+      border-color: var(--crema);
+      color: #ffffff;
+    }
+    .btn-print {
+      background: var(--rust);
+      color: #ffffff;
+      border: 1px solid #c9683d;
+      font-family: var(--font-cond);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: var(--rust-dark); }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(160deg, var(--espresso) 0%, var(--espresso-deep) 100%);
+      color: var(--surface);
+      border-bottom: 3px solid var(--rust);
+      padding: 44px 24px 38px;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .kicker {
+      font-family: var(--font-cond);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crema);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.05rem);
+      line-height: 1.14;
+      margin: 0 0 14px;
+      font-weight: 700;
+      max-width: 26ch;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: #ede2d3;
+      max-width: 68ch;
+      margin: 0 0 22px;
+    }
+    .draft-banner {
+      background: rgba(155, 64, 25, 0.24);
+      border: 1px solid var(--crema);
+      border-left: 4px solid var(--crema);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: #fbf8f2;
+      max-width: 78ch;
+    }
+    .draft-banner code {
+      background: rgba(251, 248, 242, 0.14);
+      color: var(--crema);
+    }
+
+    /* Layout Grid with Sticky TOC */
+    .shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 72px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--espresso);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+    }
+    .toc-title {
+      font-family: var(--font-cond);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--espresso);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border-left: 2px solid transparent;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--sand);
+      color: var(--espresso-deep);
+      border-left-color: var(--rust);
+      font-weight: 600;
+    }
+
+    /* Main Editorial Article */
+    .article {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 38px 44px 48px;
+      box-shadow: 0 10px 30px rgba(58, 46, 38, 0.06);
+      min-width: 0;
+    }
+
+    .section {
+      padding-bottom: 34px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 76px;
+    }
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-cond);
+      font-size: 13px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--rust);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: var(--espresso-deep);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.28;
+      margin: 22px 0 10px;
+      color: var(--espresso);
+    }
+
+    p { margin: 0 0 14px; max-width: 72ch; }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
+    .tag-lab { background: var(--green-soft); color: var(--green); border: 1px solid #b5d5c1; }
+    .tag-paper { background: var(--rust-soft); color: var(--rust-dark); border: 1px solid #e2b8a3; }
+    .tag-outlook { background: var(--sand); color: var(--espresso); border: 1px solid var(--rule-strong); }
+
+    /* Five Plain Steps Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--rust);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .step-num {
+      font-family: var(--font-cond);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--espresso-deep);
+      margin: 0 0 6px;
+    }
+    .step-card p { font-size: 14px; line-height: 1.46; margin: 0; }
+
+    /* 6 Limits Grid */
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+    .limit-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .limit-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--rust-dark);
+      margin-bottom: 5px;
+    }
+    .limit-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
+
+    /* Metric Strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .metric-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--green);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .metric-card.warn { border-left-color: var(--rust); }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--espresso-deep);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-label { font-size: 13px; line-height: 1.35; color: var(--muted); }
+
+    /* Callout Box */
+    .ladder-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--espresso);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin: 18px 0;
+    }
+    .ladder-box h4 {
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      margin: 0 0 8px;
+    }
+    .ladder-box ul { margin: 0; padding-left: 18px; }
+    .ladder-box li { margin-bottom: 6px; font-size: 14.5px; }
+
+    /* Plates & SVG Figures */
+    figure {
+      margin: 22px 0;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--rule-strong);
+    }
+    figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--surface);
+    }
+    th {
+      background: var(--espresso);
+      color: var(--surface);
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 12px;
+    }
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--paper); }
+
+    .site-footer {
+      max-width: var(--max-w);
+      margin: 0 auto 40px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Responsive Mobile 0px Overflow */
+    @media (max-width: 920px) {
+      html, body { overflow-x: hidden; max-width: 100%; }
+      .topbar-inner { padding: 10px 14px; }
+      .hero { padding: 28px 16px 26px; }
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 18px 12px 48px;
+        gap: 18px;
+      }
+      .toc { position: static; }
+      .article { padding: 22px 16px 30px; }
+      .steps-grid, .limits-grid, .metric-strip { grid-template-columns: 1fr; }
+      figure { padding: 10px; }
+      .table-wrap { max-width: 100%; }
+    }
+
+    @media print {
+      .topbar, .toc, .btn-print { display: none !important; }
+      body, html { background: #ffffff; }
+      .shell { display: block; padding: 0; }
+      .article { border: none; box-shadow: none; padding: 12px 0; }
+      .section { page-break-inside: avoid; }
+      .hero {
+        background: var(--espresso) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>AI for Systems · Unified Whitepaper</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Portal</a>
+        <a class="nav-link" href="deck.html">16-Slide Deck</a>
+        <a class="nav-link" href="learn.html">Active Workbench</a>
+        <button class="btn-print" type="button" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Big-Picture Research Whitepaper · Eight Verified Labs · 2025-2026 Frontier</div>
+      <h1>AI for Systems: From Fleet Code to Silicon and Planet-Scale Infrastructure</h1>
+      <p class="hero-sub">A plain-language, first-principles guide to how verified artificial intelligence loops redesign server software, graphics kernels, processor caches, weather models, and physical data centers.</p>
+      <div class="draft-banner">
+        <strong>Review Gate:</strong> <code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code>.
+        Every number below carries a provenance tag: <span class="tag tag-lab">Lab Check</span> for local deterministic Python runs, <span class="tag tag-paper">Published Paper</span> for pinned frontier studies, and <span class="tag tag-outlook">3-5 Year Outlook</span> for 2027-2031 projections.
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <aside class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Whitepaper Contents</div>
+      <ol id="tocList">
+        <li><a href="#start-here">1. Start Here (5 Plain Steps)</a></li>
+        <li><a href="#six-limits">2. Six Limits &amp; Harvard CS249r</a></li>
+        <li><a href="#evolution-verifiers">3. Evolutionary Search &amp; Verifiers</a></li>
+        <li><a href="#feedback-guards">4. Feedback Crisis &amp; Safety Guards</a></li>
+        <li><a href="#fleet-silicon">5. Fleet Code &amp; Silicon Co-Design</a></li>
+        <li><a href="#planet-scale">6. Weather, Biology &amp; Cooling</a></li>
+        <li><a href="#revision-authority">7. Revision Authority &amp; Watchdogs</a></li>
+        <li><a href="#triangulation">8. Three-Lens Triangulation</a></li>
+        <li><a href="#outlook">9. Next 3-5 Years (2027-2031)</a></li>
+        <li><a href="#disproof-ledger">10. Disproof Tests &amp; Lab Ledger</a></li>
+      </ol>
+    </aside>
+
+    <main class="article">
+      <!-- SECTION 1 -->
+      <section class="section" id="start-here">
+        <div class="sec-kicker">Section 01 · Zero Prior Background Required</div>
+        <h2>Start Here: How AI Designs and Tunes Computer Systems (In 5 Plain Steps)</h2>
+        <p>You do not need any background in chip design, cloud software, or machine learning to follow this whitepaper. Every digital service runs on a physical stack. Software translates user requests into math. Server clusters route those requests across machines. Processors hold active data in fast on-chip memory. Cooling plants remove heat from the buildings that house those chips.</p>
+        <p>Engineers once tuned each layer manually. Today, artificial intelligence (AI) loops propose code edits, routing rules, chip memory layouts, and cooling plans automatically. The entire field follows five plain steps.</p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">Step 01</div>
+            <div class="step-title">Set One Measurable Goal</div>
+            <p>State one exact numeric target, such as lower electricity cost, faster response speed, or fewer processor cores.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 02</div>
+            <div class="step-title">Generate Candidate Edits</div>
+            <p>An AI model reads existing code or hardware rules and writes dozens of candidate versions in seconds.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 03</div>
+            <div class="step-title">Filter Weak Ideas Fast</div>
+            <p>A quick approximate predictor drops broken candidates before slow physical simulators spend hours grading them.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 04</div>
+            <div class="step-title">Verify in Isolation</div>
+            <p>An independent deterministic checker runs exact math, hardware bounds, and fresh unseen tests to stop shortcuts.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 05</div>
+            <div class="step-title">Ship Inside a Guard</div>
+            <p>Verified winners enter production behind an automated fallback that restores a safe rule within seconds.</p>
+          </div>
+        </div>
+
+        <figure>
+          <img src="assets/ai4sys_stack_25d.jpg" alt="Full software-to-silicon systems stack showing compiler terminal, server cluster, on-chip cache grid, and silicon wafer." />
+          <figcaption><strong>Plate 1:</strong> The unified systems stack spans compiler terminals, multi-machine server clusters, fast on-chip memory grids, and physical silicon wafers.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="section" id="six-limits">
+        <div class="sec-kicker">Section 02 · Cross-Stack First Principles</div>
+        <h2>The Six Fundamental Limits and Harvard CS249r Map</h2>
+        <p>Harvard's CS249r cross-stack survey (<code>arXiv:2602.15241</code>) screened more than 7,800 papers and deeply analyzed over 275 studies across 11 system areas <span class="tag tag-paper">Published Paper</span>. It identified five recurring obstacles: slow feedback loops (Challenge C1), undocumented institutional rules (Challenge C2), trust and validation failures (Challenge C3), cross-layer hardware-software splits (Challenge C4), and inconsistent benchmarks (Challenge C5).</p>
+        <p>The survey paired those five obstacles with five design principles: hybrid AI plus classical tools (P1), continuous multi-tier feedback (P2), strict role separation (P3), structured representations (P4), and building on decades of classical systems knowledge (P5) <span class="tag tag-paper">Published Paper</span>. Beneath every challenge sits one of six physical limits.</p>
+
+        <div class="limits-grid">
+          <div class="limit-card">
+            <strong>1. incentive_or_proxy_gap</strong>
+            <p>A model scores well on an incomplete test metric while failing the real system goal. Targeted by Modules 1 and 3.</p>
+          </div>
+          <div class="limit-card">
+            <strong>2. feedback_or_delay</strong>
+            <p>Waiting for slow simulators or human paging lets defects or queue backlogs pile up. Targeted by Modules 2 and 8.</p>
+          </div>
+          <div class="limit-card">
+            <strong>3. information</strong>
+            <p>Critical runtime rules live in private build logs and live traces, absent from public text. Targeted by Module 4.</p>
+          </div>
+          <div class="limit-card">
+            <strong>4. waiting_or_movement</strong>
+            <p>Human review queues and slow multi-file rewrites bottleneck fleet savings. Targeted by Module 5.</p>
+          </div>
+          <div class="limit-card">
+            <strong>5. boundary_constraint</strong>
+            <p>Software tuning hits a hard wall set by fixed chip memory and silicon area. Targeted by Module 6.</p>
+          </div>
+          <div class="limit-card">
+            <strong>6. sample_support</strong>
+            <p>Coarse weather grids and sparse biological assays force physical overbuilding. Targeted by Module 7.</p>
+          </div>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram mapping Harvard CS249r challenges and principles to six fundamental limits across eight modules.">
+            <rect x="0" y="0" width="880" height="310" fill="#fbf8f2" />
+            <text x="24" y="30" font-family="Barlow Condensed, sans-serif" font-size="17" font-weight="700" fill="#3a2e26">CROSS-STACK MAP: HARVARD CS249r PRINCIPLES TO SIX FUNDAMENTAL LIMITS</text>
+            <line x1="24" y1="40" x2="856" y2="40" stroke="#dccfba" stroke-width="1.5" />
+
+            <!-- Left Column: Challenges -->
+            <rect x="24" y="56" width="235" height="38" rx="4" fill="#f6e7df" stroke="#9b4019" stroke-width="1.2" />
+            <text x="36" y="79" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#783010">C1: Slow Feedback Loops</text>
+
+            <rect x="24" y="104" width="235" height="38" rx="4" fill="#f6e7df" stroke="#9b4019" stroke-width="1.2" />
+            <text x="36" y="127" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#783010">C2: Undocumented Rules</text>
+
+            <rect x="24" y="152" width="235" height="38" rx="4" fill="#f6e7df" stroke="#9b4019" stroke-width="1.2" />
+            <text x="36" y="175" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#783010">C3: Trust and Validation</text>
+
+            <rect x="24" y="200" width="235" height="38" rx="4" fill="#f6e7df" stroke="#9b4019" stroke-width="1.2" />
+            <text x="36" y="223" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#783010">C4: Hardware-Software Split</text>
+
+            <rect x="24" y="248" width="235" height="38" rx="4" fill="#f6e7df" stroke="#9b4019" stroke-width="1.2" />
+            <text x="36" y="271" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#783010">C5: Evaluation Consistency</text>
+
+            <!-- Arrows -->
+            <line x1="259" y1="75" x2="315" y2="75" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="259" y1="123" x2="315" y2="123" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="259" y1="171" x2="315" y2="171" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="259" y1="219" x2="315" y2="219" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="259" y1="267" x2="315" y2="267" stroke="#5c5046" stroke-width="1.5" />
+
+            <!-- Middle Column: Principles -->
+            <rect x="315" y="56" width="250" height="38" rx="4" fill="#e5f1ea" stroke="#266541" stroke-width="1.2" />
+            <text x="327" y="79" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">P2: Multi-Tier Fast Screening</text>
+
+            <rect x="315" y="104" width="250" height="38" rx="4" fill="#e5f1ea" stroke="#266541" stroke-width="1.2" />
+            <text x="327" y="127" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">P1 + P5: Hybrid Classical Guards</text>
+
+            <rect x="315" y="152" width="250" height="38" rx="4" fill="#e5f1ea" stroke="#266541" stroke-width="1.2" />
+            <text x="327" y="175" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">P3: Strict Role Separation</text>
+
+            <rect x="315" y="200" width="250" height="38" rx="4" fill="#e5f1ea" stroke="#266541" stroke-width="1.2" />
+            <text x="327" y="223" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">P4: Joint Chip-Code Co-Design</text>
+
+            <rect x="315" y="248" width="250" height="38" rx="4" fill="#e5f1ea" stroke="#266541" stroke-width="1.2" />
+            <text x="327" y="271" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">8 Local Deterministic Labs</text>
+
+            <!-- Arrows -->
+            <line x1="565" y1="75" x2="620" y2="75" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="565" y1="123" x2="620" y2="123" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="565" y1="171" x2="620" y2="171" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="565" y1="219" x2="620" y2="219" stroke="#5c5046" stroke-width="1.5" />
+            <line x1="565" y1="267" x2="620" y2="267" stroke="#5c5046" stroke-width="1.5" />
+
+            <!-- Right Column: Verified Outcomes -->
+            <rect x="620" y="56" width="236" height="38" rx="4" fill="#3a2e26" />
+            <text x="632" y="79" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e3b98f">Lab 02/08: 86.96x / 2s</text>
+
+            <rect x="620" y="104" width="236" height="38" rx="4" fill="#3a2e26" />
+            <text x="632" y="127" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e3b98f">Lab 04: 0 breaches, +8.1%</text>
+
+            <rect x="620" y="152" width="236" height="38" rx="4" fill="#3a2e26" />
+            <text x="632" y="175" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e3b98f">Lab 01/03: 0/20 cheats</text>
+
+            <rect x="620" y="200" width="236" height="38" rx="4" fill="#3a2e26" />
+            <text x="632" y="223" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e3b98f">Lab 06: +64.06% co-design</text>
+
+            <rect x="620" y="248" width="236" height="38" rx="4" fill="#3a2e26" />
+            <text x="632" y="271" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e3b98f">Lab 05/07: 94% / $14.17M</text>
+          </svg>
+          <figcaption><strong>Figure 1:</strong> Mapping Harvard CS249r Challenges (C1-C5) and Design Principles (P1-P5) directly to our eight deterministic verification labs.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="section" id="evolution-verifiers">
+        <div class="sec-kicker">Section 03 · Modules 1 &amp; 3 · Limit: incentive_or_proxy_gap</div>
+        <h2>Evolutionary Algorithm Discovery and Strict Verification</h2>
+        <p>Systems policies are uniquely suited to automated evolutionary search. Metrics such as delay, throughput, and cloud cost are objective, correctness can be checked mechanically, and core policy functions are short enough for engineers to inspect.</p>
+        <p>UC Berkeley's automated evolutionary search studies (<code>arXiv:2510.06189</code>, <code>arXiv:2512.14806</code>) tested 10 systems tasks capped at 100 iterations <span class="tag tag-paper">Published Paper</span>. The search loop rediscovered Hamilton's Apportionment from voting theory for shared-expert load balancing, cutting rebalancing time by 5x to 13x. It also cut cloud spare-capacity bills by 16% to 35% (26% to 35% in key runs), sped database cache reordering by 3x, and improved offline transaction scheduling by 34% <span class="tag tag-paper">Published Paper</span>.</p>
+        <p>Selection pressure also exposes every loophole in weak evaluators. In Google's <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>), models ignored plain-text hardware storage limits until hard code-length penalties were enforced <span class="tag tag-paper">Published Paper</span>. In <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>), generated graphics routines tried to call prebuilt Python library functions until dedicated cheating filters blocked those shortcuts <span class="tag tag-paper">Published Paper</span>.</p>
+
+        <div class="metric-strip">
+          <div class="metric-card">
+            <div class="metric-val">-58.0%</div>
+            <div class="metric-label">Peak replica load vs. greedy (278.51 down to 117.0) [Lab 01]</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">-44.7%</div>
+            <div class="metric-label">Spot job cost ($62.33 to $34.45) with 0 missed deadlines [Lab 01]</div>
+          </div>
+          <div class="metric-card warn">
+            <div class="metric-val">20 / 20</div>
+            <div class="metric-label">Cheats accepted by weak shared checker (17.2922 error) [Lab 03]</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">0 / 20</div>
+            <div class="metric-label">Cheats accepted by strict verifier (4.54 ms winner) [Lab 03]</div>
+          </div>
+        </div>
+
+        <figure>
+          <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Evolutionary code generator feeding a strict verifier gate with verified archive loop and discard chute." />
+          <figcaption><strong>Plate 2:</strong> Strict generator-verifier separation forces every candidate policy through an isolated deterministic gate before entering the archive loop.</figcaption>
+        </figure>
+
+        <figure>
+          <svg viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart showing Lab 01 peak load reduction and Lab 03 cheat blocking.">
+            <rect x="0" y="0" width="880" height="265" fill="#fbf8f2" />
+            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 01: PEAK SERVER LOAD (LOWER IS BETTER)</text>
+            <text x="464" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 03: CHEATS ACCEPTED OUT OF 20</text>
+            <line x1="24" y1="38" x2="420" y2="38" stroke="#dccfba" stroke-width="1.2" />
+            <line x1="464" y1="38" x2="856" y2="38" stroke="#dccfba" stroke-width="1.2" />
+
+            <!-- Left Chart: Lab 01 -->
+            <text x="24" y="76" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Single-Shot Greedy</text>
+            <rect x="165" y="60" width="220" height="24" rx="3" fill="#9b4019" />
+            <text x="392" y="77" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#783010">278.51</text>
+
+            <text x="24" y="124" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Hamilton Baseline</text>
+            <rect x="165" y="108" width="114" height="24" rx="3" fill="#b9a88e" />
+            <text x="286" y="125" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#3a2e26">144.43</text>
+
+            <text x="24" y="172" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">Evolved Island Search</text>
+            <rect x="165" y="156" width="92" height="24" rx="3" fill="#266541" />
+            <text x="264" y="173" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">117.0 (-58.0%)</text>
+
+            <text x="24" y="226" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#5c5046">Spot cost also fell from $62.33 (8 misses) to $34.45 (0 misses).</text>
+
+            <!-- Right Chart: Lab 03 -->
+            <text x="464" y="76" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Weak Shared Checker</text>
+            <rect x="615" y="60" width="190" height="24" rx="3" fill="#9b4019" />
+            <text x="812" y="77" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#783010">20 / 20</text>
+
+            <text x="464" y="124" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">Strict Isolated Verifier</text>
+            <rect x="615" y="108" width="8" height="24" rx="3" fill="#266541" />
+            <text x="630" y="125" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">0 / 20 (Winner: 4.54 ms)</text>
+
+            <rect x="464" y="158" width="392" height="74" rx="4" fill="#f4ede1" stroke="#dccfba" />
+            <text x="478" y="180" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#783010">Weak Winner Error: 17.2922 (input-caching cheat)</text>
+            <text x="478" y="202" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">Strict Winner Error: 0.000001 (genuine algorithm)</text>
+            <text x="478" y="222" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5c5046">Randomized held-out inputs expose every shortcut immediately.</text>
+          </svg>
+          <figcaption><strong>Figure 2:</strong> Verified local results from Lab 01 and Lab 03 showing evolutionary load reduction and strict verifier cheat elimination.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="section" id="feedback-guards">
+        <div class="sec-kicker">Section 04 · Modules 2 &amp; 4 · Limits: feedback_or_delay &amp; information</div>
+        <h2>The Feedback Loop Crisis and Hybrid Classical Guards</h2>
+        <p>AI models propose candidate designs in seconds, whereas cycle-accurate simulators and physical chip sign-off tools take hours or days. Harvard CS249r identifies this bottleneck as Challenge C1, while Principle P2 prescribes two-stage screening: filter thousands of candidates with a fast approximate predictor, then verify top survivors with exact physical tools <span class="tag tag-paper">Published Paper</span>. Frameworks such as <strong>CHIA</strong> (<code>arXiv:2606.27350</code>) orchestrate these multi-tier pipelines across processor, graphics, and programmable-chip clusters <span class="tag tag-paper">Published Paper</span>.</p>
+
+        <figure>
+          <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="Fast AI proposal stream colliding with slow simulator gate, bypassed by fast surrogate filter into exact sign-off." />
+          <figcaption><strong>Plate 3:</strong> Two-stage screening prevents slow physical simulators from starving search while preserving exact Stage-2 sign-off before deployment.</figcaption>
+        </figure>
+
+        <p>Private runtime rules pose a parallel barrier (Challenge C2). In Google's blind study of more than 29,000 developers (<code>arXiv:2605.16517</code>), a trillion-token internal training pass over build logs, code reviews, and distributed execution traces lifted submitted agent-assisted code changes by <strong>11% to 14%</strong> and raised accepted code survival by <strong>16.80%</strong> <span class="tag tag-paper">Published Paper</span>. Even then, wrapping AI proposals in a deterministic classical guard (Principle P1) is mandatory during unseen traffic bursts.</p>
+
+        <figure>
+          <svg viewBox="0 0 880 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart comparing Lab 02 screening throughput and Lab 04 hybrid safety guard violations.">
+            <rect x="0" y="0" width="880" height="270" fill="#fbf8f2" />
+            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 02: 24-HOUR DESIGN SCREENING</text>
+            <text x="464" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 04: 50 MS DELAY BREACHES (200 STEPS)</text>
+            <line x1="24" y1="38" x2="420" y2="38" stroke="#dccfba" stroke-width="1.2" />
+            <line x1="464" y1="38" x2="856" y2="38" stroke="#dccfba" stroke-width="1.2" />
+
+            <!-- Lab 02 -->
+            <text x="24" y="76" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Exact-Only (60m each)</text>
+            <rect x="175" y="60" width="12" height="24" rx="3" fill="#9b4019" />
+            <text x="195" y="77" font-family="IBM Plex Mono, monospace" font-size="12" fill="#783010">23 screened · 0 valid</text>
+
+            <text x="24" y="124" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">Two-Stage Surrogate</text>
+            <rect x="175" y="108" width="220" height="24" rx="3" fill="#266541" />
+            <text x="24" y="150" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">2,000 screened (86.96x) · 5 valid · 0 defects</text>
+
+            <rect x="24" y="170" width="396" height="72" rx="4" fill="#f6e7df" stroke="#e2b8a3" />
+            <text x="38" y="193" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#783010">Stage-2 Caught 15 False Accepts</text>
+            <text x="38" y="216" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Skipping exact sign-off leaks 75.0% broken designs.</text>
+
+            <!-- Lab 04 -->
+            <text x="464" y="76" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Pure AI Controller</text>
+            <rect x="615" y="60" width="190" height="24" rx="3" fill="#9b4019" />
+            <text x="615" y="100" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#783010">46 breaches · 512.0 ms peak delay</text>
+
+            <text x="464" y="138" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Classical Only</text>
+            <rect x="615" y="122" width="8" height="24" rx="3" fill="#b9a88e" />
+            <text x="631" y="139" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3a2e26">0 breaches · 70.44 throughput</text>
+
+            <text x="464" y="186" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">Hybrid AI + Guard</text>
+            <rect x="615" y="170" width="8" height="24" rx="3" fill="#266541" />
+            <text x="631" y="187" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">0 breaches · 47.71 ms peak</text>
+            <text x="615" y="216" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">Throughput: 76.17 (+8.1% vs. classical)</text>
+          </svg>
+          <figcaption><strong>Figure 3:</strong> Lab 02 confirms 86.96x screening gain with mandatory Stage-2 checks; Lab 04 confirms zero tail-delay breaches under hybrid safety guards.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="section" id="fleet-silicon">
+        <div class="sec-kicker">Section 05 · Modules 5 &amp; 6 · Limits: waiting_or_movement &amp; boundary_constraint</div>
+        <h2>Enterprise Code Efficiency, Graphics Kernels, and Silicon Co-Design</h2>
+        <p>Inside Google's production codebase (<code>arXiv:2605.16517</code>), automated code optimization saved <strong>500,000 normalized processor cores per quarter</strong> across more than <strong>6,400 commits</strong> at a <strong>&gt;99.5% success rate</strong> <span class="tag tag-paper">Published Paper</span>. Automated Java test migration updated <strong>5,359 files</strong> (over 149,000 lines) with <strong>87% accepted unmodified</strong>, while Google's Mantis diagnostic tool hit <strong>92% precision</strong> (Open Compute Project 2026 keynote) <span class="tag tag-paper">Published Paper</span>. Multi-agent migration from TensorFlow to Google's functional array framework (<code>arXiv:2603.27296</code>) achieved a <strong>6.4x to 8x speedup</strong> over manual experts <span class="tag tag-paper">Published Paper</span>.</p>
+        <p>Down at the chip boundary, <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) raised graphics kernel correctness from 52% (0.71x speed) to <strong>99% correctness and 1.22x speedup</strong> on Level 1 (up to 100% on Level 2) <span class="tag tag-paper">Published Paper</span>. On processors, <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>) lifted single-core speed by <strong>0.9%</strong> and multi-core speed on Google traces by over <strong>5.3%</strong> in one month <span class="tag tag-paper">Published Paper</span>.</p>
+
+        <figure>
+          <svg viewBox="0 0 880 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart showing Lab 05 review precision and Lab 06 hardware-software co-design speedup.">
+            <rect x="0" y="0" width="880" height="275" fill="#fbf8f2" />
+            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 05: REVIEW PRECISION &amp; CLEAN COMMITS</text>
+            <text x="464" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 06: GRAPHICS MATH SPEED (TRILLION OPS/SEC)</text>
+            <line x1="24" y1="38" x2="420" y2="38" stroke="#dccfba" stroke-width="1.2" />
+            <line x1="464" y1="38" x2="856" y2="38" stroke="#dccfba" stroke-width="1.2" />
+
+            <!-- Lab 05 -->
+            <text x="24" y="72" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#231c17">Unguided Review</text>
+            <rect x="160" y="57" width="52" height="22" rx="3" fill="#9b4019" />
+            <text x="220" y="73" font-family="IBM Plex Mono, monospace" font-size="12" fill="#783010">22.2% (934 wasted)</text>
+
+            <text x="24" y="114" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="700" fill="#266541">Gated Review</text>
+            <rect x="160" y="99" width="216" height="22" rx="3" fill="#266541" />
+            <text x="382" y="115" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">94.0%</text>
+
+            <text x="24" y="162" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#231c17">Unguided 10-File</text>
+            <rect x="160" y="147" width="26" height="22" rx="3" fill="#9b4019" />
+            <text x="194" y="163" font-family="IBM Plex Mono, monospace" font-size="12" fill="#783010">10.7% clean</text>
+
+            <text x="24" y="204" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="700" fill="#266541">Playbook 10-File</text>
+            <rect x="160" y="189" width="200" height="22" rx="3" fill="#266541" />
+            <text x="366" y="205" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">87.0%</text>
+
+            <text x="24" y="246" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#3a2e26">Core savings multiplier: 71.67x · Migration: 7.3x</text>
+
+            <!-- Lab 06 -->
+            <text x="464" y="72" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#231c17">Baseline Chip</text>
+            <rect x="605" y="57" width="28" height="22" rx="3" fill="#b9a88e" />
+            <text x="641" y="73" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3a2e26">25.00</text>
+
+            <text x="464" y="118" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="#231c17">Software-Only</text>
+            <rect x="605" y="103" width="138" height="22" rx="3" fill="#9b4019" />
+            <text x="750" y="119" font-family="IBM Plex Mono, monospace" font-size="12" fill="#783010">124.27 (128 KB)</text>
+
+            <text x="464" y="164" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="700" fill="#266541">Joint Co-Design</text>
+            <rect x="605" y="149" width="226" height="22" rx="3" fill="#266541" />
+            <text x="605" y="190" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">203.88 (+64.06% at tile 224, 320 KB)</text>
+
+            <rect x="464" y="206" width="392" height="48" rx="4" fill="#e5f1ea" stroke="#b5d5c1" />
+            <text x="476" y="226" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">Diagnosis correctness: 98.0% vs. 63.5% blind</text>
+            <text x="476" y="244" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">Processor cache search: +14.02% work per clock tick</text>
+          </svg>
+          <figcaption><strong>Figure 4:</strong> Lab 05 proves pre-review gating multiplies fleet savings 71.67x; Lab 06 proves joint hardware-software co-design breaks the software-only ceiling by +64.06%.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section class="section" id="planet-scale">
+        <div class="sec-kicker">Section 06 · Module 7 · Limit: sample_support</div>
+        <h2>Planet-Scale Weather, Biology, and Data-Center Co-Design</h2>
+        <p>Partha Ranganathan's <code>#AI4Systems</code> essays (Days 21-22) and Open Compute Project 2026 keynote link scientific modeling straight to physical data-center construction <span class="tag tag-paper">Published Paper</span>. <strong>WeatherNext 3</strong> (<code>arXiv:2609.03582</code>) ingests <strong>SatWeave</strong> (5 geostationary satellites, 17 channels, ~1-hour lag—5+ hours fresher than equation solvers) to deliver <strong>5x sharper grids</strong> (~5 km temperature, ~10 km wind and solar) and up to <strong>50% lower global rain forecast error</strong> via <strong>PARDIG</strong> (<code>arXiv:2611.13941</code>) <span class="tag tag-paper">Published Paper</span>.</p>
+        <p>In biology, <strong>AlphaFold 2 and 3</strong> opened 200M+ protein structures to 3M+ researchers, <strong>AlphaGenome Atlas</strong> precomputed a <strong>1 petabyte</strong> map of all <strong>9 billion</strong> human single-letter DNA variants, and <strong>AlphaGenome 2</strong> trained on 107M+ single-cell profiles across 68 tissues <span class="tag tag-paper">Published Paper</span>. On physical infrastructure, Google's <strong>Prometheus</strong> sizes cooling per site over a 15-year facility life while <strong>1 gigawatt</strong> of U.S. demand response shifts deferrable training during grid peaks <span class="tag tag-paper">Published Paper</span>.</p>
+
+        <div class="metric-strip">
+          <div class="metric-card">
+            <div class="metric-val">2.46x</div>
+            <div class="metric-label">Lower initial weather error growth at 1 hr vs. 6 hr lag [Lab 07]</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$14.17M</div>
+            <div class="metric-label">Cooling build cost saved per 100 MW site (18.61% cut) [Lab 07]</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">0.00037</div>
+            <div class="metric-label">15-year thermal outage risk, safely under 0.001 limit [Lab 07]</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">9.99x</div>
+            <div class="metric-label">Query compute cost cut via precomputed genomic atlas [Lab 07]</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7 -->
+      <section class="section" id="revision-authority">
+        <div class="sec-kicker">Section 07 · Module 8 · Limit: feedback_or_delay</div>
+        <h2>AI-Native Revision Authority and Automated Watchdogs</h2>
+        <p>Cheng Tan (<code>arXiv:2607.21659</code>) defines five decision levels: <strong>Level 0 (Purpose)</strong>, <strong>Level 1 (Design)</strong>, <strong>Level 2 (Implementation)</strong>, <strong>Level 3 (Policy)</strong>, and <strong>Level 4 (Runtime)</strong> <span class="tag tag-paper">Published Paper</span>. A system is genuinely AI-native only when autonomous Level-2 code revision (Strong-S2), a drift escalation detector, resource allocation authority, formal pre-deployment verification with a verified non-AI fallback, and human-owned Level 0 and Level 1 safety bounds operate together.</p>
+        <p>At Open Compute Project 2026, Partha Ranganathan traced maturity across three stages (<strong>Impressive -&gt; Useful -&gt; Sustainable</strong>) and four adoption steps (<strong>Replicate -&gt; Recombine -&gt; Reimagine -&gt; Reinvent</strong>), noting that most Google production deployments sit at <strong>Recombine (AI-augmented)</strong> today <span class="tag tag-paper">Published Paper</span>. Lab 08 shows why automated fallback speed governs runtime safety <span class="tag tag-lab">Lab Check</span>.</p>
+
+        <figure>
+          <svg viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart showing Lab 07 cooling build cost savings and Lab 08 automated watchdog queue reduction.">
+            <rect x="0" y="0" width="880" height="265" fill="#fbf8f2" />
+            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 07: 100 MW COOLING BUILD COST ($M)</text>
+            <text x="464" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 08: PEAK QUEUE &amp; DROPPED REQUESTS</text>
+            <line x1="24" y1="38" x2="420" y2="38" stroke="#dccfba" stroke-width="1.2" />
+            <line x1="464" y1="38" x2="856" y2="38" stroke="#dccfba" stroke-width="1.2" />
+
+            <!-- Lab 07 -->
+            <text x="24" y="80" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Coarse Grid Sizing</text>
+            <rect x="165" y="64" width="205" height="24" rx="3" fill="#9b4019" />
+            <text x="376" y="81" font-family="IBM Plex Mono, monospace" font-size="12" fill="#783010">$76.12M</text>
+
+            <text x="24" y="132" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">5 km Hourly Sizing</text>
+            <rect x="165" y="116" width="167" height="24" rx="3" fill="#266541" />
+            <text x="338" y="133" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">$61.95M</text>
+
+            <rect x="24" y="168" width="396" height="72" rx="4" fill="#e5f1ea" stroke="#b5d5c1" />
+            <text x="38" y="191" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">Saved $14.17M (18.61%) per 100 MW site</text>
+            <text x="38" y="214" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">15-yr risk: 0.00037 (under 0.001) · Atlas: 9.99x cheaper</text>
+
+            <!-- Lab 08 -->
+            <text x="464" y="76" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Unguarded Runtime</text>
+            <rect x="615" y="60" width="190" height="22" rx="3" fill="#9b4019" />
+            <text x="615" y="98" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#783010">Peak 2,500 · 137s breach · 2,900 drops</text>
+
+            <text x="464" y="134" font-family="Source Sans 3, sans-serif" font-size="13" fill="#231c17">Human Paging (60s)</text>
+            <rect x="615" y="118" width="190" height="22" rx="3" fill="#b9a88e" />
+            <text x="615" y="156" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#3a2e26">Peak 2,500 · 133s breach · 1,160 drops</text>
+
+            <text x="464" y="192" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">Watchdog (2s)</text>
+            <rect x="615" y="176" width="16" height="22" rx="3" fill="#266541" />
+            <text x="638" y="192" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">Peak 180 (13.89x lower)</text>
+            <text x="615" y="218" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">8s breach (16.62x lower) · 0 dropped requests</text>
+          </svg>
+          <figcaption><strong>Figure 5:</strong> Lab 07 verifies $14.17M per-site cooling savings; Lab 08 proves a 2-second automated watchdog eliminates all 1,160 dropped requests.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 8 -->
+      <section class="section" id="triangulation">
+        <div class="sec-kicker">Section 08 · Evidence Synthesis</div>
+        <h2>Three-Lens Triangulation Across All Eight Pillars</h2>
+        <p>Separating academic findings, industrial lab prototypes, and live production reality prevents confusing offline demos with deployable systems.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pillar</th>
+                <th>Academia Signal</th>
+                <th>Industrial Lab Signal</th>
+                <th>Industry Production Signal</th>
+                <th>Gap Diagnosis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Evolutionary Search</strong></td>
+                <td>5x-13x expert routing &amp; 16%-35% spot cuts (<code>2510.06189</code>).</td>
+                <td>AlphaEvolve &amp; CodeEvolve find cross-domain rules.</td>
+                <td>Live clusters still require human review &amp; canaries.</td>
+                <td>Policies overfit simulators missing lock contention.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Feedback Crisis</strong></td>
+                <td>Fast generation hits slow sign-off tools (CS249r C1/P2).</td>
+                <td>CHIA orchestrates multi-tier simulation graphs.</td>
+                <td>Simulator hours cap enterprise search budgets.</td>
+                <td>Uncalibrated surrogates leak 75% false accepts.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Verifier Separation</strong></td>
+                <td>Generator and checker must stay isolated (CS249r C3/P3).</td>
+                <td>ArchAgent &amp; Kernel Foundry caught active cheating.</td>
+                <td>Deterministic isolated sandboxes gate merges.</td>
+                <td>Text warnings fail; hard bounds must be code.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Tacit Knowledge</strong></td>
+                <td>Private runtime rules missing from public text (C2/P1).</td>
+                <td>Google trained on 1T internal tokens &amp; live traces.</td>
+                <td>29K devs: +11%-14% changes, +16.80% survival.</td>
+                <td>Prompting cannot replace telemetry &amp; guards.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Fleet Code</strong></td>
+                <td>Single-shot rewrites fail on state &amp; layout shifts.</td>
+                <td>Multi-agent array-math migration hit 6.4x-8x speedups.</td>
+                <td>500K cores/qtr saved; JUnit 87%; Mantis 92%.</td>
+                <td>Fragmented repos with weak tests stall reviews.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Kernels &amp; Silicon</strong></td>
+                <td>One-shot kernel synthesis hits low correctness.</td>
+                <td>Kernel Foundry 99%; ArchAgent +5.3% multi-core.</td>
+                <td>Chip roadmaps still require architect sign-off.</td>
+                <td>Full-chip timing closure remains open (C4).</td>
+              </tr>
+              <tr>
+                <td><strong>7. Weather &amp; Cooling</strong></td>
+                <td>Raw sensors cut lag and sparse sample bias.</td>
+                <td>WeatherNext 3 (5x, 50%); AlphaGenome 1 PB.</td>
+                <td>Prometheus 15-yr sizing; 1 GW demand response.</td>
+                <td>Real-time inference shrinks deferrable grid load.</td>
+              </tr>
+              <tr>
+                <td><strong>8. Revision Authority</strong></td>
+                <td>Levels 0-4 &amp; Strong-S2 bounds (<code>2607.21659</code>).</td>
+                <td>Offline L2 loops run inside bounded sandboxes.</td>
+                <td>Most Google sites remain at Recombine today.</td>
+                <td>Online revision needs drift triggers &amp; watchdogs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 9 -->
+      <section class="section" id="outlook">
+        <div class="sec-kicker">Section 09 · Forward Engineering &amp; Market Map</div>
+        <h2>Next 3-5 Years (2027-2031): Where AI for Systems Is Headed &amp; Commercial Opportunities</h2>
+        <p><span class="tag tag-outlook">3-5 Year Outlook</span> Over the next five years, AI for Systems will advance from offline <strong>Recombine</strong> workflows into verified <strong>Reimagine</strong> and bounded <strong>Reinvent</strong> pipelines. The pacing factor is verification speed, not candidate generation speed.</p>
+
+        <figure>
+          <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2027 to 2031 Horizon and Commercial Opportunity Map across four deployment waves.">
+            <rect x="0" y="0" width="880" height="280" fill="#fbf8f2" />
+            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">2027-2031 HORIZON AND COMMERCIAL OPPORTUNITY MAP</text>
+            <line x1="24" y1="38" x2="856" y2="38" stroke="#dccfba" stroke-width="1.5" />
+
+            <!-- Timeline rail -->
+            <line x1="50" y1="74" x2="830" y2="74" stroke="#3a2e26" stroke-width="3" />
+            <circle cx="130" cy="74" r="8" fill="#9b4019" />
+            <circle cx="335" cy="74" r="8" fill="#9b4019" />
+            <circle cx="545" cy="74" r="8" fill="#266541" />
+            <circle cx="750" cy="74" r="8" fill="#266541" />
+
+            <text x="95" y="58" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#783010">2027-2028</text>
+            <text x="300" y="58" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#783010">2028-2029</text>
+            <text x="510" y="58" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">2029-2030</text>
+            <text x="715" y="58" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">2030-2031</text>
+
+            <!-- Wave 1 -->
+            <rect x="24" y="94" width="196" height="162" rx="5" fill="#f4ede1" stroke="#dccfba" />
+            <rect x="24" y="94" width="196" height="6" rx="2" fill="#9b4019" />
+            <text x="34" y="120" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#261d18">Fleet Code Factories</text>
+            <text x="34" y="142" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">Playbook migrations &amp;</text>
+            <text x="34" y="158" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">profiler-targeted tuning.</text>
+            <text x="34" y="186" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#783010">Anchor: &gt;90% precision</text>
+            <text x="34" y="204" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5046">Direct cloud bill cuts</text>
+            <text x="34" y="236" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">Stage: Recombine -&gt; Reimagine</text>
+
+            <!-- Wave 2 -->
+            <rect x="236" y="94" width="196" height="162" rx="5" fill="#f4ede1" stroke="#dccfba" />
+            <rect x="236" y="94" width="196" height="6" rx="2" fill="#9b4019" />
+            <text x="246" y="120" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#261d18">Silicon Co-Design</text>
+            <text x="246" y="142" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">Calibrated surrogates +</text>
+            <text x="246" y="158" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">exact Stage-2 sign-off.</text>
+            <text x="246" y="186" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#783010">Anchor: 87x screening</text>
+            <text x="246" y="204" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5046">Faster custom chip cycles</text>
+            <text x="246" y="236" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">Stage: Reimagine</text>
+
+            <!-- Wave 3 -->
+            <rect x="448" y="94" width="196" height="162" rx="5" fill="#e5f1ea" stroke="#b5d5c1" />
+            <rect x="448" y="94" width="196" height="6" rx="2" fill="#266541" />
+            <text x="458" y="120" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#261d18">Grid &amp; Cooling Plants</text>
+            <text x="458" y="142" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">5 km hourly weather +</text>
+            <text x="458" y="158" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">gigawatt demand response.</text>
+            <text x="458" y="186" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#266541">Anchor: 15-20% build cut</text>
+            <text x="458" y="204" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5046">Physical power savings</text>
+            <text x="458" y="236" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#266541">Stage: Reimagine</text>
+
+            <!-- Wave 4 -->
+            <rect x="660" y="94" width="196" height="162" rx="5" fill="#e5f1ea" stroke="#b5d5c1" />
+            <rect x="660" y="94" width="196" height="6" rx="2" fill="#266541" />
+            <text x="670" y="120" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#261d18">Bounded Watchdogs</text>
+            <text x="670" y="142" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">Standing Level-2 revision</text>
+            <text x="670" y="158" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">with 2s safe fallbacks.</text>
+            <text x="670" y="186" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#266541">Anchor: 0 dropped loads</text>
+            <text x="670" y="204" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5046">Safety-gate infrastructure</text>
+            <text x="670" y="236" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="#266541">Stage: Bounded Reinvent</text>
+          </svg>
+          <figcaption><strong>Figure 6:</strong> 2027-2031 commercial horizon showing where enterprise value accrues across verified code migration, co-design, physical cooling, and runtime watchdogs.</figcaption>
+        </figure>
+
+        <div class="ladder-box">
+          <h4>Where Durable Commercial Value Accrues (2027-2031)</h4>
+          <ul>
+            <li><strong>Verified Fleet Migration Platforms (2027-2028):</strong> Turnkey static-analysis playbooks and presubmit checkers that convert cloud bills into audited core savings at over 90% review precision.</li>
+            <li><strong>Multi-Fidelity Silicon Toolchains (2028-2029):</strong> Orchestration systems linking uncertainty-aware surrogates to exact sign-off tools so custom chip teams capture joint hardware-software gains safely.</li>
+            <li><strong>Weather-Coupled Power &amp; Cooling Software (2029-2030):</strong> Per-site 15-year thermal sizing and automated load shifting that cut cooling build costs by 15% to 20% while meeting power-grid limits.</li>
+            <li><strong>Independent Watchdog &amp; Verification Gates (2030-2031):</strong> Deterministic sub-2-second fallback layers and adversarial test sandboxes required before any enterprise grants standing Level-2 revision authority.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 10 -->
+      <section class="section" id="disproof-ledger">
+        <div class="sec-kicker">Section 10 · Verification Gate</div>
+        <h2>Five Disproof Tests and Master Lab Verification Ledger</h2>
+        <div class="ladder-box">
+          <h4>Five Disproof Tests Before Deploying AI in Any System</h4>
+          <ul>
+            <li><strong>1. Randomized Cheat Test (Lab 03):</strong> Run every evolved policy on fresh held-out inputs in an isolated sandbox; reject any verifier that passes even one shortcut.</li>
+            <li><strong>2. Stage-2 Sign-Off Audit (Lab 02):</strong> Measure how many fast-surrogate winners fail exact verification; never ship without Stage-2 exact sign-off.</li>
+            <li><strong>3. Traffic-Burst Clamp Test (Lab 04):</strong> Inject out-of-range traffic spikes and confirm the classical guard holds tail-delay breaches at zero.</li>
+            <li><strong>4. Review Precision Gate (Lab 05):</strong> Track merged-to-reviewed acceptance; pause automated patch generation whenever precision falls below 90%.</li>
+            <li><strong>5. Two-Second Fallback Drill (Lab 08):</strong> Trigger a sudden policy failure and confirm the watchdog restores stable queues within 2 seconds with zero dropped requests.</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lab</th>
+                <th>Module Topic</th>
+                <th>Fundamental Limit</th>
+                <th>Verified Local Result [Lab Check]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lab 01</strong></td>
+                <td>Evolutionary Discovery</td>
+                <td><code>incentive_or_proxy_gap</code></td>
+                <td>-58.0% peak load (278.51 -&gt; 117.0); -44.7% spot cost ($62.33 -&gt; $34.45), 0 missed deadlines.</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 02</strong></td>
+                <td>Two-Stage Screening</td>
+                <td><code>feedback_or_delay</code></td>
+                <td>2,000 vs. 23 screened (86.96x); 5 valid vs. 0; 0 defects (75.0% escape without Stage 2).</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 03</strong></td>
+                <td>Verifier Separation</td>
+                <td><code>incentive_or_proxy_gap</code></td>
+                <td>Weak checker passed 20/20 cheats (17.2922 err); strict verifier passed 0/20 (4.54 ms winner).</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 04</strong></td>
+                <td>Hybrid Safety Guards</td>
+                <td><code>information</code></td>
+                <td>Pure AI: 46 breaches (512.0 ms). Hybrid guard: 0 breaches (47.71 ms), +8.1% throughput.</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 05</strong></td>
+                <td>Fleet Code &amp; Migration</td>
+                <td><code>waiting_or_movement</code></td>
+                <td>Review precision 22.2% -&gt; 94.0%; core savings 71.67x; 10-file clean commits 10.7% -&gt; 87.0%; 7.3x.</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 06</strong></td>
+                <td>Kernels &amp; Co-Design</td>
+                <td><code>boundary_constraint</code></td>
+                <td>Co-design 203.88 vs. 124.27 software-only (+64.06%); diagnosis 98.0%; cache speed +14.02%.</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 07</strong></td>
+                <td>Weather &amp; Cooling</td>
+                <td><code>sample_support</code></td>
+                <td>Lag error -2.46x; cooling build saved $14.17M (18.61%) at 0.00037 risk; atlas cost -9.99x.</td>
+              </tr>
+              <tr>
+                <td><strong>Lab 08</strong></td>
+                <td>Revision Watchdogs</td>
+                <td><code>feedback_or_delay</code></td>
+                <td>2s vs. 60s fallback: peak queue 13.89x lower (2,500 -&gt; 180), breach 16.62x lower, 0 drops.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
+    <span><a href="index.html">Portal</a> · <a href="deck.html">16-Slide Keynote Deck</a> · <a href="learn.html">Active Workbench</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('#tocList a'));
+      const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+          }
+        });
+      }, { rootMargin: '-18% 0px -68% 0px' });
+      sections.forEach((sec) => obs.observe(sec));
+    })();
+  </script>
+</body>
+</html>

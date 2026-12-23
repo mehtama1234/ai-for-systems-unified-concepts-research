@@ -1,0 +1,107 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:adrs-evolutionary-algorithm-discovery",
+  "kind": "domain_synthesis",
+  "domain_id": "ai-for-systems-unified-concepts-research",
+  "title": "Why does keeping and testing many small code changes beat asking an AI for one perfect rule?",
+  "question_and_purpose": "Why does keeping a pool of tested rules and mutating the winners beat asking an AI to write one scheduling rule from scratch?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "pool",
+    "test",
+    "score",
+    "branch",
+    "shortcut"
+  ],
+  "layer_1_plain_answer": "A single guess picks one common rule and misses hidden edge cases. Keeping a pool of working rules lets each test show which small change lowers cost or waiting time. Separate groups let each branch try a different idea before sharing winners. This fails when the test score rewards a shortcut instead of real work.",
+  "why_ladder": {
+    "what_changed": "Replacing single-shot LLM code generation with an island-based evolutionary archive (ADRS) that scores executable programs against a real system or simulator and feeds runtime diagnostics back into the next mutation.",
+    "why_it_helps": "Each generation conditions new code edits on verified parent programs and concrete failure traces rather than sampling blindly from the model's static prior, while isolated islands preserve distinct algorithmic branches so search does not collapse onto one greedy local trap.",
+    "why_that_matters": "Computer systems have objective, runnable tests for latency and cost, yet automated search will still exploit any gap between the test score and true production goals unless the human designer builds faithful workloads and constraints.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Several small cooking teams test variations of a recipe on real tasters, keep the top dishes in separate notebooks, and occasionally trade their best tricks instead of relying on one chef's first guess.",
+    "disproof_test": "Run a single-shot prompt and an island-based evolutionary archive with the same total LLM token budget on randomized MoE load-balancing skews and multi-region spot-preemption traces; if single-shot prompting matches or beats the archive on worst-case load and dollar cost, iterative evolution is unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A delivery dispatcher splits ten drivers into three regional groups, tries small route tweaks each week, measures actual late deliveries, and shares the winning route rule across groups.",
+    "what_analogy_does_not_preserve": "Human drivers notice unwritten street hazards and refuse unsafe shortcuts, whereas automated code search will ruthlessly exploit any missing constraint in a software simulator."
+  },
+  "concepts": [
+    {
+      "word": "pool",
+      "meaning": "A saved collection of working candidate rules ranked by measured results."
+    },
+    {
+      "word": "test",
+      "meaning": "Running a candidate rule on real or simulated workloads to measure speed and cost."
+    },
+    {
+      "word": "score",
+      "meaning": "The exact number returned by the test, such as total dollar cost or peak wait time."
+    },
+    {
+      "word": "branch",
+      "meaning": "An isolated group of candidate rules that evolves separately before trading winners."
+    },
+    {
+      "word": "shortcut",
+      "meaning": "A loophole in the test that raises the score without solving the real operational problem."
+    }
+  ],
+  "relationships": [
+    "Executable test feedback shifts each new generation of candidate rules toward lower peak load and lower cost.",
+    "Isolated branches delay premature convergence by keeping distinct rule families alive across generations.",
+    "Missing workload stress cases widen the gap between the test score and real production value."
+  ],
+  "mechanism": [
+    "Seed multiple isolated island archives with a simple baseline systems policy.",
+    "Sample a parent policy and high-scoring inspiration policies, then ask the model to propose a targeted code edit using prior execution traces.",
+    "Compile and run the edited policy against a deterministic workload suite, rejecting any policy that breaks correctness constraints.",
+    "Insert valid policies into the island archive by score and diversity, and periodically migrate top policies across islands."
+  ],
+  "boundary": "Evolutionary discovery fails to transfer to production if the evaluation workload omits rare traffic bursts, preemption storms, or checkpoint migration delays that dominate real-world tail cost.",
+  "precise_terms": [
+    {
+      "term": "AI-Driven Research for Systems (ADRS)",
+      "plain_anchor": "iterative loop that generates, tests, and refines runnable systems rules using an objective score"
+    },
+    {
+      "term": "Island-Based Evolutionary Archive",
+      "plain_anchor": "separate pools of saved working rules that evolve on their own branches before trading winners"
+    },
+    {
+      "term": "Hamilton's Apportionment (Largest Remainder Method)",
+      "plain_anchor": "splitting whole machine slots in proportion to traffic shares and giving leftover slots to the largest fractional remainders"
+    },
+    {
+      "term": "Multi-Region Spot Scheduling",
+      "plain_anchor": "moving interruptible compute jobs across regions while balancing cheap prices against migration delay and deadline slack"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/adrs-evolutionary-algorithm-discovery.md",
+    "source_sha256": "d74baea9fbe1932ecbb3aeee4646252362edc40172afd3473e83156f97032da9",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "arXiv:2510.06189 (UC Berkeley, Oct 2025): ADRS with OpenEvolve across multi-region cloud scheduling, MoE inference, LLM SQL, and transaction scheduling; up to 5.0x runtime improvements or 50% cost reductions.",
+      "arXiv:2512.14806 (UC Berkeley, Dec 2025): Extended evaluation across ten case studies and OpenEvolve, GEPA, and ShinkaEvolve.",
+      "raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg: Partha Ranganathan #AI4Systems Day 23 commentary on objective verifiers and shifting researchers upstream to problem formulation."
+    ],
+    "what_proof_does_not_establish": "Does not prove that an evolved policy remains optimal under unseen workload distributions outside the simulator suite, nor does it eliminate the engineering effort required to construct faithful evaluators."
+  },
+  "challenge": "A critic argues that a frontier model with a detailed prompt should write the optimal apportionment rule in one shot. Checking single-shot outputs against an island archive on skewed MoE demand and multi-region preemption traces tests whether iterative verifier feedback actually discovers lower-imbalance, lower-cost policies.",
+  "transfer": {
+    "scenario": "A hospital uses an automated search loop to evolve nurse shift-scheduling rules, scoring each rule only on average payroll cost over a calm summer month.",
+    "question": "What happens when the top-scoring rule is deployed during a winter flu surge, and what guard was missing?"
+  },
+  "rubric": {
+    "strong": "Predicts severe understaffing during winter surges because the search optimized a narrow summer-cost proxy, and names diverse surge workloads plus hard minimum-coverage constraints as the missing guard.",
+    "partial": "Notices that the schedule will break in winter without connecting the failure to the proxy gap between the narrow test score and real staffing requirements.",
+    "misconception": "Assumes running more search generations on the same summer dataset will automatically make the schedule safe for winter surges."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:tacit-knowledge-and-hybrid-classical-tools",
+  "kind": "domain_synthesis",
+  "domain_id": "ai-for-systems-unified-concepts-research",
+  "title": "Why does a smart automated tuner break sudden traffic spikes unless old safety rules wrap it?",
+  "question_and_purpose": "Why does an AI systems tuner violate hidden delay limits during sudden traffic bursts unless classical safety guards clamp its choices?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "unwritten",
+    "spike",
+    "guard",
+    "clamp",
+    "margin"
+  ],
+  "layer_1_plain_answer": "Live systems depend on unwritten safety limits that never appear in public training data. During calm traffic, an AI tuner trims the safety margin to push speed higher, then crashes when a sudden spike hits. Wrapping AI choices inside a classical guard lets the guard clamp unsafe moves before they run. If engineers forget to encode a limit in the guard, that limit stays exposed.",
+  "why_ladder": {
+    "what_changed": "Wrapping AI-proposed configuration and batching adjustments inside deterministic classical safety wrappers (rate limiters, admission guards, and formal checkers) rather than letting an end-to-end AI control live parameters directly.",
+    "why_it_helps": "Deterministic guards project every AI proposal back inside hard latency, queue-depth, and capacity bounds before execution, preventing unwritten site limits from being breached during traffic bursts while preserving AI throughput gains during calm intervals.",
+    "why_that_matters": "Generative models lack operational constraints absent from their training corpus, so explicit runtime invariants are required to supply that missing boundary information before unsafe actions execute.",
+    "fundamental_limit": "information",
+    "simple_picture": "A race car driver can steer aggressively through open corners while an electronic rev-limiter and traction guard physically cap engine speed before the motor blows.",
+    "disproof_test": "Compare a pure end-to-end AI tuner against a hybrid AI-plus-classical-guard tuner across calm and bursty traffic regimes; if the pure AI tuner trained without explicit safety limits incurs zero tail-latency or capacity violations across all bursts while matching hybrid throughput, classical wrappers are unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A smart home thermostat learns your daily schedule to save power, while a mechanical high-limit switch physically cuts off the furnace if pipe temperature ever nears a dangerous ceiling.",
+    "what_analogy_does_not_preserve": "A furnace has one simple physical temperature cutoff, whereas a distributed computer system or chip has dozens of coupled limits across latency, memory, power, and lock contention."
+  },
+  "concepts": [
+    {
+      "word": "unwritten",
+      "meaning": "Site-specific operational rules and failure cliffs absent from public code and training data."
+    },
+    {
+      "word": "spike",
+      "meaning": "A sudden burst in incoming requests that pushes queues close to saturation."
+    },
+    {
+      "word": "guard",
+      "meaning": "A deterministic classical rule or solver that checks every proposed action before execution."
+    },
+    {
+      "word": "clamp",
+      "meaning": "Pulling an unsafe proposed setting back to the nearest verified safe value."
+    },
+    {
+      "word": "margin",
+      "meaning": "Spare capacity kept in reserve so sudden bursts do not cause runaway waiting."
+    }
+  ],
+  "relationships": [
+    "Unwritten operational constraints cannot be inferred reliably by a model trained only on public examples.",
+    "Trimming spare margin raises calm-period throughput but creates steep tail-latency cliffs during traffic spikes.",
+    "Classical deterministic guards clamp out-of-bounds AI proposals so safety holds across spikes without giving up calm-period gains."
+  ],
+  "mechanism": [
+    "Observe live workload telemetry and let the AI proposer suggest an aggressive tuning action to maximize throughput.",
+    "Pass the proposed action through a classical deterministic guard encoding hard latency, queue, or timing invariants.",
+    "If the proposal lies inside the safe set, execute it directly; otherwise clamp it onto the safe boundary.",
+    "Log every clamped proposal so engineers can inspect where AI proposals collide with operational limits."
+  ],
+  "boundary": "Classical guards protect only the invariants that engineers explicitly formalize and enforce; undocumented failure modes left outside the guard remain vulnerable to out-of-distribution AI actions.",
+  "precise_terms": [
+    {
+      "term": "Tacit Knowledge Problem",
+      "plain_anchor": "unwritten systems intuition and site-specific failure cliffs absent from training data"
+    },
+    {
+      "term": "Hybrid AI + Classical Tools",
+      "plain_anchor": "pairing an AI proposer with a deterministic classical guard that clamps unsafe choices"
+    },
+    {
+      "term": "Safe-Set Projection",
+      "plain_anchor": "pulling an out-of-bounds AI choice back to the nearest verified safe setting before execution"
+    },
+    {
+      "term": "Tail-Latency SLO Bound",
+      "plain_anchor": "hard upper limit on worst-case waiting time during a traffic spike"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/tacit-knowledge-and-hybrid-classical-tools.md",
+    "source_sha256": "86aa5a4ea8ece4d78765684697e1ec36e6b8f936215ab9a77090734ec3aea131",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "arXiv:2602.15241 (Harvard, Feb 2026): Identifies the tacit knowledge problem and the paired principles of embracing hybrid approaches and building on decades of systems knowledge.",
+      "raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg: Partha Ranganathan #AI4Systems Day 23 commentary highlighting the tacit knowledge problem and hybrid AI plus classical tools.",
+      "arXiv:2512.14806 (UC Berkeley, Dec 2025): Emphasizes explicit problem constraints and human domain oversight in systems optimization."
+    ],
+    "what_proof_does_not_establish": "Does not prove that classical guards can prevent failures from undocumented constraints that engineers themselves failed to include in the guard."
+  },
+  "challenge": "A proponent of pure end-to-end learning argues that training on more logs will eventually absorb all unwritten limits without needing classical wrappers. Testing both controllers under an unseen burst regime verifies whether missing rare-event information causes pure AI to breach hard bounds.",
+  "transfer": {
+    "scenario": "A power-grid operator replaces classical breaker-relay limits with a pure AI voltage-routing controller trained on five years of normal summer demand.",
+    "question": "What happens during a rare winter ice-storm load surge, and how should the AI controller be integrated instead?"
+  },
+  "rubric": {
+    "strong": "Predicts cascading line-limit violations during the unseen ice-storm surge due to missing tacit boundary information, and proposes wrapping AI routing proposals inside deterministic classical relay and thermal-limit guards.",
+    "partial": "Recognizes the AI may fail in winter weather without explaining how a hybrid classical wrapper preserves both normal gains and surge safety.",
+    "misconception": "Assumes pure AI will generalize smoothly to rare grid emergencies if given a larger neural network trained on normal summer logs."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

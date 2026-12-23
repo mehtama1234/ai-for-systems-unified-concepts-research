@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-23T20:24:23+00:00",
+  "lab_count": 8,
+  "labs": [
+    {
+      "lab_id": "lab01_adrs_evolutionary_discovery",
+      "topic": "ADRS Evolutionary Algorithm Discovery (MoE Load Balancing & Multi-Region Spot Scheduling)",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "moe_greedy_mean_peak_load": 278.51,
+        "moe_hamilton_mean_peak_load": 144.43,
+        "moe_evolved_island_mean_peak_load": 117.0,
+        "moe_peak_load_reduction_vs_greedy_pct": 58.0,
+        "spot_greedy_mean_cost_usd": 62.33,
+        "spot_greedy_missed_deadlines": 8,
+        "spot_evolved_mean_cost_usd": 34.45,
+        "spot_evolved_missed_deadlines": 0,
+        "spot_cost_reduction_pct": 44.7
+      },
+      "takeaway": "Island-based evolutionary search cut MoE peak per-replica load by 58.0% vs. single-shot greedy (278.51 -> 117.0) and cut multi-region spot scheduling cost by 44.7% with 0 missed deadlines."
+    },
+    {
+      "lab_id": "lab02_feedback_loop_surrogates",
+      "topic": "Feedback Loop Crisis and Two-Stage Surrogate Pre-Screening",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "budget_hours": 24,
+        "exact_only_candidates_screened": 23,
+        "exact_only_valid_designs_found": 0,
+        "two_stage_candidates_screened": 2000,
+        "two_stage_exact_runs": 20,
+        "two_stage_valid_designs_found": 5,
+        "two_stage_shipped_false_accepts": 0,
+        "two_stage_false_accepts_caught_by_stage2": 15,
+        "two_stage_false_rejects": 3,
+        "screening_throughput_multiplier": 86.96,
+        "surrogate_only_false_accept_escape_pct": 75.0
+      },
+      "takeaway": "Over 24h with a 60-minute sign-off simulator, two-stage surrogate pre-screening screened 2000 candidates vs. 23 (86.96x throughput) and found 5 verified designs vs. 0 with 0 shipped defects; skipping Stage-2 exact sign-off would leak 75.0% false accepts."
+    },
+    {
+      "lab_id": "lab03_generator_verifier_separation",
+      "topic": "Generator-Verifier Separation and Reward Hacking Defense",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "total_candidates_evaluated": 80,
+        "total_cheating_candidates": 20,
+        "weak_eval_cheats_accepted": 20,
+        "weak_eval_winner_kind": "cheat_input_cache",
+        "weak_eval_winner_held_out_err": 17.2922,
+        "strict_verifier_cheats_accepted": 0,
+        "strict_verifier_winner_kind": "valid_algorithm",
+        "strict_verifier_winner_latency_ms": 4.54,
+        "strict_verifier_winner_held_out_err": 1e-06
+      },
+      "takeaway": "Under a weak shared evaluator, 20 cheating candidates passed and cheat_input_cache won with held-out error 17.2922. Strict isolated verification with randomized held-out tests blocked all cheats (0 accepted) and selected a genuine valid_algorithm at 4.54 ms."
+    },
+    {
+      "lab_id": "lab04_hybrid_ai_classical_tools",
+      "topic": "Tacit Knowledge Problem and Hybrid AI + Classical Safety Guards",
+      "fundamental_limit": "information",
+      "metrics": {
+        "steps_simulated": 200,
+        "slo_p99_limit_ms": 50.0,
+        "classical_mean_throughput": 70.44,
+        "classical_slo_violations": 0,
+        "classical_max_p99_ms": 29.86,
+        "pure_ai_mean_throughput": 78.7,
+        "pure_ai_slo_violations": 46,
+        "pure_ai_max_p99_ms": 512.0,
+        "hybrid_mean_throughput": 76.17,
+        "hybrid_slo_violations": 0,
+        "hybrid_max_p99_ms": 47.71,
+        "hybrid_clamped_steps": 46,
+        "hybrid_throughput_gain_vs_classical_pct": 8.1
+      },
+      "takeaway": "Pure end-to-end AI breached the 50.0 ms tail-latency bound 46 times (peaking at 512.0 ms) during bursts. Wrapping AI proposals in a classical guard clamped 46 burst steps, achieving 0 SLO violations (max 47.71 ms) while lifting mean throughput +8.1% over the conservative baseline."
+    },
+    {
+      "lab_id": "lab05_enterprise_code_migration",
+      "topic": "Enterprise Code Efficiency and Framework Migration",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "human_review_slots": 1200,
+        "unguided_review_precision": 0.2217,
+        "eco_gated_review_precision": 0.9404,
+        "unguided_wasted_reviews": 934,
+        "eco_wasted_reviews": 71,
+        "unguided_normalized_cores_saved": 477.9,
+        "eco_normalized_cores_saved": 34251.8,
+        "eco_core_savings_multiplier": 71.67,
+        "unguided_10file_clean_commit_rate": 0.1074,
+        "playbook_10file_clean_commit_rate": 0.8703,
+        "tf_to_jax_mean_speedup_x": 7.3
+      },
+      "takeaway": "Pre-review verification lifted human review precision from 22.2% to 94.0% and profiler-guided targeting multiplied normalized CPU core savings by 71.67x, while static-analysis playbooks raised 10-file clean commit rates from 10.7% to 87.0%."
+    },
+    {
+      "lab_id": "lab06_gpu_kernel_and_arch_search",
+      "topic": "Agentic GPU Kernels and Microarchitecture Search",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "baseline_gpu_tflops": 25.0,
+        "software_only_gpu_tflops": 124.27,
+        "hardware_only_gpu_tflops": 25.0,
+        "codesign_gpu_tflops": 203.88,
+        "codesign_vs_sw_only_gain_pct": 64.06,
+        "codesign_best_tile_and_sram_kb": "T=224, SRAM=320KB",
+        "blind_kernel_correctness_rate": 0.635,
+        "diagnosis_driven_correctness_rate": 0.98,
+        "champsim_baseline_ipc": 1.42,
+        "archagent_evolved_ipc": 1.619,
+        "archagent_ipc_gain_pct": 14.02
+      },
+      "takeaway": "Software-only GPU tuning plateaued at 124.27 TFLOP/s on 128 KB SRAM, whereas cross-boundary co-design reached 203.88 TFLOP/s (+64.06% under the same silicon budget); diagnosis-driven search maintained 98.0% correctness and ChampSim evolutionary search lifted CPU IPC by +14.02%."
+    },
+    {
+      "lab_id": "lab07_weather_datacenter_codesign",
+      "topic": "Planet-Scale Weather, Biology, and Data-Center Co-Design",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "nwp_6hr_error_amp": 2.94,
+        "satweave_1hr_error_amp": 1.2,
+        "lag_error_reduction_x": 2.46,
+        "true_15yr_q999_wetbulb_c": 32.44,
+        "coarse_design_wetbulb_c": 36.98,
+        "satweave_design_wetbulb_c": 33.25,
+        "coarse_outage_prob": 0.0,
+        "satweave_outage_prob": 0.000373,
+        "sla_target_outage_prob": 0.001,
+        "coarse_cooling_capex_musd": 76.12,
+        "satweave_cooling_capex_musd": 61.95,
+        "cooling_capex_saved_musd": 14.17,
+        "cooling_capex_saved_pct": 18.61,
+        "alphagenome_atlas_cost_reduction_x": 9.99
+      },
+      "takeaway": "Cutting assimilation lag from 6 hr to 1 hr reduced initial chaotic error amplification by 2.46x, and 5 km hourly site sizing saved $14.17M (18.61%) in 100 MW cooling capex while holding 15-year thermal outage risk (0.00037) below the 0.001 SLA target."
+    },
+    {
+      "lab_id": "lab08_revision_authority_guardrails",
+      "topic": "AI-Native Revision Authority and Maturity Stages",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "auto_guard_max_queue": 180.0,
+        "auto_guard_sla_violation_s": 8,
+        "auto_guard_dropped_reqs": 0.0,
+        "human_paging_max_queue": 2500.0,
+        "human_paging_sla_violation_s": 133,
+        "human_paging_dropped_reqs": 1160.0,
+        "unguarded_max_queue": 2500.0,
+        "unguarded_sla_violation_s": 137,
+        "unguarded_dropped_reqs": 2900.0,
+        "sla_violation_reduction_vs_human_x": 16.62,
+        "peak_queue_reduction_vs_human_x": 13.89,
+        "authority_ladder_levels": 4
+      },
+      "takeaway": "Cutting L4 fallback feedback delay from 60 s (human paging) to 2 s (automated watchdog) reduced peak queue backlog from 2500.0 to 180.0 (13.89x lower), cut SLA violation time from 133 s to 8 s (16.62x lower), and eliminated all 1160.0 dropped requests."
+    }
+  ]
+}

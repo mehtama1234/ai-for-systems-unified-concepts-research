@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-23T20:24:23+00:00",
+  "domain_id": "ai-for-systems-unified-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "ai-for-systems-unified-concepts-research",
+  "files_scanned": 19,
+  "new_files": 18,
+  "changed_files": 0,
+  "unchanged_files": 1,
+  "existing_mml_packets": 8,
+  "cluster_count": 3,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material",
+        "research-deep-surveys",
+        "analysis"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 9,
+      "new_or_changed": 8,
+      "total_kb": 52.0,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/auto-ingested/https-harvard-edge-github-io-cs249r-fall2025.txt",
+        "raw-material/frontier-sources/ai-native-revision-authority-2026.md",
+        "raw-material/frontier-sources/berkeley-adrs-barbarians-2025.md",
+        "raw-material/frontier-sources/google-archagent-alphaevolve-2026.md",
+        "raw-material/frontier-sources/google-enterprise-swe-and-tf-to-jax-2026.md"
+      ],
+      "all_files": [
+        "raw-material/auto-ingested/https-harvard-edge-github-io-cs249r-fall2025.txt",
+        "raw-material/frontier-sources/ai-native-revision-authority-2026.md",
+        "raw-material/frontier-sources/berkeley-adrs-barbarians-2025.md",
+        "raw-material/frontier-sources/google-archagent-alphaevolve-2026.md",
+        "raw-material/frontier-sources/google-enterprise-swe-and-tf-to-jax-2026.md",
+        "raw-material/frontier-sources/harvard-cs249r-genai-for-systems-2026.md",
+        "raw-material/frontier-sources/iiswc-2026-architecture-2-0-and-kernels.md",
+        "raw-material/frontier-sources/partha-ranganathan-ai4systems-series-and-ocp-2026.md",
+        "raw-material/frontier-sources/weathernext-3-and-alphagenome-2-2026.md"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 64.4,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/adrs-evolutionary-algorithm-discovery.md",
+        "research/deep-surveys/agentic-gpu-kernels-and-microarchitecture-search.md",
+        "research/deep-surveys/ai-native-revision-authority-and-maturity-stages.md",
+        "research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md",
+        "research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/adrs-evolutionary-algorithm-discovery.md",
+        "research/deep-surveys/agentic-gpu-kernels-and-microarchitecture-search.md",
+        "research/deep-surveys/ai-native-revision-authority-and-maturity-stages.md",
+        "research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md",
+        "research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md",
+        "research/deep-surveys/generator-verifier-separation-and-reward-hacking.md",
+        "research/deep-surveys/planet-scale-weather-biology-and-datacenter-codesign.md",
+        "research/deep-surveys/tacit-knowledge-and-hybrid-classical-tools.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 2,
+      "new_or_changed": 2,
+      "total_kb": 30.8,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/survey/themes-and-3-lens-survey.md",
+        "analysis/syllabus/unified-course-lecture-structure.md"
+      ],
+      "all_files": [
+        "analysis/survey/themes-and-3-lens-survey.md",
+        "analysis/syllabus/unified-course-lecture-structure.md"
+      ]
+    }
+  ]
+}

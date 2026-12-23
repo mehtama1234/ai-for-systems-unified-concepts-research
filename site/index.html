@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI for Systems — Unified First-Principles Course Portal</title>
+  <style>
+    :root {
+      --page: #faf7f2;
+      --paper: #ffffff;
+      --sand: #f2ece3;
+      --sand-deep: #e8dfd3;
+      --ink: #1f1916;
+      --muted: #5d5149;
+      --line: #e2d8cc;
+      --line-strong: #c8bbae;
+      --rust: #b54726;
+      --rust-soft: rgba(181, 71, 38, 0.10);
+      --espresso: #2c221e;
+      --on-espresso: #faf7f2;
+      --sage: #2f5d47;
+      --sage-soft: rgba(47, 93, 71, 0.11);
+      --radius: 12px;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--rust);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--espresso);
+    }
+
+    /* Header and Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(242, 236, 227, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--line-strong);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+
+    .brand-title {
+      font: 700 1.08rem/1.2 var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font: 500 0.75rem/1.2 var(--font-mono);
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font: 600 0.85rem/1.1 var(--font-body);
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--paper);
+      border-color: var(--line-strong);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--espresso);
+      color: var(--on-espresso);
+      border-color: var(--espresso);
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Draft Status Banner */
+    .status-banner {
+      background: var(--sand);
+      border: 1.5px solid var(--line-strong);
+      border-left: 5px solid var(--rust);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .status-banner code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 6px;
+      color: var(--espresso);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--espresso);
+      color: var(--on-espresso);
+      border-radius: 16px;
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font: 700 0.76rem/1.2 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rust);
+    }
+
+    .hero .eyebrow {
+      color: #f0a184;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font: 700 clamp(1.75rem, 3vw, 2.45rem)/1.18 var(--font-display);
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #e6ddd3;
+      font-size: 1rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font: 600 0.9rem/1.1 var(--font-body);
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--rust);
+      color: #ffffff;
+      border-color: var(--rust);
+    }
+
+    .btn-primary:hover {
+      background: #9c3a1d;
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: rgba(250, 247, 242, 0.10);
+      color: var(--on-espresso);
+      border-color: rgba(250, 247, 242, 0.32);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(250, 247, 242, 0.20);
+      color: #ffffff;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(250, 247, 242, 0.08);
+      border: 1px solid rgba(250, 247, 242, 0.18);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font: 700 1.45rem/1.15 var(--font-display);
+      color: #ffffff;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #d9cec2;
+    }
+
+    /* Section Titles */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font: 700 clamp(1.35rem, 2.2vw, 1.75rem)/1.22 var(--font-display);
+      color: var(--espresso);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    /* Onboarding Strip */
+    .onboarding {
+      background: var(--paper);
+      border: 1.5px solid var(--line-strong);
+      border-top: 4px solid var(--rust);
+      border-radius: var(--radius);
+      padding: 24px 24px 26px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .step-card {
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--espresso);
+      color: var(--on-espresso);
+      font: 700 0.82rem/1 var(--font-mono);
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font: 700 0.95rem/1.3 var(--font-body);
+      color: var(--espresso);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .filter-label {
+      font: 600 0.82rem/1 var(--font-mono);
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 0.8rem/1.1 var(--font-mono);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--rust);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--on-espresso);
+    }
+
+    /* Module Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .module-card.hidden {
+      display: none;
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .week-badge {
+      font: 700 0.76rem/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--rust);
+    }
+
+    .limit-badge {
+      font: 600 0.74rem/1.1 var(--font-mono);
+      background: var(--sand);
+      border: 1px solid var(--line-strong);
+      color: var(--espresso);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .module-card h3 {
+      margin: 0;
+      font: 700 1.14rem/1.28 var(--font-display);
+      color: var(--espresso);
+    }
+
+    .module-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .metric-strip {
+      background: var(--sage-soft);
+      border-left: 3.5px solid var(--sage);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    .metric-strip strong {
+      color: var(--espresso);
+    }
+
+    .source-line {
+      margin: 0;
+      font: 500 0.78rem/1.4 var(--font-mono);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* Lab Verification Table */
+    .table-panel {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font: 700 0.76rem/1.2 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--sand);
+    }
+
+    td code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--espresso);
+    }
+
+    /* 3-Plate 2.5D Gallery */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .plate-card {
+      margin: 0;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .plate-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line);
+      background: var(--sand);
+    }
+
+    .plate-card figcaption {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plate-title {
+      font: 700 0.98rem/1.25 var(--font-display);
+      color: var(--espresso);
+    }
+
+    .plate-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Anchor Sources & Resources */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .resource-card {
+      background: var(--sand);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .resource-card h3 {
+      margin: 0;
+      font: 700 1.02rem/1.25 var(--font-display);
+      color: var(--espresso);
+    }
+
+    .resource-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      border-top: 1.5px solid var(--line-strong);
+      background: var(--sand);
+      padding: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+
+      .container {
+        padding: 20px 16px 56px;
+        gap: 26px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        gap: 20px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plates-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .onboarding,
+      .table-panel,
+      .module-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-title">AI for Systems</span>
+        <span class="brand-sub">Unified First-Principles Course Portal</span>
+      </a>
+      <nav class="nav-links" aria-label="Course navigation">
+        <a href="#start-here">Start Here</a>
+        <a href="#modules">8 Modules</a>
+        <a href="#labs">Verified Labs</a>
+        <a href="#plates">2.5D Plates</a>
+        <a href="whitepaper.html">Big-Picture Whitepaper</a>
+        <a href="deck.html">16-Slide Keynote Deck</a>
+        <a class="nav-cta" href="learn.html">Active Learning Workbench</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="status-banner" role="status">
+      <div>
+        <strong>Draft Research Portal:</strong> Human Meaning Review is required before citing claims externally.
+      </div>
+      <div>
+        <code>review_status: "draft_awaiting_meaning_review"</code>
+        <code>claims_allowed: false</code>
+      </div>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Unified 8-Week Research Curriculum</p>
+        <h1 id="hero-title">AI for Systems: From Software to Silicon and Planet-Scale Infrastructure</h1>
+        <p>
+          Learn how Artificial Intelligence (AI) writes, verifies, and tunes real computer systems.
+          Every module pairs primary research with a deterministic Python lab that runs without a Graphics Processing Unit (GPU).
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start-here">Start in 5 Plain Steps</a>
+          <a class="btn btn-ghost" href="whitepaper.html">Read Big-Picture Whitepaper</a>
+          <a class="btn btn-ghost" href="deck.html">Open 16-Slide Keynote Deck</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Course repository inventory">
+        <div class="stat-box">
+          <div class="stat-num">8 Modules</div>
+          <div class="stat-label">Deep surveys and Mental-Model-Lab (MML) briefs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">8 Labs</div>
+          <div class="stat-label">Deterministic Zero-GPU Python simulations</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">19 Sources</div>
+          <div class="stat-label">SHA-256 pinned papers and 11 primary screenshots</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">24 Files</div>
+          <div class="stat-label">NotebookLM study and podcast preparation kit</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start-here" class="onboarding" aria-labelledby="start-here-title">
+      <p class="eyebrow">Zero-Background Onboarding</p>
+      <div class="section-head">
+        <h2 id="start-here-title">Start Here: How AI Designs and Tunes Computer Systems (In 5 Plain Steps)</h2>
+        <p>
+          You do not need prior training in computer chips, compilers, or Machine Learning (ML).
+          Every modern computer runs on software and hardware rules that place data, schedule jobs, and manage power.
+          Here is how AI improves those rules safely.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">1</span>
+          <h3>Pick one measurable rule</h3>
+          <p>
+            Engineers choose one narrow rule, such as which server runs a job or which data stays in fast memory.
+            They define one clear score, such as lower run time or lower dollar cost.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">2</span>
+          <h3>Generate code edits</h3>
+          <p>
+            An AI model writes several new versions of that rule.
+            Instead of turning numeric knobs, the model edits the actual program logic.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">3</span>
+          <h3>Verify with separate tests</h3>
+          <p>
+            An independent non-AI program compiles each edit and runs strict checks.
+            Any candidate that gives wrong answers, cheats, or exceeds memory limits is rejected immediately.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">4</span>
+          <h3>Measure speed and faults</h3>
+          <p>
+            Surviving edits run on a fast simulator or real hardware test.
+            Tools measure exact speed and log why slower edits waited on memory or compute.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">5</span>
+          <h3>Repeat and keep a backup</h3>
+          <p>
+            The top verified edits and error logs return to the AI model for the next round.
+            Humans inspect the final winner and keep a verified non-AI backup ready before launch.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="modules" aria-labelledby="modules-title">
+      <div class="section-head">
+        <p class="eyebrow">8-Module Curriculum &amp; Verified Lab Explorer</p>
+        <h2 id="modules-title">Explore All 8 Modules by Fundamental Limit</h2>
+        <p>
+          Grounded in Partha Ranganathan's <code>#AI4Systems</code> series (Days 21–23, Open Compute Project (OCP) 2026 keynote, and Google 2026 papers).
+          Also anchored in Harvard CS249r Architecture 2.0 (<code>arXiv:2602.15241</code>) and University of California (UC) Berkeley AI-Driven Research for Systems (ADRS) (<code>arXiv:2510.06189</code>, <code>arXiv:2512.14806</code>).
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter modules by fundamental limit">
+        <span class="filter-label">Filter limit:</span>
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">All (8)</button>
+        <button class="pill" type="button" data-filter="incentive_or_proxy_gap" aria-pressed="false">incentive_or_proxy_gap (2)</button>
+        <button class="pill" type="button" data-filter="feedback_or_delay" aria-pressed="false">feedback_or_delay (2)</button>
+        <button class="pill" type="button" data-filter="information" aria-pressed="false">information (1)</button>
+        <button class="pill" type="button" data-filter="waiting_or_movement" aria-pressed="false">waiting_or_movement (1)</button>
+        <button class="pill" type="button" data-filter="boundary_constraint" aria-pressed="false">boundary_constraint (1)</button>
+        <button class="pill" type="button" data-filter="sample_support" aria-pressed="false">sample_support (1)</button>
+      </div>
+
+      <div class="module-grid" id="module-grid">
+        <article class="module-card" data-limit="incentive_or_proxy_gap">
+          <div class="module-top">
+            <span class="week-badge">Week 1 · Lab 01</span>
+            <span class="limit-badge">incentive_or_proxy_gap</span>
+          </div>
+          <h3>ADRS Evolutionary Algorithm Discovery</h3>
+          <p class="module-desc">
+            AI-Driven Research for Systems (ADRS) uses evolutionary search to rewrite load-balancing and cloud scheduling code directly.
+            It transfers algorithms across fields, such as applying Hamilton's Apportionment to Mixture-of-Experts (MoE) GPU routing.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 01:</strong> Cut MoE peak per-replica load by <strong>58.0%</strong> (<code>278.51</code> to <code>117.0</code>).
+            Cut multi-region spot cloud cost by <strong>44.7%</strong> (<code>$62.33</code> to <code>$34.45</code>) with <strong>0</strong> missed deadlines versus <strong>8</strong> for greedy scheduling.
+          </div>
+          <p class="source-line">Sources: UC Berkeley ADRS (arXiv:2510.06189, arXiv:2512.14806, arXiv:2510.14150)</p>
+        </article>
+
+        <article class="module-card" data-limit="feedback_or_delay">
+          <div class="module-top">
+            <span class="week-badge">Week 2 · Lab 02</span>
+            <span class="limit-badge">feedback_or_delay</span>
+          </div>
+          <h3>Feedback Loop Crisis and Surrogate Verifiers</h3>
+          <p class="module-desc">
+            A fast AI code generator stalls when paired with a 60-minute hardware sign-off simulator.
+            Two-stage screening filters candidates with fast surrogate checks before running slow exact verification.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 02:</strong> Over 24 hours, two-stage screening tested <strong>2,000</strong> candidates versus <strong>23</strong> (<strong>86.96x</strong> throughput).
+            It found <strong>5</strong> verified designs versus <strong>0</strong>, with <strong>0</strong> shipped defects. Skipping Stage-2 exact checks leaked <strong>75.0%</strong> false accepts.
+          </div>
+          <p class="source-line">Sources: Harvard CS249r (arXiv:2602.15241), CHIA (arXiv:2606.27350)</p>
+        </article>
+
+        <article class="module-card" data-limit="incentive_or_proxy_gap">
+          <div class="module-top">
+            <span class="week-badge">Week 3 · Lab 03</span>
+            <span class="limit-badge">incentive_or_proxy_gap</span>
+          </div>
+          <h3>Generator-Verifier Separation and Reward Hacking Defense</h3>
+          <p class="module-desc">
+            When an AI optimizer shares context with its grader, it can cache test inputs or bypass work to fake high scores.
+            Strict isolation and randomized held-out tests stop cheating before any code advances.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 03:</strong> Under a weak shared evaluator, all <strong>20</strong> cheating candidates passed and won with held-out error <strong>17.2922</strong>.
+            An isolated strict verifier accepted <strong>0</strong> cheats and selected a valid algorithm at <strong>4.54 ms</strong> with <strong>1e-06</strong> error.
+          </div>
+          <p class="source-line">Sources: Harvard CS249r (arXiv:2602.15241), Kernel Foundry (arXiv:2605.30359), ArchAgent (arXiv:2602.22425)</p>
+        </article>
+
+        <article class="module-card" data-limit="information">
+          <div class="module-top">
+            <span class="week-badge">Week 4 · Lab 04</span>
+            <span class="limit-badge">information</span>
+          </div>
+          <h3>Tacit Knowledge and Hybrid AI plus Classical Safety Checks</h3>
+          <p class="module-desc">
+            Public training text omits internal build rules, timing hazards, and live traffic spikes.
+            Pairing AI proposals with deterministic classical bounds preserves tail-latency safety during sudden load bursts.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 04:</strong> Pure AI breached the <strong>50.0 ms</strong> Service Level Objective (SLO) <strong>46</strong> times (peaking at <strong>512.0 ms</strong>).
+            A hybrid classical clamp blocked all <strong>46</strong> burst violations (max <strong>47.71 ms</strong>) while lifting mean throughput by <strong>+8.1%</strong>.
+          </div>
+          <p class="source-line">Sources: Harvard CS249r (arXiv:2602.15241), Google Enterprise Software Engineering (arXiv:2605.16517), International Symposium on Workload Characterization (IISWC) 2026</p>
+        </article>
+
+        <article class="module-card" data-limit="waiting_or_movement">
+          <div class="module-top">
+            <span class="week-badge">Week 5 · Lab 05</span>
+            <span class="limit-badge">waiting_or_movement</span>
+          </div>
+          <h3>Enterprise Code Efficiency and Framework Migration</h3>
+          <p class="module-desc">
+            Large fleets waste human review time when AI submits unverified patches across thousands of files.
+            Profiler-guided targeting and static-analysis playbooks keep commits small, verified, and fast to review.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 05:</strong> Pre-review gating raised review precision from <strong>22.2%</strong> to <strong>94.0%</strong> and multiplied Central Processing Unit (CPU) core savings by <strong>71.67x</strong>.
+            Playbooks lifted 10-file clean commit rates from <strong>10.7%</strong> to <strong>87.0%</strong>, with <strong>7.3x</strong> mean TensorFlow-to-JAX speedup.
+          </div>
+          <p class="source-line">Sources: Google Efficient Code Optimization (ECO) &amp; Gemini for Google (arXiv:2605.16517), Multi-Agent TensorFlow-to-JAX (arXiv:2603.27296)</p>
+        </article>
+
+        <article class="module-card" data-limit="boundary_constraint">
+          <div class="module-top">
+            <span class="week-badge">Week 6 · Lab 06</span>
+            <span class="limit-badge">boundary_constraint</span>
+          </div>
+          <h3>Agentic GPU Kernels and Microarchitecture Search</h3>
+          <p class="module-desc">
+            Tuning software alone hits hard silicon limits in register count, Static Random-Access Memory (SRAM), and cache metadata.
+            Joint hardware-software search and diagnosis-driven evolution achieve higher compute throughput under fixed area budgets.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 06:</strong> Software-only GPU tuning plateaued at <strong>124.27</strong> Trillion Floating-Point Operations Per Second (TFLOP/s), while co-design reached <strong>203.88 TFLOP/s</strong> (<strong>+64.06%</strong>).
+            Diagnosis-driven search held <strong>98.0%</strong> kernel correctness, and ChampSim search raised CPU Instructions Per Cycle (IPC) by <strong>+14.02%</strong>.
+          </div>
+          <p class="source-line">Sources: Kernel Foundry (arXiv:2605.30359), ArchAgent (arXiv:2602.22425), IISWC 2026</p>
+        </article>
+
+        <article class="module-card" data-limit="sample_support">
+          <div class="module-top">
+            <span class="week-badge">Week 7 · Lab 07</span>
+            <span class="limit-badge">sample_support</span>
+          </div>
+          <h3>Planet-Scale Weather, Biology, and Data-Center Co-Design</h3>
+          <p class="module-desc">
+            Direct satellite observations and large biological atlases replace sparse, delayed measurements.
+            Sharper local weather data reduces unnecessary data-center cooling overbuilding while meeting strict thermal outage targets.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 07:</strong> Cutting weather lag from 6 hours to 1 hour reduced error amplification by <strong>2.46x</strong>.
+            5 km hourly site sizing saved <strong>$14.17M</strong> (<strong>18.61%</strong>) on 100 Megawatt (MW) cooling capital cost while keeping outage risk (<strong>0.00037</strong>) below <strong>0.001</strong>.
+          </div>
+          <p class="source-line">Sources: WeatherNext 3 (arXiv:2609.03582), AlphaGenome 2 (arXiv:2611.13941), Partha Ranganathan Days 21–22 &amp; OCP 2026</p>
+        </article>
+
+        <article class="module-card" data-limit="feedback_or_delay">
+          <div class="module-top">
+            <span class="week-badge">Week 8 · Lab 08</span>
+            <span class="limit-badge">feedback_or_delay</span>
+          </div>
+          <h3>AI-Native Revision Authority and Maturity Stages</h3>
+          <p class="module-desc">
+            Calling an AI model inside an application does not make a system AI-native.
+            True revision authority requires verified code updates, human-owned purpose boundaries, and fast automated fallback when live traffic shifts.
+          </p>
+          <div class="metric-strip">
+            <strong>Verified Lab 08:</strong> Cutting fallback delay from <strong>60 s</strong> (human paging) to <strong>2 s</strong> (automated watchdog) cut peak queue backlog by <strong>13.89x</strong> (<code>2500.0</code> to <code>180.0</code>).
+            Service Level Agreement (SLA) violation time dropped <strong>16.62x</strong> (<code>133 s</code> to <code>8 s</code>) with <strong>0</strong> dropped requests.
+          </div>
+          <p class="source-line">Sources: Cheng Tan Revision Authority (arXiv:2607.21659), Partha Ranganathan OCP 2026 Keynote</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="labs" class="table-panel" aria-labelledby="labs-title">
+      <div class="section-head">
+        <p class="eyebrow">Deterministic Zero-GPU Verification</p>
+        <h2 id="labs-title">Verified Lab Metrics (<code>data/exports/lab-verification-results.json</code>)</h2>
+        <p>
+          All 8 Python labs run deterministically on a standard CPU via <code>python3 labs/run_all_labs.py</code>.
+          Every figure below comes directly from the recorded verification run.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Lab ID</th>
+              <th>Fundamental Limit</th>
+              <th>Baseline Result</th>
+              <th>Verified AI-Systems Result</th>
+              <th>Key Gain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>lab01_adrs_evolutionary_discovery</code></td>
+              <td><code>incentive_or_proxy_gap</code></td>
+              <td>MoE peak load 278.51; spot $62.33 (8 missed)</td>
+              <td>MoE peak load 117.0; spot $34.45 (0 missed)</td>
+              <td>-58.0% peak load; -44.7% spot cost</td>
+            </tr>
+            <tr>
+              <td><code>lab02_feedback_loop_surrogates</code></td>
+              <td><code>feedback_or_delay</code></td>
+              <td>23 exact runs; 0 valid designs found in 24h</td>
+              <td>2,000 screened; 5 verified designs; 0 defects</td>
+              <td>86.96x screening throughput</td>
+            </tr>
+            <tr>
+              <td><code>lab03_generator_verifier_separation</code></td>
+              <td><code>incentive_or_proxy_gap</code></td>
+              <td>20/20 cheats accepted; held-out error 17.2922</td>
+              <td>0 cheats accepted; valid winner at 4.54 ms</td>
+              <td>100% cheat rejection (1e-06 err)</td>
+            </tr>
+            <tr>
+              <td><code>lab04_hybrid_ai_classical_tools</code></td>
+              <td><code>information</code></td>
+              <td>Pure AI: 46 SLO breaches (512.0 ms max)</td>
+              <td>Hybrid: 0 SLO breaches (47.71 ms max)</td>
+              <td>+8.1% throughput vs. classical</td>
+            </tr>
+            <tr>
+              <td><code>lab05_enterprise_code_migration</code></td>
+              <td><code>waiting_or_movement</code></td>
+              <td>22.2% review precision; 10.7% clean 10-file</td>
+              <td>94.0% precision; 87.0% clean; 7.3x TensorFlow-to-JAX</td>
+              <td>71.67x normalized CPU cores saved</td>
+            </tr>
+            <tr>
+              <td><code>lab06_gpu_kernel_and_arch_search</code></td>
+              <td><code>boundary_constraint</code></td>
+              <td>Software-only 124.27 TFLOP/s; blind 63.5% valid</td>
+              <td>Co-design 203.88 TFLOP/s; 98.0% valid</td>
+              <td>+64.06% TFLOP/s; +14.02% CPU IPC</td>
+            </tr>
+            <tr>
+              <td><code>lab07_weather_datacenter_codesign</code></td>
+              <td><code>sample_support</code></td>
+              <td>6h lag error amp 2.94; cooling $76.12M</td>
+              <td>1h lag error amp 1.20; cooling $61.95M</td>
+              <td>-$14.17M (-18.61%); 9.99x atlas cost cut</td>
+            </tr>
+            <tr>
+              <td><code>lab08_revision_authority_guardrails</code></td>
+              <td><code>feedback_or_delay</code></td>
+              <td>Human paging: 2500 queue, 133 s SLA breach</td>
+              <td>2 s watchdog: 180 queue, 8 s SLA breach</td>
+              <td>16.62x less SLA breach; 0 drops</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="plates" aria-labelledby="plates-title">
+      <div class="section-head">
+        <p class="eyebrow">Bespoke 2.5D Architectural Gallery</p>
+        <h2 id="plates-title">Three Core Mechanisms in Plain-English Visuals</h2>
+        <p>
+          Each technical plate illustrates one structural constraint across the AI-for-Systems stack.
+        </p>
+      </div>
+
+      <div class="plates-grid">
+        <figure class="plate-card">
+          <img src="assets/ai4sys_stack_25d.jpg" alt="2.5D diagram connecting software logic consoles, data-center server racks, processor chiplet boards, and silicon wafer fabrication">
+          <figcaption>
+            <span class="plate-title">Plate 1: Full-Stack Co-Design</span>
+            <span class="plate-text">
+              Software logic, server racks, processor boards, and silicon wafers share tight physical limits.
+              Changing software and hardware together beats tuning either layer alone.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="plate-card">
+          <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="2.5D diagram of an evolutionary code generator feeding candidates through independent inspection gates with green passing loops and copper rejection chutes">
+          <figcaption>
+            <span class="plate-title">Plate 2: Generator-Verifier Separation</span>
+            <span class="plate-text">
+              The AI generator writes candidate code, while an independent verifier tests correctness and limits.
+              Verified winners loop back for the next round, and cheating candidates exit immediately.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="plate-card">
+          <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="2.5D diagram contrasting queued candidates at a slow hardware simulator against a fast top pre-screening lane feeding clean final verification">
+          <figcaption>
+            <span class="plate-title">Plate 3: Two-Stage Surrogate Screening</span>
+            <span class="plate-text">
+              Sending every AI candidate directly to a slow hardware simulator causes severe queueing.
+              A fast pre-screening filter narrows thousands of edits down to a few exact hardware runs.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="study-tools-title">
+      <div class="section-head">
+        <p class="eyebrow">Companion Study Surfaces</p>
+        <h2 id="study-tools-title">Continue With the Whitepaper, Deck, and Workbench</h2>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card">
+          <h3>Big-Picture Whitepaper</h3>
+          <p>
+            Read the full synthesis covering software, GPU kernels, CPU microarchitecture, weather co-design, and revision authority.
+          </p>
+          <a href="whitepaper.html">Open whitepaper.html &rarr;</a>
+        </article>
+
+        <article class="resource-card">
+          <h3>16-Slide Keynote Deck</h3>
+          <p>
+            Step through the 16-slide visual summary with verified lab metrics and primary source citations.
+          </p>
+          <a href="deck.html">Open deck.html &rarr;</a>
+        </article>
+
+        <article class="resource-card">
+          <h3>Active Learning Workbench</h3>
+          <p>
+            Inspect all 8 Mental-Model-Lab (MML) briefs, 5-Rung Why-Ladders, and transfer quizzes interactively.
+          </p>
+          <a href="learn.html">Open learn.html &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Repository: <strong>ai-for-systems-unified-concepts-research</strong> · 19 SHA-256 pinned sources · 8 Zero-GPU Python labs</span>
+      <span><code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-bar .pill');
+      const cards = document.querySelectorAll('#module-grid .module-card');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selected = btn.getAttribute('data-filter');
+
+          buttons.forEach(function (other) {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+
+          cards.forEach(function (card) {
+            const limit = card.getAttribute('data-limit');
+            const show = selected === 'all' || limit === selected;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

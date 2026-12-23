@@ -1,0 +1,107 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:feedback-loop-crisis-and-surrogate-verifiers",
+  "kind": "domain_synthesis",
+  "domain_id": "ai-for-systems-unified-concepts-research",
+  "title": "Why does a fast AI helper still crawl when every idea needs an hour-long test?",
+  "question_and_purpose": "Why does speeding up an AI design generator barely help when each hardware test takes an hour, and how does a two-step filter fix the wait?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "wait",
+    "screen",
+    "check",
+    "pass",
+    "mistake"
+  ],
+  "layer_1_plain_answer": "When an AI writes a design in seconds but the full check takes an hour, the wait sets the pace. A fast first screen drops weak ideas in seconds so only designs that pass reach the slow check. Keeping the final check mandatory stops any screen mistake from shipping. If the fast screen guesses poorly, good ideas fail to pass early.",
+  "why_ladder": {
+    "what_changed": "Inserting a fast Stage-1 approximate pre-screener ahead of the slow Stage-2 exact hardware simulator or sign-off toolchain instead of running full sign-off on every generated candidate.",
+    "why_it_helps": "Rejecting the bottom 90 to 95 percent of candidates in seconds shrinks the fraction of ideas that consume hour-long exact runs, multiplying the number of candidates evaluated per wall-clock hour while keeping exact final sign-off intact.",
+    "why_that_matters": "Physical simulation and chip timing sign-off impose a hard waiting floor that stalls iterative search unless cheap early filtering removes obvious losers before they enter the slow queue.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "An airport baggage line uses a fast X-ray scan to clear or reject most bags in seconds so the slow manual inspection table only opens the few flagged suitcases.",
+    "disproof_test": "Replace the calibrated pre-screener with a random filter that has zero rank correlation with the exact simulator; if the random filter still finds as many true passing designs per hour as the calibrated two-stage pipeline, then pre-screening accuracy does not drive the speedup."
+  },
+  "familiar_situation": {
+    "example": "A bakery tests fifty new dough mixes by checking weight and rise in two minutes before baking only the top three loaves in a one-hour stone oven.",
+    "what_analogy_does_not_preserve": "In a bakery, physical ingredients behave consistently across batches, whereas an AI generator can evolve weird chip designs outside the fast screener's training range and make its estimates drift."
+  },
+  "concepts": [
+    {
+      "word": "wait",
+      "meaning": "The long wall-clock delay required to run an exact compiler, simulator, or chip sign-off check."
+    },
+    {
+      "word": "screen",
+      "meaning": "A fast approximate filter that scores candidates in seconds to discard weak ideas early."
+    },
+    {
+      "word": "check",
+      "meaning": "The slow, exact ground-truth test that certifies whether a design actually works."
+    },
+    {
+      "word": "pass",
+      "meaning": "Crossing the fast screen threshold to earn a slot in the slow exact check."
+    },
+    {
+      "word": "mistake",
+      "meaning": "An error where the fast screen either discards a winning design or lets a broken design through."
+    }
+  ],
+  "relationships": [
+    "Slow verification delay dominates total iteration time whenever check duration vastly exceeds generation duration.",
+    "Lowering the pass fraction multiplies screened candidate throughput per hour at the cost of higher false-reject risk.",
+    "Retaining mandatory Stage-2 exact checks converts fast-screen false accepts into wasted simulator slots rather than shipped defects."
+  ],
+  "mechanism": [
+    "Generate candidate systems or hardware designs in seconds using the AI proposer.",
+    "Score every candidate with a fast Stage-1 approximate model and discard those below the pass threshold.",
+    "Send only the top-passing fraction to the slow Stage-2 exact simulator or synthesis sign-off tool.",
+    "Retrain or recalibrate the Stage-1 screener continuously using every new exact result from Stage 2."
+  ],
+  "boundary": "If the fast screener is used to replace rather than precede exact sign-off, false accepts escape directly into production hardware or software; if the screener drifts out of distribution, recall collapses.",
+  "precise_terms": [
+    {
+      "term": "Feedback Loop Crisis",
+      "plain_anchor": "mismatch where fast AI idea generation stalls behind slow simulators, compilers, and chip sign-off waits"
+    },
+    {
+      "term": "Surrogate Model",
+      "plain_anchor": "fast approximate screen trained to predict the slow exact check in seconds"
+    },
+    {
+      "term": "Multi-Fidelity Verification",
+      "plain_anchor": "two-step pipeline combining a cheap early screen with a mandatory slow exact check"
+    },
+    {
+      "term": "False-Accept Escape",
+      "plain_anchor": "mistake where a broken design slips into deployment because the exact check was skipped"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md",
+    "source_sha256": "5a3b351299ab26990f59512052f785f9680f440785235406958dc6fa90234872",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "arXiv:2602.15241 (Harvard, Feb 2026): Identifies the feedback loop crisis across >275 papers from software to RTL silicon and distills the principle of designing for continuous feedback.",
+      "arXiv:2512.14806 (UC Berkeley, Dec 2025): Notes simulator cost and feedback speed as key bottlenecks in ADRS.",
+      "raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg: Partha Ranganathan #AI4Systems Day 23 commentary highlighting fast AI generation colliding with slow simulators, compilers, and chip sign-off."
+    ],
+    "what_proof_does_not_establish": "Does not prove that a surrogate pre-screener can certify physical correctness on its own or stay accurate without periodic recalibration on exact outcomes."
+  },
+  "challenge": "A team proposes skipping the 60-minute exact sign-off altogether once the fast screener reaches 95% agreement on past designs. Measuring false-accept escapes on newly evolved candidates tests whether removing exact sign-off ships broken designs.",
+  "transfer": {
+    "scenario": "A drug-discovery lab replaces a two-week wet-lab toxicity assay with a one-second predictive filter and stops running the wet-lab assay before clinical packaging.",
+    "question": "What failure mode appears even if the fast filter is 95% accurate, and how should the two stages be wired?"
+  },
+  "rubric": {
+    "strong": "Predicts toxic compounds escaping into packaging via the 5% false-accept tail, and explains that the fast filter must only pre-screen candidates ahead of a mandatory wet-lab sign-off.",
+    "partial": "Says the fast filter can make mistakes without distinguishing between wasted screening slots and shipped defects.",
+    "misconception": "Believes that making the fast filter 10x faster or generating more candidates fixes the safety risk of skipping the exact test."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
