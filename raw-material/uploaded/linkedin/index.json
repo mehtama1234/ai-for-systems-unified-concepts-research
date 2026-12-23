@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-23T21:46:31Z",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "post_count": 30,
+  "days_detected": [
+    5,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    22
+  ],
+  "signal_triage": {
+    "unique_posts": 30,
+    "primary_anchor_urls": 13,
+    "total_seed_urls": 59,
+    "shortlinks_resolved": 43,
+    "ready_for_course_factory": true
+  },
+  "posts": [
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-05-partha-ranganathan-day05-244709953536.md",
+      "filename": "2026-12-05-partha-ranganathan-day05-244709953536.md",
+      "activity_urn": "urn:li:activity:7535025244709953536",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-performanceengineering-osdi-activity-7535025244709953536-YIPG",
+      "date_published": "2026-12-05T17:00:12.337Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 5,
+      "hashtags": [
+        "#AI4Systems",
+        "#OSDI",
+        "#PerformanceEngineering",
+        "#SystemsEfficiency"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 5837,
+      "sha256": "698c4d8b6ee4d007b93cafab55cde161aa653cc6901149d0d854d9f5dc6adbbc"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-07-partha-ranganathan-day07-144851156993.md",
+      "filename": "2026-12-07-partha-ranganathan-day07-144851156993.md",
+      "activity_urn": "urn:li:activity:7535735144851156993",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-sustainableai-datacenterefficiency-activity-7535735144851156993-r6aD",
+      "date_published": "2026-12-07T16:01:05.720Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 7,
+      "hashtags": [
+        "#AI4Systems",
+        "#DatacenterEfficiency",
+        "#GreenComputing",
+        "#SustainableAI"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3176,
+      "sha256": "13cc4c7cc701dcdca6524bd42a011eebfe417834eefa525c1761880fdec13e51"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-08-partha-ranganathan-day08-535204155393.md",
+      "filename": "2026-12-08-partha-ranganathan-day08-535204155393.md",
+      "activity_urn": "urn:li:activity:7536097535204155393",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_agentic-architecture-activity-7536097535204155393-rIcp",
+      "date_published": "2026-12-08T16:01:06.313Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 8,
+      "hashtags": [
+        "#AI4Systems",
+        "#AIforHardware",
+        "#AgenticAI",
+        "#ComputerArchitecture"
+      ],
+      "extracted_urls": [
+        "https://ieeexplore.ieee.org/document/11816030/"
+      ],
+      "resolved_urls": [
+        "https://ieeexplore.ieee.org/document/11816030/"
+      ],
+      "bytes": 5859,
+      "sha256": "afdc8773f928d9493d701923136c8622fa9464bf3b95afbc9c2e11d2a3321c03"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-09-partha-ranganathan-day09-105591476224.md",
+      "filename": "2026-12-09-partha-ranganathan-day09-105591476224.md",
+      "activity_urn": "urn:li:activity:7536452105591476224",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-computerarchitecture-simulation-activity-7536452105591476224-we6w",
+      "date_published": "2026-12-09T15:30:02.481Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 9,
+      "hashtags": [
+        "#AI4Systems",
+        "#ComputerArchitecture",
+        "#IEEEMicro",
+        "#Simulation"
+      ],
+      "extracted_urls": [
+        "https://arxiv.org/html/2503.23076v1",
+        "https://partcl.com/blog/synthesis-is-not-all-you-need",
+        "https://www.caitailyst.com"
+      ],
+      "resolved_urls": [
+        "https://arxiv.org/html/2503.23076v1",
+        "https://partcl.com/blog/synthesis-is-not-all-you-need",
+        "https://www.caitailyst.com"
+      ],
+      "bytes": 5542,
+      "sha256": "ec8b1c6240efe48b37ec9b9da42ff38b6457ea6b00d9c727076252a271ce4106"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-11-partha-ranganathan-day11-567238197248.md",
+      "filename": "2026-12-11-partha-ranganathan-day11-567238197248.md",
+      "activity_urn": "urn:li:activity:7537165567238197248",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-mlsys-reliabilityengineering-activity-7537165567238197248-kbH5",
+      "date_published": "2026-12-11T14:45:04.993Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 11,
+      "hashtags": [
+        "#AI4Systems",
+        "#HardwareSoftwareCodesign",
+        "#MLSys",
+        "#ReliabilityEngineering"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3995,
+      "sha256": "e9071c93fd523b5246e24ffd458d36b996650c69f583aa49ce88bd7e1a6cc16a"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-12-partha-ranganathan-day12-638166790144.md",
+      "filename": "2026-12-12-partha-ranganathan-day12-638166790144.md",
+      "activity_urn": "urn:li:activity:7537516638166790144",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-hardwaresoftwarecodesign-tpu-activity-7537516638166790144-oPlo",
+      "date_published": "2026-12-12T14:00:06.825Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 12,
+      "hashtags": [
+        "#AI4Systems",
+        "#AgenticAI",
+        "#HardwareSoftwareCodesign",
+        "#TPU"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 4162,
+      "sha256": "fbeb8d1652a7e5237c2c3a82869e4fbf13a8a0e84332829cba4d51f0d8569804"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-13-partha-ranganathan-day13-231965863936.md",
+      "filename": "2026-12-13-partha-ranganathan-day13-231965863936.md",
+      "activity_urn": "urn:li:activity:7537875231965863936",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-softwareengineering-mlsystems-activity-7537875231965863936-8-vx",
+      "date_published": "2026-12-13T13:45:02.250Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 13,
+      "hashtags": [
+        "#AI4Systems",
+        "#ComputerArchitecture",
+        "#MLSystems",
+        "#SoftwareEngineering"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 5932,
+      "sha256": "c625f169d3cde2de3d81fae697a8154305ca8e423fe2cff07a33db169a5388ed"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-14-partha-ranganathan-day14-474703044608.md",
+      "filename": "2026-12-14-partha-ranganathan-day14-474703044608.md",
+      "activity_urn": "urn:li:activity:7538241474703044608",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-datacenterdesign-aiinfrastructure-activity-7538241474703044608-S6MC",
+      "date_published": "2026-12-14T14:00:21.322Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 14,
+      "hashtags": [
+        "#AI4Systems",
+        "#AIInfrastructure",
+        "#DatacenterDesign",
+        "#ISCA"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3536,
+      "sha256": "e990269ae9f83a5707e53512a158290ce224bdf7dc71fb3f519b4f084684859f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-16-partha-ranganathan-day16-261150560256.md",
+      "filename": "2026-12-16-partha-ranganathan-day16-261150560256.md",
+      "activity_urn": "urn:li:activity:7538966261150560256",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-benchmarks-aiforhardware-activity-7538966261150560256-vecw",
+      "date_published": "2026-12-16T14:00:23.878Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 16,
+      "hashtags": [
+        "#AI4Systems",
+        "#AIforHardware",
+        "#Benchmarks",
+        "#MLSystems"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3044,
+      "sha256": "8e2304829eff539f4225a6d2595c6ca544d53a115a7baf492e92bd0960beb235"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-17-partha-ranganathan-day17-229788520448.md",
+      "filename": "2026-12-17-partha-ranganathan-day17-229788520448.md",
+      "activity_urn": "urn:li:activity:7539317229788520448",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai-co-scientist-activity-7539317229788520448-n2H-",
+      "date_published": "2026-12-17T13:15:01.322Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 17,
+      "hashtags": [
+        "#AI4Systems",
+        "#AIforScience",
+        "#GoogleResearch",
+        "#ScientificDiscovery"
+      ],
+      "extracted_urls": [
+        "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/"
+      ],
+      "resolved_urls": [
+        "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/"
+      ],
+      "bytes": 3188,
+      "sha256": "c96048c4ceb87d6c38efbdde648b278001dbb5e8493b769598b500bee66c4572"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-18-partha-ranganathan-day18-398676619264.md",
+      "filename": "2026-12-18-partha-ranganathan-day18-398676619264.md",
+      "activity_urn": "urn:li:activity:7539683398676619264",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-aiforscience-reproducibility-activity-7539683398676619264-at1V",
+      "date_published": "2026-12-18T13:30:02.787Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 18,
+      "hashtags": [
+        "#AI4Systems",
+        "#AIforScience",
+        "#GoogleResearch",
+        "#Reproducibility"
+      ],
+      "extracted_urls": [
+        "https://doi.org/10.5281/zenodo.25421584",
+        "https://doi.org/10.5281/zenodo.25423427"
+      ],
+      "resolved_urls": [
+        "https://doi.org/10.5281/zenodo.25421584",
+        "https://doi.org/10.5281/zenodo.25423427"
+      ],
+      "bytes": 5208,
+      "sha256": "6b1fc0fda21a88f9880afdac534f9221664446e572098ce206db31642aec21ba"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-20-partha-ranganathan-day20-531092926464.md",
+      "filename": "2026-12-20-partha-ranganathan-day20-531092926464.md",
+      "activity_urn": "urn:li:activity:7540385531092926464",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-aiforscience-duodiscover-activity-7540385531092926464-EBws",
+      "date_published": "2026-12-20T12:00:04.200Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 20,
+      "hashtags": [
+        "#1",
+        "#AI4Systems",
+        "#AIforScience",
+        "#DuoDiscover",
+        "#GoogleResearch"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3430,
+      "sha256": "6a991c91245f86efded888464df16667ce12e8f7992e68cb7dbb691f3bfc5ce6"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-22-partha-ranganathan-day22-548987813888.md",
+      "filename": "2026-12-22-partha-ranganathan-day22-548987813888.md",
+      "activity_urn": "urn:li:activity:7541125548987813888",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_googlecloud-ai4systems-aiforscience-activity-7541125548987813888-Sl3P",
+      "date_published": "2026-12-22T13:00:38.215Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": 22,
+      "hashtags": [
+        "#AI4Systems",
+        "#AIforScience",
+        "#AlphaFold",
+        "#AlphaGenome",
+        "#GoogleCloud"
+      ],
+      "extracted_urls": [],
+      "bytes": 3042,
+      "sha256": "927c4cbc5827be76a086941785649f6f72a29603b3dd1e9053af056151355550",
+      "resolved_urls": []
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-02-partha-ranganathan-120651571202.md",
+      "filename": "2025-12-02-partha-ranganathan-120651571202.md",
+      "activity_urn": "urn:li:activity:7401606120651571202",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_1725-in-our-series-25-papers-for-25-years-activity-7401606120651571202-b6sf",
+      "date_published": "2025-12-02T13:00:14.333Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gVm5HiDT",
+        "https://lnkd.in/gk3r2gWV",
+        "https://lnkd.in/guE9tavY"
+      ],
+      "resolved_urls": [
+        "https://dl.acm.org/doi/10.1145/3079856.3080246",
+        "https://www.linkedin.com/posts/truty_the-anatomy-of-a-large-scale-hypertextual-activity-7401276682306949120-r99p?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://sites.google.com/view/25warehousecomputingpapers/home"
+      ],
+      "bytes": 3606,
+      "sha256": "617904e923e313e767f49c694003df648217266ac98a7276ebc0de865b111d7c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-07-partha-ranganathan-130530578433.md",
+      "filename": "2025-12-07-partha-ranganathan-130530578433.md",
+      "activity_urn": "urn:li:activity:7403555130530578433",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_paper-2225-in-our-series-of-25-papers-for-activity-7403555130530578433-FrTV",
+      "date_published": "2025-12-07T22:04:54.496Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/grJMu2rn",
+        "https://notebooklm.google.com/notebook/5b7f9f40-145c-4202-82a6-3a400a3f2498?artifactId=517e1767-222c-4f2f-81a2-e46e9eaf6f1c",
+        "https://youtube.com/playlist?list=PLsmceK7t6HVoIzJ3zwnazxOKsVYrpgcgL",
+        "https://sites.google.com/view/25warehousecomputingpapers/home"
+      ],
+      "resolved_urls": [
+        "https://dl.acm.org/doi/10.1145/3387514.3406591",
+        "https://notebooklm.google.com/notebook/5b7f9f40-145c-4202-82a6-3a400a3f2498?artifactId=517e1767-222c-4f2f-81a2-e46e9eaf6f1c",
+        "https://youtube.com/playlist?list=PLsmceK7t6HVoIzJ3zwnazxOKsVYrpgcgL",
+        "https://sites.google.com/view/25warehousecomputingpapers/home"
+      ],
+      "bytes": 3424,
+      "sha256": "87341a2a6b1e55945d061aba97dfd4916ab496988765d40eb604e3573782a6de"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-09-partha-ranganathan-534863187968.md",
+      "filename": "2025-12-09-partha-ranganathan-534863187968.md",
+      "activity_urn": "urn:li:activity:7404143534863187968",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_the-penultimate-paper-in-our-series-of-25-activity-7404143534863187968-M5Vf",
+      "date_published": "2025-12-09T13:03:01.018Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://notebooklm.google.com/notebook/f6885412-e16a-4f7b-acb5-e4f6b553b5f5?artifactId=a3ee49d6-9b25-4821-89ef-c296c9502f3b",
+        "https://youtube.com/playlist?list=PLsmceK7t6HVoIzJ3zwnazxOKsVYrpgcgL",
+        "https://sites.google.com/view/25warehousecomputingpapers/home"
+      ],
+      "resolved_urls": [
+        "https://notebooklm.google.com/notebook/f6885412-e16a-4f7b-acb5-e4f6b553b5f5?artifactId=a3ee49d6-9b25-4821-89ef-c296c9502f3b",
+        "https://youtube.com/playlist?list=PLsmceK7t6HVoIzJ3zwnazxOKsVYrpgcgL",
+        "https://sites.google.com/view/25warehousecomputingpapers/home"
+      ],
+      "bytes": 3129,
+      "sha256": "271e74ea79e9f560279eeb984da2d5b63c992fa285604f588d7337170e793a62"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-17-partha-ranganathan-356337106944.md",
+      "filename": "2025-12-17-partha-ranganathan-356337106944.md",
+      "activity_urn": "urn:li:activity:7407151356337106944",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_last-week-urs-h%C3%B6lzle-and-i-concluded-the-activity-7407151356337106944-xVb-",
+      "date_published": "2025-12-17T20:15:01.538Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gjfisdYf",
+        "https://lnkd.in/gaDxf3hb",
+        "https://lnkd.in/guqFuiEN",
+        "https://lnkd.in/gFUZCa_2",
+        "https://lnkd.in/gyY6AsDD",
+        "https://lnkd.in/gezsGFez",
+        "https://lnkd.in/gtrUHazT",
+        "https://lnkd.in/gXhpCsCV",
+        "https://lnkd.in/gtqDCNpC",
+        "https://lnkd.in/gWbBFJUi",
+        "https://lnkd.in/gjk7Medk",
+        "https://lnkd.in/gBjJF7W2",
+        "https://lnkd.in/ggC8GKNy",
+        "https://lnkd.in/g_PqCuRs",
+        "https://lnkd.in/gnjH5xQ8",
+        "https://lnkd.in/gXxFJmJD",
+        "https://lnkd.in/gDJN-YGw",
+        "https://lnkd.in/gVH_72cY",
+        "https://lnkd.in/g6NnsG4J",
+        "https://lnkd.in/guTU4ccq",
+        "https://lnkd.in/gR8-__PW",
+        "https://lnkd.in/gnQWvnDt",
+        "https://lnkd.in/gQDHVVtD",
+        "https://lnkd.in/gRRpzNe4",
+        "https://lnkd.in/gqM7pEqW",
+        "https://lnkd.in/gzZm77uG",
+        "https://lnkd.in/gZBX89UE",
+        "https://research.google.com/pubs/pub43838.html"
+      ],
+      "resolved_urls": [
+        "https://youtube.com/playlist?list=PLsmceK7t6HVoIzJ3zwnazxOKsVYrpgcgL",
+        "https://www.linkedin.com/posts/partharanganathan_the-anatomy-of-a-large-scale-hypertextual-activity-7395956200183459840-p-ow?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_web-search-for-a-planet-the-google-cluster-activity-7396245745093341184-cBr7?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_the-google-file-system-proceedings-of-the-activity-7396540251999158272-yvza?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_mapreduce-simplified-data-processing-on-activity-7396868612604612609-AQjg?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_bigtable-a-distributed-storage-system-for-activity-7397230987581173760-BxvV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_the-chubby-lock-service-for-loosely-coupled-activity-7397593379217424384-TOoZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_the-case-for-energy-proportional-computing-activity-7397955764029513729-40AP?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_825-continuing-the-countdown-to-the-book-activity-7398446636168900610-s8zh?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_925-continuing-the-series-featuring-25-activity-7398684316945346560-g823?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_1025-tenth-in-the-series-on-25-google-papers-activity-7399050477314764801-yo2T?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_gemini3-activity-7399495977633660928-QaoI?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_happy-thanksgiving-among-the-other-things-activity-7399794261644464128-tlc1?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_for-paper-13-in-our-25-papers-for-25-years-activity-7400156544887185408-lm4B?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_we-are-at-1425-in-our-series-on-25-papers-activity-7400518953363505152-ohn5?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_1525-in-our-series-on-25-papers-of-25-years-activity-7400881336246521856-mQ6v?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_sre-books-activity-7401243771419426816-cboa?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_1725-in-our-series-25-papers-for-25-years-activity-7401606120651571202-b6sf?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_1825-in-our-series-of-25-papers-for-25-activity-7401930712691769344-dP6S?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_paper-1925-in-our-25-papers-for-25-years-activity-7402413889327706112-6aus?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_snap-proceedings-of-the-27th-acm-symposium-activity-7402693253113745408-8IiT?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_thunderbolt-osdi-paper-summarized-by-notebooklm-activity-7403055631018209280-SEc-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_paper-2225-in-our-series-of-25-papers-for-activity-7403555130530578433-FrTV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_and-the-emmy-goes-to-todays-paper-activity-7403781146985361408-e3cG?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_the-penultimate-paper-in-our-series-of-25-activity-7404143534863187968-M5Vf?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://www.linkedin.com/posts/partharanganathan_25-days-back-as-a-fun-teaser-to-the-release-activity-7404508950408470529-OuLp?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+        "https://link.springer.com/book/9783031994883",
+        "https://research.google.com/pubs/pub43838.html"
+      ],
+      "bytes": 12393,
+      "sha256": "84fa43e3e2e76ce1f8013259f3f699beb83006be83520b2a95d1e84d2a38e26b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-30-partha-ranganathan-887168012289.md",
+      "filename": "2025-12-30-partha-ranganathan-887168012289.md",
+      "activity_urn": "urn:li:activity:7411589887168012289",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_the-data-center-as-a-computer-activity-7411589887168012289-RtsA",
+      "date_published": "2025-12-30T02:12:09.759Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#CloudComputing",
+        "#DataCenter",
+        "#Google",
+        "#GoogleCloud",
+        "#NewRelease",
+        "#OpenAccess",
+        "#Springer",
+        "#SpringerNature",
+        "#Systems",
+        "#WarehouseScaleComputing"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/g7QRa5vR"
+      ],
+      "resolved_urls": [
+        "https://link.springer.com/book/10.1007/978-3-031-99489-0"
+      ],
+      "bytes": 8485,
+      "sha256": "20fd8c139860be71c324fa9b2355979d55a08cc6e7f05b53d61bdf96ef3e359c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-16-partha-ranganathan-135483740160.md",
+      "filename": "2026-06-16-partha-ranganathan-135483740160.md",
+      "activity_urn": "urn:li:activity:7472795135483740160",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_some-really-exciting-work-from-our-research-activity-7472795135483740160-tsAK",
+      "date_published": "2026-06-16T23:39:58.096Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1128,
+      "sha256": "76031b38afe56efd0de3e3764fc02be96fe209085558b58e49e34f378b8d68ce"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-17-partha-ranganathan-465858711552.md",
+      "filename": "2026-06-17-partha-ranganathan-465858711552.md",
+      "activity_urn": "urn:li:activity:7472801465858711552",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_a-nice-post-from-madhusudan-iyengar-and-jorge-activity-7472801465858711552-HDuu",
+      "date_published": "2026-06-17T00:05:07.382Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "bytes": 1208,
+      "sha256": "9fbccd8184435bfa4f5d949d98a86cc46217cace54a418c577bae34473c64b92",
+      "resolved_urls": []
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-11-partha-ranganathan-134673817600.md",
+      "filename": "2026-07-11-partha-ranganathan-134673817600.md",
+      "activity_urn": "urn:li:activity:7481671134673817600",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_alphagenome-ai-for-better-understanding-activity-7481671134673817600-gvNp",
+      "date_published": "2026-07-11T11:30:01.209Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gXg5fTeE",
+        "https://lnkd.in/gJb6xS9q",
+        "https://www.autoreseditores.com/libro/34345/jubobe/hijos-de-la-ia-1.html"
+      ],
+      "resolved_urls": [
+        "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone",
+        "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+        "https://www.autoreseditores.com/libro/34345/jubobe/hijos-de-la-ia-1.html"
+      ],
+      "bytes": 2387,
+      "sha256": "b8856229015be9993db056c878698bb2980ec2ba8620f5fb225dedaef0576b5d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-18-partha-ranganathan-854082740224.md",
+      "filename": "2026-07-18-partha-ranganathan-854082740224.md",
+      "activity_urn": "urn:li:activity:7484207854082740224",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai-for-systems-is-agi-complete-activity-7484207854082740224-E9VA",
+      "date_published": "2026-07-18T11:30:02.238Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#Google",
+        "#ai4systems",
+        "#systems"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/g6fp5A3r"
+      ],
+      "resolved_urls": [
+        "https://dl.acm.org/doi/10.1145/3830422.3830425"
+      ],
+      "bytes": 2942,
+      "sha256": "80973757560bebbc08414a06759a4eefb7212ad7946359990da07f0f37df7d7c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-19-partha-ranganathan-254910033920.md",
+      "filename": "2026-08-19-partha-ranganathan-254910033920.md",
+      "activity_urn": "urn:li:activity:7495899254910033920",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_%F0%9D%90%81%F0%9D%90%AE%F0%9D%90%A2%F0%9D%90%A5%F0%9D%90%9D-%F0%9D%90%9A%F0%9D%90%A0%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%AD%F0%9D%90%A2%F0%9D%90%9C-%F0%9D%90%80%F0%9D%90%88-%F0%9D%90%9A%F0%9D%90%AB%F0%9D%90%9C%F0%9D%90%A1%F0%9D%90%A2-activity-7495899254910033920-nVDL",
+      "date_published": "2026-08-19T17:47:29.391Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gb7bXEW5"
+      ],
+      "resolved_urls": [
+        "https://arxiv.org/abs/2602.22425"
+      ],
+      "bytes": 2774,
+      "sha256": "f5119e8528026fdc4bbf1b072f9be928abca6bb1fb54de70cb11b52ed778dfc6"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-20-partha-ranganathan-867103518720.md",
+      "filename": "2026-08-20-partha-ranganathan-867103518720.md",
+      "activity_urn": "urn:li:activity:7496161867103518720",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_googlecloud-activity-7496161867103518720-l9wd",
+      "date_published": "2026-08-20T11:11:01.029Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#GoogleCloud"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gg5-KZYp"
+      ],
+      "bytes": 1470,
+      "sha256": "74e4b2eefcfa97ee7d5140b9c5a7e906b05ffcb52967a9167c975dbe44c02c87",
+      "resolved_urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphafold-3"
+      ]
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-18-partha-ranganathan-189469442048.md",
+      "filename": "2026-09-18-partha-ranganathan-189469442048.md",
+      "activity_urn": "urn:li:activity:7506794189469442048",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_using-ai-agents-to-secure-google-infrastructure-activity-7506794189469442048-1pCu",
+      "date_published": "2026-09-18T19:20:04.214Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gQJXsJu6"
+      ],
+      "resolved_urls": [
+        "https://cloud.google.com/blog/topics/systems/using-ai-agents-to-secure-google-infrastructure?e=48754805"
+      ],
+      "bytes": 1818,
+      "sha256": "8e6c249ac1b5e0cbbf8d580957ee759e56f05431ee803ae665760b8fb2d2824d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-18-partha-ranganathan-744236957696.md",
+      "filename": "2026-11-18-partha-ranganathan-744236957696.md",
+      "activity_urn": "urn:li:activity:7528628744236957696",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_tpu-model-design-considerations-and-optimization-activity-7528628744236957696-V42_",
+      "date_published": "2026-11-18T01:22:47.783Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#TPUs"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gQTZArKn",
+        "https://www.chat-data.com/"
+      ],
+      "resolved_urls": [
+        "https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/",
+        "https://www.chat-data.com/"
+      ],
+      "bytes": 2783,
+      "sha256": "e9f8ff459d55195ae2b162365afb68092c0d54f8abec235977030ac5db2ce809"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-30-partha-ranganathan-897547636736.md",
+      "filename": "2026-11-30-partha-ranganathan-897547636736.md",
+      "activity_urn": "urn:li:activity:7533209897547636736",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_agenticai-ai4systems-googlecloud-activity-7533209897547636736-vNF2",
+      "date_published": "2026-11-30T16:46:39.847Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#AI4Systems",
+        "#AgenticAI",
+        "#GoogleCloud"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gemRKXuV",
+        "https://lnkd.in/gsR4hsWG"
+      ],
+      "resolved_urls": [
+        "https://www.linkedin.com/posts/partharanganathan_kaggle-googleai-aiagents-ugcPost-7472855542344876032-Kj-S/",
+        "https://amazon.com/dp/3032390958?lv=shuf&amp;bestFormat=true&amp;social_share=cm_sw_r_ffobk_apan_dp_ZC1CC3Q5MZ6T5W7B43BC&amp;channelId=704&amp;ref_=cm_sw_r_ffobk_apan_dp_ZC1CC3Q5MZ6T5W7B43BC&amp;plpRedirect=mhFallback"
+      ],
+      "bytes": 3651,
+      "sha256": "b41f18f7bbc4c5567e85ddb291a9d73fb4503e6484a3ecd36aecba77757c1dcd"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-02-partha-ranganathan-841895845888.md",
+      "filename": "2026-12-02-partha-ranganathan-841895845888.md",
+      "activity_urn": "urn:li:activity:7533714841895845888",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-aiforsystems-agi-activity-7533714841895845888-0IGA",
+      "date_published": "2026-12-02T02:13:07.960Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#1",
+        "#AGI",
+        "#AI4Systems",
+        "#AIforSystems",
+        "#DistributedSystems",
+        "#GoogleCloud",
+        "#GoogleResearch"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gKAvmnkF"
+      ],
+      "resolved_urls": [
+        "https://link.springer.com/book/10.1007/978-3-031-99489-0?as=webp"
+      ],
+      "bytes": 3954,
+      "sha256": "f7a903bca1431170672ba423cf937e68471a12031af091294cad68dedbeb1e0a"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-10-partha-ranganathan-715240476672.md",
+      "filename": "2026-12-10-partha-ranganathan-715240476672.md",
+      "activity_urn": "urn:li:activity:7536729715240476672",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_judgment-is-the-job-activity-7536729715240476672-_33X",
+      "date_published": "2026-12-10T09:53:09.779Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/egCqPgbY"
+      ],
+      "resolved_urls": [
+        "https://drensin.medium.com/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874"
+      ],
+      "bytes": 1510,
+      "sha256": "2d05f785ad27d275cc615b2d94177cf0d81251f9616d12da8f9faa6c64a50b21"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-23-partha-ranganathan-730281971712.md",
+      "filename": "2026-12-23-partha-ranganathan-730281971712.md",
+      "activity_urn": "urn:li:activity:7541524730281971712",
+      "post_url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-computerarchitecture-systemsresearch-activity-7541524730281971712-nMUr",
+      "date_published": "2026-12-23T15:26:50.452Z",
+      "author_name": "Partha Ranganathan",
+      "author_url": "https://www.linkedin.com/in/partharanganathan",
+      "series_day": null,
+      "hashtags": [
+        "#AI4Systems",
+        "#ComputerArchitecture",
+        "#MachineLearning",
+        "#SystemsResearch"
+      ],
+      "extracted_urls": [
+        "https://arxiv.org/abs/2602.15241",
+        "https://ieeexplore.ieee.org/abstract/document/9153088",
+        "https://arxiv.org/abs/2510.06189",
+        "https://arxiv.org/pdf/2611.32217"
+      ],
+      "resolved_urls": [
+        "https://arxiv.org/abs/2602.15241",
+        "https://ieeexplore.ieee.org/abstract/document/9153088",
+        "https://arxiv.org/abs/2510.06189",
+        "https://arxiv.org/pdf/2611.32217"
+      ],
+      "bytes": 6770,
+      "sha256": "af3f0fb75454f41061c633e2e5ad2508f571283706091820f511ff37eb3f884e"
+    }
+  ]
+}

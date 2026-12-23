@@ -1,0 +1,424 @@
+{
+  "generated_utc": "2026-12-23T21:46:31Z",
+  "total_urls": 59,
+  "primary_anchor_urls": 13,
+  "urls": [
+    {
+      "url": "https://dl.acm.org/doi/10.1145/3079856.3080246",
+      "category": "academic_paper",
+      "cited_in": [
+        "2025-12-02-partha-ranganathan-120651571202.md"
+      ]
+    },
+    {
+      "url": "https://dl.acm.org/doi/10.1145/3387514.3406591",
+      "category": "academic_paper",
+      "cited_in": [
+        "2025-12-07-partha-ranganathan-130530578433.md"
+      ]
+    },
+    {
+      "url": "https://dl.acm.org/doi/10.1145/3830422.3830425",
+      "category": "academic_paper",
+      "cited_in": [
+        "2026-07-18-partha-ranganathan-854082740224.md"
+      ]
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/abstract/document/9153088",
+      "category": "academic_paper",
+      "cited_in": [
+        "2026-12-23-partha-ranganathan-730281971712.md"
+      ]
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/11816030/",
+      "category": "academic_paper",
+      "cited_in": [
+        "2026-12-08-partha-ranganathan-day08-535204155393.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.06189",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-23-partha-ranganathan-730281971712.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.15241",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-23-partha-ranganathan-730281971712.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.22425",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-08-19-partha-ranganathan-254910033920.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2503.23076v1",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-09-partha-ranganathan-day09-105591476224.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.32217",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-12-23-partha-ranganathan-730281971712.md"
+      ]
+    },
+    {
+      "url": "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-07-11-partha-ranganathan-134673817600.md"
+      ]
+    },
+    {
+      "url": "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-12-17-partha-ranganathan-day17-229788520448.md"
+      ]
+    },
+    {
+      "url": "https://research.google.com/pubs/pub43838.html",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_1025-tenth-in-the-series-on-25-google-papers-activity-7399050477314764801-yo2T?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_1525-in-our-series-on-25-papers-of-25-years-activity-7400881336246521856-mQ6v?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_1725-in-our-series-25-papers-for-25-years-activity-7401606120651571202-b6sf?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_1825-in-our-series-of-25-papers-for-25-activity-7401930712691769344-dP6S?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_25-days-back-as-a-fun-teaser-to-the-release-activity-7404508950408470529-OuLp?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_825-continuing-the-countdown-to-the-book-activity-7398446636168900610-s8zh?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_925-continuing-the-series-featuring-25-activity-7398684316945346560-g823?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_and-the-emmy-goes-to-todays-paper-activity-7403781146985361408-e3cG?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_bigtable-a-distributed-storage-system-for-activity-7397230987581173760-BxvV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_for-paper-13-in-our-25-papers-for-25-years-activity-7400156544887185408-lm4B?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_gemini3-activity-7399495977633660928-QaoI?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_happy-thanksgiving-among-the-other-things-activity-7399794261644464128-tlc1?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_kaggle-googleai-aiagents-ugcPost-7472855542344876032-Kj-S/",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2026-11-30-partha-ranganathan-897547636736.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_mapreduce-simplified-data-processing-on-activity-7396868612604612609-AQjg?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_paper-1925-in-our-25-papers-for-25-years-activity-7402413889327706112-6aus?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_paper-2225-in-our-series-of-25-papers-for-activity-7403555130530578433-FrTV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_snap-proceedings-of-the-27th-acm-symposium-activity-7402693253113745408-8IiT?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_sre-books-activity-7401243771419426816-cboa?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_the-anatomy-of-a-large-scale-hypertextual-activity-7395956200183459840-p-ow?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_the-case-for-energy-proportional-computing-activity-7397955764029513729-40AP?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_the-chubby-lock-service-for-loosely-coupled-activity-7397593379217424384-TOoZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_the-google-file-system-proceedings-of-the-activity-7396540251999158272-yvza?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_the-penultimate-paper-in-our-series-of-25-activity-7404143534863187968-M5Vf?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_thunderbolt-osdi-paper-summarized-by-notebooklm-activity-7403055631018209280-SEc-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_we-are-at-1425-in-our-series-on-25-papers-activity-7400518953363505152-ohn5?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_web-search-for-a-planet-the-google-cluster-activity-7396245745093341184-cBr7?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/truty_the-anatomy-of-a-large-scale-hypertextual-activity-7401276682306949120-r99p?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-12-02-partha-ranganathan-120651571202.md"
+      ]
+    },
+    {
+      "url": "https://amazon.com/dp/3032390958?lv=shuf&amp;bestFormat=true&amp;social_share=cm_sw_r_ffobk_apan_dp_ZC1CC3Q5MZ6T5W7B43BC&amp;channelId=704&amp;ref_=cm_sw_r_ffobk_apan_dp_ZC1CC3Q5MZ6T5W7B43BC&amp;plpRedirect=mhFallback",
+      "category": "web",
+      "cited_in": [
+        "2026-11-30-partha-ranganathan-897547636736.md"
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone",
+      "category": "web",
+      "cited_in": [
+        "2026-07-11-partha-ranganathan-134673817600.md"
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/systems/using-ai-agents-to-secure-google-infrastructure?e=48754805",
+      "category": "web",
+      "cited_in": [
+        "2026-09-18-partha-ranganathan-189469442048.md"
+      ]
+    },
+    {
+      "url": "https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-18-partha-ranganathan-744236957696.md"
+      ]
+    },
+    {
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphafold-3",
+      "category": "web",
+      "cited_in": [
+        "2026-08-20-partha-ranganathan-867103518720.md"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.25421584",
+      "category": "web",
+      "cited_in": [
+        "2026-12-18-partha-ranganathan-day18-398676619264.md"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.25423427",
+      "category": "web",
+      "cited_in": [
+        "2026-12-18-partha-ranganathan-day18-398676619264.md"
+      ]
+    },
+    {
+      "url": "https://drensin.medium.com/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874",
+      "category": "web",
+      "cited_in": [
+        "2026-12-10-partha-ranganathan-715240476672.md"
+      ]
+    },
+    {
+      "url": "https://link.springer.com/book/10.1007/978-3-031-99489-0",
+      "category": "web",
+      "cited_in": [
+        "2025-12-30-partha-ranganathan-887168012289.md"
+      ]
+    },
+    {
+      "url": "https://link.springer.com/book/10.1007/978-3-031-99489-0?as=webp",
+      "category": "web",
+      "cited_in": [
+        "2026-12-02-partha-ranganathan-841895845888.md"
+      ]
+    },
+    {
+      "url": "https://link.springer.com/book/9783031994883",
+      "category": "web",
+      "cited_in": [
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    },
+    {
+      "url": "https://notebooklm.google.com/notebook/5b7f9f40-145c-4202-82a6-3a400a3f2498?artifactId=517e1767-222c-4f2f-81a2-e46e9eaf6f1c",
+      "category": "web",
+      "cited_in": [
+        "2025-12-07-partha-ranganathan-130530578433.md"
+      ]
+    },
+    {
+      "url": "https://notebooklm.google.com/notebook/f6885412-e16a-4f7b-acb5-e4f6b553b5f5?artifactId=a3ee49d6-9b25-4821-89ef-c296c9502f3b",
+      "category": "web",
+      "cited_in": [
+        "2025-12-09-partha-ranganathan-534863187968.md"
+      ]
+    },
+    {
+      "url": "https://partcl.com/blog/synthesis-is-not-all-you-need",
+      "category": "web",
+      "cited_in": [
+        "2026-12-09-partha-ranganathan-day09-105591476224.md"
+      ]
+    },
+    {
+      "url": "https://sites.google.com/view/25warehousecomputingpapers/home",
+      "category": "web",
+      "cited_in": [
+        "2025-12-02-partha-ranganathan-120651571202.md",
+        "2025-12-07-partha-ranganathan-130530578433.md",
+        "2025-12-09-partha-ranganathan-534863187968.md"
+      ]
+    },
+    {
+      "url": "https://www.autoreseditores.com/libro/34345/jubobe/hijos-de-la-ia-1.html",
+      "category": "web",
+      "cited_in": [
+        "2026-07-11-partha-ranganathan-134673817600.md"
+      ]
+    },
+    {
+      "url": "https://www.caitailyst.com",
+      "category": "web",
+      "cited_in": [
+        "2026-12-09-partha-ranganathan-day09-105591476224.md"
+      ]
+    },
+    {
+      "url": "https://www.chat-data.com/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-18-partha-ranganathan-744236957696.md"
+      ]
+    },
+    {
+      "url": "https://youtube.com/playlist?list=PLsmceK7t6HVoIzJ3zwnazxOKsVYrpgcgL",
+      "category": "web",
+      "cited_in": [
+        "2025-12-07-partha-ranganathan-130530578433.md",
+        "2025-12-09-partha-ranganathan-534863187968.md",
+        "2025-12-17-partha-ranganathan-356337106944.md"
+      ]
+    }
+  ]
+}
