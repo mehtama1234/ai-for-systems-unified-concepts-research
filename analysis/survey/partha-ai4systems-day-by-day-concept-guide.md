@@ -29,7 +29,37 @@ claims_allowed: false
 - **Why it works:** Changing software and hardware together removes delays that neither layer can remove alone.
 - **Why it breaks:** Teams working in separate groups tune one layer while creating a worse delay in the next layer.
 - **How to prove it wrong:** Compare software-only tuning against joint software-plus-hardware tuning under the same power cap.
-- **Verified evidence:** Verified in Lab 06: joint tile and on-chip memory co-design reached 203.88 trillion math steps per second versus 124.27 software-only (+64.06%).
+- **Verified evidence:** Verified in Lab 06: joint tile and on-chip memory co-design reached 203.88 trillion math steps per second versus 124.27 software-only (+64.06%); foundational reference in The Data Center as a Computer, 4th Edition (Barroso, Holzle, Ranganathan, Springer ISBN 978-3-031-99489-0).
+
+### Day 02 (Dec 3): Taming Fleet Migration Drudgery: CogniPort x86-to-ARM
+- **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-03-partha-ranganathan-008762626049.md`
+
+#### Concept: Build-and-Test Long Tail in Chip Migration (`waiting_or_movement`)
+- **What happens:** Moving 30,000+ applications from x86 processors to custom Arm (Axion) chips stalls on build files, test configs, platform flags, and byte-layout assumptions rather than compiler translation.
+- **Why it works:** Nested AI agents resolve the long tail of repetitive build and test failures that static scripts miss.
+- **Why it breaks:** Agents fix syntax and test assertions well, but still struggle with subtle cross-architecture speed regressions.
+- **How to prove it wrong:** Replay historical revertible x86-to-ARM commits and measure automated build-and-test pass rate plus latency parity.
+- **Verified evidence:** CogniPort (Communications of the ACM, Day 2): analyzed 38,156 real commits across 30,000+ applications (YouTube, Gmail, BigQuery) as the first 'D' (Drudgery) of AI for Systems.
+
+### Day 03 (Dec 4): Customizing a Language Model for Enterprise Engineering (Gemini for Google)
+- **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-04-partha-ranganathan-458725130241.md`
+
+#### Concept: Internal Repository and Trace Mid-Training (`information`)
+- **What happens:** Training a model on internal code changes, review comments, edit trajectories, and distributed execution traces teaches private company rules absent from public web text.
+- **Why it works:** General public models fail on internal build graphs and custom libraries, wasting developer turns fixing broken imports.
+- **Why it breaks:** When internal libraries change faster than model retraining, static weights fall out of date.
+- **How to prove it wrong:** Run a blind A/B test comparing base versus enterprise-adapted models on merged code survival rate.
+- **Verified evidence:** Gemini for Google (ASE 2026, arXiv:2605.16517, Day 3 — second 'D': Development): across 29,000+ developers, lifted agent-assisted submissions 11%-14% and merged code survival 16.80%.
+
+### Day 04 (Dec 5): Multi-Agent Deep-Learning Migration: Project Tern (TensorFlow to JAX)
+- **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-05-partha-ranganathan-day04-001960869889.md`
+
+#### Concept: Static-Analysis Decomposition Over Monolithic Prompts (`waiting_or_movement`)
+- **What happens:** Project Tern uses static analysis to split a multi-file model migration into small compilable steps executed by scoped agents, example playbooks, and automated judges.
+- **Why it works:** Single-shot prompts drift across mutable state, tensor layouts, and numerical precision when editing ten files at once.
+- **Why it breaks:** Without automated numerical equivalence tests at every step, silent math drift compounds across layers.
+- **How to prove it wrong:** Compare 10-file clean commit rate and migration hours between monolithic prompting and decomposed playbooks.
+- **Verified evidence:** Project Tern (arXiv:2603.27296, Day 4 — third 'D': Design): 6.4x to 8x faster than manual expert migration; Lab 05 lifted 10-file clean commit rate from 10.7% to 87.0%.
 
 ### Day 05 (Dec 5): Fleet-Wide Code Speedups With Pre-Review Gating (ECO)
 - **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-05-partha-ranganathan-day05-244709953536.md`
@@ -100,6 +130,16 @@ claims_allowed: false
 - **Why it breaks:** Skipping exact final sign-off lets approximate errors ship straight into hardware.
 - **How to prove it wrong:** Run a 24-hour search budget with exact-only versus two-stage screening and count escaped defects.
 - **Verified evidence:** Lab 02: two-stage screening checked 2,000 designs versus 23 (86.96x), found 5 valid designs versus 0, and shipped 0 defects; skipping Stage 2 leaked 75.0% false accepts.
+
+### Day 10 Companion (Dec 10): Long-Context Design Separated From Fresh Zero-Context Review (Dave Rensin)
+- **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-10-partha-ranganathan-715240476672.md`
+
+#### Concept: Separating Context-Rich Design From Stateless Review (`information`)
+- **What happens:** Engineers hold long-context sessions purely to debate architecture and write exact specifications without writing code, then pass those specs to a completely fresh zero-context session for harsh review.
+- **Why it works:** A fresh stateless session shares zero conversational blind spots with the author and immediately exposes missing assumptions.
+- **Why it breaks:** Generating code ten times faster in the wrong direction multiplies bugs and unmaintainable complexity.
+- **How to prove it wrong:** Hand the specification alone to a fresh zero-context reviewer and check whether it can reconstruct every edge case unambiguously.
+- **Verified evidence:** Partha Ranganathan Dec 10 post citing Google Distinguished Engineer Dave Rensin ('Elephants, Goldfish, and the New Golden Age of Software Engineering': design is the code, judgment is the job).
 
 ### Day 11 (Dec 11): Teaching AI Systems When to Say I Do Not Know
 - **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-11-partha-ranganathan-day11-567238197248.md`
@@ -232,7 +272,6 @@ claims_allowed: false
 
 ## Honest Pending Coverage (Days Not Yet Publicly Indexed)
 
-- **Day 01–04, 06 (Act I (AI for Software)):** Not yet returned by public LinkedIn search index; add via logged-in /browser or screenshot upload to pin with SHA-256.
-- **Day 10 (Act II (AI for Hardware)):** Not yet returned by public LinkedIn search index (Dec 10 captured Partha's Dave Rensin 'judgment is the job' post).
+- **Day 01 & Day 06 (Act I (AI for Software)):** Not yet returned by public LinkedIn search index; send those two lnkd.in links or screenshots anytime to pin with SHA-256.
 - **Day 19 (Act III (AI for Science — AlphaEvolve)):** Referenced in Day 20 ('Yesterday we looked at AlphaEvolve'); exact Day 19 post text pending capture, core AlphaEvolve paper already pinned in google-archagent-alphaevolve-2026.md.
 - **Day 24–25 (Series Finale):** Final two days of the 25-day series (Dec 24–25, 2026); ready to ingest automatically via mine_linkedin_scrapecreators.py once published.

@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-23T23:04:22Z",
-  "total_urls": 213,
-  "primary_anchor_urls": 81,
+  "generated_utc": "2026-12-24T07:18:49Z",
+  "total_urls": 216,
+  "primary_anchor_urls": 82,
   "urls": [
     {
       "url": "https://dl.acm.org/doi/10.1145/3079856.3080246",
@@ -43,6 +43,13 @@
       "category": "academic_paper",
       "cited_in": [
         "2026-04-03-stephanie-gil-237414764544.md"
+      ]
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/11816030/",
+      "category": "academic_paper",
+      "cited_in": [
+        "2026-12-08-partha-ranganathan-day08-535204155393.md"
       ]
     },
     {
@@ -603,6 +610,13 @@
       ]
     },
     {
+      "url": "https://www.linkedin.com/posts/partharanganathan_ai4systems-share-7534105006434729985-CXfJ/",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2026-12-04-partha-ranganathan-458725130241.md"
+      ]
+    },
+    {
       "url": "https://www.linkedin.com/posts/partharanganathan_and-the-emmy-goes-to-todays-paper-activity-7403781146985361408-e3cG?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAxEk0B7zWfjYkEKVpnOjNRpPPIxsguMYc",
       "category": "linkedin_or_shortlink",
       "cited_in": [
@@ -642,6 +656,13 @@
       "category": "linkedin_or_shortlink",
       "cited_in": [
         "2026-11-30-partha-ranganathan-897547636736.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/partharanganathan_lifeatgoogle-phd-ai-ugcPost-7529230487735869440-coTP/",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2026-12-04-partha-ranganathan-458725130241.md"
       ]
     },
     {
@@ -1062,7 +1083,8 @@
       "url": "https://link.springer.com/book/10.1007/978-3-031-99489-0?as=webp",
       "category": "web",
       "cited_in": [
-        "2026-12-02-partha-ranganathan-841895845888.md"
+        "2026-12-02-partha-ranganathan-841895845888.md",
+        "2026-12-04-partha-ranganathan-458725130241.md"
       ]
     },
     {

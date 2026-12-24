@@ -52,13 +52,13 @@
   </header>
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Everyday Words Only · Zero Clichés · Zero Analogies · 23 Atomic Concepts</p>
+      <p class="eyebrow">Everyday Words Only · Zero Clichés · Zero Analogies · 27 Atomic Concepts</p>
       <h1>Partha Ranganathan #AI4Systems: Theme, Day, and Plain-English Concept Guide</h1>
       <p>Every pinned day from Partha Ranganathan's 25-day series is unpacked into plain, short sentences organized by <strong>Act (Theme) &rarr; Day (Subtheme) &rarr; Atomic Concept</strong>. Each concept states what happens, why it works, why it breaks under one of the six physical limits, and how to prove it wrong.</p>
     </section>
 
     <div class="filter-bar" role="group" aria-label="Filter concepts by Act">
-      <button class="pill" type="button" data-act="all" aria-pressed="true">All 3 Acts (23 Concepts)</button>
+      <button class="pill" type="button" data-act="all" aria-pressed="true">All 3 Acts (27 Concepts)</button>
       <button class="pill" type="button" data-act="1" aria-pressed="false">Act I: Software &amp; Energy</button>
       <button class="pill" type="button" data-act="2" aria-pressed="false">Act II: Silicon &amp; Cooling</button>
       <button class="pill" type="button" data-act="3" aria-pressed="false">Act III: Science &amp; Convergence</button>
@@ -84,7 +84,49 @@
             <p><strong>Why it works:</strong> Changing software and hardware together removes delays that neither layer can remove alone.</p>
             <p><strong>Why it breaks:</strong> Teams working in separate groups tune one layer while creating a worse delay in the next layer.</p>
             <p class="disproof"><strong>How to prove it wrong:</strong> Compare software-only tuning against joint software-plus-hardware tuning under the same power cap.</p>
-            <p class="proof"><strong>Verified evidence:</strong> Verified in Lab 06: joint tile and on-chip memory co-design reached 203.88 trillion math steps per second versus 124.27 software-only (+64.06%).</p>
+            <p class="proof"><strong>Verified evidence:</strong> Verified in Lab 06: joint tile and on-chip memory co-design reached 203.88 trillion math steps per second versus 124.27 software-only (+64.06%); foundational reference in The Data Center as a Computer, 4th Edition (Barroso, Holzle, Ranganathan, Springer ISBN 978-3-031-99489-0).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 02 (Dec 3)</span><code>raw-material/uploaded/linkedin/2026-12-03-partha-ranganathan-008762626049.md</code></div>
+          <h3>Taming Fleet Migration Drudgery: CogniPort x86-to-ARM</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="waiting_or_movement">
+            <div class="c-head"><strong>Build-and-Test Long Tail in Chip Migration</strong><span class="limit-badge">waiting_or_movement</span></div>
+            <p><strong>What happens:</strong> Moving 30,000+ applications from x86 processors to custom Arm (Axion) chips stalls on build files, test configs, platform flags, and byte-layout assumptions rather than compiler translation.</p>
+            <p><strong>Why it works:</strong> Nested AI agents resolve the long tail of repetitive build and test failures that static scripts miss.</p>
+            <p><strong>Why it breaks:</strong> Agents fix syntax and test assertions well, but still struggle with subtle cross-architecture speed regressions.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Replay historical revertible x86-to-ARM commits and measure automated build-and-test pass rate plus latency parity.</p>
+            <p class="proof"><strong>Verified evidence:</strong> CogniPort (Communications of the ACM, Day 2): analyzed 38,156 real commits across 30,000+ applications (YouTube, Gmail, BigQuery) as the first &#x27;D&#x27; (Drudgery) of AI for Systems.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 03 (Dec 4)</span><code>raw-material/uploaded/linkedin/2026-12-04-partha-ranganathan-458725130241.md</code></div>
+          <h3>Customizing a Language Model for Enterprise Engineering (Gemini for Google)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Internal Repository and Trace Mid-Training</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Training a model on internal code changes, review comments, edit trajectories, and distributed execution traces teaches private company rules absent from public web text.</p>
+            <p><strong>Why it works:</strong> General public models fail on internal build graphs and custom libraries, wasting developer turns fixing broken imports.</p>
+            <p><strong>Why it breaks:</strong> When internal libraries change faster than model retraining, static weights fall out of date.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Run a blind A/B test comparing base versus enterprise-adapted models on merged code survival rate.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Gemini for Google (ASE 2026, arXiv:2605.16517, Day 3 — second &#x27;D&#x27;: Development): across 29,000+ developers, lifted agent-assisted submissions 11%-14% and merged code survival 16.80%.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 04 (Dec 5)</span><code>raw-material/uploaded/linkedin/2026-12-05-partha-ranganathan-day04-001960869889.md</code></div>
+          <h3>Multi-Agent Deep-Learning Migration: Project Tern (TensorFlow to JAX)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="waiting_or_movement">
+            <div class="c-head"><strong>Static-Analysis Decomposition Over Monolithic Prompts</strong><span class="limit-badge">waiting_or_movement</span></div>
+            <p><strong>What happens:</strong> Project Tern uses static analysis to split a multi-file model migration into small compilable steps executed by scoped agents, example playbooks, and automated judges.</p>
+            <p><strong>Why it works:</strong> Single-shot prompts drift across mutable state, tensor layouts, and numerical precision when editing ten files at once.</p>
+            <p><strong>Why it breaks:</strong> Without automated numerical equivalence tests at every step, silent math drift compounds across layers.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare 10-file clean commit rate and migration hours between monolithic prompting and decomposed playbooks.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Project Tern (arXiv:2603.27296, Day 4 — third &#x27;D&#x27;: Design): 6.4x to 8x faster than manual expert migration; Lab 05 lifted 10-file clean commit rate from 10.7% to 87.0%.</p>
           </div>
           </div>
         </article>
@@ -176,6 +218,20 @@
             <p><strong>Why it breaks:</strong> Skipping exact final sign-off lets approximate errors ship straight into hardware.</p>
             <p class="disproof"><strong>How to prove it wrong:</strong> Run a 24-hour search budget with exact-only versus two-stage screening and count escaped defects.</p>
             <p class="proof"><strong>Verified evidence:</strong> Lab 02: two-stage screening checked 2,000 designs versus 23 (86.96x), found 5 valid designs versus 0, and shipped 0 defects; skipping Stage 2 leaked 75.0% false accepts.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 10 Companion (Dec 10)</span><code>raw-material/uploaded/linkedin/2026-12-10-partha-ranganathan-715240476672.md</code></div>
+          <h3>Long-Context Design Separated From Fresh Zero-Context Review (Dave Rensin)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Separating Context-Rich Design From Stateless Review</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Engineers hold long-context sessions purely to debate architecture and write exact specifications without writing code, then pass those specs to a completely fresh zero-context session for harsh review.</p>
+            <p><strong>Why it works:</strong> A fresh stateless session shares zero conversational blind spots with the author and immediately exposes missing assumptions.</p>
+            <p><strong>Why it breaks:</strong> Generating code ten times faster in the wrong direction multiplies bugs and unmaintainable complexity.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Hand the specification alone to a fresh zero-context reviewer and check whether it can reconstruct every edge case unambiguously.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Dec 10 post citing Google Distinguished Engineer Dave Rensin (&#x27;Elephants, Goldfish, and the New Golden Age of Software Engineering&#x27;: design is the code, judgment is the job).</p>
           </div>
           </div>
         </article>
@@ -364,8 +420,7 @@
       <h2 id="pending-title" style="margin-top:0;border:none;">Honest Pending Coverage (Never Invented)</h2>
       <p>To keep strict SHA-256 provenance, days not yet returned by public LinkedIn search are listed transparently here rather than guessed:</p>
       <ul>
-        <li><strong>Day 01–04, 06 (Act I (AI for Software)):</strong> Not yet returned by public LinkedIn search index; add via logged-in /browser or screenshot upload to pin with SHA-256.</li>
-<li><strong>Day 10 (Act II (AI for Hardware)):</strong> Not yet returned by public LinkedIn search index (Dec 10 captured Partha&#x27;s Dave Rensin &#x27;judgment is the job&#x27; post).</li>
+        <li><strong>Day 01 &amp; Day 06 (Act I (AI for Software)):</strong> Not yet returned by public LinkedIn search index; send those two lnkd.in links or screenshots anytime to pin with SHA-256.</li>
 <li><strong>Day 19 (Act III (AI for Science — AlphaEvolve)):</strong> Referenced in Day 20 (&#x27;Yesterday we looked at AlphaEvolve&#x27;); exact Day 19 post text pending capture, core AlphaEvolve paper already pinned in google-archagent-alphaevolve-2026.md.</li>
 <li><strong>Day 24–25 (Series Finale):</strong> Final two days of the 25-day series (Dec 24–25, 2026); ready to ingest automatically via mine_linkedin_scrapecreators.py once published.</li>
       </ul>
