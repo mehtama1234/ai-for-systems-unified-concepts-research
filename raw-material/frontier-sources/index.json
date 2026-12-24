@@ -1,14 +1,14 @@
 {
   "schema_version": "1.1",
   "repository": "ai-for-systems-unified-concepts-research",
-  "generated_utc": "2026-12-23T23:14:58Z",
+  "generated_utc": "2026-12-24T07:45:17Z",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "counts": {
-    "frontier_source_excerpts": 12,
+    "frontier_source_excerpts": 15,
     "uploaded_primary_screenshots": 11,
     "mined_linkedin_posts": 124,
-    "total_pinned_sources": 147
+    "total_pinned_sources": 150
   },
   "frontier_sources": [
     {
@@ -24,6 +24,27 @@
       "category": "frontier_source_excerpt",
       "bytes": 5571,
       "sha256": "35871aeb683a4432ef0851c8ccbe06ff180f69067df3eacbe7559261d56192a3"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\companion-arxiv-seed-papers-digest-2026.md",
+      "filename": "companion-arxiv-seed-papers-digest-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 6431,
+      "sha256": "f53309528eedce67795c97290bdaeac03b77eac8dca45a9686893bff4c4950ad"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\companion-compilers-cpp-rust-formal-2026.md",
+      "filename": "companion-compilers-cpp-rust-formal-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 3620,
+      "sha256": "6399a495000cb1a0f68077d353f62be90bb6419f2c87157914300fca18ee7577"
+    },
+    {
+      "path": "raw-material\\frontier-sources\\companion-optical-switches-800vdc-silicon-2026.md",
+      "filename": "companion-optical-switches-800vdc-silicon-2026.md",
+      "category": "frontier_source_excerpt",
+      "bytes": 3470,
+      "sha256": "276fa17825fdf52cdc800cd430807a6a9f7bbd90cceccf2d39a1408cc1127abc"
     },
     {
       "path": "raw-material\\frontier-sources\\duodiscover-concorde-coco-2026.md",

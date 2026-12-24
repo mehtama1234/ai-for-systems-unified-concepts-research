@@ -63,6 +63,7 @@ Fast surrogate pre-screening filters thousands of candidates down to a small set
 | 3-Lens Research Survey | [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) | Academia, industrial lab, and industry deployment comparison |
 | 32-Subtheme First-Principles Frontier Atlas | [`analysis/survey/sota-themes-and-subthemes-first-principles.md`](analysis/survey/sota-themes-and-subthemes-first-principles.md) | 8 themes x 4 subthemes (32 first-principles writeups) synthesizing Nov–Dec 2026 LinkedIn posts, 12 frontier briefs, and 8 labs |
 | Partha #AI4Systems Day-by-Day Concept Guide | [`site/partha-series.html`](site/partha-series.html) · [`MD`](analysis/survey/partha-ai4systems-day-by-day-concept-guide.md) | Act (Theme) → Day (Subtheme) → Atomic Plain-English Concepts (zero clichés, zero analogies) with honest pending-day ledger |
+| 5-Track Extended Papers & Related-Topics Companion | [`site/papers-companion.html`](site/papers-companion.html) · [`MD`](analysis/survey/extended-papers-and-related-topics-companion.md) | 10 newly fetched primary arXiv papers + deep dives on MLGO compilers, C++-to-Rust, Palomar Optical Circuit Switches, 800 VDC Mt. Diablo power, and production agent studies |
 
 ---
 
@@ -106,11 +107,11 @@ All metrics below come directly from [`data/exports/lab-verification-results.jso
 
 ---
 
-## 147 SHA-256 Pinned Primary Sources
+## 150 SHA-256 Pinned Primary Sources
 
 Every claim in this repository pins exact local files and SHA-256 hashes in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json) and [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json).
 
-### 12 Frontier Source Excerpts (`raw-material/frontier-sources/`)
+### 15 Frontier Source Excerpts (`raw-material/frontier-sources/`)
 
 1. `ai-native-revision-authority-2026.md` — Cheng Tan decision hierarchy and revision authority (`arXiv:2607.21659`).
 2. `berkeley-adrs-barbarians-2025.md` — UC Berkeley ADRS evolutionary systems discovery (`arXiv:2510.06189`, `arXiv:2512.14806`).
