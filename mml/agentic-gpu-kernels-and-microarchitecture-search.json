@@ -3,37 +3,37 @@
   "id": "ai_for_systems:agentic-gpu-kernels-and-microarchitecture-search",
   "kind": "domain_synthesis",
   "domain_id": "ai-for-systems-unified-concepts-research",
-  "title": "Agentic GPU Kernels and Microarchitecture Search",
-  "question_and_purpose": "Why does tuning software alone or chip hardware alone hit a wall, and how do targeted measurements let search agents cross that wall safely?",
+  "title": "Agentic GPU kernels and microarchitecture search: tuning chip code and chip design together",
+  "question_and_purpose": "Why does tuning only the software, or only the chip, stop gaining speed? How do exact measurements let search programs get past that limit safely?",
   "prior_understanding": "unknown",
   "everyday_words": [
-    "wall",
-    "meter",
+    "limit",
+    "counter",
     "budget",
     "boundary",
     "test"
   ],
-  "layer_1_plain_answer": "Every chip has a hard wall set by its local memory size, data pipes, and power budget. Tuning only software or only hardware gets stuck against that boundary. Reading a live meter shows which limit is active, and running a strict test rejects broken code before moving on. This answer changes if the test simulator omits real chip limits, because winning designs then fail on real silicon.",
+  "layer_1_plain_answer": "Every chip has a hard limit. Its small fast memory, its data paths, and its power supply set that limit. Tuning only the software or only the hardware gets stuck at this boundary. A live counter shows which limit is holding things back. A strict test rejects broken code before the next step. The answer changes if the test leaves out real chip limits. Then winning designs fail on real chips.",
   "why_ladder": {
-    "what_changed": "Systems such as ArchAgent (arXiv:2602.22425) and Kernel Foundry (arXiv:2605.30359) replaced blind trial-and-error tuning with diagnosis-driven GPU kernel optimization (99% correctness) and evolutionary CPU microarchitecture search verified inside ChampSim, enabling joint software-architecture-silicon co-design.",
-    "why_it_helps": "Hardware profiler counters pinpoint whether execution stalls on memory bandwidth, bank conflicts, or register spills before any edit is proposed, while automated equivalence tests and cycle-level simulators reject invalid builds and allow software schedules and hardware budgets to co-adapt across the interface.",
-    "why_that_matters": "Isolated single-layer tuning cannot exceed the fixed on-chip memory, register, or bandwidth ceiling imposed by the adjacent layer; cross-boundary co-design moves the active physical constraint itself while keeping area, power, and correctness within hard limits.",
+    "what_changed": "Two research systems changed how this tuning is done. A GPU kernel is a small program that runs on a graphics processing unit (GPU), a chip that does many calculations at once. Kernel Foundry (arXiv:2605.30359) first finds why a kernel is slow, and only then edits it. The paper reports 99% (Measured) correctness for the kernels it produced. ArchAgent (arXiv:2602.22425) searches over CPU microarchitecture, the internal design of a processor. It checks each design in ChampSim, a program that imitates a processor step by step. Together they let people tune the software and the chip design at the same time. This is called co-design.",
+    "why_it_helps": "Hardware counters show where the program waits before any edit is proposed. A counter is a built-in tally that the chip keeps. It can show waits on memory bandwidth, the rate at which data moves from memory. It can show bank conflicts, when two requests hit the same memory section at once. It can show register spills, when working values do not fit in the fastest storage. Automatic equivalence tests check that new code gives the same answers as the old code. Cycle-level simulators replay the chip one clock tick at a time. Both reject invalid builds. This lets software plans and hardware budgets change together across the boundary.",
+    "why_that_matters": "Tuning one layer alone cannot pass the fixed limits set by the layer next to it. These limits are on-chip memory size, register count, and data rate. Changing both layers together moves the limit itself. Chip area, power, and correctness still stay inside hard bounds.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "A delivery truck stuck under a low bridge cannot go faster by tuning its engine alone; only by measuring the exact clearance and adjusting both the cargo rack height and the loading plan together can the truck pass at full speed.",
-    "disproof_test": "If software-only kernel tuning on fixed silicon achieves identical throughput to joint software-and-SRAM-budget co-design under the same total silicon area and power budget, or if blind unguided GPU kernel edits match diagnosis-driven 99% correctness, this explanation is wrong."
+    "simple_picture": "A performance engineer tunes a matrix-multiply kernel on a GPU. The kernel splits the work into tiles, small blocks of numbers loaded into on-chip memory. The engineer reads the profiler, the tool that reports the chip's counters. It shows the kernel waiting on memory. Bigger tiles reuse loaded data more, so the waits drop. Then the tiles fill the fixed on-chip memory. Past that point, no software change helps. Only a chip design with more on-chip memory moves the limit.",
+    "disproof_test": "Compare two setups under the same total chip area and power budget. One tunes only the kernel software on a fixed chip. The other tunes the software and the static random-access memory (SRAM) budget together. SRAM is the fast memory on the chip. If software-only tuning reaches the same throughput, meaning work done per second, this explanation is wrong. It is also wrong if blind, unguided kernel edits match the 99% correctness of diagnosis-first editing."
   },
   "familiar_situation": {
-    "example": "A commercial bakery hits an output ceiling because its dough mixer outpaces its small oven. Tuning mixer speed alone adds zero extra loaves until the owner measures oven wait time and rebalances floor space between mixer capacity and oven racks together.",
-    "what_analogy_does_not_preserve": "Kitchen appliances do not suffer from non-linear thread-indexing race conditions, floating-point rounding drift, or clock-frequency timing closure failures when resized."
+    "example": "A CPU design team uses ArchAgent to improve a cache replacement policy. A cache is the processor's small fast memory. The policy decides which data stays in the cache and which data leaves. ArchAgent writes changes to the policy's C++ code. Each change runs in ChampSim on recorded program traces. The team reads instructions per cycle and cache misses for each change. Changes that break correctness or exceed the storage budget are dropped.",
+    "what_analogy_does_not_preserve": "This example stops at the simulator. It does not show whether the circuit meets its clock-speed target when it is built. It does not show memory traffic between cores that the traces leave out. It does not show heat or manufacturing yield on a real chip."
   },
   "concepts": [
     {
-      "word": "wall",
-      "meaning": "A hard physical ceiling such as local chip memory capacity or off-chip data transfer speed."
+      "word": "limit",
+      "meaning": "A hard physical ceiling, such as on-chip memory size or the data rate to memory off the chip."
     },
     {
-      "word": "meter",
-      "meaning": "A hardware counter that reports exact stall causes like memory waits or shared-memory clashes."
+      "word": "counter",
+      "meaning": "A hardware tally that reports exact causes of waiting, such as memory waits or memory-section clashes."
     },
     {
       "word": "budget",
@@ -41,45 +41,45 @@
     },
     {
       "word": "boundary",
-      "meaning": "The interface between software instructions and chip hardware where one side constrains the other."
+      "meaning": "The meeting point between software instructions and chip hardware, where each side limits the other."
     },
     {
       "word": "test",
-      "meaning": "An automated numerical check or cycle-level simulator that verifies correctness and speed."
+      "meaning": "An automatic answer check or step-by-step chip simulator that confirms correctness and speed."
     }
   ],
   "relationships": [
-    "Increasing software tile size raises data reuse until on-chip memory or register limits create a hard wall.",
-    "Reading hardware meters restricts kernel edits to the active stall cause and cuts broken trials.",
-    "Co-designing hardware resource budgets alongside software schedules reaches operating points unreachable by tuning either layer alone."
+    "Bigger software tiles reuse more data until on-chip memory or register limits stop further gains.",
+    "Reading hardware counters points each kernel edit at the actual cause of waiting, so fewer trials break.",
+    "Setting hardware budgets together with software plans reaches speeds that tuning either layer alone cannot reach."
   ],
   "mechanism": [
-    "Measure hardware counters or cycle-level simulator traces to identify whether compute, memory bandwidth, bank conflicts, or cache misses dominate execution time.",
-    "Propose targeted kernel transformations or C++ microarchitectural policy mutations constrained by area, register, and memory budgets.",
-    "Verify every candidate with automated equivalence tests (GPU kernels) or ChampSim trace runs (CPU microarchitecture) before advancing the population."
+    "Read hardware counters or simulator traces. Find out whether math work, memory bandwidth, bank conflicts, or cache misses take most of the time.",
+    "Propose targeted kernel changes, or changes to C++ microarchitecture policies. Keep each change inside area, register, and memory budgets.",
+    "Check every candidate before it joins the next round. GPU kernels go through automatic equivalence tests. CPU microarchitecture changes go through ChampSim trace runs."
   ],
-  "boundary": "If simulator traces omit real-world memory contention, coherence traffic, or physical RTL timing closure, candidates that score well in simulation regress or fail tape-out on real silicon.",
+  "boundary": "Simulator traces may leave out real memory crowding or traffic between cores. They may also leave out circuit timing checks done at the register-transfer level (RTL), the detailed circuit description. Then designs that score well in simulation get slower, or fail when the chip is built.",
   "precise_terms": [
     {
       "term": "ArchAgent (AlphaEvolve + ChampSim)",
-      "plain_anchor": "evolutionary search over C++ CPU microarchitecture policies verified by cycle-level trace tests (arXiv:2602.22425)"
+      "plain_anchor": "an evolving search over C++ processor design rules, each checked by step-by-step trace tests (arXiv:2602.22425)"
     },
     {
       "term": "Kernel Foundry",
-      "plain_anchor": "meter-guided GPU kernel rewriting with automated equivalence tests reaching 99% correctness (arXiv:2605.30359)"
+      "plain_anchor": "counter-guided rewriting of GPU kernels with automatic answer checks, reaching 99% (Measured) correctness (arXiv:2605.30359)"
     },
     {
       "term": "Roofline & On-Chip SRAM Constraint",
-      "plain_anchor": "the hard wall set by peak compute, memory bandwidth, and local chip memory budget"
+      "plain_anchor": "the hard limit set by peak math speed, memory data rate, and the on-chip memory budget"
     },
     {
       "term": "Feedback Loop Crisis",
-      "plain_anchor": "fast candidate generation colliding with slow simulators, compilers, and chip sign-off (arXiv:2602.15241)"
+      "plain_anchor": "fast creation of candidate designs that then waits on slow simulators, compilers, and final chip checks (arXiv:2602.15241)"
     }
   ],
   "evidence": {
     "source": "research/deep-surveys/agentic-gpu-kernels-and-microarchitecture-search.md",
-    "source_sha256": "3f9af8f2111023d75fe5247469ad563df210404f69bb040db060e581692d0fc9",
+    "source_sha256": "aeba16a0e72d2cf35ae3c82e2433438d36b9074c0f6225b21df104ab6c9fb09a",
     "inspection_scope": "complete_source_read",
     "primary_citations": [
       "arXiv:2602.22425",
@@ -89,17 +89,17 @@
       "raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg"
     ],
     "verification_script": "labs/lab06_gpu_kernel_and_arch_search.py",
-    "what_proof_does_not_establish": "Analytical roofline and simulator-level co-design models do not establish full physical RTL timing closure, thermal hot-spot safety, or manufacturing yield on fabricated silicon."
+    "what_proof_does_not_establish": "The math models and simulator-level co-design models do not show that the circuit meets its timing target when built. They do not show safety from hot spots on the chip. They do not show manufacturing yield on real chips."
   },
-  "challenge": "A compiler engineer argues that software auto-tuning alone is enough because chip architectures change slowly. Check the shared-memory capacity inequality: once tile size fills fixed SRAM, no software schedule can raise operational intensity further without spilling registers or reallocating silicon budget.",
+  "challenge": "A compiler engineer says software auto-tuning is enough because chip designs change slowly. A compiler turns code people write into instructions a chip can run. Check the shared-memory size limit. Once the tile fills the fixed SRAM, no software plan can reuse data further. Going further needs register spills or a new split of the chip's area.",
   "transfer": {
-    "scenario": "A warehouse robotics team wants faster parcel sorting. Their routing software is already maxed out because the conveyor belt width only fits two lanes, while the hardware team only upgrades motor speed without changing how software batches parcels.",
-    "question": "Why do both teams stall when working separately, and what measurement-backed co-design step breaks the ceiling?"
+    "scenario": "A database team wants faster queries on one server. Their query software is already tuned, but each query waits on the memory data rate. The hardware team buys processors with more cores. They do not change how the software groups data in memory.",
+    "question": "Why do both teams stop gaining speed when working separately, and what measurement-backed step gets past the limit?"
   },
   "rubric": {
-    "strong": "Identifies the conveyor lane width and batching interface as a shared boundary constraint, and proposes measuring where parcels stall so floor-space budget and batching rules are redesigned jointly and verified in simulation.",
-    "partial": "Suggests the two teams talk more often without naming the physical boundary constraint or the measurement-and-test loop.",
-    "misconception": "Assumes buying faster motors alone will double sorting throughput even when lane width blocks parcel flow."
+    "strong": "Names the memory data rate and the data layout as a shared boundary limit. Proposes reading counters to find where queries wait. Then redesigns the hardware budget and the data grouping together, and checks the result in tests.",
+    "partial": "Suggests the two teams talk more often. Does not name the hardware limit or the measure-and-test loop.",
+    "misconception": "Thinks more processor cores alone will speed up queries even when every query waits on memory."
   },
   "revision_data": {
     "version": 1,
