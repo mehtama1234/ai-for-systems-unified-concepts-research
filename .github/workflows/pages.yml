@@ -1,0 +1,47 @@
+name: GitHub Pages
+
+# Publishes the course site. The pages live in site/ and link to files beside it
+# (labs/, mml/, exports/, the Markdown sources), so the whole checkout is published
+# and the address root sends readers on to site/.
+# One-time owner step: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site build
+        run: python3 scripts/build_site.py --check
+      - name: Stage the files to publish
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/pages"
+          printf '<!doctype html><meta charset="utf-8"><title>Course site</title><meta http-equiv="refresh" content="0; url=site/"><link rel="canonical" href="site/"><a href="site/">Open the course site</a>\n' > "$RUNNER_TEMP/pages/index.html"
+          touch "$RUNNER_TEMP/pages/.nojekyll"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
