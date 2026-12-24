@@ -175,11 +175,14 @@ Each file below holds excerpts from papers, talks or posts about recent research
 9. `iiswc-2026-architecture-2-0-and-kernels.md`: The International Symposium on Workload Characterization (IISWC) 2026 tutorial, CHIA (`arXiv:2606.27350`), and Kernel Foundry (`arXiv:2605.30359`).
 10. `partha-ranganathan-ai4systems-series-and-ocp-2026.md`: Partha Ranganathan's `#AI4Systems` Days 21–23 and his OCP Global Summit 2026 keynote.
 11. `scientist-one-two-co-scientist-verification-2026.md`: DeepMind's AI Co-Scientist, and ScientistOne and ScientistTwo with their Chain-of-Evidence. It also covers production benchmarks and reward hacking by AI agents, where an agent scores well without doing the real task (`arXiv:2611.38125`).
-12. `weathernext-3-and-alphagenome-2-2026.md`: WeatherNext 3 (`arXiv:2609.03582`) and AlphaGenome 2 (`arXiv:2611.13941`).
+12. `weathernext-3-and-alphagenome-2-2026.md`: WeatherNext 3 (`arXiv:2609.03582`) and PARDIG (`arXiv:2611.13941`). It also covers AlphaFold and AlphaGenome 2.
+13. `companion-arxiv-seed-papers-digest-2026.md`: a digest of 10 primary papers found from the seed web addresses, among them AlphaEvolve (`arXiv:2506.13131`), CUDA-L2 (`arXiv:2512.02551`), SwizzlePerf (`arXiv:2508.20258`) and Astra (`arXiv:2509.07506`).
+14. `companion-compilers-cpp-rust-formal-2026.md`: machine-learning rules inside the LLVM compiler (MLGO, `arXiv:2101.04808`), automatic translation of C and C++ code to Rust, and reviewing AI code in a fresh session with no memory of the draft.
+15. `companion-optical-switches-800vdc-silicon-2026.md`: optical circuit switches in data-center networks, 800-volt direct-current power for AI racks, and high-level synthesis, which turns higher-level code into chip circuit descriptions.
 
-### 124 LinkedIn posts and 11 uploaded screenshots (`raw-material/uploaded/`)
+### 127 LinkedIn posts and 11 uploaded screenshots (`raw-material/uploaded/`)
 
-- **124 LinkedIn posts, each pinned by its SHA-256 hash** (Measured, counted from the index file). They include **30 posts from Nov–Dec 2026**. They also include **213 seed URLs** found in the posts, of which **168** were resolved, meaning followed to a working page. The lists are in [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json) and [`phase2_seed_urls.json`](raw-material/uploaded/linkedin/phase2_seed_urls.json).
+- **127 LinkedIn posts, each pinned by its SHA-256 hash** (Measured, `post_count` in the index file). They include **33 posts dated November–December 2026** (Measured, counted by `date_published` in the index file). They also include **216 seed URLs** found in the posts (Measured, `total_urls` in `phase2_seed_urls.json`). How many of them were resolved, meaning followed to a working page, is Not known: neither file records it. The lists are in [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json) and [`phase2_seed_urls.json`](raw-material/uploaded/linkedin/phase2_seed_urls.json).
 - **11 uploaded screenshots of Partha Ranganathan's LinkedIn posts** (Measured), from `Screenshot_20261223_115455_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`. Their SHA-256 hashes are in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).
 
 ## The 24 NotebookLM study files

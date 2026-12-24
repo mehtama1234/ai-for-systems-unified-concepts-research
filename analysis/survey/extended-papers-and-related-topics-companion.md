@@ -22,7 +22,7 @@ The guide also adds deeper notes on five related topics:
 
 The guide has 5 tracks (Measured). A track is one group of related ideas. Together the tracks hold 18 single ideas, called concepts (Measured).
 
-The series status is as follows. Twenty days and anchor posts are saved in this repository and checked (Measured). An anchor post is a post that frames the series, such as the kickoff post. Days 1, 6, 19, 24, and 25 are not saved yet. They stay marked as pending until someone saves them.
+The series status is as follows. 21 days and anchor posts are saved in this repository and checked (Measured: count of the saved days listed in this file). An anchor post is a post that frames the series, such as the kickoff post. Days 1, 6, 19, 24, and 25 are not saved yet. They stay marked as pending until someone saves them.
 
 ### How to read each concept
 
@@ -46,14 +46,14 @@ The tag in brackets after each heading names the basic limit behind the idea. Th
 
 ## Track 1: A record of which posts in the 25-day series are saved
 
-This track keeps an honest record of the series. Twenty days and anchor posts are checked by their SHA-256 hash (Measured). The five missing days are tracked in the open. Nobody guesses their content.
+This track keeps an honest record of the series. 21 days and anchor posts are checked by their SHA-256 hash (Measured). The five missing days are tracked in the open. Nobody guesses their content.
 
 A **SHA-256 hash** is a fixed string of letters and digits computed from a file's exact contents. If one character in the file changes, the hash changes. So a saved hash proves which exact file was read.
 
 ### Saved days versus pending days (`information`)
 
 - **Anchor:** Track 1, coverage audit.
-- **What happens:** Twenty posts and anchor posts from the series are saved in this repository (Measured). Each saved file has its exact SHA-256 hash recorded. Days 1, 6, 19, 24, and 25 are marked pending.
+- **What happens:** 21 posts and anchor posts from the series are saved in this repository (Measured). Each saved file has its exact SHA-256 hash recorded. Days 1, 6, 19, 24, and 25 are marked pending.
 - **Why it works:** Each summary points to one exact saved file. So no post can be left out without anyone noticing. A summary also cannot invent claims for a post that was never downloaded.
 - **Why it breaks (`information`):** A team may fill in missing days from memory. A team may also rely on someone else's recap. Then errors enter the course material. Those errors spread into the labs that are built on that material.
 - **How to prove it wrong:** Run a hash check. Compare every cited day against `raw-material/uploaded/linkedin/index.json`. Fail the build if any cited day has no saved file.
@@ -237,5 +237,5 @@ This track belongs to Act III of the course. It looks at new methods found by AI
 
 ## Record of pending days in the 25-day series
 
-- **Saved in this repository (20 days and anchors, Measured):** Kickoff (December 2), Days 2, 3, 4, 5, 7, 8, 9, 10 (Dave Rensin anchor), 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23.
+- **Saved in this repository (21 days and anchors, Measured):** Kickoff (December 2), Days 2, 3, 4, 5, 7, 8, 9, 10 (Dave Rensin anchor), 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23.
 - **Not yet saved (never invented):** Days 1, 6, 19, 24, and 25. They may later be saved from a LinkedIn export or a web address. Then each will get its hash recorded in `raw-material/uploaded/linkedin/index.json`. Then it will be added here.

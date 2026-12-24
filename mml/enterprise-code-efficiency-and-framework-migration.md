@@ -24,5 +24,5 @@ Fast code writers fill the review queue when most drafts break hidden rules. An 
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Google ECO (Warehouse-Scale Code Optimizer)** (choosing costly code from fleet measurements, then filtering changes with build, test, and speed checks before review (arXiv:2605.16517)), **Generator-Verifier Separation** (the rule that the program writing a draft never approves its own check (arXiv:2602.15241)), **Static-Analysis + Playbook Migration** (reading exact code structure and applying checked translation rules before testing (arXiv:2603.27296)), **Normalized CPU Core Savings** (machine capacity freed across the whole fleet by speeding up a checked piece of costly code)
-- **Source:** `research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md` (SHA-256: `5b2cd8ece987bdce…`)
+- **Source:** `research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md` (SHA-256: `ddb04e0240b66d3c…`)
 - **What proof does not establish:** The simulation and the cited results do not show that automatic checks remove the need for human design review. They do not show that the checks catch logic bugs missing from existing tests.

@@ -227,7 +227,7 @@ What the sources report (`arXiv:2609.03582`, `2611.13941`, Partha Ranganathan Da
 
 What Lab 07 found:
 
-- Cutting weather data lag from 6 hr to 1 hr (Assumed) reduced how much forecast error grew. Error growth dropped 2.46x (Simulated), from 2.94 to 1.20.
+- Cutting weather data lag from 6 hr to 1 hr (Assumed) reduced how much forecast error grew. Error growth dropped 2.46x (Simulated), from 2.94 to 1.20. The lab divides its unrounded values; the rounded values shown give 2.45.
 - Sizing cooling with 5 km weather detail cut the build cost of a 100-megawatt (Assumed) cooling plant. The saving was \$14.17M (Simulated), or 18.61%. Cost went from \$76.12M to \$61.95M.
 - The risk of a heat outage was 0.00037 (Simulated). That is below the limit of 0.001 (Assumed).
 - Answering questions from the precomputed atlas cost 9.99x (Simulated) less than computing each answer fresh.
@@ -252,7 +252,7 @@ What Lab 08 found. A queue is the line of requests waiting to be served.
 
 - With no guard: the longest queue was 2,500 (Simulated) requests. The limit was breached for 137 s. 2,900 requests were dropped. Here, s means seconds.
 - With a person paged after a 60 s (Assumed) delay: the longest queue was 2,500 (Simulated). The breach lasted 133 s. 1,160 requests were dropped.
-- With an automatic watchdog after a 2 s (Assumed) delay: the longest queue was 180 (Simulated), 13.89x lower. The breach lasted 8 s, 16.62x shorter. 0 requests were dropped.
+- With an automatic watchdog after a 2 s (Assumed) delay: the longest queue was 180 (Simulated), 13.89x lower. The breach lasted 8 s, 16.62x shorter than the 133 s with a person paged. 0 requests were dropped.
 
 Speaker notes: Waiting sixty seconds for a paged engineer lets queues fill up completely. A two-second automatic watchdog puts back the checked fallback rule. It does so before a single user request is dropped.
 

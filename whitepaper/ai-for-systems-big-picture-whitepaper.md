@@ -233,7 +233,7 @@ Two sources here come from Partha Ranganathan. One is his `#AI4Systems` essays (
 
 This repository's simulation checks the cost side of these ideas:
 
-- **Fresher sensor data**: The weather start-up delay was cut from 6 hours to 1 hour (Assumed). Weather is chaotic: small starting errors grow fast. The early error growth fell by 2.46x, from 2.94 to 1.20 (Simulated).
+- **Fresher sensor data**: The weather start-up delay was cut from 6 hours to 1 hour (Assumed). Weather is chaotic: small starting errors grow fast. The early error growth fell by 2.46x, from 2.94 to 1.20 (Simulated). The lab divides its unrounded values; the rounded values shown give 2.45.
 - **Cooling sized for one site**: The lab sized cooling for a data center using 100 megawatts of power (Assumed). It used weather data at 5 km detail, every hour (Assumed). The cost to build cooling fell from 76.12 million dollars to 61.95 million dollars (Simulated). That saved 14.17 million dollars, or 18.61% (Simulated). The risk of a heat-caused outage over 15 years was 0.00037 (Simulated). That stays below the service limit of 0.001 (Assumed).
 - **Answering from a precomputed map**: The lab answered questions from a genome map computed ahead of time. This cut compute cost per question by 9.99x (Simulated).
 
