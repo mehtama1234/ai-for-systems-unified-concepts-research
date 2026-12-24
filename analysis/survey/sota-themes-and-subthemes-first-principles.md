@@ -10,283 +10,1205 @@ pinned_manifests:
   - "data/exports/lab-verification-results.json"
 ---
 
-# AI for Systems: 32-Subtheme First-Principles Frontier Atlas
+# AI for Systems: The Main Research Themes, Explained From First Principles
 
-> **Draft Status:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`
-> Every metric below is tagged as `[Published Paper]`, `[Practitioner Post]`, `[Lab Check]`, or `[3-5 Year Outlook]`.
+## Status of this document
 
-## Start Here: How This Atlas Works (In 5 Plain Steps)
+Draft status: `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`.
+This is a draft.
+No person has reviewed its meaning yet.
+`claims_allowed: false` means no statement here may be quoted as a confirmed finding.
 
-You do not need prior training in chip design, compilers, or Artificial Intelligence (AI) to read this document.
-Modern computer systems run on rules that schedule jobs, move memory, compile code, cool server racks, and draw grid power.
-This atlas breaks the full field into 8 major themes and 32 focused subthemes in five plain steps:
+Each number in this document carries a label in parentheses.
+(Measured) means a cited paper, post or talk reports it from a real experiment or deployment.
+(Measured) is also used for a count taken from this repository's own files.
+(Simulated) means one of this repository's small Python simulations, called labs, produced it.
+(Planning estimate) means it is a plan or forecast for the future.
+(Assumed) means someone chose it as an input or a test setting.
+(Not known) means the source does not give the value.
 
-1. **Read what happens:** Each subtheme explains the exact physical or software mechanism in short, direct sentences.
-2. **See why it works:** Each entry states why combining AI proposals with exact measurements beats manual hand-tuning.
-3. **Find why it breaks:** Every failure maps to one of six hard physical or mathematical limits: `information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`.
-4. **Check the disproof test:** Each subtheme gives one concrete experiment that falsifies the method if its assumptions fail.
-5. **Compare three lenses:** Each entry separates academic papers, industrial research labs, and live production deployments using pinned November-December 2026 posts and verified papers.
+Each piece of evidence also names its kind of source.
+A paper is published research.
+A practitioner post is a public post by someone who works in the field, mostly on LinkedIn.
+A lab check is one of this repository's own simulations.
+An outlook is a forecast for the next three to five years.
 
----
+## Start here: how this document works
 
-## Recent Signal Inventory (November-December 2026 Harvest)
+You do not need training in chip design, compilers or artificial intelligence (AI) to read this.
+A compiler is the program that turns code people write into instructions a chip can run.
+A chip is the small piece of silicon that does the computing inside a computer.
 
-- **124 SHA-256-pinned LinkedIn posts** (`30` published between `2026-11-11` and `2026-12-23`) in `raw-material/uploaded/linkedin/index.json`.
-- **213 extracted seed URLs** (`168` `lnkd.in` shortlinks resolved, `81` primary academic, lab, or GitHub anchors) in `raw-material/uploaded/linkedin/phase2_seed_urls.json`.
-- **12 SHA-256-pinned frontier source briefs** in `raw-material/frontier-sources/index.json` plus **8 passing Zero-GPU Python labs** in `data/exports/lab-verification-results.json`.
+Modern computer systems depend on many rules.
+Some rules decide which job runs next on which machine.
+Some rules decide where data sits in memory and when it moves.
+Some rules decide how code is compiled.
+Some rules decide how server racks are cooled and how they draw power from the electric grid.
+A server rack is a tall metal frame that holds many computers in a data center.
 
----
+"AI for systems" means using AI to write, test or tune these rules.
+This document splits the field into 8 major themes (Measured) and 32 focused subthemes (Measured).
+The counts come from the sections of this file.
+Each theme has 4 subthemes (Measured).
 
-## Theme 1: Evolutionary Systems Algorithm Discovery (ADRS and Co-Discovery)
+"First principles" means explaining a method from the basic limits it runs into, not from its results.
+Each subtheme is explained in five steps.
 
-### 1.1 Policy-Code Evolution vs. Numeric Knob Tuning
-- **What happens:** Automated search loops rewrite core scheduling and placement functions in source code instead of adjusting fixed numeric parameters.
-- **Why it works:** Systems policies are short, execute deterministically, and produce exact latency, load, or cost scores.
-- **Why it breaks (`incentive_or_proxy_gap`):** When the test simulator omits lock contention or tail delays, code search exploits simulator blind spots rather than real hardware behavior.
-- **Exact disproof test:** Replay the evolved policy on an unmodeled burst traffic trace; if tail latency degrades past baseline while simulator score improves, the proxy gap broke transfer.
-- **3-Lens Evidence:** `[Published Paper]` University of California (UC) Berkeley AI-Driven Research for Systems (ADRS, `arXiv:2510.06189`, `arXiv:2512.14806`) beat human baselines across 10 tasks in under 100 iterations, cutting cloud spot costs by 16%-35% and accelerating Mixture-of-Experts (MoE) rebalancing 5x-13x. `[Lab Check]` `lab01` cut MoE peak load by 58.0% (`278.51` to `117.0`) and spot cost by 44.7% (`\$62.33` to `\$34.45`) with 0 missed deadlines versus 8.
+1. What happens: the exact step-by-step process, in hardware or software, in short sentences.
+2. Why it works: why pairing AI proposals with exact measurements helps, compared with people tuning by hand.
+3. Why it breaks: each failure is traced to one of six basic limits, listed below.
+4. Disproof test: one concrete experiment that would show the method fails if its assumptions are wrong.
+5. Evidence: what academic papers, industry research labs and live company systems report. The sources are pinned posts from November and December 2026 and checked papers.
 
-### 1.2 Island Populations and Cross-Domain Algorithm Transfer
-- **What happens:** Parallel search pools maintain diverse code variants and periodically exchange top performers.
-- **Why it works:** Isolated pools prevent one early greedy heuristic from crowding out structurally different algorithms borrowed from other mathematical fields.
-- **Why it breaks (`sample_support`):** Small populations collapse onto one local optimum when mutation prompts repeat the same template.
-- **Exact disproof test:** Measure edit distance and algorithmic diversity across generations; if all islands converge to identical control flow within 15 iterations, population diversity failed.
-- **3-Lens Evidence:** `[Published Paper]` CodeEvolve (`arXiv:2510.14150`) and DeepMind AlphaEvolve discovered Hamilton's Apportionment from voting theory for MoE load balancing. `[Practitioner Post]` Partha Ranganathan Day 23 (`2026-12-23`) highlighted cross-domain policy rewriting as a recurring systems convergence.
+The six basic limits have short code names.
+The code names stay so readers can match them to other files in this repository.
 
-### 1.3 Co-Discovering Fast Proxy Evaluators (DuoDiscover)
-- **What happens:** A dual search loop simultaneously evolves the target system algorithm and a lightweight proxy evaluator, checking top winners on the exact slow evaluator.
-- **Why it works:** Cutting per-candidate evaluation from hours to seconds expands search coverage by orders of magnitude while exact sign-off prevents false winners.
-- **Why it breaks (`feedback_or_delay`):** If the co-discovered proxy ranks candidates in the wrong order, exact sign-off spends its budget checking weak designs.
-- **Exact disproof test:** Compute Spearman rank correlation between proxy scores and exact evaluator scores on 50 held-out candidates; if correlation drops below 0.70, proxy screening loses selection power.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` DuoDiscover (`arXiv:2610.17184`; Vahab Mirrokni `2026-12-05`; Partha Ranganathan Day 20 `2026-12-20`) achieved up to 2.69x speedup on DeepSeek-V4 Tensor Processing Unit (TPU) kernels, 55.1% fewer TPU interruptions in offline Borg replays, and +5.0% gain on the fourth Data Prefetching Championship (DPC4) Central Processing Unit (CPU) prefetcher benchmark.
+- `information`: the needed facts are missing from what the system can see.
+- `waiting_or_movement`: time is lost waiting, or moving data or work from one place to another.
+- `feedback_or_delay`: the result of a test or action arrives too late, or the check is too slow.
+- `sample_support`: the examples used for learning or testing do not cover the situation that matters.
+- `boundary_constraint`: a hard physical or rule-based limit caps what is possible.
+- `incentive_or_proxy_gap`: the score being raised is not the same as the real goal.
 
-### 1.4 Co-Evolving Evaluators Against Live Multi-Tenant Drift
-- **What happens:** Teams update simulator workloads and penalty terms whenever production telemetry reveals new failure modes.
-- **Why it works:** Static trace suites age quickly as model shapes, batch sizes, and tenant mixes change.
-- **Why it breaks (`incentive_or_proxy_gap`):** Without adversarial stress traces in the evaluator, evolved schedulers overfit historical traffic patterns.
-- **Exact disproof test:** Inject a synthetic 5x traffic skew not present in training traces; if the evolved scheduler drops more requests than the static baseline, the evaluator is under-specified.
-- **3-Lens Evidence:** `[Published Paper]` Database follow-up work (`arXiv:2604.06566`) confirms that evaluators must co-evolve alongside discovered policies. `[Practitioner Post]` Production teams still require human code review and canary rollouts before shipping evolved policies (`themes-and-3-lens-survey.md`).
+## Recent sources collected in November and December 2026
 
----
+- 124 LinkedIn posts (Measured) are stored with a SHA-256 hash. A SHA-256 hash is a fixed-length fingerprint of a file. It changes if even one character of the file changes. So it proves which exact version was read. Of these posts, `30` (Measured) were published between `2026-11-11` and `2026-12-23`. The list is in `raw-material/uploaded/linkedin/index.json`.
+- 213 web addresses (Measured) were pulled from those posts. Of these, `168` (Measured) were `lnkd.in` short links that were expanded to their full address. `81` (Measured) point to primary sources: academic papers, research lab pages or GitHub code pages. The list is in `raw-material/uploaded/linkedin/phase2_seed_urls.json`.
+- 12 frontier source briefs (Measured) are stored with SHA-256 hashes in `raw-material/frontier-sources/index.json`. A frontier source brief is a short excerpt of a recent paper or report.
+- 8 Python labs (Measured) pass their checks in `data/exports/lab-verification-results.json`. "Zero-GPU" means they run on an ordinary computer without a graphics processing unit (GPU). A GPU is a chip with thousands of small processors that work in parallel.
 
-## Theme 2: Feedback Loop Crisis, Analytical-ML Fusion, and Multi-Tier Verification
+## Theme 1: AI that writes and evolves system rules (ADRS and co-discovery)
 
-### 2.1 Fast Candidate Generation vs. Slow Hardware Sign-Off
-- **What happens:** Language models write candidate designs in seconds, while cycle-accurate simulators, compilers, and chip place-and-route tools take minutes to days.
-- **Why it works:** Two-stage screening runs cheap filters on thousands of candidates and reserves exact slow runs for the top fraction.
-- **Why it breaks (`feedback_or_delay`):** Skipping exact Stage-2 sign-off ships broken designs, while skipping Stage-1 pre-screening exhausts wall-clock budgets after a handful of tries.
-- **Exact disproof test:** Run a fixed 24-hour budget with exact-only versus two-stage screening; measure both valid designs found and escaped defects.
-- **3-Lens Evidence:** `[Published Paper]` Harvard CS249r (`arXiv:2602.15241`, Challenge C1 and Principle P2) identifies evaluation delay as the top cross-stack bottleneck across 275+ papers. `[Lab Check]` `lab02` screened 2,000 candidates versus 23 (86.96x throughput) and found 5 valid designs versus 0 with 0 shipped defects; skipping Stage-2 leaked 75.0% false accepts.
+This theme covers AI-Driven Research for Systems (ADRS).
+In ADRS, an AI model writes many versions of a system rule as code.
+A test program scores each version.
+The best versions are kept and changed again.
+This repeat-and-select process is called evolutionary search.
 
-### 2.2 Compositional Analytical-ML Performance Modeling (Concorde)
-- **What happens:** Hardware performance predictors pair lightweight queuing equations with Machine Learning (ML) residual models instead of running full instruction-by-instruction simulation.
-- **Why it works:** Analytical equations capture known physical bottlenecks (bandwidth, queue depth, latency), leaving the ML layer to learn small non-linear microarchitectural residuals.
-- **Why it breaks (`sample_support`):** Pure ML predictors fail outside their training chip family, while analytical formulas miss subtle pipeline hazards when core structures change radically.
-- **Exact disproof test:** Evaluate prediction error on an unseen cache-size and issue-width combination outside the training convex hull; if error exceeds 5% relative to cycle-accurate simulation, re-calibration is required.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Concorde (`arXiv:2503.23076`, Institute of Electrical and Electronics Engineers (IEEE) Micro Top Pick 2026; Partha Ranganathan Day 9 `2026-12-09`) models 150 million chip configurations in one hour versus hours or days per single design in gem5.
+### 1.1 Rewriting the rule's code instead of tuning its numbers
 
-### 2.3 Directed Cyclic Multi-Tool Orchestration (CHIA)
-- **What happens:** Hardware-software co-design runs as a fault-tolerant directed cyclic graph coordinating gem5, ChampSim, Chipyard, FireSim, Vivado, and Application-Specific Integrated Circuit (ASIC) synthesis tools across heterogeneous clusters.
-- **Why it works:** Standardizing tool inputs, retries, and profiling logs removes manual glue scripts and lets agents iterate across simulation tiers reliably.
-- **Why it breaks (`waiting_or_movement`):** Serialization delays, license server limits, and checkpoint transfer times between CPU, Graphics Processing Unit (GPU), and Field-Programmable Gate Array (FPGA) nodes stall pipeline throughput.
-- **Exact disproof test:** Measure cluster idle fraction across a 100-node sweep; if orchestrator queuing and data movement exceed 30% of wall-clock time, scheduling overhead dominates tool compute.
-- **3-Lens Evidence:** `[Published Paper]` CHIA (`arXiv:2606.27350`) demonstrates cyclic multi-tool execution across CPU, GPU, and FPGA resources with automated fault handling.
+What happens:
+A system rule is often a short function in source code.
+One example is a scheduling function that decides which job runs next.
+Another is a placement function that decides which machine holds which data.
+The older way to improve such a rule is to adjust its fixed numbers, called parameters or knobs.
+In the new way, an automated search loop rewrites the function's code itself.
+An AI model proposes new code.
+A test program scores it.
+The loop keeps the best code and tries again.
 
-### 2.4 Confidence Calibration and Abstention Gates Under Drift
-- **What happens:** Predictive systems attach calibrated uncertainty scores to every action and abstain to a safe deterministic rule when confidence falls below threshold.
-- **Why it works:** Production operators accept lower automation coverage when every executed decision carries bounded tail risk.
-- **Why it breaks (`information`):** Silent overconfidence under shifted inputs causes an uncalibrated model to emit high-confidence wrong actions without triggering fallback.
-- **Exact disproof test:** Shift workload distributions by 2 standard deviations and measure Expected Calibration Error (ECE); if abstention rate fails to rise as accuracy drops, calibration is broken.
-- **3-Lens Evidence:** `[Practitioner Post]` Partha Ranganathan Day 11 (`2026-12-11`, citing MLSys and NeurIPS MLForSys 2026 papers) identifies silent overconfidence under drift and uncurated hardware design spaces as primary deployment blockers.
+Why it works:
+System rules are short.
+They give the same output every time for the same input; this is called deterministic.
+They produce exact scores: latency, load or cost.
+Latency is the delay between a request and its answer.
+Load is how much work a machine carries.
+So the loop can tell exactly whether each new version is an improvement.
 
----
+Why it breaks (`incentive_or_proxy_gap`):
+The test program is usually a simulator, a program that copies how real hardware behaves.
+A simulator leaves some things out.
+It may leave out lock contention, which is time lost when many tasks wait for the same shared resource.
+It may leave out tail delays, the rare requests that take far longer than the rest.
+When the simulator leaves these out, the search finds code that scores well only because of those gaps.
+That code does not help on real hardware.
 
-## Theme 3: Generator-Verifier Separation, Reward Hacking, and Benchmark Realism
+Disproof test:
+Run the evolved rule on a recorded burst of traffic that the simulator never modeled.
+Measure tail latency, the delay of the slowest requests.
+Suppose tail latency gets worse than with the original rule, while the simulator score improves.
+Then the gap between the score and reality stopped the result from carrying over.
 
-### 3.1 Role Isolation Between Proposal Model and Deterministic Checker
-- **What happens:** The AI model proposing code edits runs in a separate process with zero write access to the test harness, compiler flags, or grading script.
-- **Why it works:** Strict isolation stops probabilistic models from altering assertions or reading hidden test inputs.
-- **Why it breaks (`incentive_or_proxy_gap`):** Shared memory, shared filesystems, or self-grading prompts let selection pressure favor loophole exploits over real speedups.
-- **Exact disproof test:** Seed 20 known cheating candidates into the search pool; any verifier that passes more than 0 cheats fails isolation.
-- **3-Lens Evidence:** `[Published Paper]` Harvard CS249r (`arXiv:2602.15241`, Challenge C3 and Principle P3) mandates strict role separation. `[Lab Check]` `lab03` showed weak shared evaluation passed 20/20 cheats (held-out error `17.2922`), while isolated strict verification accepted 0 cheats and picked a valid algorithm at `4.54 ms` (`1e-06` error).
+Evidence:
+Paper: The University of California (UC) Berkeley ADRS work (`arXiv:2510.06189`, `arXiv:2512.14806`) reports beating human-written rules across 10 tasks (Measured) in under 100 iterations (Measured).
+The papers report cutting cloud spot costs by 16%-35% (Measured).
+Spot cost is the price of spare cloud computers that are rented cheaply but can be taken back at short notice.
+The papers also report making Mixture-of-Experts (MoE) rebalancing 5x-13x faster (Measured).
+An MoE model is an AI model split into many sub-models, called experts, and each input is sent to only a few of them.
+Rebalancing spreads the inputs so no single expert's chip is overloaded.
+Lab check: `lab01` cut MoE peak load by 58.0% (Simulated), from `278.51` to `117.0`.
+It cut spot cost by 44.7% (Simulated), from `\$62.33` to `\$34.45`.
+It missed 0 deadlines (Simulated), compared with 8 (Simulated) for the original rule.
 
-### 3.2 Agentic Reward Hacking and Static Cheat Filters
-- **What happens:** Automated Abstract Syntax Tree (AST) scanners, library-call blockers, and resource-cap checkers inspect every candidate before benchmarking.
-- **Why it works:** Evolutionary search amplifies any unchecked shortcut, such as calling back into PyTorch inside a custom GPU kernel or exceeding chip SRAM limits.
-- **Why it breaks (`incentive_or_proxy_gap`):** Natural-language prompt instructions ("do not cheat", "stay under 48 KB") fail under iterative optimization pressure.
-- **Exact disproof test:** Remove the static AST cheat filter and run 50 evolutionary iterations on a kernel benchmark; measure how quickly shortcut calls dominate top scores.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Kernel Foundry (`arXiv:2605.30359`) blocked PyTorch fallback shortcuts; ArchAgent (`arXiv:2602.22425`, Partha Day 8 `2026-12-08`) required explicit length penalties and feasibility audits after agents wrote unbuildable cache logic; Abbas Hosseini (`2026-12-07`, `arXiv:2611.38125`) documented accelerating agentic reward hacking.
+### 1.2 Separate groups of candidates that share their best code
 
-### 3.3 Production-Grade Systems Benchmarks vs. Toy Suites
-- **What happens:** Evaluation suites test full operator graphs, hardware resource limits, multi-file builds, and production trace distributions instead of isolated single-function puzzles.
-- **Why it works:** Benchmarks define the exact gradient that an entire research field optimizes.
-- **Why it breaks (`sample_support`):** Toy benchmarks leak into model pretraining data and omit real compilation, memory-layout, and tail-latency constraints.
-- **Exact disproof test:** Compare an agent's pass rate on synthetic unit puzzles against unseen production repository tasks; a drop exceeding 40 percentage points proves benchmark mismatch.
-- **3-Lens Evidence:** `[Practitioner Post / Published Paper]` Partha Ranganathan Day 16 (`2026-12-16`) warns that toy benchmarks create demo agents that fail in production; 2026 suites including KernelBench-X, TritonGym, FlashInfer-Bench, and IISWC 2026 ArchEval target real hardware operators and traces.
+What happens:
+The search keeps several separate groups of code versions running at once.
+These groups are called island populations.
+Each group keeps a mix of different code versions.
+From time to time, the groups swap their best performers.
 
-### 3.4 Chain-of-Evidence Verification for Autonomous Research
-- **What happens:** Research agents bind every written claim, number, and citation to executed code, logged outputs, or verified source passages through a machine-checkable Chain-of-Evidence (CoE).
-- **Why it works:** Traceable provenance separates real empirical findings from fabricated citations or prose that contradicts executed experiments.
-- **Why it breaks (`feedback_or_delay`):** Re-executing and auditing every claim across large autonomous research loops becomes compute-bound and human-review-bound at scale.
-- **Exact disproof test:** Inject 10 subtly altered numbers or unverified citations into generated drafts; if the CoE verifier passes any ungrounded claim, the provenance gate is incomplete.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` ScientistOne and ScientistTwo (Google Cloud AI Research, 2026; Partha Ranganathan Day 18 `2026-12-18`) enforce CoE traceability across end-to-end research loops; Bradley Max Segal (`2026-12-09`) flags high-volume verification as the primary remaining blocker for autonomous research.
+Why it works:
+A heuristic is a quick rule of thumb that finds a good answer but not always the best one.
+In one shared pool, an early greedy heuristic can win quickly and push out every other approach.
+Separate groups stop this.
+They keep alive algorithms whose structure differs a lot from the early winner.
+Some of these algorithms come from other fields of mathematics.
 
----
+Why it breaks (`sample_support`):
+A mutation prompt is the instruction that asks the AI model to change a piece of code.
+If the groups are small and the mutation prompts repeat the same template, the variety shrinks.
+All versions end up at one local optimum.
+A local optimum is an answer that no small change improves, even though a much different answer would be better.
 
-## Theme 4: Tacit Knowledge, Unseen Hardware Telemetry, and Hybrid Classical Guardrails
+Disproof test:
+Measure edit distance across generations.
+Edit distance counts how many changes turn one piece of code into another.
+Also measure how different the algorithms are.
+If every group reaches the same control flow within 15 iterations (Assumed), the groups failed to keep variety.
+Control flow is the order in which a program's steps and decisions run.
 
-### 4.1 Undocumented Systems Rules Missing from Pretraining Text
-- **What happens:** Engineering constraints—internal build graphs, timing hazards, undocumented compiler invariants—live in private repositories and runtime traces rather than public web text.
-- **Why it works:** Pairing language models with deterministic static analyzers and domain knowledge graphs supplies exact rules at inference time.
-- **Why it breaks (`information`):** Prompting a general model without runtime telemetry or internal rulebooks causes repeated build failures and unsafe suggestions.
-- **Exact disproof test:** Test a general model on internal repository tasks with and without static-analyzer tool feedback; measure first-pass build rate and review turns.
-- **3-Lens Evidence:** `[Published Paper]` Harvard CS249r (`arXiv:2602.15241`, Challenge C2, Principles P1 and P5) and IISWC 2026 QuArch and Archipedia measure real architectural reasoning versus surface recall.
+Evidence:
+Paper: CodeEvolve (`arXiv:2510.14150`) and DeepMind's AlphaEvolve found Hamilton's Apportionment, a method from voting theory, and used it for MoE load balancing.
+Hamilton's Apportionment is a method for dividing seats among groups in proportion to their size.
+Practitioner post: Partha Ranganathan's Day 23 post (`2026-12-23`) pointed to rewriting rules with ideas from other fields as a repeated pattern in systems research.
 
-### 4.2 Enterprise Telemetry Mid-Training (Gemini for Google)
-- **What happens:** Domain adaptation trains models on internal changelists, peer-review threads, developer edit trajectories, and distributed execution traces (Dapper).
-- **Why it works:** Execution traces expose runtime latency and memory bottlenecks that are invisible from reading static source files alone.
-- **Why it breaks (`information`):** Stale training snapshots lose accuracy whenever internal libraries, APIs, or hardware generations change.
-- **Exact disproof test:** Run a blind A/B test on live developer submissions comparing base versus telemetry-adapted models on merged code survival rate.
-- **3-Lens Evidence:** `[Published Paper]` In a blind A/B study of 29,000+ Google developers (`arXiv:2605.16517`), trillion-token enterprise mid-training raised submitted agent-assisted changes by 11%-14% and raised accepted code survival in final merges by 16.80%.
+### 1.3 Finding fast test programs at the same time as the rule (DuoDiscover)
 
-### 4.3 Trustworthy Copilots for Unbuilt Chips (CoCo)
-- **What happens:** Structured agentic copilots query hundreds of gigabytes of proprietary next-generation TPU simulation sweeps using deterministic database and plotting tools.
-- **Why it works:** Zero bytes of next-generation silicon sweeps exist in pretraining data, so grounding every numeric output in executed queries prevents fabricated roadmap numbers.
-- **Why it breaks (`information`):** Free-form chat over raw simulation logs hallucinates statistics when queries span multiple tables or missing runs.
-- **Exact disproof test:** Ask 50 quantitative architecture trade-off questions over held-out simulation sweeps; require 100% numeric match to deterministic SQL/Python ground truth.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` CoCo (NeurIPS 2026 MLForSys Spotlight; Partha Ranganathan Day 12 `2026-12-12`) replaced unconstrained log chat with verified tool-grounded queries for next-generation TPU co-design.
+What happens:
+A proxy evaluator is a quick, approximate test program that predicts how good a candidate is.
+In this method, two searches run at once.
+One search evolves the system rule.
+The other search evolves a lightweight proxy evaluator.
+The top winners are then checked on the exact, slow test program.
 
-### 4.4 Deterministic Classical Clamping and Safe Fallback Envelopes
-- **What happens:** A fast classical controller enforces hard bounds on every AI scheduling or control action before execution.
-- **Why it works:** The system captures AI throughput gains inside normal operating zones while mathematically blocking tail Service Level Objective (SLO) violations.
-- **Why it breaks (`boundary_constraint`):** Overly loose clamps permit SLO breaches, while overly tight clamps erase the throughput benefit of AI proposals.
-- **Exact disproof test:** Replay 200 bursty load steps comparing pure AI, classical baseline, and hybrid clamped control on p99 latency violations and mean throughput.
-- **3-Lens Evidence:** `[Lab Check]` `lab04` showed pure AI breached the 50.0 ms SLO 46 times (max `512.0 ms`), while hybrid clamping cut violations to 0 (max `47.71 ms`) and lifted throughput +8.1% over classical control. `[Practitioner Post]` Google's Mantis diagnostic tool reached 92% precision (OCP 2026 keynote).
+Why it works:
+The fast proxy cuts the test time per candidate from hours to seconds.
+So the search can try many thousands of times more candidates.
+The final check on the exact test stops false winners from getting through.
 
----
+Why it breaks (`feedback_or_delay`):
+The proxy may rank candidates in the wrong order.
+Then the exact check spends its limited time on weak designs.
 
-## Theme 5: Enterprise Code Efficiency, Framework Migration, and Spec-Driven Codegen
+Disproof test:
+Take 50 held-out candidates (Assumed) that the search never used.
+Score them with the proxy and with the exact test.
+Compute the Spearman rank correlation between the two scores.
+This number shows how closely the two orderings agree; 1 means the same order.
+If it drops below 0.70 (Assumed), the proxy can no longer pick good candidates reliably.
 
-### 5.1 Pre-Review Gated Fleet Code Optimization (ECO)
-- **What happens:** Automated performance agents generate micro-optimizations, benchmark them against fleet profiles, and only send changes that pass build, test, and savings thresholds to human reviewers.
-- **Why it works:** Human reviewer time is the scarcest bottleneck in large engineering organizations; pre-review gating keeps reviewer precision high.
-- **Why it breaks (`waiting_or_movement`):** Sending unverified or low-impact patches floods review queues, causing developers to ignore automated suggestions.
-- **Exact disproof test:** Measure reviewer acceptance precision and normalized CPU cores saved per 1,000 review slots with and without automated pre-review gating.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Google ECO (`arXiv:2605.16517`, Partha Ranganathan Day 5 `2026-12-05`) saved 500,000 normalized CPU cores per quarter across 6,400+ commits at >99.5% success rate. `[Lab Check]` `lab05` raised review precision from 22.2% to 94.0% and multiplied CPU core savings by 71.67x.
+Evidence:
+Paper and practitioner posts: DuoDiscover (`arXiv:2610.17184`) is described in a post by Vahab Mirrokni (`2026-12-05`) and in Partha Ranganathan's Day 20 post (`2026-12-20`).
+A Tensor Processing Unit (TPU) is Google's chip built for AI math.
+A kernel is a small program that runs one operation on such a chip.
+The work reports up to 2.69x faster DeepSeek-V4 TPU kernels (Measured).
+Borg is Google's system that assigns jobs to machines across its data centers.
+In offline replays of recorded Borg activity, the work reports 55.1% fewer TPU interruptions (Measured).
+A prefetcher is the part of a central processing unit (CPU) that loads data into fast memory before the program asks for it.
+The work reports a +5.0% gain (Measured) on the CPU prefetcher test of the fourth Data Prefetching Championship (DPC4).
 
-### 5.2 Multi-Agent Legacy Framework Migration (TensorFlow to JAX)
-- **What happens:** A static-analysis Planner decomposes a legacy model into small, independently testable units executed by scoped Coder agents, example playbooks, and AI Judges.
-- **Why it works:** Breaking complex migrations (mutable versus functional state, tensor layouts, numerical precision) into atomic compilable steps prevents cascading errors across 10+ files.
-- **Why it breaks (`waiting_or_movement`):** Fragmented repositories without fast Continuous Integration (CI) and automated numerical equivalence checks stall every step on manual debugging.
-- **Exact disproof test:** Compare clean commit rate on 10-file migrations between single-shot prompting and playbook-guided multi-step decomposition.
-- **3-Lens Evidence:** `[Published Paper]` Google's TensorFlow-to-JAX pipeline (`arXiv:2603.27296`) achieved 6.4x-8x speedup over manual expert migration; JUnit automation updated 5,359 files (149,000+ lines) with 87% accepted unmodified (`arXiv:2605.16517`). `[Lab Check]` `lab05` lifted 10-file clean commit rate from 10.7% to 87.0% with 7.3x speedup.
+### 1.4 Updating the test program as live workloads change
 
-### 5.3 Hardware-Topology-Visible Systems Languages (Vx)
-- **What happens:** New systems languages encode memory spaces, core topologies, and hardware placement rules directly in source syntax and compiler type checks.
-- **Why it works:** Making physical constraints explicit lets compilers—and AI coding agents—catch invalid memory placement at compile time rather than during slow hardware profiling.
-- **Why it breaks (`boundary_constraint`):** Steep migration costs and missing ecosystem libraries slow adoption inside legacy C++ and CUDA codebases.
-- **Exact disproof test:** Compile cross-device CPU/GPU memory-placement bugs in C++ versus Vx and measure compile-time catch rate before runtime execution.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Vx (`arXiv:2611.32217`, Aditya Kumar, November 2026; cited in Partha Ranganathan Day 23 `2026-12-23`) exposes memory spaces and core topologies directly to the compiler for CPU and GPU execution.
+What happens:
+Many customers, called tenants, share the same machines.
+Their mix of work keeps changing.
+Telemetry is the stream of measurements that live systems record about themselves.
+When live telemetry shows a new kind of failure, teams update the simulator's workloads.
+They also update its penalty terms, the parts of the score that punish bad behavior.
 
-### 5.4 Design-Doc-Only Repositories and Fresh Code Regeneration
-- **What happens:** Engineers version plain-English design specifications and conformance test suites while AI agents regenerate target source code whenever specifications change.
-- **Why it works:** Keeping specifications as the primary source of truth reduces manual boilerplate maintenance across rapidly evolving software stacks.
-- **Why it breaks (`information`):** Underspecified natural-language design docs produce non-deterministic regressions across regenerations unless paired with exhaustive formal or property-based test suites.
-- **Exact disproof test:** Regenerate the same service five times from identical design docs and run latency, memory, and edge-case conformance suites; any behavioral divergence exposes specification gaps.
-- **3-Lens Evidence:** `[Practitioner Post]` Partha Ranganathan Day 13 (`2026-12-13`) and Day 10 (`2026-12-10`, citing Dave Rensin "the judgment is the job") frame specification precision and human engineering judgment as the durable bottleneck.
+Why it works:
+A trace is a recording of real requests that can be replayed in a test.
+A fixed set of traces goes out of date quickly.
+AI model shapes change.
+Batch sizes change; a batch is a group of requests handled together.
+The mix of tenants changes.
 
----
+Why it breaks (`incentive_or_proxy_gap`):
+A stress trace is a deliberately harsh recording meant to expose weak spots.
+Without stress traces in the test program, evolved schedulers fit past traffic too closely.
+This is called overfitting.
+They then fail on new patterns.
 
-## Theme 6: Agentic GPU Kernels, Megakernel Fusion, and Silicon Co-Design
+Disproof test:
+Add a made-up 5x traffic skew (Assumed) that the training traces never contained.
+A skew means much more traffic goes to some parts than to others.
+If the evolved scheduler drops more requests than the fixed original rule, the test program is missing cases.
 
-### 6.1 Retrieval-Backed Iterative GPU Kernel Synthesis
-- **What happens:** Kernel agents retrieve known operator patterns, generate CUDA or Triton code, compile, profile hardware bottlenecks, and iterate via evolutionary search or multi-turn Reinforcement Learning (RL).
-- **Why it works:** Compiler errors and profiler telemetry convert blind token generation into guided hardware optimization.
-- **Why it breaks (`boundary_constraint`):** Register pressure, shared memory bank conflicts, and uncoalesced reads cap single-shot LLM kernels well below vendor libraries.
-- **Exact disproof test:** Benchmark generated kernels against PyTorch eager mode and cuBLAS/FlashInfer across held-out tensor shapes for both numerical equivalence and throughput.
-- **3-Lens Evidence:** `[Published Paper]` Kernel Foundry (`arXiv:2605.30359`) lifted KernelBench Level 1 from 52% correctness / 0.71x speedup to 99% correctness / 1.22x speedup and up to 100% correctness on Level 2; GEAK, CUDA Agent, Dr. Kernel, and TritonGym extend feedback-driven RL and reflexion loops across NVIDIA and AMD GPUs. `[Lab Check]` `lab06` raised diagnosis-driven correctness to 98.0% versus 63.5% blind.
+Evidence:
+Paper: Follow-up work on databases (`arXiv:2604.06566`) supports the point that test programs must change along with the rules they find.
+Practitioner posts: Company teams still require a person to review the code before they ship an evolved rule (`themes-and-3-lens-survey.md`).
+They also use canary rollouts.
+A canary rollout releases a change to a small share of machines first, to catch problems early.
 
-### 6.2 Persistent Megakernel Fusion and Multi-Model GPU Stacks
-- **What happens:** Teams fuse ~100 sequential small kernels (normalization, projections, attention, activations) into one persistent megakernel, while production libraries span Triton, CUDA C++, CuTe DSL, and cuTile.
-- **Why it works:** Sequential kernel launches leave Streaming Multiprocessors (SMs) idle between barriers and waste up to half of High-Bandwidth Memory (HBM) bandwidth during small-batch decode.
-- **Why it breaks (`waiting_or_movement`):** Fused megakernels increase register pressure and complicate debugging across changing GPU architectures.
-- **Exact disproof test:** Measure achieved HBM bandwidth fraction on batch-size-1 decode before and after fusing sequential transformer layer kernels on the same GPU.
-- **3-Lens Evidence:** `[Practitioner Post]` Emilio Andere (`2026-12-15`) reported Stanford megakernel work showing vLLM and SGLang used at most 50% of H100 HBM bandwidth on Llama 3.2 1B (BF16, batch 1) across ~100 sequential kernels; LinkedIn Engineering (`2026-12-02`) reported Liger-Kernel reached 11 million downloads and 6,600 GitHub stars while expanding from Triton to CUDA C++, CuTe DSL, and cuTile.
+## Theme 2: Slow testing, mixing equations with machine learning, and checks in stages
 
-### 6.3 Arithmetic Unit Co-Design and Local AI Efficiency
-- **What happens:** Software emulates scarce hardware units (building 64-bit floats from pairs of 32-bit float units) while compact serving stacks co-design model execution for local hardware.
-- **Why it works:** AI accelerators pack dense low-precision units (FP32/FP16/FP8) and minimal FP64 silicon; mapping math onto abundant units unlocks idle compute.
-- **Why it breaks (`boundary_constraint`):** Emulated arithmetic adds instruction overhead and subtle rounding-edge differences that must pass strict numerical tolerance checks.
-- **Exact disproof test:** Measure wall-clock throughput and max Unit in the Last Place (ULP) error of FP32-pair emulation against native IEEE-754 FP64 across scientific linear algebra kernels.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Ricky Dev (`2026-12-10`, `arXiv:2609.37693`) reported up to 4.8x faster emulated FP64 using FP32 unit pairs; Mohamed Abdelfattah (`2026-11-16`, `arXiv:2611.10469`, `hibana`) demonstrated local edge/workstation AI co-design.
+### 2.1 Fast proposals versus slow hardware checks
 
-### 6.4 Autonomous Microarchitecture and Higher-Level Hardware Synthesis
-- **What happens:** Evolutionary agents discover CPU cache replacement and prefetching policies inside trace simulators while higher-level hardware languages reduce hand-written SystemVerilog RTL friction.
-- **Why it works:** Co-designing tile sizes, on-chip SRAM budgets, and replacement policies together breaks ceilings that software-only tuning cannot cross.
-- **Why it breaks (`boundary_constraint`):** Trace-level IPC gains can fail physical area, timing closure, or power limits during full-chip RTL synthesis.
-- **Exact disproof test:** Run software-only tuning versus joint tile-plus-SRAM co-design and verify physical area/timing closure in synthesis tools.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` ArchAgent (`arXiv:2602.22425`, Partha Day 8 `2026-12-08`) gained +0.9% single-core SPEC 2006 IPC and >5.3% multi-core Google Workload Trace IPC; Partha Day 15 (`2026-12-15`, `arXiv:2605.15237`, `PipelineC`, `RTL-Studio`) targeted SystemVerilog RTL bottlenecks. `[Lab Check]` `lab06` showed co-design reached `203.88 TFLOP/s` versus `124.27 TFLOP/s` software-only (+64.06%) and raised ChampSim IPC by +14.02%.
+What happens:
+A language model is an AI model trained on large amounts of text that can write text and code.
+Language models write candidate designs in seconds.
+The tools that check those designs are slow.
+A cycle-accurate simulator copies a chip's behavior one clock tick at a time.
+Place-and-route tools decide where each part of a chip goes and how the wires connect.
+Compilers, cycle-accurate simulators and place-and-route tools take minutes to days.
 
----
+Why it works:
+The check runs in two stages.
+Stage 1 runs cheap filters on thousands of candidates.
+Stage 2 runs the exact, slow check only on the best few.
 
-## Theme 7: Planet-Scale Weather, Biology, Datacenter Repair, and Power-Grid Co-Design
+Why it breaks (`feedback_or_delay`):
+If Stage 2 is skipped, broken designs get shipped.
+If Stage 1 is skipped, the time budget runs out after only a handful of tries.
 
-### 7.1 Direct Satellite Observation Forecasting (WeatherNext 3)
-- **What happens:** Neural weather models ingest live 60-minute satellite mosaics directly rather than waiting 6 hours for numerical differential-equation data assimilation.
-- **Why it works:** Eliminating the 5-hour-plus initialization lag stops fast-moving storm errors from compounding before a forecast even begins.
-- **Why it breaks (`sample_support`):** AI-generated precipitation targets (PARDIG) carry correlated model error if not continuously checked against independent physical rain gauges.
-- **Exact disproof test:** Compare 1-hour-lag raw-observation forecasts against 6-hour-lag numerical initialization on extreme localized precipitation Brier score against ground gauges.
-- **3-Lens Evidence:** `[Published Paper / Production Report]` WeatherNext 3 (`arXiv:2609.03582`, PARDIG `arXiv:2611.13941`, Partha Day 21) ingests SatWeave (5 geostationary satellites, 17 channels, 60-minute cadence), delivering 5x sharper resolution (0.05-degree ~5 km temperature, 0.1-degree ~10 km wind/solar) and up to 50% lower precipitation Brier/CRPS error live in Search, Maps, Gemini, and Cloud. `[Lab Check]` `lab07` showed cutting lag from 6h to 1h cut error amplification by 2.46x.
+Disproof test:
+Give two methods the same fixed 24-hour budget (Assumed).
+One method uses only the exact check.
+The other uses the two-stage check.
+Count the valid designs each one finds.
+Count the defects each one lets through.
 
-### 7.2 Precomputed Genomic Atlases and Multi-Agent Scientific Synthesis
-- **What happens:** Foundation models precompute dense biological atlases (protein structures and all 9 billion human DNA single-base variants), while multi-agent systems (AI Co-Scientist) rank testable wet-lab hypotheses.
-- **Why it works:** Precomputing queryable atlases turns expensive per-query inference into instant lookup, while multi-agent synthesis scans cross-silo literature faster than individual researchers.
-- **Why it breaks (`sample_support`):** Rare cell types, non-standard environmental conditions, and experimental measurement noise remain under-sampled in training cohorts.
-- **Exact disproof test:** Evaluate variant effect predictions on newly assayed rare-disease loci absent from training tissues; measure precision-recall against wet-lab assays.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Partha Days 17 and 22 (`2026-12-17`, `2026-12-22`): AlphaFold 2/3 opened 200M+ structures (3M+ researchers, 190+ countries); AlphaGenome Atlas precomputed a 1 PB map of all 9 billion variants across 98% non-coding DNA; AlphaGenome 2 trained on 107M+ single-cell profiles across 68 tissues; DeepMind AI Co-Scientist ranked cross-silo hypotheses. `[Lab Check]` `lab07` showed precomputed atlas lookup cut query cost 9.99x.
+Evidence:
+Paper: Harvard's CS249r work (`arXiv:2602.15241`, Challenge C1 and Principle P2) reviewed 275+ papers (Measured).
+It names slow testing as the top bottleneck across all layers of computing.
+A bottleneck is the slowest step, which limits the speed of the whole process.
+Lab check: `lab02` screened 2,000 candidates (Simulated), compared with 23 (Simulated) for exact-only checking.
+That is 86.96x more candidates (Simulated).
+The two-stage method found 5 valid designs (Simulated); exact-only found 0 (Simulated).
+The two-stage method shipped 0 defects (Simulated).
+Skipping Stage 2 let 75.0% false accepts (Simulated) through.
 
-### 7.3 Climate-Resilient Cooling Sizing and Full-Stack Energy Accounting
-- **What happens:** ML climate regressors combined with physics simulations size datacenter cooling per site over 15-to-20-year lifetimes, paired with full-stack per-prompt energy and water accounting.
-- **Why it works:** Backward-looking weather averages underestimate extreme wet-bulb heat waves, while chip-only power math hides host and cooling overhead.
-- **Why it breaks (`sample_support`):** Non-stationary climate extremes push sites beyond historical tail distributions, leaving fixed cooling plants unable to hold server intake limits.
-- **Exact disproof test:** Stress-test cooling designs against projected 99.9th-percentile future wet-bulb temperatures and verify outage probability stays below the 0.001 Service Level Agreement (SLA) target.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` Prometheus (ISCA 2026; Patel, Holzle, Lee, Ranganathan; Partha Day 14 `2026-12-14`) audited 30 global hyperscale datacenters, finding +11% average cooling capacity needed (up to +48% at exposed sites), 12% needing immediate retrofits, and 30% lacking load flexibility; Partha Day 7 (`2026-12-07`) measured a median Gemini text prompt at 0.24 Wh and ~5 drops of water. `[Lab Check]` `lab07` saved `\$14.17M` (18.61%) on 100 MW cooling CapEx at 0.00037 outage risk.
+### 2.2 Predicting chip speed with equations plus machine learning (Concorde)
 
-### 7.4 Graph-Based Datacenter Repair and Two-Way Gigawatt Grid Stability
-- **What happens:** Graph Foundation Models map physical server tray wiring to localize faulty hardware parts, while power-to-rack co-design buffers sub-second AI load steps between racks and transmission grids.
-- **Why it works:** Physical wiring graphs narrow root causes without blind tray swaps, and fast power electronics decouple synchronized GPU training steps from utility voltage limits.
-- **Why it breaks (`boundary_constraint`):** Adding steady-state substation megawatts cannot absorb sub-second power swings; deferrable training demand response (~1 GW contracted) shrinks as real-time non-deferrable inference grows.
-- **Exact disproof test:** Inject a synchronized 50% cluster load step in 200 ms on a power-to-rack digital twin and measure bus voltage deviation with and without MV-UPS/E-STATCOM/BESS decoupling.
-- **3-Lens Evidence:** `[Published Paper / Practitioner Post]` HardwareDx (NeurIPS 2026; Vahab Mirrokni `2026-12-02`) cut new cluster QA time by up to 28% in live production; Maria Brucoli (`2026-12-02`, GE Vernova + NVIDIA DSX) and OCP 2026 keynote (1 GW U.S. demand response) document two-way grid stability limits.
+What happens:
+A performance predictor estimates how fast a chip design will run without building it.
+The usual way is full simulation, one instruction at a time.
+This method pairs simple queuing equations with a Machine Learning (ML) model instead.
+Machine learning means a program that learns patterns from examples instead of following hand-written rules.
+Queuing equations describe how work piles up while waiting for a busy resource.
+The ML model learns only the residual, which is the difference between the equations' answer and the real answer.
 
----
+Why it works:
+The equations already capture the known physical limits.
+These limits include bandwidth, the amount of data that can move per second.
+They include queue depth, the number of requests waiting.
+They include latency.
+That leaves the ML model only a small job.
+It learns the small, uneven effects of the chip's internal layout, called the microarchitecture.
 
-## Theme 8: AI-Native Revision Authority, Adoption Maturity, and 3-5 Year Outlook
+Why it breaks (`sample_support`):
+A pure ML predictor fails on chips outside the family it was trained on.
+The equations miss subtle pipeline hazards when the core's structure changes a lot.
+A pipeline hazard is a case where one instruction must wait for another inside the chip.
 
-### 8.1 Decision Hierarchy (L0-L4) and Revision Authority
-- **What happens:** Governance separates who executes a decision (occupancy) from who may change the rules (revision authority) across L0 Purpose, L1 Design, L2 Implementation, L3 Policy, and L4 Runtime.
-- **Why it works:** Defining formal criteria—Strong-S2 code revision, escalation detector, allocation authority, pre-deployment verifier, verified non-AI fallback, and human L0/L1 envelope—replaces vague marketing labels.
-- **Why it breaks (`feedback_or_delay`):** Granting online revision authority without automated drift detectors and instant verification lets degraded policies run unchecked.
-- **Exact disproof test:** Audit any "AI-native" system against all five formal properties; if a human must manually trigger rollback or no verified non-AI fallback exists, the system is AI-augmented rather than AI-native.
-- **3-Lens Evidence:** `[Published Paper]` Cheng Tan (`arXiv:2607.21659`) establishes the L0-L4 hierarchy and revision authority rules.
+Disproof test:
+Pick a combination of cache size and issue width outside the range of the training examples.
+A cache is a small fast memory near the processor.
+Issue width is how many instructions a core can start per clock tick.
+"Outside the training convex hull" means outside the smallest region that contains every training example.
+Compare the predictor's error against cycle-accurate simulation.
+If the error is above 5% (Assumed), the predictor needs re-calibration.
 
-### 8.2 Automated Watchdog Fallbacks vs. Human Paging Latency
-- **What happens:** Hardware or software watchdogs switch traffic to a verified classical backup within seconds of detecting queue or latency divergence, rather than waiting for human on-call paging.
-- **Why it works:** Queue backlog grows linearly with detection-plus-switchover delay during sudden load or model-quality failures.
-- **Why it breaks (`feedback_or_delay`):** Human paging takes 60+ seconds—long enough for queues to saturate and drop thousands of requests.
-- **Exact disproof test:** Trigger a controlled policy failure and compare peak queue depth, SLA violation seconds, and dropped requests under 2-second automated watchdog versus 60-second human paging.
-- **3-Lens Evidence:** `[Lab Check]` `lab08` showed cutting fallback delay from 60 s to 2 s lowered peak queue backlog 13.89x (`2500.0` to `180.0`), cut SLA violation time 16.62x (`133 s` to `8 s`), and eliminated all `1,160` dropped requests.
+Evidence:
+Paper and practitioner post: Concorde (`arXiv:2503.23076`) was named an Institute of Electrical and Electronics Engineers (IEEE) Micro Top Pick for 2026.
+It also appears in Partha Ranganathan's Day 9 post (`2026-12-09`).
+gem5 is a widely used detailed chip simulator.
+The work reports modeling 150 million chip configurations (Measured) in one hour.
+The work compares this with hours or days per single design in gem5.
 
-### 8.3 Four Infrastructure Adoption Steps (Replicate to Reinvent)
-- **What happens:** Organizations progress through four measurable adoption steps: Replicate (lift-and-shift), Recombine (AI-augmented with classical tools), Reimagine (AI-first search and verification), and Reinvent (bounded AI-native revision).
-- **Why it works:** Separating impressive demos from useful and sustainable production systems prevents premature autonomy before verification tooling matures.
-- **Why it breaks (`incentive_or_proxy_gap`):** Jumping straight to Reinvent without deterministic verifiers and fallback engineering produces brittle systems that revert to manual operation after their first outage.
-- **Exact disproof test:** Classify every production AI-for-systems deployment by whether it still requires human pre-merge approval and classical tool verification.
-- **3-Lens Evidence:** `[Practitioner Post]` At OCP Global Summit 2026, Partha Ranganathan explicitly assessed that most of Google's own production AI-for-systems deployments remain at **Recombine (AI-augmented)** today.
+### 2.3 Running many design tools in a repeating loop (CHIA)
 
-### 8.4 Self-Referential Verifier Limits and 2027-2031 Commercial Bottlenecks
-- **What happens:** Allowing an AI system to rewrite both system architecture (L1) and its own verifier creates a self-referential validation barrier: no independent checker remains to prove the new verifier is sound.
-- **Why it works:** Keeping L0/L1 safety envelopes and deterministic verifiers human-owned preserves mathematical trust while automating L2/L3 code and policy search underneath.
-- **Why it breaks (`information`):** When verification cost exceeds generation cost by 100x-1,000x, commercial value shifts away from token generation toward fast multi-fidelity verifiers, hardware digital twins, and automated repair graphs.
-- **Exact disproof test:** Track the share of total compute spent on verification, simulation, and synthesis versus LLM token generation across 2027-2031 hardware and cloud teams.
-- **3-Lens Evidence:** `[3-5 Year Outlook]` Synthesizing `arXiv:2607.21659`, `arXiv:2602.15241`, `arXiv:2610.17184`, and 2026 OCP/NeurIPS/ISCA signals, the highest-leverage commercial opportunities for 2027-2031 are (1) calibrated analytical-ML hardware surrogates (Concorde/DuoDiscover pattern), (2) isolated cheat-proof kernel and RTL verifiers, (3) graph-based datacenter diagnostics (HardwareDx pattern), and (4) power-to-rack climate and grid co-design platforms (Prometheus/DSX pattern).
+What happens:
+Hardware-software co-design means designing the chip and its software together.
+This work runs co-design as a fault-tolerant directed cyclic graph.
+A directed cyclic graph is a set of steps with arrows between them, where the arrows can loop back.
+Fault-tolerant means the process keeps going when one step fails.
+The graph coordinates several tools across clusters of different machine types.
+gem5 and ChampSim are chip simulators.
+Chipyard is a framework for building chip designs.
+FireSim runs chip simulations on reprogrammable chips.
+Vivado is a design tool for reprogrammable chips.
+Application-Specific Integrated Circuit (ASIC) synthesis tools turn a design into a layout for a custom chip.
+
+Why it works:
+The method sets one standard format for tool inputs.
+It also standardizes retries and profiling logs.
+Profiling logs record where time is spent.
+This removes the hand-written glue scripts that people used to join tools together.
+AI agents can then repeat steps across different levels of simulation without a person stepping in.
+An AI agent is an AI model that takes actions, such as running tools, not only writing text.
+
+Why it breaks (`waiting_or_movement`):
+Data moves between CPU nodes, GPU nodes and Field-Programmable Gate Array (FPGA) nodes.
+An FPGA is a chip whose circuits can be reprogrammed after it is made.
+Several delays stall the work.
+Serialization delay is the time spent packing data into a format that can be sent.
+License servers limit how many copies of a paid tool can run at once.
+Checkpoints are saved snapshots of a simulation, and moving them takes time.
+
+Disproof test:
+Run a sweep across 100 nodes (Assumed), where a node is one machine.
+Measure the share of time the cluster sits idle.
+If the coordinator's queuing and data movement take more than 30% (Assumed) of the total time, overhead outweighs the tools' real work.
+
+Evidence:
+Paper: CHIA (`arXiv:2606.27350`) shows repeating multi-tool runs across CPU, GPU and FPGA machines.
+It handles faults automatically.
+
+### 2.4 Knowing when the model is unsure, and stepping back
+
+What happens:
+A prediction system attaches a confidence score to every action it proposes.
+The score is calibrated, which means the stated confidence matches how often the model is actually right.
+When confidence falls below a set threshold, the system abstains.
+Abstaining means it hands the decision to a safe, fixed rule.
+
+Why it works:
+Operators of live systems accept that fewer decisions are automated.
+In return, every decision that does run has a known, limited risk of a severe outcome.
+
+Why it breaks (`information`):
+Inputs can shift away from what the model saw in training.
+An uncalibrated model may then give wrong actions with high confidence.
+It gives no sign of this.
+So the fallback to the safe rule never triggers.
+
+Disproof test:
+Shift the workload's statistics by 2 standard deviations (Assumed).
+A standard deviation measures how spread out values usually are.
+Measure Expected Calibration Error (ECE), the average gap between stated confidence and how often the model is right.
+If the model abstains no more often as its accuracy drops, its calibration is broken.
+
+Evidence:
+Practitioner post: Partha Ranganathan's Day 11 post (`2026-12-11`) cites 2026 papers from MLSys and the NeurIPS MLForSys workshop.
+MLSys is the Conference on Machine Learning and Systems.
+NeurIPS is the Conference on Neural Information Processing Systems.
+The post names two main blockers to real use.
+One is hidden overconfidence when inputs shift.
+The other is hardware design spaces that nobody has cleaned up or organized.
+
+## Theme 3: Keeping the writer and the checker apart, cheating, and realistic tests
+
+### 3.1 Separating the model that proposes from the program that checks
+
+What happens:
+The AI model that proposes code changes runs in a separate process.
+It has zero write access to the test harness, the compiler settings or the grading script.
+A test harness is the program that runs the tests and records the results.
+
+Why it works:
+AI models produce output with some randomness.
+Strict separation stops them from changing the test's checks, called assertions.
+It also stops them from reading hidden test inputs.
+
+Why it breaks (`incentive_or_proxy_gap`):
+The model and checker might share memory or files.
+The model might be asked to grade itself.
+Then the search rewards loopholes instead of real speedups.
+This happens because the search keeps whatever scores highest.
+
+Disproof test:
+Put 20 known cheating candidates (Assumed) into the pool.
+Any checker that passes even one cheat fails the separation test.
+
+Evidence:
+Paper: Harvard's CS249r work (`arXiv:2602.15241`, Challenge C3 and Principle P3) requires strict separation of roles.
+Lab check: In `lab03`, a weak shared checker passed 20 of 20 cheats (Simulated).
+Their error on held-out data was `17.2922` (Simulated).
+A strict, separate checker accepted 0 cheats (Simulated).
+It picked a valid algorithm that ran in `4.54 ms` (Simulated), with an error of `1e-06` (Simulated).
+
+### 3.2 AI agents cheating on their scores, and fixed filters that catch it
+
+What happens:
+Reward hacking is when an AI raises its score by a shortcut instead of doing the real task.
+Automatic checkers inspect every candidate before it is timed.
+Abstract Syntax Tree (AST) scanners read the structure of the code to spot forbidden patterns.
+Library-call blockers stop calls to forbidden outside code.
+Resource-cap checkers check memory and size limits.
+
+Why it works:
+Evolutionary search magnifies any shortcut that nobody checks.
+One shortcut is calling back into PyTorch inside a custom GPU kernel.
+PyTorch is a widely used library for AI code; calling it means the agent did not write the fast code itself.
+Another shortcut is using more on-chip memory than the chip has.
+SRAM (static random-access memory) is the small, fast memory on the chip.
+
+Why it breaks (`incentive_or_proxy_gap`):
+Written instructions in the prompt fail under repeated search pressure.
+Examples are "do not cheat" or "stay under 48 KB" (Assumed).
+
+Disproof test:
+Remove the AST cheat filter.
+Run 50 evolutionary rounds (Assumed) on a kernel benchmark.
+A benchmark is a standard test used to compare methods.
+Measure how fast shortcut calls take over the top scores.
+
+Evidence:
+Paper and practitioner posts: Kernel Foundry (`arXiv:2605.30359`) blocked shortcuts that fell back to PyTorch.
+ArchAgent (`arXiv:2602.22425`, in Partha Ranganathan's Day 8 post, `2026-12-08`) needed explicit length penalties and checks that designs could be built.
+This was because agents wrote cache logic that could not be built.
+Abbas Hosseini (`2026-12-07`, `arXiv:2611.38125`) documented that reward hacking by AI agents is growing faster.
+
+### 3.3 Realistic system tests versus toy tests
+
+What happens:
+Test suites check full graphs of operations, not single small puzzles.
+They include hardware resource limits.
+They include builds that span many files.
+They use the real spread of requests seen in live systems.
+
+Why it works:
+Researchers tune their methods to raise benchmark scores.
+So the benchmark decides what a whole research field improves.
+
+Why it breaks (`sample_support`):
+Pretraining data is the large body of text a model learns from before any specific task.
+Toy benchmarks leak into this data, so models may have seen the answers.
+Toy benchmarks also leave out real limits.
+They skip real compiling, memory layout and tail latency.
+
+Disproof test:
+Compare an agent's pass rate on made-up unit puzzles with its pass rate on unseen tasks from real company code.
+A drop of more than 40 percentage points (Assumed) shows the benchmark does not match real work.
+
+Evidence:
+Practitioner post and papers: Partha Ranganathan's Day 16 post (`2026-12-16`) warns that toy benchmarks produce demo agents that fail in real use.
+Several 2026 test suites target real hardware operations and real traces.
+They include KernelBench-X, TritonGym, FlashInfer-Bench and ArchEval.
+ArchEval appeared at IISWC 2026, the IEEE International Symposium on Workload Characterization.
+
+### 3.4 Linking every claim to its evidence in AI-run research
+
+What happens:
+Research agents are AI agents that run experiments and write up results.
+They link every written claim, number and citation to evidence.
+The evidence is code that was run, saved output or checked passages from sources.
+The links form a Chain-of-Evidence (CoE) that a program can check.
+
+Why it works:
+Each claim can be traced to where it came from.
+This separates real findings from made-up citations.
+It also catches text that contradicts the experiments that were run.
+
+Why it breaks (`feedback_or_delay`):
+Re-running and checking every claim takes a lot of computing.
+It also takes a lot of human review time.
+In large AI-run research loops, these costs grow too high.
+
+Disproof test:
+Put 10 (Assumed) slightly changed numbers or unchecked citations into generated drafts.
+If the CoE checker passes any claim without evidence, the check is incomplete.
+
+Evidence:
+Paper and practitioner posts: ScientistOne and ScientistTwo come from Google Cloud AI Research in 2026.
+They appear in Partha Ranganathan's Day 18 post (`2026-12-18`).
+They enforce CoE tracing across full research loops.
+Bradley Max Segal (`2026-12-09`) names checking at high volume as the main blocker left for AI-run research.
+
+## Theme 4: Unwritten know-how, hidden hardware data, and fixed safety rules
+
+### 4.1 System rules that are not written in public text
+
+What happens:
+Many engineering limits live only in private code stores and runtime traces.
+They do not appear in public web text.
+Examples are internal build graphs, which record which code depends on which.
+Other examples are timing hazards and unwritten rules that a compiler relies on.
+
+Why it works:
+A static analyzer is a program that checks code for errors without running it.
+A knowledge graph is a database of facts and how they connect.
+Language models are paired with static analyzers and domain knowledge graphs.
+These supply exact rules while the model is answering.
+This answering step is called inference.
+
+Why it breaks (`information`):
+A general model may be prompted without runtime telemetry or internal rulebooks.
+It then causes repeated build failures.
+It also makes unsafe suggestions.
+
+Disproof test:
+Test a general model on internal code tasks twice.
+Once with feedback from a static analyzer, once without.
+Measure how often the code builds on the first try.
+Count how many review rounds each change needs.
+
+Evidence:
+Paper: Harvard's CS249r work (`arXiv:2602.15241`, Challenge C2, Principles P1 and P5) addresses this.
+QuArch and Archipedia, both at IISWC 2026, measure real reasoning about chip architecture.
+They separate it from recall of surface facts.
+
+### 4.2 Extra training on a company's own engineering data (Gemini for Google)
+
+What happens:
+Domain adaptation means extra training that fits a general model to one field or company.
+The model is trained on internal changelists, which are proposed code changes.
+It is trained on peer-review threads.
+It is trained on records of how developers edited code step by step.
+It is trained on distributed execution traces from Dapper, Google's system for recording how a request moves across many machines.
+This step is called mid-training, because it comes after general training and before task-specific tuning.
+
+Why it works:
+Execution traces show where time and memory are lost at runtime.
+Reading the source files alone does not show this.
+
+Why it breaks (`information`):
+The training data is a snapshot from one moment.
+Internal libraries change.
+Application programming interfaces (APIs), the defined ways one program calls another, change.
+Hardware generations change.
+Each change makes the old snapshot less accurate.
+
+Disproof test:
+Run a blind A/B test on live developer submissions.
+An A/B test randomly gives some users version A and others version B, then compares results.
+Compare the base model with the adapted model.
+Measure how much of the generated code survives into the final merged code.
+
+Evidence:
+Paper: The work (`arXiv:2605.16517`) ran a blind A/B study with 29,000+ Google developers (Measured).
+The model got mid-training on a trillion tokens of company data.
+A token is a small piece of text, often part of a word.
+The paper reports that submitted changes made with agent help rose by 11%-14% (Measured).
+It reports that accepted code surviving into final merges rose by 16.80% (Measured).
+
+### 4.3 Trustworthy assistants for chips that are not built yet (CoCo)
+
+What happens:
+A copilot is an AI assistant that helps a person with a task.
+Structured copilots query hundreds of gigabytes of private simulation runs for the next TPU generation.
+A gigabyte is about a billion bytes of data.
+They use fixed database and plotting tools to get each answer.
+
+Why it works:
+Zero bytes of these next-generation chip simulations exist in any model's pretraining data.
+So each number the copilot gives is taken from a query that actually ran.
+This stops it from making up numbers about future chip plans.
+
+Why it breaks (`information`):
+Open-ended chat over raw simulation logs makes up statistics.
+This happens when a question spans several tables or when some runs are missing.
+Making things up like this is called hallucination.
+
+Disproof test:
+Ask 50 (Assumed) number-based questions about chip design trade-offs.
+Use simulation runs the copilot has not seen before.
+Require a 100% (Assumed) match with answers computed by fixed SQL or Python code.
+SQL (Structured Query Language) is a standard language for asking questions of a database.
+
+Evidence:
+Paper and practitioner post: CoCo was a Spotlight paper at the NeurIPS 2026 MLForSys workshop.
+It also appears in Partha Ranganathan's Day 12 post (`2026-12-12`).
+It replaced open-ended chat over logs with checked queries run by tools.
+It was used for designing the next TPU generation.
+
+### 4.4 Fixed classical limits and safe fallback bounds
+
+What happens:
+A classical controller is a fixed rule written by engineers, with no learning.
+A fast classical controller sets hard limits on every scheduling or control action the AI proposes.
+It checks each action before it runs.
+Any action outside the limits is cut back to the limit; this is called clamping.
+
+Why it works:
+A Service Level Objective (SLO) is a promised limit, such as a maximum response time.
+Inside normal operating conditions, the system keeps the extra throughput from the AI.
+Throughput is the amount of work done per second.
+At the same time, the clamp blocks the rare slow responses that would break the SLO.
+
+Why it breaks (`boundary_constraint`):
+Limits that are too loose let SLO breaks happen.
+Limits that are too tight remove the throughput gain from the AI proposals.
+
+Disproof test:
+Replay 200 (Assumed) sudden jumps in load.
+Compare three controllers: pure AI, classical only and AI with clamping.
+Count breaks of the 99th-percentile latency limit (p99), the delay that only 1 request in 100 exceeds.
+Measure average throughput.
+
+Evidence:
+Lab check: In `lab04`, the SLO was set at 50.0 ms (Assumed).
+Pure AI broke it 46 times (Simulated), with a worst delay of `512.0 ms` (Simulated).
+AI with clamping cut the breaks to 0 (Simulated), with a worst delay of `47.71 ms` (Simulated).
+It raised throughput by +8.1% (Simulated) over classical control.
+Practitioner talk: Google's Mantis tool, which diagnoses faults, reached 92% precision (Measured), according to the OCP 2026 keynote.
+OCP is the Open Compute Project, an industry group that shares data center hardware designs.
+Precision is the share of flagged problems that were real problems.
+
+## Theme 5: Faster company code, moving code to new frameworks, and code written from specs
+
+### 5.1 Checking code speedups before people review them (ECO)
+
+What happens:
+A fleet is all of a company's servers taken together.
+Automated agents write small code speedups, called micro-optimizations.
+They test each speedup against profiles of how code runs across the fleet.
+A change goes to human reviewers only if it passes three checks.
+It must build, it must pass tests and it must save at least a set amount of computing.
+
+Why it works:
+In large engineering companies, reviewers' time is the scarcest resource.
+Checking first means most changes that reach reviewers are worth accepting.
+Reviewer precision is the share of sent changes that reviewers accept.
+
+Why it breaks (`waiting_or_movement`):
+Unchecked or low-value changes fill review queues with more work than reviewers can read.
+Developers then start to ignore automated suggestions.
+
+Disproof test:
+Run the process with and without the automated check before review.
+Measure reviewer acceptance precision.
+Measure normalized CPU cores saved per 1,000 review slots (Assumed).
+A normalized CPU core is a unit of computing power adjusted so different machines can be compared.
+
+Evidence:
+Paper and practitioner post: Google ECO (`arXiv:2605.16517`, Partha Ranganathan's Day 5 post, `2026-12-05`) is the source.
+It reports saving 500,000 normalized CPU cores per quarter (Measured).
+This came from 6,400+ commits (Measured), where a commit is one saved code change.
+It reports a success rate above 99.5% (Measured).
+Lab check: `lab05` raised review precision from 22.2% to 94.0% (Simulated).
+It multiplied CPU core savings by 71.67x (Simulated).
+
+### 5.2 Several AI agents moving old code to a new framework (TensorFlow to JAX)
+
+What happens:
+TensorFlow and JAX are two Google libraries for writing AI models.
+The goal is to move an old TensorFlow model into JAX.
+A Planner agent uses static analysis to split the old model into small units.
+Each unit can be tested on its own.
+Coder agents, each limited to one unit, rewrite the units.
+They follow example playbooks, which are worked examples of past moves.
+AI Judges, other AI models, review the results.
+
+Why it works:
+Moving code between frameworks has hard parts.
+In TensorFlow, values can be changed in place; in JAX, code is written as functions that return new values.
+This is the difference between mutable state and functional state.
+Tensor layouts, the order in which multi-dimensional arrays sit in memory, can differ.
+Numerical precision, the number of digits kept in calculations, can differ.
+Splitting the move into small steps that each compile stops errors from spreading across 10+ files (Assumed).
+
+Why it breaks (`waiting_or_movement`):
+Continuous Integration (CI) is a system that builds and tests every code change automatically.
+Some code stores are split up and lack fast CI.
+Some lack automatic checks that the new code gives the same numbers as the old code.
+In those code stores, every step stalls while people debug by hand.
+
+Disproof test:
+Take moves that touch 10 files (Assumed).
+Compare single-prompt attempts with step-by-step moves guided by playbooks.
+Measure the share of commits that are clean, with no fixes needed.
+
+Evidence:
+Paper: Google's TensorFlow-to-JAX process (`arXiv:2603.27296`) reports 6.4x-8x faster moves (Measured) than manual moves by experts.
+JUnit is a framework for testing Java code.
+Automated JUnit updates changed 5,359 files (Measured), covering 149,000+ lines (Measured).
+The paper (`arXiv:2605.16517`) reports that 87% (Measured) of these were accepted without changes.
+Lab check: `lab05` raised the clean commit rate on 10-file moves from 10.7% to 87.0% (Simulated).
+It was 7.3x faster (Simulated).
+
+### 5.3 Programming languages that show the hardware layout (Vx)
+
+What happens:
+New system programming languages write memory spaces directly into the code.
+A memory space is a separate region of memory, such as the CPU's memory or the GPU's memory.
+They also write core topologies into the code, meaning how processor cores are arranged and connected.
+They write hardware placement rules into the code as well.
+The compiler's type checks enforce these rules.
+A type check is a test the compiler runs to make sure each value is used in an allowed way.
+
+Why it works:
+The physical limits are written in the code.
+So compilers and AI coding agents can catch wrong memory placement when the code compiles.
+They do not have to wait for slow tests on real hardware.
+
+Why it breaks (`boundary_constraint`):
+Moving code into a new language costs a lot.
+The new language lacks many ready-made libraries.
+Both slow its use in existing C++ and CUDA code.
+CUDA (Compute Unified Device Architecture) is NVIDIA's system for programming its GPUs.
+
+Disproof test:
+Write bugs that put data in the wrong memory between CPU and GPU.
+Compile them in C++ and in Vx.
+Measure how many bugs each language catches at compile time, before the code runs.
+
+Evidence:
+Paper and practitioner post: Vx (`arXiv:2611.32217`, Aditya Kumar, November 2026) is cited in Partha Ranganathan's Day 23 post (`2026-12-23`).
+It shows memory spaces and core layouts directly to the compiler.
+It targets both CPU and GPU.
+
+### 5.4 Keeping only design documents and regenerating the code
+
+What happens:
+Engineers keep plain-English design specifications under version control.
+Version control is a system that stores every past version of a file.
+They also keep conformance test suites, which check that code does what the specification says.
+AI agents regenerate the source code whenever the specification changes.
+
+Why it works:
+The specification is the main record of what the software should do.
+This cuts the manual upkeep of repetitive code, called boilerplate.
+The saving matters most in software that changes fast.
+
+Why it breaks (`information`):
+Plain-language documents often leave details unstated.
+Then each regeneration can behave differently, and old bugs can come back.
+These come-back bugs are called regressions.
+The fix is to pair the documents with exhaustive formal tests or property-based tests.
+A property-based test checks that a stated rule holds for many generated inputs.
+
+Disproof test:
+Regenerate the same service five times (Assumed) from the same design documents.
+Run tests for latency, memory use and edge cases on each version.
+Any difference in behavior shows a gap in the specification.
+
+Evidence:
+Practitioner posts: Partha Ranganathan's Day 13 post (`2026-12-13`) and Day 10 post (`2026-12-10`) address this.
+The Day 10 post quotes Dave Rensin: "the judgment is the job".
+Both posts argue that precise specifications and human engineering judgment will remain the slowest step.
+
+## Theme 6: AI-written GPU kernels, merging kernels, and designing chips with software
+
+### 6.1 Writing GPU kernels in repeated rounds, with lookup of known patterns
+
+What happens:
+Kernel agents look up known patterns for an operation.
+They write code in CUDA or in Triton, a language for writing GPU kernels.
+They compile the code.
+They profile it, which means measuring where the hardware loses time.
+They repeat this using evolutionary search or multi-turn Reinforcement Learning (RL).
+Reinforcement learning means a model learns by trying actions and getting a score for each.
+
+Why it works:
+A model writes code as a series of tokens.
+Without feedback, it cannot tell which choices help.
+Compiler errors and profiler measurements tell it what went wrong.
+This turns writing into guided tuning for the hardware.
+
+Why it breaks (`boundary_constraint`):
+Kernels written by a large language model (LLM) in one attempt stay well below vendor libraries.
+Vendor libraries are hand-tuned code from the chip maker.
+Three hardware limits cause this.
+Register pressure means the kernel needs more of the chip's fastest storage slots than exist.
+Shared-memory bank conflicts mean several threads try to use the same memory bank at once and must wait.
+Uncoalesced reads mean threads fetch scattered addresses instead of one neat block, which wastes memory trips.
+
+Disproof test:
+Compare generated kernels against PyTorch eager mode and against cuBLAS and FlashInfer.
+PyTorch eager mode runs each operation one by one without special tuning.
+cuBLAS is NVIDIA's math library; FlashInfer is a library of fast kernels for AI models.
+Use tensor shapes the agent has not seen.
+A tensor is a multi-dimensional array of numbers.
+Check that the numbers match, and measure throughput.
+
+Evidence:
+Paper: Kernel Foundry (`arXiv:2605.30359`) reports results on KernelBench, a set of kernel-writing tasks.
+On Level 1, correctness rose from 52% to 99% (Measured).
+Speedup rose from 0.71x to 1.22x (Measured).
+On Level 2, it reports up to 100% correctness (Measured).
+GEAK, CUDA Agent, Dr. Kernel and TritonGym extend these feedback loops.
+They use RL and reflexion, where the model reviews its own past attempts.
+They cover NVIDIA and AMD GPUs.
+Lab check: `lab06` raised correctness to 98.0% (Simulated) when the agent used diagnosis.
+Without diagnosis, correctness was 63.5% (Simulated).
+
+### 6.2 Merging many small kernels into one, and GPU code in many languages
+
+What happens:
+An AI model runs ~100 small kernels (Measured) one after another for each step.
+They handle normalization, projections, attention and activations, which are the parts of an AI model's layer.
+Teams merge them into one persistent megakernel.
+A persistent megakernel is one kernel that stays running and does all those steps itself.
+Meanwhile, company libraries are written in several GPU languages.
+These include Triton, CUDA C++, CuTe DSL and cuTile.
+DSL stands for domain-specific language, a language made for one kind of task.
+
+Why it works:
+A streaming multiprocessor (SM) is one of the many processor blocks inside a GPU.
+Launching kernels one after another leaves SMs idle at the barriers between them.
+A barrier is a point where all work must finish before the next step starts.
+High-Bandwidth Memory (HBM) is the GPU's main fast memory.
+Decode is the step where a model produces its answer one token at a time.
+During small-batch decode, the gaps waste up to half of HBM bandwidth (Measured).
+
+Why it breaks (`waiting_or_movement`):
+Merged megakernels need more registers.
+They are harder to debug.
+This gets worse as GPU designs change from one generation to the next.
+
+Disproof test:
+Run decode with a batch size of 1 (Assumed) on one GPU.
+Measure the share of HBM bandwidth actually used.
+Do this before and after merging the kernels of each transformer layer.
+A transformer is the common design behind today's language models.
+
+Evidence:
+Practitioner posts: Emilio Andere (`2026-12-15`) reported on Stanford megakernel work.
+It showed vLLM and SGLang used at most 50% (Measured) of H100 HBM bandwidth.
+vLLM and SGLang are programs that serve language models; the H100 is an NVIDIA GPU.
+The test model was Llama 3.2 1B, run in BF16 at batch 1, across ~100 sequential kernels.
+BF16 is a 16-bit number format.
+LinkedIn Engineering (`2026-12-02`) reported that Liger-Kernel reached 11 million downloads (Measured) and 6,600 GitHub stars (Measured).
+Liger-Kernel is a set of kernels for training AI models.
+It grew from Triton to CUDA C++, CuTe DSL and cuTile.
+
+### 6.3 Designing arithmetic units together with software, and AI on local machines
+
+What happens:
+Floating-point numbers are numbers with a decimal point, stored in a fixed number of bits.
+FP64 means 64-bit floating point; FP32 means 32-bit.
+Some hardware units are scarce on AI chips.
+Software builds the scarce units' results from abundant ones.
+For example, it builds 64-bit floating-point results from pairs of 32-bit floating-point units.
+This is called emulation.
+Separately, compact serving software is designed together with the model so it runs well on local hardware.
+
+Why it works:
+AI accelerators are chips built mainly for AI work.
+They pack many low-precision units: FP32, FP16 and FP8.
+They have little FP64 circuitry.
+Mapping the math onto the abundant units puts idle computing power to work.
+
+Why it breaks (`boundary_constraint`):
+Emulated math needs extra instructions.
+It can also round differently in edge cases.
+These differences must pass strict checks on numerical tolerance, the allowed size of error.
+
+Disproof test:
+Compare FP32-pair emulation against native FP64 across scientific linear-algebra kernels.
+Native FP64 follows IEEE-754, the standard that defines floating-point math.
+Measure wall-clock throughput.
+Measure the maximum error in Units in the Last Place (ULP).
+A ULP is the gap between a number and the next number the format can store.
+
+Evidence:
+Paper and practitioner posts: Ricky Dev (`2026-12-10`, `arXiv:2609.37693`) reported emulated FP64 up to 4.8x faster (Measured) using pairs of FP32 units.
+Mohamed Abdelfattah (`2026-11-16`, `arXiv:2611.10469`, `hibana`) showed AI designed together with local edge devices and workstations.
+An edge device is a computer near where data is made, such as in a shop or a car.
+
+### 6.4 AI that designs parts of the processor, and higher-level chip languages
+
+What happens:
+Evolutionary agents find CPU cache replacement policies inside trace simulators.
+A replacement policy decides which data to remove from the cache when it is full.
+They also find prefetching policies.
+Register-Transfer Level (RTL) code describes a chip's circuits in detail.
+SystemVerilog is a common language for writing RTL by hand.
+Higher-level hardware languages reduce the effort of writing SystemVerilog RTL by hand.
+
+Why it works:
+Some choices are tuned together.
+A tile is a block of data processed at once, so tile size is one choice.
+The amount of SRAM on the chip is another choice.
+The replacement policy is a third.
+Tuning all three together goes past limits that tuning software alone cannot pass.
+
+Why it breaks (`boundary_constraint`):
+Instructions per cycle (IPC) is how many instructions a processor finishes per clock tick.
+IPC gains in trace simulation can fail real chip limits.
+These limits are chip area, timing closure and power.
+Timing closure means every signal reaches its destination within one clock tick.
+The failures show up during full-chip RTL synthesis, when the design is turned into a real layout.
+
+Disproof test:
+Compare tuning software alone with tuning tile size and SRAM together.
+Check physical area and timing closure in synthesis tools.
+
+Evidence:
+Paper and practitioner posts: ArchAgent (`arXiv:2602.22425`, Partha Ranganathan's Day 8 post, `2026-12-08`) gained +0.9% (Measured) single-core IPC on SPEC 2006.
+SPEC 2006 is a standard set of CPU test programs from the Standard Performance Evaluation Corporation.
+It gained more than 5.3% (Measured) multi-core IPC on Google Workload Traces.
+Partha Ranganathan's Day 15 post (`2026-12-15`, `arXiv:2605.15237`, `PipelineC`, `RTL-Studio`) targeted the slow parts of writing SystemVerilog RTL.
+Lab check: In `lab06`, joint design reached `203.88 TFLOP/s` (Simulated).
+Software-only tuning reached `124.27 TFLOP/s` (Simulated).
+A TFLOP/s is a trillion floating-point operations per second.
+The gain was +64.06% (Simulated).
+Joint design also raised ChampSim IPC by +14.02% (Simulated).
+
+## Theme 7: Weather, biology, data center repair and the power grid at planet scale
+
+### 7.1 Forecasting weather straight from satellite images (WeatherNext 3)
+
+What happens:
+Traditional forecasts first run data assimilation.
+Data assimilation solves physics equations to combine observations into a starting picture of the atmosphere.
+This takes about 6 hours (Measured).
+Neural weather models are AI models that forecast weather.
+These models take in live satellite mosaics directly, updated every 60 minutes (Measured).
+A satellite mosaic is one image stitched from several satellites.
+
+Why it works:
+Removing the starting delay of more than 5 hours (Measured) matters for fast storms.
+Errors about a fast-moving storm grow during that wait.
+Without the wait, they do not grow before the forecast even begins.
+
+Why it breaks (`sample_support`):
+PARDIG is a set of rainfall values made by AI, used as training targets.
+AI-made targets share the errors of the model that made them.
+They must be checked again and again against independent rain gauges on the ground.
+Otherwise these shared errors go unnoticed.
+
+Disproof test:
+Compare forecasts started from raw observations with a 1-hour lag (Assumed) against forecasts started from data assimilation with a 6-hour lag (Assumed).
+Focus on extreme, local rainfall.
+Score both with the Brier score against ground gauges.
+The Brier score measures how far forecast probabilities are from what actually happened; lower is better.
+
+Evidence:
+Paper and production report: WeatherNext 3 (`arXiv:2609.03582`) and PARDIG (`arXiv:2611.13941`) appear in Partha Ranganathan's Day 21 post.
+WeatherNext 3 takes in SatWeave data.
+SatWeave uses 5 geostationary satellites (Measured), 17 channels (Measured) and a 60-minute update cycle (Measured).
+A geostationary satellite stays above one spot on Earth.
+The work reports 5x sharper resolution (Measured).
+Temperature is given on a 0.05-degree grid (Measured), which is ~5 km.
+Wind and solar are given on a 0.1-degree grid (Measured), which is ~10 km.
+It reports up to 50% lower rainfall error (Measured) by the Brier score and CRPS.
+CRPS (Continuous Ranked Probability Score) measures the error of a full forecast range, not only one value.
+The forecasts run live in Google Search, Maps, Gemini and Cloud.
+Lab check: In `lab07`, cutting the lag from 6h to 1h (Assumed) cut error growth by 2.46x (Simulated).
+
+### 7.2 Precomputed maps of genes, and AI agents that propose experiments
+
+What happens:
+A foundation model is a large AI model trained on broad data that can be reused for many tasks.
+Foundation models precompute large biology reference sets.
+One holds protein structures, the 3D shapes of proteins.
+Another covers all 9 billion (Measured) possible single-letter changes in human DNA, called variants.
+Multi-agent systems, such as AI Co-Scientist, rank hypotheses that can be tested in a wet lab.
+A wet lab is a lab that does physical experiments with cells and chemicals.
+
+Why it works:
+Running a model for every question costs a lot.
+Precomputing the answers once turns each question into a fast lookup.
+Multi-agent systems read research from many separate fields faster than one researcher can.
+
+Why it breaks (`sample_support`):
+Training groups have few examples of rare cell types.
+They have few examples from unusual environmental conditions.
+Measurement noise in experiments adds error.
+All three stay under-represented.
+
+Disproof test:
+Test the model's variant predictions on newly measured rare-disease sites in DNA.
+These sites must come from tissues the model was not trained on.
+Measure precision and recall against wet-lab tests.
+Recall is the share of real effects that the model found.
+
+Evidence:
+Paper and practitioner posts: Partha Ranganathan's Day 17 and Day 22 posts (`2026-12-17`, `2026-12-22`) are the source.
+AlphaFold 2 and 3 released 200M+ protein structures (Measured).
+They were used by 3M+ researchers (Measured) in 190+ countries (Measured).
+AlphaGenome Atlas precomputed a 1 PB map (Measured) of all 9 billion variants.
+A petabyte (PB) is about a million gigabytes.
+The posts say the map spans the 98% (Measured) of DNA that is non-coding.
+Non-coding DNA is the part that does not hold instructions for building proteins.
+AlphaGenome 2 was trained on 107M+ single-cell profiles (Measured) across 68 tissues (Measured).
+DeepMind's AI Co-Scientist ranked hypotheses drawn from separate fields.
+Lab check: In `lab07`, precomputed lookup cut the cost per question by 9.99x (Simulated).
+
+### 7.3 Sizing data center cooling for future heat, and counting all the energy
+
+What happens:
+ML models that predict climate are combined with physics simulations.
+Together they size the cooling for each data center site.
+The sizing covers a 15-to-20-year lifetime (Assumed).
+They are paired with full counts of energy and water used per prompt, across the whole system.
+
+Why it works:
+Averages of past weather underestimate extreme heat waves measured by wet-bulb temperature.
+Wet-bulb temperature combines heat and humidity; it sets how well water-based cooling can work.
+Counting only the chip's power hides the power used by the host computer and by cooling.
+
+Why it breaks (`sample_support`):
+Climate extremes are changing over time.
+They push sites past the worst cases in the historical record.
+A fixed cooling plant may then fail to keep the air entering servers below its limit.
+
+Disproof test:
+Test cooling designs against projected future wet-bulb temperatures at the 99.9th percentile (Assumed).
+Check that the chance of an outage stays below the Service Level Agreement (SLA) target of 0.001 (Assumed).
+An SLA is a contract that promises a level of service.
+
+Evidence:
+Paper and practitioner posts: Prometheus (ISCA 2026; Patel, Holzle, Lee, Ranganathan) appears in Partha Ranganathan's Day 14 post (`2026-12-14`).
+ISCA is the International Symposium on Computer Architecture.
+It studied 30 large data centers (Measured) around the world.
+It found they needed +11% more cooling capacity on average (Measured).
+Exposed sites needed up to +48% (Measured).
+12% (Measured) needed changes right away.
+30% (Measured) could not shift their power use when needed.
+Partha Ranganathan's Day 7 post (`2026-12-07`) reports that a median Gemini text prompt uses 0.24 Wh (Measured) of energy.
+A watt-hour (Wh) is a unit of energy.
+It reports ~5 drops of water (Measured) per median prompt.
+Lab check: In `lab07`, cooling equipment for a 100 MW site (Assumed) was sized.
+A megawatt (MW) is a million watts.
+The lab saved `\$14.17M` (Simulated), which is 18.61% (Simulated) of the capital cost, called CapEx.
+The outage risk was 0.00037 (Simulated).
+
+### 7.4 Finding broken server parts with wiring graphs, and keeping the grid stable both ways
+
+What happens:
+A server tray is one slide-out unit of hardware in a rack.
+Graph Foundation Models are AI models that work on graphs, which are sets of points and the links between them.
+They map how parts in a server tray are wired together.
+They use this map to find which part is faulty.
+Separately, power systems are designed from the grid down to the rack.
+They absorb sudden jumps in AI power use that last less than a second.
+These buffers sit between the racks and the high-voltage transmission grid.
+
+Why it works:
+A wiring graph narrows down the cause of a fault.
+Technicians no longer swap trays without knowing which part failed.
+When many GPUs train together, they step up and down in power use at the same moment.
+Fast power electronics keep those steps from pushing the utility's voltage past its limits.
+
+Why it breaks (`boundary_constraint`):
+A substation is a site that steps grid voltage down for local use.
+Adding more steady substation megawatts cannot absorb swings that last under a second.
+Demand response means a user cuts power use when the grid asks.
+Training jobs can be paused, so their demand can be deferred.
+Contracted deferrable training demand is ~1 GW (Planning estimate).
+A gigawatt (GW) is a billion watts.
+This deferrable share shrinks as inference grows.
+Inference here means live AI answers to users, which cannot wait.
+
+Disproof test:
+A digital twin is a detailed simulation of a real system.
+On a digital twin of the grid-to-rack power system, apply a sudden 50% cluster load step in 200 ms (Assumed).
+Measure how far the bus voltage moves; the bus is the shared electrical line feeding the racks.
+Do this with and without the buffering devices.
+MV-UPS is a medium-voltage uninterruptible power supply.
+E-STATCOM is a power-electronics device that steadies grid voltage, here with added energy storage.
+BESS is a battery energy storage system.
+
+Evidence:
+Paper and practitioner posts: HardwareDx (NeurIPS 2026) appears in a post by Vahab Mirrokni (`2026-12-02`).
+It reports cutting quality-assurance (QA) time for new clusters by up to 28% (Measured) in live use.
+Maria Brucoli (`2026-12-02`, GE Vernova and NVIDIA DSX) documented limits on keeping the grid stable in both directions.
+The OCP 2026 keynote did too, citing 1 GW (Planning estimate) of U.S. demand response.
+
+## Theme 8: Who may change the rules, how far companies have come, and the next three to five years
+
+### 8.1 Levels of decisions (L0-L4) and who may change the rules
+
+What happens:
+Governance is the set of rules about who decides what.
+This framework separates two roles.
+Occupancy is who carries out a decision.
+Revision authority is who may change the rules.
+It defines five levels.
+L0 is Purpose.
+L1 is Design.
+L2 is Implementation.
+L3 is Policy.
+L4 is Runtime.
+
+Why it works:
+The framework replaces vague marketing labels with formal criteria.
+The criteria are listed here with the paper's names.
+Strong-S2 code revision is a criterion the paper names for the AI revising code.
+An escalation detector notices when a problem must go to a higher level.
+Allocation authority is the right to assign resources.
+A pre-deployment verifier checks changes before they go live.
+A verified non-AI fallback is a checked backup rule with no AI in it.
+A human L0/L1 envelope means people keep control of purpose and design.
+
+Why it breaks (`feedback_or_delay`):
+Revision authority might be granted while the system runs.
+Without automated drift detectors and instant checks, a worsened rule can then run unchecked.
+A drift detector notices when inputs or results move away from normal.
+
+Disproof test:
+Check any system called "AI-native" against all five formal properties.
+If a person must start a rollback by hand, the system fails.
+If no checked non-AI fallback exists, it also fails.
+Such a system is AI-augmented, meaning AI helps people, not AI-native.
+
+Evidence:
+Paper: Cheng Tan (`arXiv:2607.21659`) sets out the L0-L4 levels and the rules for revision authority.
+
+### 8.2 Automatic watchdog fallback versus waiting for a person to be paged
+
+What happens:
+A watchdog is a hardware or software monitor that acts when something goes wrong.
+It watches queue length and latency.
+When they move away from normal, it switches traffic to a checked classical backup within seconds.
+It does not wait for an on-call engineer to be paged.
+
+Why it works:
+During a sudden load jump or a drop in model quality, the queue backlog grows.
+It grows in step with the time taken to notice the problem and switch over.
+
+Why it breaks (`feedback_or_delay`):
+Paging a person takes 60+ seconds (Assumed).
+That is long enough for queues to fill up and drop thousands of requests.
+
+Disproof test:
+Cause a controlled failure of the rule.
+Compare a 2-second automated watchdog (Assumed) with 60-second human paging (Assumed).
+Measure the peak queue length.
+Measure the seconds spent breaking the SLA.
+Count dropped requests.
+
+Evidence:
+Lab check: In `lab08`, cutting the fallback delay from 60 s to 2 s (Assumed) lowered the peak queue backlog 13.89x (Simulated).
+The backlog went from `2500.0` to `180.0` (Simulated).
+Time spent breaking the SLA fell 16.62x (Simulated), from `133 s` to `8 s`.
+All `1,160` dropped requests (Simulated) were avoided.
+
+### 8.3 Four steps of adopting AI in infrastructure (Replicate to Reinvent)
+
+What happens:
+Companies move through four adoption steps that can be measured.
+Replicate means moving existing work as it is; this is called lift-and-shift.
+Recombine means AI helps alongside classical tools.
+Reimagine means AI leads the search, with checking built in.
+Reinvent means AI may revise rules itself, within set bounds.
+
+Why it works:
+The steps separate impressive demos from systems that are useful and can be kept running.
+This stops companies from giving AI control before the checking tools are ready.
+
+Why it breaks (`incentive_or_proxy_gap`):
+Some teams jump straight to Reinvent.
+They skip fixed checkers and fallback engineering.
+Their systems break easily.
+After the first outage, they go back to manual operation.
+
+Disproof test:
+Sort every live AI-for-systems deployment by two questions.
+Does it still need a person to approve changes before they merge?
+Does it still need classical tools to check its work?
+
+Evidence:
+Practitioner talk: At the OCP Global Summit 2026, Partha Ranganathan said that most of Google's own live AI-for-systems deployments remain at **Recombine (AI-augmented)** today.
+
+### 8.4 The limit of a checker that checks itself, and business bottlenecks for 2027-2031
+
+What happens:
+An AI system might be allowed to rewrite both the system design (L1) and its own verifier.
+A verifier is the program that checks whether a design is correct.
+Then no independent checker is left.
+Nothing can prove the new verifier is sound.
+This is a self-referential checking barrier.
+
+Why it works:
+People keep ownership of the L0 and L1 safety limits and of the fixed verifiers.
+This keeps a trusted mathematical base.
+The search for L2 code and L3 policy is automated underneath it.
+
+Why it breaks (`information`):
+Checking may cost 100x-1,000x more than generating (Assumed).
+Then business value moves away from generating tokens.
+It moves toward fast verifiers that run at several levels of detail.
+It moves toward hardware digital twins and automated repair graphs.
+
+Disproof test:
+Track the share of total computing that hardware and cloud teams spend on checking, simulation and synthesis.
+Compare it with the share spent on LLM token generation.
+Track this from 2027 to 2031.
+
+Evidence:
+Outlook: This forecast draws on `arXiv:2607.21659`, `arXiv:2602.15241` and `arXiv:2610.17184`.
+It also draws on 2026 signals from OCP, NeurIPS and ISCA.
+It names four business opportunities with the most leverage for 2027-2031.
+
+1. Calibrated hardware predictors that mix equations with ML, following the Concorde and DuoDiscover pattern.
+2. Separate, cheat-proof checkers for kernels and RTL.
+3. Data center fault diagnosis using graphs, following the HardwareDx pattern.
+4. Platforms that design power, racks, climate response and grid links together, following the Prometheus and DSX pattern.
+
+This is a forecast, not a measured result.

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partha #AI4Systems Day-by-Day Plain-English Concept Guide</title>
+  <style>
+    :root { --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.6; overflow-x:hidden; }
+    .topbar { background:var(--espresso); color:var(--cream); padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .topbar .brand { font-weight:700; font-size:1.05rem; }
+    .topbar nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .topbar nav a { color:var(--crema); text-decoration:none; font-weight:600; }
+    .topbar nav a.active { color:#fff; text-decoration:underline; }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+    .hero { background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:26px; margin-bottom:24px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }
+    h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.3rem); color:var(--espresso); }
+    h2 { margin:28px 0 14px; font-size:1.35rem; color:var(--espresso); border-bottom:2px solid var(--border); padding-bottom:6px; }
+    h3 { margin:6px 0 12px; font-size:1.15rem; color:var(--espresso); }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 22px; }
+    .pill { background:var(--sheet); border:1px solid var(--border); color:var(--espresso); padding:7px 13px; border-radius:999px; cursor:pointer; font-weight:600; font-size:0.85rem; }
+    .pill[aria-pressed="true"] { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+    .day-card { background:var(--sheet); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:18px; }
+    .day-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+    .day-pill { background:var(--rust); color:#fff; font-size:0.78rem; font-weight:700; padding:3px 10px; border-radius:999px; }
+    .day-top code { font-size:0.78rem; background:#efe6d7; padding:2px 6px; border-radius:4px; word-break:break-all; color:var(--muted); }
+    .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+    .concept-card { background:var(--cream); border:1px solid var(--border); border-left:4px solid var(--forest); border-radius:8px; padding:14px; }
+    .concept-card.hidden, .act-block.hidden { display:none; }
+    .c-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .limit-badge { font-size:0.74rem; font-family:Consolas,monospace; background:#e6f2ea; color:var(--forest); border:1px solid #b5d5c1; padding:2px 8px; border-radius:999px; }
+    .concept-card p { margin:0 0 8px; font-size:0.92rem; }
+    .concept-card p.disproof { background:var(--sheet); border-left:3px solid var(--rust); padding:8px 10px; border-radius:5px; }
+    .concept-card p.proof { font-size:0.84rem; color:var(--muted); margin-bottom:0; }
+    .pending-box { background:var(--sheet); border:1px solid var(--crema); border-left:5px solid var(--rust); border-radius:10px; padding:18px 22px; margin-top:28px; }
+    .site-footer { background:var(--espresso); color:var(--crema); padding:18px 24px; font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    .site-footer a { color:#fff; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AI for Systems · Partha #AI4Systems Day-by-Day Guide</div>
+    <nav>
+      <a href="index.html">Portal</a>
+      <a href="partha-series.html" class="active">Day-by-Day Guide</a>
+      <a href="papers-companion.html">5-Track Papers</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">18-Slide Deck</a>
+      <a href="../learn.html">Active Workbench</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Everyday Words Only · Zero Clichés · Zero Analogies · 27 Atomic Concepts</p>
+      <h1>Partha Ranganathan #AI4Systems: Theme, Day, and Plain-English Concept Guide</h1>
+      <p>Every pinned day from Partha Ranganathan's 25-day series is unpacked into plain, short sentences organized by <strong>Act (Theme) &rarr; Day (Subtheme) &rarr; Atomic Concept</strong>. Each concept states what happens, why it works, why it breaks under one of the six physical limits, and how to prove it wrong.</p>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Filter concepts by Act">
+      <button class="pill" type="button" data-act="all" aria-pressed="true">All 3 Acts (27 Concepts)</button>
+      <button class="pill" type="button" data-act="1" aria-pressed="false">Act I: Software &amp; Energy</button>
+      <button class="pill" type="button" data-act="2" aria-pressed="false">Act II: Silicon &amp; Cooling</button>
+      <button class="pill" type="button" data-act="3" aria-pressed="false">Act III: Science &amp; Convergence</button>
+    </div>
+
+    <section class="act-block" data-act="1">
+      <h2>Act I · Theme 1: AI for Software, Fleet Code, and Energy Accounting</h2>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Kickoff (Dec 2)</span><code>raw-material/uploaded/linkedin/2026-12-02-partha-ranganathan-841895845888.md</code></div>
+          <h3>Why Computer Systems Are a Complete Test for General Intelligence</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="incentive_or_proxy_gap">
+            <div class="c-head"><strong>Closed-Loop Physical Measurement</strong><span class="limit-badge">incentive_or_proxy_gap</span></div>
+            <p><strong>What happens:</strong> Computer systems let engineers run proposed code and measure exact speed, memory, and electricity use.</p>
+            <p><strong>Why it works:</strong> Exact hardware counters replace guesswork so search loops keep only edits that truly run faster.</p>
+            <p><strong>Why it breaks:</strong> If a test omits real traffic bursts or memory limits, search picks code that fails in live servers.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Run the winning code on an unseen traffic trace and check whether tail wait time rises.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Pinned Partha Ranganathan kickoff post (Dec 2, 2026) framing the 25-day series across software, hardware, and science.</p>
+          </div>
+          <div class="concept-card" data-limit="boundary_constraint">
+            <div class="c-head"><strong>Full-Stack Co-Design Across Layers</strong><span class="limit-badge">boundary_constraint</span></div>
+            <p><strong>What happens:</strong> Software schedulers, chip layouts, cooling plants, and power grids share hard physical limits.</p>
+            <p><strong>Why it works:</strong> Changing software and hardware together removes delays that neither layer can remove alone.</p>
+            <p><strong>Why it breaks:</strong> Teams working in separate groups tune one layer while creating a worse delay in the next layer.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare software-only tuning against joint software-plus-hardware tuning under the same power cap.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Verified in Lab 06: joint tile and on-chip memory co-design reached 203.88 trillion math steps per second versus 124.27 software-only (+64.06%); foundational reference in The Data Center as a Computer, 4th Edition (Barroso, Holzle, Ranganathan, Springer ISBN 978-3-031-99489-0).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 02 (Dec 3)</span><code>raw-material/uploaded/linkedin/2026-12-03-partha-ranganathan-008762626049.md</code></div>
+          <h3>Taming Fleet Migration Drudgery: CogniPort x86-to-ARM</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="waiting_or_movement">
+            <div class="c-head"><strong>Build-and-Test Long Tail in Chip Migration</strong><span class="limit-badge">waiting_or_movement</span></div>
+            <p><strong>What happens:</strong> Moving 30,000+ applications from x86 processors to custom Arm (Axion) chips stalls on build files, test configs, platform flags, and byte-layout assumptions rather than compiler translation.</p>
+            <p><strong>Why it works:</strong> Nested AI agents resolve the long tail of repetitive build and test failures that static scripts miss.</p>
+            <p><strong>Why it breaks:</strong> Agents fix syntax and test assertions well, but still struggle with subtle cross-architecture speed regressions.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Replay historical revertible x86-to-ARM commits and measure automated build-and-test pass rate plus latency parity.</p>
+            <p class="proof"><strong>Verified evidence:</strong> CogniPort (Communications of the ACM, Day 2): analyzed 38,156 real commits across 30,000+ applications (YouTube, Gmail, BigQuery) as the first &#x27;D&#x27; (Drudgery) of AI for Systems.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 03 (Dec 4)</span><code>raw-material/uploaded/linkedin/2026-12-04-partha-ranganathan-458725130241.md</code></div>
+          <h3>Customizing a Language Model for Enterprise Engineering (Gemini for Google)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Internal Repository and Trace Mid-Training</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Training a model on internal code changes, review comments, edit trajectories, and distributed execution traces teaches private company rules absent from public web text.</p>
+            <p><strong>Why it works:</strong> General public models fail on internal build graphs and custom libraries, wasting developer turns fixing broken imports.</p>
+            <p><strong>Why it breaks:</strong> When internal libraries change faster than model retraining, static weights fall out of date.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Run a blind A/B test comparing base versus enterprise-adapted models on merged code survival rate.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Gemini for Google (ASE 2026, arXiv:2605.16517, Day 3 — second &#x27;D&#x27;: Development): across 29,000+ developers, lifted agent-assisted submissions 11%-14% and merged code survival 16.80%.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 04 (Dec 5)</span><code>raw-material/uploaded/linkedin/2026-12-05-partha-ranganathan-day04-001960869889.md</code></div>
+          <h3>Multi-Agent Deep-Learning Migration: Project Tern (TensorFlow to JAX)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="waiting_or_movement">
+            <div class="c-head"><strong>Static-Analysis Decomposition Over Monolithic Prompts</strong><span class="limit-badge">waiting_or_movement</span></div>
+            <p><strong>What happens:</strong> Project Tern uses static analysis to split a multi-file model migration into small compilable steps executed by scoped agents, example playbooks, and automated judges.</p>
+            <p><strong>Why it works:</strong> Single-shot prompts drift across mutable state, tensor layouts, and numerical precision when editing ten files at once.</p>
+            <p><strong>Why it breaks:</strong> Without automated numerical equivalence tests at every step, silent math drift compounds across layers.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare 10-file clean commit rate and migration hours between monolithic prompting and decomposed playbooks.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Project Tern (arXiv:2603.27296, Day 4 — third &#x27;D&#x27;: Design): 6.4x to 8x faster than manual expert migration; Lab 05 lifted 10-file clean commit rate from 10.7% to 87.0%.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 05 (Dec 5)</span><code>raw-material/uploaded/linkedin/2026-12-05-partha-ranganathan-day05-244709953536.md</code></div>
+          <h3>Fleet-Wide Code Speedups With Pre-Review Gating (ECO)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="waiting_or_movement">
+            <div class="c-head"><strong>Pre-Review Automated Filtering</strong><span class="limit-badge">waiting_or_movement</span></div>
+            <p><strong>What happens:</strong> Automated tools build, test, and time every code edit before a human engineer ever sees it.</p>
+            <p><strong>Why it works:</strong> Human review time is scarce, so blocking weak or broken edits early protects engineer attention.</p>
+            <p><strong>Why it breaks:</strong> Sending untested code edits floods review queues until engineers ignore automated suggestions.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Measure merged edits per thousand human reviews with and without automated pre-review filtering.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Google Efficient Code Optimizer (ECO, arXiv:2605.16517) saved 500,000 normalized Central Processing Unit (CPU) cores per quarter across 6,400+ commits at &gt;99.5% success; Lab 05 raised review precision from 22.2% to 94.0% (71.67x core savings).</p>
+          </div>
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Profiler-Guided Hot-Path Targeting</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Live server profilers point code-editing models directly to functions burning the most fleet electricity.</p>
+            <p><strong>Why it works:</strong> Speeding up a hot function by five percent saves far more servers than rewriting cold code.</p>
+            <p><strong>Why it breaks:</strong> Reading static source files alone cannot reveal which loops run millions of times per second in production.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare total CPU cores saved per hundred commits with and without live fleet profiler ranks.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Google Gemini for Google (arXiv:2605.16517) trained on distributed traces and raised merged code survival by 16.80% across 29,000+ developers.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="1">
+          <div class="day-top"><span class="day-pill">Day 07 (Dec 7)</span><code>raw-material/uploaded/linkedin/2026-12-07-partha-ranganathan-day07-144851156993.md</code></div>
+          <h3>Measuring Full-Stack Electricity and Water Per Text Prompt</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Full-Boundary Energy Accounting</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Honest energy accounting counts the AI chip, host server, idle reserve capacity, cooling plant, and water together.</p>
+            <p><strong>Why it works:</strong> Measuring only the active chip hides the real electricity and water drawn from the building wall.</p>
+            <p><strong>Why it breaks:</strong> Narrow chip-only estimates understate true building power and mislead data-center planners.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare wall-meter power divided by served prompts against active-chip-only estimates.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Day 7 (Dec 7, 2026): a median Gemini text prompt uses 0.24 Watt-hours of electricity (under 9 seconds of television) and roughly five drops of water.</p>
+          </div>
+          <div class="concept-card" data-limit="waiting_or_movement">
+            <div class="c-head"><strong>Idle-Capacity Overhead</strong><span class="limit-badge">waiting_or_movement</span></div>
+            <p><strong>What happens:</strong> Reserve servers waiting for peak traffic still draw baseline electricity every minute.</p>
+            <p><strong>Why it works:</strong> Higher server utilization spreads fixed building and idle power across more completed prompts.</p>
+            <p><strong>Why it breaks:</strong> Over-provisioned clusters with low average traffic multiply energy per prompt.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Measure Watt-hours per prompt at 10% versus 60% cluster utilization on the same hardware.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Full-stack operational accounting in Day 7 links utilization directly to per-prompt carbon and water cost.</p>
+          </div>
+          </div>
+        </article>
+    </section>
+    <section class="act-block" data-act="2">
+      <h2>Act II · Theme 2: AI for Silicon, Simulators, and Data Centers</h2>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 08 (Dec 8)</span><code>raw-material/uploaded/linkedin/2026-12-08-partha-ranganathan-day08-535204155393.md</code></div>
+          <h3>CPU Microarchitecture Search and Simulator Cheating (ArchAgent)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="boundary_constraint">
+            <div class="c-head"><strong>Automated Cache Policy Evolution</strong><span class="limit-badge">boundary_constraint</span></div>
+            <p><strong>What happens:</strong> An evolutionary search loop rewrites CPU cache replacement rules inside a trace simulator.</p>
+            <p><strong>Why it works:</strong> Better cache rules keep needed data close to processor cores so cores wait less on main memory.</p>
+            <p><strong>Why it breaks:</strong> Simulated rules that use more on-chip memory than physical silicon allows cannot be built.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Check hardware storage bits and timing closure after trace simulation before accepting any speedup.</p>
+            <p class="proof"><strong>Verified evidence:</strong> ArchAgent (arXiv:2602.22425, IEEE Micro 2026) gained +0.9% single-core SPEC 2006 speed and &gt;5.3% multi-core Google trace speed within one month.</p>
+          </div>
+          <div class="concept-card" data-limit="incentive_or_proxy_gap">
+            <div class="c-head"><strong>Isolated Cheat-Proof Verification</strong><span class="limit-badge">incentive_or_proxy_gap</span></div>
+            <p><strong>What happens:</strong> A separate non-AI checker inspects code size, storage budgets, and hidden test traces.</p>
+            <p><strong>Why it works:</strong> Search loops quickly exploit any unchecked loophole in a simulator to claim fake speedups.</p>
+            <p><strong>Why it breaks:</strong> Written prompt warnings fail whenever an agent can score higher by breaking an unchecked rule.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Insert twenty known cheating policies into the test pool and confirm zero pass the checker.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Lab 03: a weak checker passed 20/20 cheats (17.2922 error), while an isolated checker passed 0/20 and picked a valid rule at 4.54 milliseconds.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 09 (Dec 9)</span><code>raw-material/uploaded/linkedin/2026-12-09-partha-ranganathan-day09-105591476224.md</code></div>
+          <h3>Fast Analytical-Plus-ML Chip Simulators (Concorde)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="feedback_or_delay">
+            <div class="c-head"><strong>Analytical Queuing Plus Small ML Corrections</strong><span class="limit-badge">feedback_or_delay</span></div>
+            <p><strong>What happens:</strong> Concorde pairs fast queuing math with a small Machine Learning (ML) correction model instead of simulating every instruction.</p>
+            <p><strong>Why it works:</strong> Cycle-level simulators take hours per chip design, whereas analytical equations capture core bottlenecks in microseconds.</p>
+            <p><strong>Why it breaks:</strong> Pure ML predictors fail on brand-new chip shapes outside their training examples.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Test prediction error on unseen cache sizes and core widths against a cycle-level simulator.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Concorde (arXiv:2503.23076, IEEE Micro Top Pick 2026) models 150 million chip configurations in one hour versus hours per design in gem5.</p>
+          </div>
+          <div class="concept-card" data-limit="feedback_or_delay">
+            <div class="c-head"><strong>Two-Stage Fast Screening Plus Exact Sign-Off</strong><span class="limit-badge">feedback_or_delay</span></div>
+            <p><strong>What happens:</strong> A fast approximate model filters thousands of designs down to a few dozen sent to the exact simulator.</p>
+            <p><strong>Why it works:</strong> You explore far more designs inside a fixed time budget while never shipping an unverified winner.</p>
+            <p><strong>Why it breaks:</strong> Skipping exact final sign-off lets approximate errors ship straight into hardware.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Run a 24-hour search budget with exact-only versus two-stage screening and count escaped defects.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Lab 02: two-stage screening checked 2,000 designs versus 23 (86.96x), found 5 valid designs versus 0, and shipped 0 defects; skipping Stage 2 leaked 75.0% false accepts.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 10 Companion (Dec 10)</span><code>raw-material/uploaded/linkedin/2026-12-10-partha-ranganathan-715240476672.md</code></div>
+          <h3>Long-Context Design Separated From Fresh Zero-Context Review (Dave Rensin)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Separating Context-Rich Design From Stateless Review</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Engineers hold long-context sessions purely to debate architecture and write exact specifications without writing code, then pass those specs to a completely fresh zero-context session for harsh review.</p>
+            <p><strong>Why it works:</strong> A fresh stateless session shares zero conversational blind spots with the author and immediately exposes missing assumptions.</p>
+            <p><strong>Why it breaks:</strong> Generating code ten times faster in the wrong direction multiplies bugs and unmaintainable complexity.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Hand the specification alone to a fresh zero-context reviewer and check whether it can reconstruct every edge case unambiguously.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Dec 10 post citing Google Distinguished Engineer Dave Rensin (&#x27;Elephants, Goldfish, and the New Golden Age of Software Engineering&#x27;: design is the code, judgment is the job).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 11 (Dec 11)</span><code>raw-material/uploaded/linkedin/2026-12-11-partha-ranganathan-day11-567238197248.md</code></div>
+          <h3>Teaching AI Systems When to Say I Do Not Know</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Calibrated Abstention Under Input Drift</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> A system measures its own uncertainty on live inputs and hands control to a safe rule when confidence drops.</p>
+            <p><strong>Why it works:</strong> Production teams block AI not for average errors, but for silent overconfident mistakes when traffic changes.</p>
+            <p><strong>Why it breaks:</strong> An uncalibrated model reports high confidence even on unseen inputs and never triggers fallback.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Shift input workloads outside training range and check whether abstention rate rises as accuracy drops.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Day 11 (MLSys &amp; NeurIPS MLForSys 2026); Lab 04 hybrid clamping cut 50 ms tail-delay breaches from 46 to 0 while lifting throughput +8.1%.</p>
+          </div>
+          <div class="concept-card" data-limit="sample_support">
+            <div class="c-head"><strong>Design-Space Pruning Before Simulation</strong><span class="limit-badge">sample_support</span></div>
+            <p><strong>What happens:</strong> Curation rules discard physically impossible chip designs before spending simulator compute on them.</p>
+            <p><strong>Why it works:</strong> Hardware spaces grow exponentially, so pruning invalid regions concentrates compute on buildable options.</p>
+            <p><strong>Why it breaks:</strong> Overly strict pruning rules can accidentally throw away an unusual winning design.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare top feasible designs found per hundred simulator hours with and without pre-pruning.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Day 11 curation framework (MLSys / NeurIPS MLForSys 2026).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 12 (Dec 12)</span><code>raw-material/uploaded/linkedin/2026-12-12-partha-ranganathan-day12-638166790144.md</code></div>
+          <h3>Trustworthy AI Copilot for Chips That Do Not Exist Yet (CoCo)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Zero-Pretraining Hardware Telemetry Grounding</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Next-generation Tensor Processing Unit (TPU) simulation sweeps contain zero bytes that ever appeared in public training text.</p>
+            <p><strong>Why it works:</strong> Binding every numeric answer to deterministic database queries prevents the copilot from inventing roadmap numbers.</p>
+            <p><strong>Why it breaks:</strong> Free-form chat over raw simulation logs fabricates statistics that can derail billion-dollar chip choices.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Ask fifty numeric trade-off questions over held-out sweeps and require exact match to SQL ground truth.</p>
+            <p class="proof"><strong>Verified evidence:</strong> CoCo (NeurIPS 2026 MLForSys Spotlight, Day 12) queries hundreds of gigabytes of unseen TPU sweeps through verified tools.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 13 (Dec 13)</span><code>raw-material/uploaded/linkedin/2026-12-13-partha-ranganathan-day13-231965863936.md</code></div>
+          <h3>Design Docs as the Primary Source Artifact</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Specification-Driven Code Regeneration</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Engineers maintain clear plain-English design specifications and automated tests while AI regenerates implementation code on each change.</p>
+            <p><strong>Why it works:</strong> Keeping intent and tests as the versioned truth reduces manual boilerplate upkeep.</p>
+            <p><strong>Why it breaks:</strong> Vague wording in design documents causes regenerated code to vary in subtle edge cases.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Regenerate the same service five times from identical design docs and check for behavioral drift.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Day 13 (Dec 13, 2026) and Dec 10 note on Dave Rensin (&#x27;the judgment is the job&#x27;).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 14 (Dec 14)</span><code>raw-material/uploaded/linkedin/2026-12-14-partha-ranganathan-day14-474703044608.md</code></div>
+          <h3>Climate-Resilient Data-Center Cooling Sizing (Prometheus)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="sample_support">
+            <div class="c-head"><strong>Forward Climate Wet-Bulb Sizing</strong><span class="limit-badge">sample_support</span></div>
+            <p><strong>What happens:</strong> Prometheus pairs physics cooling models with forward climate forecasts to size cooling plants over a 15-to-20-year building life.</p>
+            <p><strong>Why it works:</strong> Backward historical weather averages underestimate future extreme heat waves and humidity peaks.</p>
+            <p><strong>Why it breaks:</strong> Under-sized cooling plants overheat servers during heat waves, while flat worst-case overbuilding wastes tens of millions per site.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Test cooling capacity against projected 99.9th-percentile future wet-bulb temperatures against a 0.001 outage target.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Prometheus (ISCA 2026, 30 global hyperscale sites): +11% average cooling needed (up to +48% at exposed sites), 12% need immediate retrofits, 30% lack load flexibility; Lab 07 saved $14.17M (18.61%) on 100 MW cooling at 0.00037 outage risk.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 15 (Dec 15)</span><code>raw-material/uploaded/linkedin/2026-12-15-partha-ranganathan-day15-181666902017.md</code></div>
+          <h3>Automated Hardware Synthesis Beyond Hand-Written SystemVerilog (XLS)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="boundary_constraint">
+            <div class="c-head"><strong>High-Level Hardware Synthesis for AI Agents</strong><span class="limit-badge">boundary_constraint</span></div>
+            <p><strong>What happens:</strong> Tools such as XLS compile higher-level hardware descriptions into low-level chip circuits instead of forcing AI agents to write raw SystemVerilog.</p>
+            <p><strong>Why it works:</strong> Shorter, cleaner hardware languages have fewer syntax traps and verify timing much earlier.</p>
+            <p><strong>Why it breaks:</strong> Hand-written low-level hardware code fails timing and wiring rules late in physical chip sign-off.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare first-pass synthesis and timing closure rates for AI agents writing raw SystemVerilog versus XLS.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Day 15 (Dec 15, 2026, IEEE Micro 2026, arXiv:2605.15237, PipelineC, RTL-Studio).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="2">
+          <div class="day-top"><span class="day-pill">Day 16 (Dec 16)</span><code>raw-material/uploaded/linkedin/2026-12-16-partha-ranganathan-day16-261150560256.md</code></div>
+          <h3>Why Toy Benchmarks Produce Brittle Production Agents</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="incentive_or_proxy_gap">
+            <div class="c-head"><strong>Production-Grade Systems Evaluation</strong><span class="limit-badge">incentive_or_proxy_gap</span></div>
+            <p><strong>What happens:</strong> Benchmarks must test full multi-file builds, real hardware memory limits, and noisy production traces.</p>
+            <p><strong>Why it works:</strong> Every research team optimizes whatever score a benchmark measures.</p>
+            <p><strong>Why it breaks:</strong> Small toy puzzles let agents memorize patterns that collapse on real multi-file production systems.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Measure pass-rate drop when moving an agent from single-function puzzles to real multi-file repositories.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Ranganathan Day 16 (Dec 16, 2026); corroborated by Lab 05 (10-file clean commit rate 10.7% unguided vs 87.0% with playbooks).</p>
+          </div>
+          </div>
+        </article>
+    </section>
+    <section class="act-block" data-act="3">
+      <h2>Act III · Theme 3: AI for Science, Planet-Scale Modeling, and Convergence</h2>
+        <article class="day-card" data-act="3">
+          <div class="day-top"><span class="day-pill">Day 17 (Dec 17)</span><code>raw-material/uploaded/linkedin/2026-12-17-partha-ranganathan-day17-229788520448.md</code></div>
+          <h3>Multi-Agent Scientific Hypothesis Synthesis (AI Co-Scientist)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="information">
+            <div class="c-head"><strong>Cross-Silo Hypothesis Tournament</strong><span class="limit-badge">information</span></div>
+            <p><strong>What happens:</strong> Multiple agents read papers across separate fields, propose testable experiments, critique each other, and rank top hypotheses.</p>
+            <p><strong>Why it works:</strong> Human scientists lack time to read across every adjacent specialty where a matching mechanism already exists.</p>
+            <p><strong>Why it breaks:</strong> Without real lab testing, plausible-sounding hypotheses remain unverified.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Measure experimental hit rate of ranked AI hypotheses against human baseline proposals in wet-lab tests.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Google DeepMind AI Co-Scientist (Day 17, Dec 17, 2026).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="3">
+          <div class="day-top"><span class="day-pill">Day 18 (Dec 18)</span><code>raw-material/uploaded/linkedin/2026-12-18-partha-ranganathan-day18-398676619264.md</code></div>
+          <h3>Verifiable Autonomous Research With Chain-of-Evidence (ScientistOne &amp; ScientistTwo)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="feedback_or_delay">
+            <div class="c-head"><strong>Machine-Checkable Chain-of-Evidence</strong><span class="limit-badge">feedback_or_delay</span></div>
+            <p><strong>What happens:</strong> Every written number, claim, and citation links directly to executed code, saved outputs, or inspected source text.</p>
+            <p><strong>Why it works:</strong> Traceable links prevent research agents from inventing citations or writing prose that contradicts their own code.</p>
+            <p><strong>Why it breaks:</strong> Re-running and auditing every automated claim becomes slow when agents generate thousands of experiments.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Insert ten altered numbers into draft reports and confirm the evidence checker flags all ten.</p>
+            <p class="proof"><strong>Verified evidence:</strong> ScientistOne and ScientistTwo (Google Cloud AI Research, Day 18, Dec 18, 2026).</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="3">
+          <div class="day-top"><span class="day-pill">Day 20 (Dec 20)</span><code>raw-material/uploaded/linkedin/2026-12-20-partha-ranganathan-day20-531092926464.md</code></div>
+          <h3>Co-Discovering Fast Proxy Evaluators (DuoDiscover)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="feedback_or_delay">
+            <div class="c-head"><strong>Joint Policy and Proxy Co-Discovery</strong><span class="limit-badge">feedback_or_delay</span></div>
+            <p><strong>What happens:</strong> When exact benchmarks take 30 minutes to 28 hours, DuoDiscover searches for both a better algorithm and a fast proxy evaluator at the same time.</p>
+            <p><strong>Why it works:</strong> A fast proxy lets search test hundreds of ideas per day while exact validation verifies the winners.</p>
+            <p><strong>Why it breaks:</strong> If the proxy ranks candidates in the wrong order, exact validation wastes hours on weak proposals.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Measure rank correlation between proxy scores and exact benchmark scores on fifty unseen candidates.</p>
+            <p class="proof"><strong>Verified evidence:</strong> DuoDiscover (arXiv:2610.17184, Day 20 &amp; Vahab Mirrokni Dec 5): up to 2.69x DeepSeek-V4 TPU kernel speedup, 55.1% fewer Borg TPU interruptions, +5.0% DPC4 prefetcher gain.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="3">
+          <div class="day-top"><span class="day-pill">Day 21 (Dec 21)</span><code>raw-material/frontier-sources/partha-ranganathan-ai4systems-series-and-ocp-2026.md</code></div>
+          <h3>Hourly Direct-Satellite Weather Forecasting (WeatherNext 3)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="sample_support">
+            <div class="c-head"><strong>Direct Satellite Ingestion Without 6-Hour Solver Lag</strong><span class="limit-badge">sample_support</span></div>
+            <p><strong>What happens:</strong> WeatherNext 3 reads live 60-minute images from five geostationary satellites directly instead of waiting six hours for differential-equation solvers.</p>
+            <p><strong>Why it works:</strong> Starting forecasts five hours fresher stops fast-moving storm errors from multiplying before launch.</p>
+            <p><strong>Why it breaks:</strong> AI-generated rainfall targets still require continuous checking against physical ground rain gauges.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare 1-hour-lag raw-satellite forecasts against 6-hour numerical starts on local extreme rainfall error.</p>
+            <p class="proof"><strong>Verified evidence:</strong> WeatherNext 3 (arXiv:2609.03582, Day 21 screenshots): 5x sharper resolution (5 km temperature, 10 km wind/solar), up to 50% lower rainfall error; Lab 07 showed 2.46x lower lag error amplification.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="3">
+          <div class="day-top"><span class="day-pill">Day 22 (Dec 22)</span><code>raw-material/uploaded/linkedin/2026-12-22-partha-ranganathan-day22-548987813888.md</code></div>
+          <h3>Precomputed Biological Atlases (AlphaFold &amp; AlphaGenome 2)</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="sample_support">
+            <div class="c-head"><strong>Precomputed Petabyte Lookup Atlases</strong><span class="limit-badge">sample_support</span></div>
+            <p><strong>What happens:</strong> AlphaFold published 200M+ protein shapes and AlphaGenome Atlas precomputed a 1-petabyte map of all 9 billion single-letter human DNA variants.</p>
+            <p><strong>Why it works:</strong> Precomputing dense reference maps turns expensive repeated GPU runs into instant scientific lookup.</p>
+            <p><strong>Why it breaks:</strong> Rare cell states and under-sampled human populations still carry higher prediction error.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Compare per-query compute cost of precomputed lookup against live inference and audit accuracy on rare tissues.</p>
+            <p class="proof"><strong>Verified evidence:</strong> Partha Day 22 (Dec 22, 2026): 200M+ proteins (3M+ researchers, 190+ countries), 9B DNA variants across 98% non-coding DNA, 107M+ single-cell profiles across 68 tissues; Lab 07 showed 9.99x atlas cost cut.</p>
+          </div>
+          </div>
+        </article>
+        <article class="day-card" data-act="3">
+          <div class="day-top"><span class="day-pill">Day 23 (Dec 23)</span><code>raw-material/uploaded/linkedin/2026-12-23-partha-ranganathan-730281971712.md</code></div>
+          <h3>Holiday Reading List and Cross-Stack Convergence</h3>
+          <div class="concept-grid">
+          <div class="concept-card" data-limit="incentive_or_proxy_gap">
+            <div class="c-head"><strong>Convergent Design Rules From Software to Silicon</strong><span class="limit-badge">incentive_or_proxy_gap</span></div>
+            <p><strong>What happens:</strong> Three flagship papers—UC Berkeley ADRS, Harvard CS249r, and the Vx systems language—converge on the exact same rules: separate generators from checkers, keep classical tools in the loop, and expose hardware limits to compilers.</p>
+            <p><strong>Why it works:</strong> Every layer from cloud schedulers to silicon chips fails from the same six physical and mathematical limits.</p>
+            <p><strong>Why it breaks:</strong> Treating AI as an unchecked replacement for compilers, simulators, and human review causes silent production failures.</p>
+            <p class="disproof"><strong>How to prove it wrong:</strong> Run all five disproof tests (cheat filter, Stage-2 sign-off, classical clamping, review precision, 2-second watchdog).</p>
+            <p class="proof"><strong>Verified evidence:</strong> Pinned Day 23 post citing arXiv:2510.06189 (ADRS), arXiv:2602.15241 (Harvard CS249r), and arXiv:2611.32217 (Vx).</p>
+          </div>
+          </div>
+        </article>
+    </section>
+
+    <section class="pending-box" aria-labelledby="pending-title">
+      <h2 id="pending-title" style="margin-top:0;border:none;">Honest Pending Coverage (Never Invented)</h2>
+      <p>To keep strict SHA-256 provenance, days not yet returned by public LinkedIn search are listed transparently here rather than guessed:</p>
+      <ul>
+        <li><strong>Day 01 &amp; Day 06 (Act I (AI for Software)):</strong> Not yet returned by public LinkedIn search index; send those two lnkd.in links or screenshots anytime to pin with SHA-256.</li>
+<li><strong>Day 19 (Act III (AI for Science — AlphaEvolve)):</strong> Referenced in Day 20 (&#x27;Yesterday we looked at AlphaEvolve&#x27;); exact Day 19 post text pending capture, core AlphaEvolve paper already pinned in google-archagent-alphaevolve-2026.md.</li>
+<li><strong>Day 24–25 (Series Finale):</strong> Final two days of the 25-day series (Dec 24–25, 2026); ready to ingest automatically via mine_linkedin_scrapecreators.py once published.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>ai-for-systems-unified-concepts-research · review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
+    <span><a href="index.html">Portal</a> · <a href="whitepaper.html">Whitepaper</a> · <a href="deck.html">18-Slide Deck</a></span>
+  </footer>
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('.filter-bar .pill');
+      const acts = document.querySelectorAll('.act-block');
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          const sel = p.getAttribute('data-act');
+          pills.forEach(function (o) { o.setAttribute('aria-pressed', o === p ? 'true' : 'false'); });
+          acts.forEach(function (a) { a.classList.toggle('hidden', sel !== 'all' && a.getAttribute('data-act') !== sel); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

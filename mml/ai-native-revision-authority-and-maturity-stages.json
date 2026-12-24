@@ -3,83 +3,83 @@
   "id": "ai_for_systems:ai-native-revision-authority-and-maturity-stages",
   "kind": "domain_synthesis",
   "domain_id": "ai-for-systems-unified-concepts-research",
-  "title": "AI-Native Revision Authority and Maturity Stages",
-  "question_and_purpose": "How much live control should an automated system earn, and what stops a sudden traffic shock from turning a smart policy into an outage?",
+  "title": "AI-native revision authority and maturity stages: how much live control an automated system should get",
+  "question_and_purpose": "How much live control should an automated system earn? What stops a sudden surge of traffic from turning a learned rule into an outage?",
   "prior_understanding": "unknown",
   "everyday_words": [
-    "ladder",
-    "shock",
+    "stages",
+    "surge",
     "delay",
     "fallback",
-    "guard"
+    "monitor"
   ],
-  "layer_1_plain_answer": "An automated system must climb a clear ladder of control instead of jumping straight to live changes. When a sudden traffic shock breaks a learned rule, total damage grows directly with detection delay. A fast automatic guard switches to a tested fallback rule before queues explode. This answer changes if the fallback shares the same broken memory or lock, because switching rules then fails to restore service.",
+  "layer_1_plain_answer": "An automated system should gain control in clear stages. It should not jump straight to making live changes. A sudden surge of requests can break a rule the system learned. Then the damage grows with the time it takes to notice. A fast automatic monitor switches to a tested fallback rule before the waiting line grows out of control. This answer changes if the fallback shares the same broken memory or locks. Then switching rules does not bring service back.",
   "why_ladder": {
-    "what_changed": "Cheng Tan's L1-L4 Revision Authority (arXiv:2607.21659: design, implementation, policy, runtime) paired with Partha Ranganathan's 4-stage adoption ladder (Replicate, Recombine, Reimagine, Reinvent) replaces all-or-nothing automation with scoped authority matched to independent verifiers and automatic deterministic fallback.",
-    "why_it_helps": "Bounding what an AI controller can revise at each maturity stage keeps blast radius aligned with verification speed, and pairing live L4 runtime policies with sub-second watchdog detection and deterministic fallback caps queue buildup during out-of-distribution workload spikes.",
-    "why_that_matters": "Under overload, queue backlog and recovery drain time scale linearly with detection-plus-rollback delay; shrinking feedback delay from human paging minutes to automated sub-second fallback prevents transient workload spikes from cascading into full outages.",
+    "what_changed": "Two frameworks replace all-or-nothing automation. Cheng Tan's L1-L4 Revision Authority (arXiv:2607.21659) sets four levels of what an AI may change. The levels are design, implementation, policy, and runtime. Runtime means live settings while the system serves users. Partha Ranganathan's 4-stage adoption ladder has the stages Replicate, Recombine, Reimagine, and Reinvent. Each level of control is paired with an independent checker. Each live level is also paired with an automatic switch to a fixed, predictable fallback rule.",
+    "why_it_helps": "Each maturity stage limits what an AI controller may change. So the possible damage stays matched to how fast the change can be checked. At the L4 runtime level, a watchdog checks the system in under a second. A watchdog is an independent timer-based monitor. When it sees trouble, it switches to the fixed fallback rule. This limits how long the waiting line grows during traffic the learned rule never saw.",
+    "why_that_matters": "During overload, the backlog of waiting requests grows in direct proportion to the delay before rollback. The time to clear that backlog grows the same way. Rollback delay includes the time to notice and the time to switch. A human paged by phone takes minutes. An automatic fallback takes under a second. Shrinking that delay keeps a short traffic surge from turning into a full outage.",
     "fundamental_limit": "feedback_or_delay",
-    "simple_picture": "An airplane autopilot flies smoothly in normal air, but an instant disconnect guard hands control back to tested basic flight laws the moment a wind shear pushes sensors outside safe limits.",
-    "disproof_test": "If an unguarded L4 runtime policy with human-only paging rollback suffers no larger queue backlog or SLA violation duration than an automated watchdog-plus-fallback loop during an out-of-distribution traffic spike, this explanation is wrong."
+    "simple_picture": "A web service uses a learned controller to set how many requests each server accepts. During normal traffic it keeps response times low. Then a sudden surge arrives, unlike anything in its training data. A watchdog watches the request queue length and response time every second. When either crosses a set threshold, the watchdog switches to a simple fixed limit that was tested in advance. It waits until the system is stable before handing control back.",
+    "disproof_test": "Run an out-of-distribution traffic surge, meaning traffic outside what the learned rule was trained on. Compare an unguarded L4 runtime controller with human-only paging against an automatic watchdog-plus-fallback loop. Measure the peak queue backlog and how long the service-level agreement (SLA) is broken. An SLA is the promised response time. If the unguarded controller shows no larger backlog and no longer SLA breach, this explanation is wrong."
   },
   "familiar_situation": {
-    "example": "A city traffic system uses smart adaptive lights during normal rush hour, but a hardware timer automatically reverts intersections to a fixed green-wave cycle within seconds if a parade or sensor fault causes queues to back up.",
-    "what_analogy_does_not_preserve": "Traffic intersections are physically isolated across city blocks, whereas software microservices share memory pools, thread locks, and retry storms that can corrupt even a fixed fallback if isolation is missing."
+    "example": "A site reliability team runs a learned autoscaler, a controller that adds or removes servers as traffic changes. Engineers watch dashboards of queue depth and tail latency, the slowest response times. A product launch sends traffic far above anything in the autoscaler's history. A watchdog sees queue depth cross its limit within seconds. It switches the cluster to a fixed rule that keeps a set number of servers running. Queues drain. Engineers then study the logs before turning the learned autoscaler back on.",
+    "what_analogy_does_not_preserve": "This example assumes the fallback rule runs on healthy machines. In real systems the fallback may share the same exhausted memory, stuck locks, or flood of retries. Then the switch does not help. The example also does not show silent data errors. Those errors do not make queues grow, so the watchdog never sees them."
   },
   "concepts": [
     {
-      "word": "ladder",
-      "meaning": "Ordered stages of earned authority from offline drafts up to live runtime control."
+      "word": "stages",
+      "meaning": "Ordered levels of earned control, from offline drafts up to live control of a running system."
     },
     {
-      "word": "shock",
-      "meaning": "An unexpected traffic pattern outside what a learned policy was trained to handle."
+      "word": "surge",
+      "meaning": "An unexpected traffic pattern outside what a learned rule was trained to handle."
     },
     {
       "word": "delay",
-      "meaning": "The elapsed time between a live policy failing and the system switching back to safety."
+      "meaning": "The time between a live rule failing and the system switching back to a safe rule."
     },
     {
       "word": "fallback",
-      "meaning": "A simple, pre-verified deterministic rule that keeps service stable during a shock."
+      "meaning": "A simple rule, checked in advance, that always acts the same way and keeps service stable during a surge."
     },
     {
-      "word": "guard",
-      "meaning": "An independent monitor that watches live latency or queue depth and triggers fallback automatically."
+      "word": "monitor",
+      "meaning": "An independent check that watches live response time or queue depth and starts the fallback automatically."
     }
   ],
   "relationships": [
-    "Advancing up the authority ladder requires faster verification and smaller rollback delay at each higher level.",
-    "During an overload shock, peak queue backlog and recovery drain time grow linearly with feedback delay.",
-    "Automatic deterministic fallback keeps outage duration bounded as long as the fallback remains isolated from corrupted state."
+    "Each higher level of control needs faster checking and a shorter rollback delay.",
+    "During an overload surge, the peak backlog and the time to clear it grow in direct proportion to the delay.",
+    "An automatic fallback keeps the outage short, as long as the fallback is kept apart from the broken state."
   ],
   "mechanism": [
-    "Assign the AI system an explicit revision scope (L1 design, L2 implementation, L3 policy, or L4 runtime) matched to organizational maturity (Replicate to Reinvent).",
-    "Attach an independent verifier or runtime guard that monitors invariant bounds such as tail latency and queue depth.",
-    "Trigger automatic fallback to a pre-verified deterministic policy with cooldown hysteresis whenever an out-of-distribution shock breaches the guard threshold."
+    "Give the AI system an explicit scope of change: L1 design, L2 implementation, L3 policy, or L4 runtime. Match the scope to how mature the team's practices are, from Replicate to Reinvent.",
+    "Attach an independent checker or runtime monitor. It watches fixed bounds such as tail latency and queue depth.",
+    "When a surge crosses the monitor's threshold, switch automatically to the fallback rule. Wait through a cooldown period before switching back. This waiting rule is called hysteresis, and it stops rapid back-and-forth switching."
   ],
-  "boundary": "If the fallback policy shares exhausted memory, deadlocked threads, or corrupted state with the failed learned policy, or if the guard re-enables the learned policy without cooldown hysteresis, service still collapses or oscillates.",
+  "boundary": "The fallback may share exhausted memory, stuck threads, or broken state with the failed learned rule. Then service still collapses. The monitor may also turn the learned rule back on without a cooldown. Then the system keeps switching back and forth.",
   "precise_terms": [
     {
       "term": "L1-L4 Revision Authority",
-      "plain_anchor": "four scoped levels of permitted system modification: design, implementation, policy, and runtime (arXiv:2607.21659)"
+      "plain_anchor": "four levels of allowed change to a system: design, implementation, policy, and runtime (arXiv:2607.21659)"
     },
     {
       "term": "4-Stage Adoption Ladder (Replicate -> Recombine -> Reimagine -> Reinvent)",
-      "plain_anchor": "Partha Ranganathan's maturity progression matching verification discipline to system redesign"
+      "plain_anchor": "Partha Ranganathan's stages for how far a team redesigns systems, matched to how strictly it checks changes"
     },
     {
       "term": "Out-of-Distribution (OOD) Workload Spike",
-      "plain_anchor": "a live traffic shock outside the learned policy's training distribution"
+      "plain_anchor": "a live traffic surge outside the range of data the learned rule was trained on"
     },
     {
       "term": "Automatic Deterministic Fallback with Hysteresis",
-      "plain_anchor": "a fast guard that switches to a tested safe rule and waits for stability before re-enabling learned control"
+      "plain_anchor": "a fast monitor that switches to a tested safe rule, then waits for stability before turning learned control back on"
     }
   ],
   "evidence": {
     "source": "research/deep-surveys/ai-native-revision-authority-and-maturity-stages.md",
-    "source_sha256": "931a57e2f0b857ffd7fa0d781b43dcafcb0b7bf20b36e37ca3169e2f46ebfe71",
+    "source_sha256": "00c41ac297c39e7e9a90b934f6994bc5f8884ae9d3b08cee4f3a9bad510346d0",
     "inspection_scope": "complete_source_read",
     "primary_citations": [
       "arXiv:2607.21659",
@@ -90,17 +90,17 @@
       "raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg"
     ],
     "verification_script": "labs/lab08_revision_authority_guardrails.py",
-    "what_proof_does_not_establish": "Latency-watchdog fallback proofs do not establish protection against silent data corruption or subtle semantic bugs that do not trigger queue buildup."
+    "what_proof_does_not_establish": "The proofs about response-time watchdogs and fallback do not cover silent data corruption. They also do not cover subtle logic bugs that never make the queue grow."
   },
-  "challenge": "An operator argues that alerting an on-call human engineer is safer than automatic fallback because humans understand context. Check the overload queue equation: a five-minute human response delay lets thousands of queued requests pile up and trigger cascading timeouts, whereas a one-second automated guard bounds the queue before saturation.",
+  "challenge": "An operator says paging an on-call engineer is safer than automatic fallback, because people understand context. Check the overload queue equation. A five-minute human response lets thousands of requests pile up. That pile-up can set off timeouts that spread across the system. A one-second automatic monitor stops the queue before it fills.",
   "transfer": {
-    "scenario": "A power grid deploys an automated battery-dispatch controller that saves money during normal sunny weeks. When an unexpected substation line trips, the controller keeps draining reserve batteries for ten minutes while waiting for a human operator to click override, causing a regional blackout.",
-    "question": "Which fundamental limit caused the blackout, and what runtime guard prevents it?"
+    "scenario": "A payment service uses a learned rate limiter that saves server cost during normal weeks. One morning a partner's bug sends a flood of retried requests. The limiter keeps letting them through for ten minutes. It waits for an on-call engineer to approve an override. Memory runs out and the whole service goes down.",
+    "question": "Which fundamental limit caused the outage, and what runtime monitor prevents it?"
   },
   "rubric": {
-    "strong": "Identifies feedback-and-rollback delay during an out-of-distribution grid shock, and proposes an automated local frequency/reserve guard that switches immediately to a deterministic reserve-protection fallback with cooldown hysteresis.",
-    "partial": "Suggests retraining the battery controller on more substation faults without adding an automatic runtime fallback guard.",
-    "misconception": "Assumes human-in-the-loop approval is always safer than automated deterministic fallback during fast physical shocks."
+    "strong": "Names feedback and rollback delay during a surge the limiter never saw. Proposes an automatic monitor on queue depth and memory use. The monitor switches at once to a fixed protective limit, with a cooldown before switching back.",
+    "partial": "Suggests retraining the limiter on more retry floods. Does not add an automatic runtime fallback.",
+    "misconception": "Thinks human approval is always safer than an automatic fallback, even when the surge moves faster than any person can react."
   },
   "revision_data": {
     "version": 1,
