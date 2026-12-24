@@ -62,6 +62,7 @@ Fast surrogate pre-screening filters thousands of candidates down to a small set
 | Unified 8-Week Syllabus | [`analysis/syllabus/unified-course-lecture-structure.md`](analysis/syllabus/unified-course-lecture-structure.md) | Week-by-week lecture breakdown and reading map |
 | 3-Lens Research Survey | [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) | Academia, industrial lab, and industry deployment comparison |
 | 32-Subtheme First-Principles Frontier Atlas | [`analysis/survey/sota-themes-and-subthemes-first-principles.md`](analysis/survey/sota-themes-and-subthemes-first-principles.md) | 8 themes x 4 subthemes (32 first-principles writeups) synthesizing Nov–Dec 2026 LinkedIn posts, 12 frontier briefs, and 8 labs |
+| Partha #AI4Systems Day-by-Day Concept Guide | [`site/partha-series.html`](site/partha-series.html) · [`MD`](analysis/survey/partha-ai4systems-day-by-day-concept-guide.md) | Act (Theme) → Day (Subtheme) → Atomic Plain-English Concepts (zero clichés, zero analogies) with honest pending-day ledger |
 
 ---
 
