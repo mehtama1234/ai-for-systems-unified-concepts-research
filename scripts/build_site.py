@@ -332,12 +332,34 @@ def plain_heading(h: str) -> str:
     return re.sub(r"[`*_]", "", h).strip()
 
 
+# House rule: "Illustrative" is only for a drawing that shows no numbers. The page map shows the page's headings,
+# so it takes "Assumed" when a heading shows a number. Numbers that order or name things do not count:
+# "2. Title", "Theme 3", "Day 02", "Modules 1 and 3", "5-Rung", stage names like S3 or C1-C5, course codes.
+NAME_NUMBER = re.compile(
+    r"(?<![\w.,])\d{1,2}\.\s+(?=[A-Za-z]|\d{1,2}-[A-Z])"
+    r"|(?<![\w.])\d{1,2}\s*·"
+    r"|(?i:\b(?:step|image|piece|round|layer|part|stage|unit|item|lecture|session|slide|option|case|node|row|column"
+    r"|frame|panel|example|figure|phase|level|week|days?|chapter|module|episode|talk|theme|track|pillar)s?"
+    r"\s+\d{1,3}(?:\s*(?:and|–|-)\s*\d{1,3})?\b(?![.,]\d))"
+    r"|\b\d{1,2}-(?=[A-Z][a-z])"
+    r"|\b\d{1,2} more (?:parts?|items?|steps?) follow"
+    r"|\bL-?\d{1,2}\b"
+    r"|\b[A-Z]\d(?:\s*[–-]\s*[A-Z]\d)?\b"
+    r"|\b[A-Z]{2,4}\s?\d{2,4}[A-Za-z]?\b")
+
+
+def label_shows_number(label: str) -> bool:
+    return bool(re.search(r"\d", NAME_NUMBER.sub(" ", label)))
+
+
 def map_figure(title, secs, chip="Illustrative"):
     kids = [{"label": plain_heading(s["heading"])} for s in secs[:12]]
     note = f"{len(secs) - 12} more parts follow on the page" if len(secs) > 12 else ""
     root = {"label": plain_heading(title), "dark": True, "children": kids}
     if note:
         root["children"].append({"label": note})
+    if chip == "Illustrative" and any(label_shows_number(k["label"]) for k in [root] + root["children"]):
+        chip = "Assumed"
     return {"chip": chip, "caption": f"The map of this page: its {len(secs)} parts in reading order. Each part is a section below.",
             "chart": {"type": "tree", "title": f"The parts of this page, in order", "desc": "; ".join(k["label"] for k in kids), "root": root}}
 
