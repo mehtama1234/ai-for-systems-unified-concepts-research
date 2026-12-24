@@ -65,6 +65,7 @@ Here is a worked example. The inputs are chosen for illustration: $p_u = 0.25$, 
 $p_{\text{gated}} = \frac{0.2375}{0.2375 + 0.0225} \approx 0.913$
 
 In words: about 0.913 of the patches people see are good (Assumed; this follows by arithmetic from the chosen inputs). People look at only $26\%$ as many diffs for each patch written (Assumed). They approve more than $3.6\times$ as many good patches per hour of review (Assumed). These are not measurements.
+The lab `labs/lab05_enterprise_code_migration.py` uses $\alpha = 0.025$ (Assumed), not 0.03, so its precision differs from this example.
 
 ### Most computer time goes to a few functions, so measure first
 

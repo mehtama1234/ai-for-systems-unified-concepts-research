@@ -37,9 +37,9 @@ Numbers carry a label. "(Measured)" means a paper, post or other source reports 
 
 ## Coverage check: what this guide covers and what is missing
 
-- **Posts covered in full detail:** the file states that 17 pinned posts (Measured) are covered below. These are the series kickoff (Dec 2) and **Days 5, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23**. A "pinned" post is one saved in this repository as a local file.
-- **Ideas covered:** the file states these posts hold 24 plain ideas (Measured), each with a test that could prove it wrong.
-- **Posts not yet captured (not made up):** Days 1–4, 6, 10, 19, and the final Days 24–25. These are listed at the bottom.
+- **Posts covered in full detail:** 21 posts (Measured: count of day sections in this file) are covered below. These are the series kickoff (Dec 2) and **Days 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23**. Day 10 is covered through a companion post by Dave Rensin. A "pinned" post is one saved in this repository as a local file.
+- **Ideas covered:** these posts hold 27 plain ideas (Measured: count of idea sections in this file), each with a test that could prove it wrong.
+- **Posts not yet captured (not made up):** Days 1, 6, 19, and the final Days 24–25. These are listed at the bottom.
 
 ## Part 1 (Theme 1): AI for software, code across a large fleet of servers, and counting energy
 

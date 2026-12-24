@@ -2,7 +2,7 @@
 title: "AI for Systems: 32-Subtheme First-Principles Frontier Atlas (8 Themes x 4 Subthemes)"
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
-coverage_window: "2025-10 to 2026-12 (including 30 Nov-Dec 2026 LinkedIn practitioner posts and 12 SHA-256 pinned frontier source briefs)"
+coverage_window: "2025-10 to 2026-12 (including 33 Nov-Dec 2026 LinkedIn practitioner posts and 15 SHA-256 pinned frontier source briefs)"
 pinned_manifests:
   - "raw-material/frontier-sources/index.json"
   - "raw-material/uploaded/linkedin/index.json"
@@ -72,9 +72,9 @@ The code names stay so readers can match them to other files in this repository.
 
 ## Recent sources collected in November and December 2026
 
-- 124 LinkedIn posts (Measured) are stored with a SHA-256 hash. A SHA-256 hash is a fixed-length fingerprint of a file. It changes if even one character of the file changes. So it proves which exact version was read. Of these posts, `30` (Measured) were published between `2026-11-11` and `2026-12-23`. The list is in `raw-material/uploaded/linkedin/index.json`.
-- 213 web addresses (Measured) were pulled from those posts. Of these, `168` (Measured) were `lnkd.in` short links that were expanded to their full address. `81` (Measured) point to primary sources: academic papers, research lab pages or GitHub code pages. The list is in `raw-material/uploaded/linkedin/phase2_seed_urls.json`.
-- 12 frontier source briefs (Measured) are stored with SHA-256 hashes in `raw-material/frontier-sources/index.json`. A frontier source brief is a short excerpt of a recent paper or report.
+- 127 LinkedIn posts (Measured, `post_count` in the index file) are stored with a SHA-256 hash. A SHA-256 hash is a fixed-length fingerprint of a file. It changes if even one character of the file changes. So it proves which exact version was read. Of these posts, `33` (Measured, counted by `date_published`) were published between `2026-11-11` and `2026-12-23`. The list is in `raw-material/uploaded/linkedin/index.json`.
+- 216 web addresses (Measured, `total_urls`) were pulled from those posts. Some came from `lnkd.in` short links that were expanded to their full address; how many is Not known, because the files do not record it. `82` (Measured, `primary_anchor_urls`) point to primary sources: academic papers, arXiv papers, research lab pages, PDF files or GitHub code pages. The list is in `raw-material/uploaded/linkedin/phase2_seed_urls.json`.
+- 15 frontier source briefs (Measured, counted in `index.json`) are stored with SHA-256 hashes in `raw-material/frontier-sources/index.json`. A frontier source brief is a short excerpt of a recent paper or report.
 - 8 Python labs (Measured) pass their checks in `data/exports/lab-verification-results.json`. "Zero-GPU" means they run on an ordinary computer without a graphics processing unit (GPU). A GPU is a chip with thousands of small processors that work in parallel.
 
 ## Theme 1: AI that writes and evolves system rules (ADRS and co-discovery)
@@ -1105,6 +1105,7 @@ Allocation authority is the right to assign resources.
 A pre-deployment verifier checks changes before they go live.
 A verified non-AI fallback is a checked backup rule with no AI in it.
 A human L0/L1 envelope means people keep control of purpose and design.
+The paper groups these six parts into four conditions (Measured: counted in `raw-material/frontier-sources/ai-native-revision-authority-2026.md`).
 
 Why it breaks (`feedback_or_delay`):
 Revision authority might be granted while the system runs.
@@ -1112,7 +1113,7 @@ Without automated drift detectors and instant checks, a worsened rule can then r
 A drift detector notices when inputs or results move away from normal.
 
 Disproof test:
-Check any system called "AI-native" against all five formal properties.
+Check any system called "AI-native" against all four conditions of the paper's definition.
 If a person must start a rollback by hand, the system fails.
 If no checked non-AI fallback exists, it also fails.
 Such a system is AI-augmented, meaning AI helps people, not AI-native.

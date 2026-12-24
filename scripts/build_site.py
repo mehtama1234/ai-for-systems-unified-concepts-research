@@ -342,8 +342,8 @@ def map_figure(title, secs, chip="Illustrative"):
             "chart": {"type": "tree", "title": f"The parts of this page, in order", "desc": "; ".join(k["label"] for k in kids), "root": root}}
 
 
-def icon_html(slug, size=28):
-    return '<span class="ck-icn" aria-hidden="true" style="display:inline-flex;vertical-align:middle;margin-right:10px;color:currentColor">' + art.icon(slug, size).replace('stroke="#2B2622"', 'stroke="currentColor" style="stroke:currentColor"') + "</span>"
+def icon_html(slug, size=28, color="currentColor"):
+    return f'<span class="ck-icn" aria-hidden="true" style="display:inline-flex;vertical-align:middle;margin-right:10px;color:{color}">' + art.icon(slug, size).replace('stroke="#2B2622"', 'stroke="currentColor" style="stroke:currentColor"') + "</span>"
 
 
 def scene_section(key, panel, caption):
@@ -484,7 +484,7 @@ def week_page(w, labs):
     p = json.loads((ROOT / "mml" / f"{w['slug']}.json").read_text())
     scene = scene_section(w["slug"], f"Week {w['n']} · what it looks like", "A drawing of the real system this week is about. It carries no numbers; the numbers are in the chart above and the lab table below.")
     out = out.replace('<nav class="ck-jump"', scene + '<nav class="ck-jump"', 1)
-    out = out.replace(f'<p class="eb">Lecture {w["n"]} · one question', f'<p class="eb">{icon_html(w["slug"])}Lecture {w["n"]} · one question', 1)
+    out = out.replace(f'<p class="eb">Lecture {w["n"]} · one question', f'<p class="eb">{icon_html(w["slug"], color="var(--peach)")}Lecture {w["n"]} · one question', 1)
     out = (out.replace(f"Lecture {w['n']} · one question", f"Week {w['n']} · one question").replace(f"Lecture {w['n']} of {len(WEEKS)}", f"Week {w['n']} of {len(WEEKS)}")
               .replace(f"Lecture {w['n']} · {w['title']}", f"Week {w['n']} · {w['title']}").replace(f"Lecture {w['n']}, in one line", f"Week {w['n']}, in one line")
               .replace(f"<title>Lecture {w['n']}: ", f"<title>Week {w['n']}: ").replace(">All lectures<", ">Every page<").replace("Why this lecture", "Why this week"))
