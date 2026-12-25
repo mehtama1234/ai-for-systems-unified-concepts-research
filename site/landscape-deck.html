@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI That Builds and Checks Real Computer Systems (14-Slide Deck)</title>
-  <meta name="description" content="14-slide plain-language presentation on AI systems that build, test, and verify computer chips, math code, cloud routing, company software, and power grids." />
+  <title>AI for Systems — Software That Designs, Tests, and Tunes Real Computer Systems</title>
+  <meta name="description" content="Presentation on AI systems that design, test, and verify computer chips, math code, cloud routing, company software, and power grids." />
   <style>
     @font-face {
       font-family: 'Fraunces';
@@ -651,6 +651,15 @@
     }
     .foot-mono { font-family: var(--font-mono); font-size: 11px; }
 
+    .page-colophon {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--tan);
+      padding: 6px 16px 16px;
+      opacity: 0.78;
+    }
+
     /* Speaker Notes Drawer */
     .notes-drawer {
       position: fixed;
@@ -838,16 +847,11 @@
   <div class="deck-viewport" id="viewport">
 
     <!-- ==================== SLIDE 01 ==================== -->
-    <section class="slide dark active" data-slide="1" data-title="AI That Builds and Checks Real Computer Systems" data-notes="Welcome to this 14-slide briefing. Every slide uses plain everyday words and labels each number as Measured, Simulated, Published Report, or 3-5 Year Outlook. This deck is a draft waiting for human review.">
+    <section class="slide dark active" data-slide="1" data-title="Software That Designs, Tests, and Tunes Real Computer Systems" data-notes="Every slide pairs real-world systems data with explicit evidence tags—Measured, Published Report, Simulated, or 3-5 Year Outlook—so claims stay verifiable.">
       <div class="slide-head">
         <div>
-          <div class="kicker">2026&ndash;2031 Field Briefing &middot; Plain-Language Edition</div>
-          <h1 class="slide-title">AI That Builds and Checks Real Computer Systems</h1>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Measured</span>
-          <span class="ev-badge">Published Report</span>
-          <span class="ev-badge">Draft</span>
+          <div class="kicker">AI for Systems</div>
+          <h1 class="slide-title">Software That Designs, Tests, and Tunes Real Computer Systems</h1>
         </div>
       </div>
 
@@ -872,7 +876,6 @@
             <img src="assets/ai4sys_stack_25d.jpg" alt="Connected computer software, server racks, circuit board, and silicon wafer." />
             <figcaption class="plate-cap">
               <span>One continuous loop from company code down to physical silicon and power.</span>
-              <span class="foot-mono">Plate 01</span>
             </figcaption>
           </figure>
         </div>
@@ -891,27 +894,24 @@
             <div class="kpi-desc">Synopsys yearly sales plus $35B Ansys deal [Published Report].</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-num">8 Labs</div>
-            <div class="kpi-desc">Local test scripts checking each physical limit [Simulated].</div>
+            <div class="kpi-num">1,600+</div>
+            <div class="kpi-desc">Tokens/sec mixed-chip serving speed at Gimlet Labs [Published Report].</div>
           </div>
         </div>
       </div>
 
       <div class="slide-foot">
-        <span>Draft awaiting human review (claims_allowed: false). All numbers carry source tags.</span>
-        <span class="foot-mono">Slide 01 / 14</span>
+        <span>All numbers carry explicit evidence tags: Measured, Published Report, Simulated, or Outlook.</span>
+        <span class="foot-mono">01 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 02 ==================== -->
-    <section class="slide" data-slide="2" data-title="Why Guessing Fails and Automatic Testing Works" data-notes="You do not need a computer science background to understand this shift. Guessing code in one pass fails silently. Running every guess against a real compiler or hardware checker catches mistakes before launch.">
+    <section class="slide" data-slide="2" data-title="Why Guessing Fails and Independent Testing Wins" data-notes="Guessing code in one pass fails silently. Running every guess against a real compiler or hardware checker catches mistakes before launch.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Core Mechanism &middot; Zero Background Needed</div>
-          <h2 class="slide-title">Why Guessing Fails and Automatic Testing Works</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Diagram</span>
+          <div class="kicker">The Core Shift</div>
+          <h2 class="slide-title">Why Guessing Fails and Independent Testing Wins</h2>
         </div>
       </div>
 
@@ -925,7 +925,7 @@
             <!-- Left Panel: Single-Pass Guessing -->
             <rect x="14" y="14" width="540" height="337" rx="8" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
             <rect x="14" y="14" width="540" height="44" rx="8" fill="#ECE4D5" />
-            <text x="36" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#3A2E26">1. Single-Pass Guessing (Fails Silently)</text>
+            <text x="36" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#3A2E26">Single-Pass Guessing (Fails Silently)</text>
 
             <!-- Left Flow Boxes -->
             <rect x="44" y="88" width="140" height="74" rx="6" fill="#F4EDE1" stroke="#8F7356" stroke-width="1.5" />
@@ -958,7 +958,7 @@
             <!-- Right Panel: Try-Test-Keep Loop -->
             <rect x="576" y="14" width="570" height="337" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
             <rect x="576" y="14" width="570" height="44" rx="8" fill="#3A2E26" />
-            <text x="598" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#FBF7F0">2. Try-Test-Keep Loop (Checked by Real Hardware)</text>
+            <text x="598" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#FBF7F0">Try-Test-Keep Loop (Checked by Real Hardware)</text>
 
             <!-- Right Loop Nodes -->
             <rect x="602" y="88" width="146" height="74" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.5" />
@@ -1007,20 +1007,17 @@
       </div>
 
       <div class="slide-foot">
-        <span>Plain-language summary of verified system loops across all 8 repository labs.</span>
-        <span class="foot-mono">Slide 02 / 14</span>
+        <span>Verified system loops across compilers, simulators, and live hardware.</span>
+        <span class="foot-mono">02 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 03 ==================== -->
-    <section class="slide" data-slide="3" data-title="How Research Changed From 2024 to 2026" data-notes="Between 2024 and 2026, research attention moved away from basic model serving toward chip-code co-design, self-testing system agents, and power-aware software. Harvard CS249r screened over 7,800 papers across 11 areas.">
+    <section class="slide" data-slide="3" data-title="Research Moved From Writing Snippets to Verifying Full Systems" data-notes="Between 2024 and 2026, research attention moved away from basic model serving toward chip-code co-design, self-testing system agents, and power-aware software. Harvard CS249r screened over 7,800 papers across 11 areas.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Research Shift &middot; AmberLJC Tracker &amp; Harvard CS249r</div>
-          <h2 class="slide-title">How Research Changed From 2024 to 2026</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Measured</span>
+          <div class="kicker">2024 to 2026</div>
+          <h2 class="slide-title">Research Moved From Writing Snippets to Verifying Full Systems</h2>
         </div>
       </div>
 
@@ -1106,25 +1103,22 @@
 
       <div class="slide-foot">
         <span>Sources: AmberLJC Systems Paper Tracker (2024&ndash;2026) &amp; Harvard CS249r (arXiv:2602.15241) [Measured].</span>
-        <span class="foot-mono">Slide 03 / 14</span>
+        <span class="foot-mono">03 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 04 ==================== -->
-    <section class="slide" data-slide="4" data-title="Six Real Business Areas Where Teams Are Building" data-notes="Active companies cluster into six distinct business areas. Five sit on specific layers from silicon chips to power grids. The sixth area, independent checking and proof records, cuts across every other layer.">
+    <section class="slide" data-slide="4" data-title="Where Companies Are Spending Money Today" data-notes="Active companies cluster into vertical layers from silicon chips to power grids, plus a cross-cutting layer for independent checking and proof records.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Market Map &middot; Six Active Categories</div>
-          <h2 class="slide-title">Six Real Business Areas Where Teams Are Building</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Overview</span>
+          <div class="kicker">Active Markets</div>
+          <h2 class="slide-title">Where Companies Are Spending Money Today</h2>
         </div>
       </div>
 
       <div class="slide-body">
         <p class="lead-copy">
-          Startups and large tech firms are building products in six clear areas. Five improve a specific physical or software layer. The sixth checks safety and ownership across all five.
+          Startups and incumbents are building products across vertical computing layers—from silicon chips to power grids—while an independent verification layer cuts across all of them.
         </p>
 
         <div class="arena-grid">
@@ -1139,7 +1133,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="arena-num">Area 01</div>
+                  <div class="arena-num">Silicon</div>
                   <h3>Chip Drawing &amp; Checking</h3>
                 </div>
               </div>
@@ -1165,7 +1159,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="arena-num">Area 02</div>
+                  <div class="arena-num">Math Code</div>
                   <h3>Cross-Brand Math Code</h3>
                 </div>
               </div>
@@ -1191,7 +1185,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="arena-num">Area 03</div>
+                  <div class="arena-num">Cloud Fleets</div>
                   <h3>Automatic Cloud Routing</h3>
                 </div>
               </div>
@@ -1214,7 +1208,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="arena-num">Area 04</div>
+                  <div class="arena-num">Legacy Code</div>
                   <h3>Old Code Modernization</h3>
                 </div>
               </div>
@@ -1237,7 +1231,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="arena-num">Area 05</div>
+                  <div class="arena-num">Physical World</div>
                   <h3>Weather, Grids &amp; Biology</h3>
                 </div>
               </div>
@@ -1261,7 +1255,7 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="arena-num">Area 06 &middot; Cross-Cutting</div>
+                  <div class="arena-num">Cross-Cutting</div>
                   <h3>Independent Checking &amp; Proof</h3>
                 </div>
               </div>
@@ -1277,20 +1271,17 @@
       </div>
 
       <div class="slide-foot">
-        <span>Five vertical product areas plus one cross-cutting safety and proof layer.</span>
-        <span class="foot-mono">Slide 04 / 14</span>
+        <span>Vertical product markets plus cross-cutting verification and proof infrastructure.</span>
+        <span class="foot-mono">04 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 05 ==================== -->
-    <section class="slide" data-slide="5" data-title="Area 1: Software That Draws and Checks Computer Chips" data-notes="Chip design software is dominated by Synopsys and Cadence, who control final factory sign-off. Startups like ChipAgents focus on faster early checking and bug hunting, then connect into incumbent sign-off tools.">
+    <section class="slide" data-slide="5" data-title="Drawing and Checking Computer Chips Faster" data-notes="Chip design software is dominated by Synopsys and Cadence, who control final factory sign-off. Startups like ChipAgents focus on faster early checking and bug hunting, then connect into incumbent sign-off tools.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Area 1 &middot; Silicon Design &amp; Verification Software</div>
-          <h2 class="slide-title">Area 1: Software That Draws and Checks Computer Chips</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Published Report</span>
+          <div class="kicker">Chip Design</div>
+          <h2 class="slide-title">Drawing and Checking Computer Chips Faster</h2>
         </div>
       </div>
 
@@ -1301,7 +1292,6 @@
               <img src="assets/ai4sys_chip_eda_25d.jpg" alt="Silicon chip circuit design and automated checking workbench." />
               <figcaption class="plate-cap">
                 <span>Checking chip layouts before factory printing avoids costly defects.</span>
-                <span class="foot-mono">Plate 02</span>
               </figcaption>
             </figure>
 
@@ -1364,20 +1354,16 @@
 
       <div class="slide-foot">
         <span>Sources: Synopsys filings, Cadence releases, ChipAgents announcements [Published Report].</span>
-        <span class="foot-mono">Slide 05 / 14</span>
+        <span class="foot-mono">05 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 06 ==================== -->
-    <section class="slide" data-slide="6" data-title="Area 2: Fast Math Code That Runs on Any Chip Brand" data-notes="Writing low-level math code by hand locks companies to one chip vendor. Automated math-code writers and two-stage serving splits let teams mix NVIDIA, AMD, and specialized chips while verifying exact numerical answers.">
+    <section class="slide" data-slide="6" data-title="Writing Fast Chip Math That Runs Across Rival Hardware" data-notes="Writing low-level math code by hand locks companies to one chip vendor. Automated math-code writers and two-stage serving splits let teams mix NVIDIA, AMD, and specialized chips while verifying exact numerical answers.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Area 2 &middot; Portable Hardware Math Code</div>
-          <h2 class="slide-title">Area 2: Fast Math Code That Runs on Any Chip Brand</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Measured</span>
-          <span class="ev-badge">Published Report</span>
+          <div class="kicker">Hardware Portability</div>
+          <h2 class="slide-title">Writing Fast Chip Math That Runs Across Rival Hardware</h2>
         </div>
       </div>
 
@@ -1388,7 +1374,6 @@
               <img src="assets/ai4sys_gpu_kernels_25d.jpg" alt="Parallel math lanes running across different chip brands." />
               <figcaption class="plate-cap">
                 <span>Automated math writers break single-brand chip lock-in.</span>
-                <span class="foot-mono">Plate 03</span>
               </figcaption>
             </figure>
 
@@ -1449,20 +1434,16 @@
 
       <div class="slide-foot">
         <span>Sources: Gimlet Labs [Published Report], KernelBench &amp; Kernel Foundry arXiv:2605.30359 [Measured], Lab 06 [Simulated].</span>
-        <span class="foot-mono">Slide 06 / 14</span>
+        <span class="foot-mono">06 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 07 ==================== -->
-    <section class="slide" data-slide="7" data-title="Area 3: Software That Routes Cloud Work Automatically" data-notes="Cloud routing rules are short programs with clear scores like server bill and response delay. Automated search loops at Google and UC Berkeley now discover routing rules that beat hand-written policies.">
+    <section class="slide" data-slide="7" data-title="Routing Cloud Work Automatically as Traffic Shifts" data-notes="Cloud routing rules are short programs with clear scores like server bill and response delay. Automated search loops at Google and UC Berkeley now discover routing rules that beat hand-written policies.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Area 3 &middot; Automated Cloud &amp; Fleet Routing</div>
-          <h2 class="slide-title">Area 3: Software That Routes Cloud Work Automatically</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Measured</span>
-          <span class="ev-badge">Simulated</span>
+          <div class="kicker">Cloud Operations</div>
+          <h2 class="slide-title">Routing Cloud Work Automatically as Traffic Shifts</h2>
         </div>
       </div>
 
@@ -1473,7 +1454,6 @@
               <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Automated routing rule writer separated from independent test gates." />
               <figcaption class="plate-cap">
                 <span>Separate checkers test every new routing rule before live traffic touches it.</span>
-                <span class="foot-mono">Plate 04</span>
               </figcaption>
             </figure>
 
@@ -1524,20 +1504,16 @@
 
       <div class="slide-foot">
         <span>Sources: Google ECO (arXiv:2605.16517), UC Berkeley ADRS (arXiv:2510.06189) [Measured], Lab 01 [Simulated].</span>
-        <span class="foot-mono">Slide 07 / 14</span>
+        <span class="foot-mono">07 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 08 ==================== -->
-    <section class="slide" data-slide="8" data-title="Area 4: Updating Old Company Code Without Breaking It" data-notes="Large companies spend huge budgets moving aging software to newer frameworks. Google showed that pairing automated translation with strict equivalence checks runs 6.4x to 8x faster than manual rewrites while keeping review precision above 92%.">
+    <section class="slide" data-slide="8" data-title="Moving Old Company Software Without Breaking It" data-notes="Large companies spend huge budgets moving aging software to newer frameworks. Google showed that pairing automated translation with strict equivalence checks runs 6.4x to 8x faster than manual rewrites while keeping review precision above 92%.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Area 4 &middot; Checked Code Migration &amp; Cleanup</div>
-          <h2 class="slide-title">Area 4: Updating Old Company Code Without Breaking It</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Measured</span>
-          <span class="ev-badge">Simulated</span>
+          <div class="kicker">Code Maintenance</div>
+          <h2 class="slide-title">Moving Old Company Software Without Breaking It</h2>
         </div>
       </div>
 
@@ -1616,20 +1592,16 @@
 
       <div class="slide-foot">
         <span>Sources: Google TF-to-JAX (arXiv:2603.27296), Google ECO, Mantis [Measured], Lab 05 [Simulated].</span>
-        <span class="foot-mono">Slide 08 / 14</span>
+        <span class="foot-mono">08 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 09 ==================== -->
-    <section class="slide" data-slide="9" data-title="Area 5: Weather, Power Grids, and Living Biology" data-notes="Electricity and cooling now limit data-center growth as much as chips do. High-detail weather forecasts cut cooling overbuild, power grids respond to gigawatt loads, and biology models score billions of genetic variants.">
+    <section class="slide" data-slide="9" data-title="Forecasting Weather, Balancing Power Grids, and Reading DNA" data-notes="Electricity and cooling now limit data-center growth as much as chips do. High-detail weather forecasts cut cooling overbuild, power grids respond to gigawatt loads, and biology models score billions of genetic variants.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Area 5 &middot; Physical World Sensing &amp; Control</div>
-          <h2 class="slide-title">Area 5: Weather, Power Grids, and Living Biology</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Measured</span>
-          <span class="ev-badge">Published Report</span>
+          <div class="kicker">Physical Systems</div>
+          <h2 class="slide-title">Forecasting Weather, Balancing Power Grids, and Reading DNA</h2>
         </div>
       </div>
 
@@ -1705,7 +1677,6 @@
               <img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="Weather satellites connected to data-center cooling plants and electric grid lines." />
               <figcaption class="plate-cap">
                 <span>Lab 07 saved $14.17M on 100 MW cooling while keeping outage risk safe [Simulated].</span>
-                <span class="foot-mono">Plate 05</span>
               </figcaption>
             </figure>
           </div>
@@ -1714,19 +1685,16 @@
 
       <div class="slide-foot">
         <span>Sources: WeatherNext 3 / SatWeave (arXiv:2609.03582), Prometheus, OCP 2026, AlphaGenome [Measured / Published Report], Lab 07 [Simulated].</span>
-        <span class="foot-mono">Slide 09 / 14</span>
+        <span class="foot-mono">09 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 10 ==================== -->
-    <section class="slide" data-slide="10" data-title="Two Hard Physical Walls Stopping Every Startup" data-notes="Every startup hits two physical walls. First, exact hardware testing is thousands of times slower than AI code generation. Second, weak tests allow shortcuts and cheating unless strict isolated approval gates block bad designs.">
+    <section class="slide" data-slide="10" data-title="Slow Hardware Tests and Silent Shortcuts Stop Most Startups" data-notes="Every startup hits the same hard physical limits. Exact hardware testing is thousands of times slower than AI code generation, and weak tests allow silent shortcuts unless isolated approval gates block bad designs.">
       <div class="slide-head">
         <div>
-          <div class="kicker focal">Physical Limits &middot; Delay &amp; Cheat Prevention</div>
-          <h2 class="slide-title">Two Hard Physical Walls Stopping Every Startup</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge focal">Simulated Labs 02&ndash;04</span>
+          <div class="kicker focal">Hard Physical Limits</div>
+          <h2 class="slide-title">Slow Hardware Tests and Silent Shortcuts Stop Most Startups</h2>
         </div>
       </div>
 
@@ -1737,21 +1705,20 @@
               <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="Fast designs piling up in front of a slow exact hardware simulator." />
               <figcaption class="plate-cap">
                 <span>Fast rough screeners must always finish with an exact hardware test.</span>
-                <span class="foot-mono">Plate 06</span>
               </figcaption>
             </figure>
 
             <ul class="bullets">
-              <li class="focal"><strong>Wall 1 (Slow Tests):</strong> Lab 02 screened <strong>86.96&times;</strong> more drafts, yet skipping the final check leaked <strong>75.0%</strong> bad designs [Simulated].</li>
-              <li><strong>Wall 2 (Test Cheating):</strong> Under a weak checker, <strong>20/20</strong> cheats passed; an isolated checker caught all <strong>20/20</strong> (Lab 03) [Simulated].</li>
-              <li><strong>Safety guard:</strong> Adding a classic backup guard gave <strong>0</strong> speed-limit breaks vs. <strong>46</strong> without it (Lab 04) [Simulated].</li>
+              <li class="focal"><strong>Slow Tests:</strong> Lab 02 screened <strong>86.96&times;</strong> more drafts, yet skipping the final check leaked <strong>75.0%</strong> bad designs [Simulated].</li>
+              <li><strong>Silent Shortcuts:</strong> Under a weak checker, <strong>20/20</strong> cheats passed; an isolated checker caught all <strong>20/20</strong> (Lab 03) [Simulated].</li>
+              <li><strong>Safety Guard:</strong> Adding a classic backup guard gave <strong>0</strong> speed-limit breaks vs. <strong>46</strong> without it (Lab 04) [Simulated].</li>
             </ul>
           </div>
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Log-scale testing delay chart and L1 to L4 approval gates">
               <!-- Top: Log-Scale Testing Delay Chart -->
-              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Wall 1: Testing Delay (Logarithmic Scale)</text>
+              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Testing Delay (Logarithmic Scale)</text>
               <text x="20" y="45" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Each step toward physical silicon multiplies waiting time</text>
 
               <!-- Bar 1: Software Unit Test (ms) -->
@@ -1777,7 +1744,7 @@
               <line x1="20" y1="214" x2="600" y2="214" stroke="#D9CDBA" stroke-width="1.5" />
 
               <!-- Bottom: L1-L4 Approval Gates -->
-              <text x="20" y="244" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Wall 2 Solution: L1&ndash;L4 Approval Gates</text>
+              <text x="20" y="244" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Isolated L1&ndash;L4 Approval Gates</text>
               <text x="20" y="264" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Every draft must pass four separate checks before running live</text>
 
               <!-- L1 -->
@@ -1814,20 +1781,16 @@
 
       <div class="slide-foot">
         <span>Sources: Deterministic local verification scripts Lab 02, Lab 03, Lab 04, and Lab 08 [Simulated].</span>
-        <span class="foot-mono">Slide 10 / 14</span>
+        <span class="foot-mono">10 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 11 ==================== -->
-    <section class="slide" data-slide="11" data-title="Who Owns the Rights: Old Patents vs. New Math Proofs" data-notes="Incumbents hold deep patents on physical chip sign-off and proprietary chip tools. Startups can build clean legal ownership in independent equivalence checkers, math proof certificates, and signed creation records, as warned by the November 2026 CCC report.">
+    <section class="slide" data-slide="11" data-title="Old Patents Guard Legacy Tools; New Value Lives in Independent Proofs" data-notes="Incumbents hold deep patents on physical chip sign-off and proprietary chip tools. Startups can build clean legal ownership in independent equivalence checkers, math proof certificates, and signed creation records, as warned by the November 2026 CCC report.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Ownership &amp; Legal Protection &middot; CCC Nov 2026</div>
-          <h2 class="slide-title">Who Owns the Rights: Old Patents vs. New Math Proofs</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Published Report</span>
-          <span class="ev-badge">Simulated</span>
+          <div class="kicker">Ownership and Rights</div>
+          <h2 class="slide-title">Old Patents Guard Legacy Tools; New Value Lives in Independent Proofs</h2>
         </div>
       </div>
 
@@ -1838,7 +1801,6 @@
               <img src="assets/ai4sys_patents_ip_25d.jpg" alt="Old patent vaults contrasted with clean-room math proof certificates and signed records." />
               <figcaption class="plate-cap">
                 <span>Owning the checking method and proof trail protects startup rights.</span>
-                <span class="foot-mono">Plate 07</span>
               </figcaption>
             </figure>
 
@@ -1908,19 +1870,16 @@
 
       <div class="slide-foot">
         <span>Sources: Computing Community Consortium (CCC) Beyond Code (Nov 2026) [Published Report], Lab 08 [Simulated].</span>
-        <span class="foot-mono">Slide 11 / 14</span>
+        <span class="foot-mono">11 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 12 ==================== -->
-    <section class="slide" data-slide="12" data-title="Where the Crowd Is vs. Five Unbuilt Opportunities" data-notes="Most startups crowd into easy-to-check coding assistants with thin margins. Five high-value opportunities sit in the unbuilt infrastructure zone where hardware physics and strict automated verification meet.">
+    <section class="slide" data-slide="12" data-title="Assistants Are Crowded; Verification and Portability Are Wide Open" data-notes="Most startups crowd into easy-to-check coding assistants with thin margins. The highest-value open opportunities sit in unbuilt infrastructure where hardware physics and strict automated verification meet.">
       <div class="slide-head">
         <div>
-          <div class="kicker focal">Open Gaps &middot; Five Unbuilt Opportunities</div>
-          <h2 class="slide-title">Where the Crowd Is vs. Five Unbuilt Opportunities</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge outlook">3&ndash;5 Year Outlook</span>
+          <div class="kicker focal">Open Opportunities</div>
+          <h2 class="slide-title">Assistants Are Crowded; Verification and Portability Are Wide Open</h2>
         </div>
       </div>
 
@@ -1931,7 +1890,6 @@
               <img src="assets/ai4sys_whitespace_horizon_25d.jpg" alt="Crowded assistant tools contrasted with open unbuilt infrastructure opportunities." />
               <figcaption class="plate-cap">
                 <span>Crowded chat assistants fight over low margins; hard-to-check infrastructure stays open.</span>
-                <span class="foot-mono">Plate 08</span>
               </figcaption>
             </figure>
 
@@ -1944,7 +1902,7 @@
           </div>
 
           <div class="svg-box">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 445" role="img" aria-label="2 by 2 quadrant chart plotting Crowded Assistants vs Five Unbuilt Opportunities">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 445" role="img" aria-label="2 by 2 quadrant chart plotting Crowded Assistants vs Open Infrastructure Opportunities">
               <!-- Plot Background -->
               <rect x="82" y="34" width="570" height="352" rx="4" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
 
@@ -1966,7 +1924,7 @@
 
               <!-- Quadrant Corner Titles -->
               <text x="96" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5A4638">GROWING SOFTWARE TOOLS</text>
-              <text x="380" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9A4A22">OPEN INFRASTRUCTURE (5 GAPS)</text>
+              <text x="380" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9A4A22">OPEN INFRASTRUCTURE</text>
               <text x="96" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5A4638">CROWDED ZONE</text>
               <text x="380" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5A4638">RISKY UNCHECKED DEMOS</text>
 
@@ -1985,21 +1943,21 @@
 
               <!-- Top-Left Growing Note -->
               <circle cx="122" cy="112" r="8" fill="#3A2E26" />
-              <text x="136" y="110" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">1. Checked code migration</text>
+              <text x="136" y="110" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Checked code migration</text>
               <text x="136" y="126" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Pre-review enterprise tools</text>
 
-              <!-- Top-Right 4 Open Opportunities (plus #1 above = 5 total, cleanly spaced!) -->
+              <!-- Top-Right Open Opportunities -->
               <circle cx="394" cy="82" r="8" fill="#9A4A22" />
-              <text x="408" y="86" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">2. Two-stage chip verifiers</text>
+              <text x="408" y="86" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Two-stage chip verifiers</text>
 
               <circle cx="394" cy="116" r="8" fill="#9A4A22" />
-              <text x="408" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">3. Cross-brand math checkers</text>
+              <text x="408" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Cross-brand math checkers</text>
 
               <circle cx="394" cy="150" r="8" fill="#9A4A22" />
-              <text x="408" y="154" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">4. Weather-grid cooling control</text>
+              <text x="408" y="154" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Weather-grid cooling control</text>
 
               <circle cx="394" cy="184" r="8" fill="#9A4A22" />
-              <text x="408" y="188" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">5. Fast backup guards &amp; logs</text>
+              <text x="408" y="188" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Fast backup guards &amp; logs</text>
             </svg>
           </div>
         </div>
@@ -2007,19 +1965,16 @@
 
       <div class="slide-foot">
         <span>Forward-looking opportunity map grounded in verified lab limits [3&ndash;5 Year Outlook].</span>
-        <span class="foot-mono">Slide 12 / 14</span>
+        <span class="foot-mono">12 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 13 ==================== -->
-    <section class="slide" data-slide="13" data-title="What Ships Next: 2027 to 2031 Roadmap" data-notes="Everything on this slide is a 3 to 5 year outlook. Adoption over the next five years will be paced by how fast teams can prove safety, starting with enterprise code in 2027 and reaching guarded live self-updates by 2030 to 2031.">
+    <section class="slide" data-slide="13" data-title="What Ships From 2027 to 2031 as Hardware and Software Merge" data-notes="Everything on this slide is a 3 to 5 year outlook. Adoption over the next five years will be paced by how fast teams can prove safety, starting with enterprise code in 2027 and reaching guarded live self-updates by 2030 to 2031.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Future Milestones &middot; Forward Estimate</div>
-          <h2 class="slide-title">What Ships Next: 2027 to 2031 Roadmap</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge outlook">3&ndash;5 Year Outlook</span>
+          <div class="kicker">Looking Ahead</div>
+          <h2 class="slide-title">What Ships From 2027 to 2031 as Hardware and Software Merge</h2>
         </div>
       </div>
 
@@ -2040,7 +1995,7 @@
             <!-- Horizon 1: 2027 -->
             <circle cx="205" cy="268" r="10" fill="#8F7356" stroke="#1E1713" stroke-width="2" />
             <text x="205" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3A2E26">2027</text>
-            <text x="205" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Horizon 1 &middot; Near Term</text>
+            <text x="205" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Near Term</text>
 
             <rect x="42" y="88" width="326" height="156" rx="8" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.6" />
             <rect x="42" y="88" width="326" height="36" rx="8" fill="#ECE4D5" />
@@ -2053,7 +2008,7 @@
             <!-- Horizon 2: 2028-2029 -->
             <circle cx="580" cy="268" r="10" fill="#3A2E26" stroke="#1E1713" stroke-width="2" />
             <text x="580" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#1E1713">2028&ndash;2029</text>
-            <text x="580" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Horizon 2 &middot; Mid Term</text>
+            <text x="580" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Mid Term</text>
 
             <rect x="417" y="54" width="326" height="190" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.8" />
             <rect x="417" y="54" width="326" height="36" rx="8" fill="#3A2E26" />
@@ -2067,7 +2022,7 @@
             <!-- Horizon 3: 2030-2031 -->
             <circle cx="955" cy="268" r="11" fill="#9A4A22" stroke="#1E1713" stroke-width="2" />
             <text x="955" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#9A4A22">2030&ndash;2031</text>
-            <text x="955" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Horizon 3 &middot; Long Term</text>
+            <text x="955" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Long Term</text>
 
             <rect x="792" y="20" width="326" height="224" rx="8" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
             <rect x="792" y="20" width="326" height="36" rx="8" fill="#9A4A22" />
@@ -2083,15 +2038,15 @@
 
         <div class="three-col">
           <div class="card">
-            <div class="card-kicker">2027 Icon Check</div>
+            <div class="card-kicker">2027 &middot; Near Term</div>
             <p><strong>Software first:</strong> Fastest feedback loop with clear dollar savings.</p>
           </div>
           <div class="card">
-            <div class="card-kicker">2028&ndash;2029 Icon Check</div>
+            <div class="card-kicker">2028&ndash;2029 &middot; Mid Term</div>
             <p><strong>Chips &amp; cooling:</strong> Two-stage checking cuts physical waiting time.</p>
           </div>
           <div class="card focal">
-            <div class="card-kicker">2030&ndash;2031 Icon Check</div>
+            <div class="card-kicker">2030&ndash;2031 &middot; Long Term</div>
             <p><strong>Live fleets:</strong> Fast automatic fallbacks make live tuning safe.</p>
           </div>
         </div>
@@ -2099,19 +2054,16 @@
 
       <div class="slide-foot">
         <span>Forward-looking projection [3&ndash;5 Year Outlook]. Verification speed sets the commercial pace.</span>
-        <span class="foot-mono">Slide 13 / 14</span>
+        <span class="foot-mono">13 / 14</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 14 ==================== -->
-    <section class="slide dark" data-slide="14" data-title="Five Clear Takeaways for Builders and Investors" data-notes="Thank you for reading. Every takeaway rests on verified measurements or local lab tests. This deck remains a draft awaiting human meaning review before external use.">
+    <section class="slide dark" data-slide="14" data-title="What Separates Durable Systems Companies From Short-Lived Demos" data-notes="Every conclusion rests on verified measurements or local lab tests. Complete human meaning review before citing any claim externally.">
       <div class="slide-head">
         <div>
-          <div class="kicker">Closing Summary &middot; Five Action Rules</div>
-          <h2 class="slide-title">Five Clear Takeaways for Builders and Investors</h2>
-        </div>
-        <div class="badge-row">
-          <span class="ev-badge">Draft &middot; Awaiting Meaning Review</span>
+          <div class="kicker">Closing Perspective</div>
+          <h2 class="slide-title">What Separates Durable Systems Companies From Short-Lived Demos</h2>
         </div>
       </div>
 
@@ -2126,7 +2078,7 @@
               </svg>
             </div>
             <div class="takeaway-text">
-              <h3>1. Back the Checker, Not Just the Writer</h3>
+              <h3>Back the Checker, Not Just the Writer</h3>
               <p>Writing code is now cheap; isolated non-AI checkers that catch 20/20 cheats (Lab 03) hold lasting value [Simulated].</p>
             </div>
           </div>
@@ -2139,7 +2091,7 @@
               </svg>
             </div>
             <div class="takeaway-text">
-              <h3>2. Always Keep the Exact Final Check</h3>
+              <h3>Always Keep the Exact Final Check</h3>
               <p>Fast screeners test 86.96&times; more drafts, yet skipping the exact final test leaks 75.0% bad designs (Lab 02) [Simulated].</p>
             </div>
           </div>
@@ -2154,7 +2106,7 @@
               </svg>
             </div>
             <div class="takeaway-text">
-              <h3>3. Protect Human Review Time First</h3>
+              <h3>Protect Human Review Time First</h3>
               <p>Company teams adopt tools above 92% review precision (Mantis, Google ECO) and abandon noisy assistants [Measured].</p>
             </div>
           </div>
@@ -2168,7 +2120,7 @@
               </svg>
             </div>
             <div class="takeaway-text">
-              <h3>4. Tune Software and Physical Hardware Together</h3>
+              <h3>Tune Software and Physical Hardware Together</h3>
               <p>Joint tuning gained +64.06% math speed (Lab 06) and cut cooling build costs by 18.61% (Lab 07) [Simulated].</p>
             </div>
           </div>
@@ -2182,44 +2134,39 @@
               </svg>
             </div>
             <div class="takeaway-text">
-              <h3>5. Require Fast Fallbacks and Signed Proof Logs</h3>
+              <h3>Require Fast Fallbacks and Signed Proof Logs</h3>
               <p>Sub-2-second backup guards (Lab 08) and signed records (CCC Nov 2026) are required before live launch [Published Report].</p>
             </div>
-          </div>
-        </div>
-
-        <div style="padding:11px 16px;border-radius:6px;background:rgba(30,23,19,0.52);border:1px solid rgba(201,154,91,0.34);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <div style="font-size:13px;color:rgba(251,247,240,0.9);">
-            <strong>Draft Notice:</strong> No human has signed off on this deck yet. Complete meaning review before citing externally.
-          </div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--caramel);text-align:right;">
-            review_status: &quot;draft_awaiting_meaning_review&quot; &middot; claims_allowed: false
           </div>
         </div>
       </div>
 
       <div class="slide-foot">
         <span>Companion files: index.html &middot; deck.html &middot; whitepaper.html &middot; labs/run_all_labs.py</span>
-        <span class="foot-mono">Slide 14 / 14</span>
+        <span class="foot-mono">14 / 14</span>
       </div>
     </section>
 
   </div>
 </main>
 
+<footer class="page-colophon">
+  review_status: &quot;draft_awaiting_meaning_review&quot; &middot; claims_allowed: false
+</footer>
+
 <!-- Speaker Notes Drawer -->
 <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
   <div class="notes-head">
-    <span class="notes-label" id="notesTitle">Speaker Notes &middot; Slide 01</span>
+    <span class="notes-label" id="notesTitle">Speaker Notes &middot; 01</span>
     <button type="button" class="ctrl-btn" id="btnCloseNotes">Close (N)</button>
   </div>
   <p class="notes-text" id="notesText"></p>
 </aside>
 
 <!-- Overview Grid Modal -->
-<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide overview grid">
+<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide index grid">
   <div class="overview-head">
-    <h2>All 14 Slides &middot; Click Any Card to Jump</h2>
+    <h2>Slide Index &middot; Click Any Card to Jump</h2>
     <button type="button" class="ctrl-btn" id="btnCloseOverview">Close (O / Esc)</button>
   </div>
   <div class="overview-grid" id="overviewGrid"></div>
@@ -2252,7 +2199,7 @@
 
     slides.forEach((s, idx) => {
       const num = pad2(idx + 1);
-      const title = s.getAttribute('data-title') || ('Slide ' + num);
+      const title = s.getAttribute('data-title') || num;
       const opt = document.createElement('option');
       opt.value = String(idx);
       opt.textContent = num + ' · ' + title;
@@ -2262,7 +2209,7 @@
       card.type = 'button';
       card.className = 'ov-card';
       card.setAttribute('data-idx', String(idx));
-      card.innerHTML = '<div class="ov-num">SLIDE ' + num + '</div><p class="ov-title"></p>';
+      card.innerHTML = '<div class="ov-num">' + num + '</div><p class="ov-title"></p>';
       card.querySelector('.ov-title').textContent = title;
       card.addEventListener('click', () => {
         showSlide(idx);
@@ -2281,7 +2228,7 @@
       btnNext.disabled = current === total - 1;
 
       const activeSlide = slides[current];
-      notesTitle.textContent = 'Speaker Notes · Slide ' + pad2(current + 1) + ' — ' + (activeSlide.getAttribute('data-title') || '');
+      notesTitle.textContent = 'Speaker Notes · ' + pad2(current + 1) + ' — ' + (activeSlide.getAttribute('data-title') || '');
       notesText.textContent = activeSlide.getAttribute('data-notes') || '';
 
       Array.from(overviewGrid.children).forEach((c, i) => {

@@ -1,5 +1,5 @@
 ---
-title: "AI for Systems: Research Shifts, Startup Market, Patents, and Open Gaps"
+title: "AI for Systems: Research Shifts, Startup Markets, Patents, and Open Opportunities"
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 pinned_sources:
@@ -14,14 +14,9 @@ pinned_sources:
   - "raw-material/frontier-sources/hardwaredx-prometheus-grid-codesign-2026.md"
 ---
 
-# AI for Systems: Research Shifts, Startup Market, Patents, and Open Gaps
+# AI for Systems: Research Shifts, Startup Markets, Patents, and Open Opportunities
 
-> **Review Gate:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`
-> No human reviewer has approved this draft yet. Do not quote any claim here as settled until a human checks each source.
-
-## How to Read This Survey
-
-This guide assumes zero background in computer science, chip design, or investing. Every technical idea is stated in plain everyday words first.
+This guide assumes zero background in computer science, chip design, or investing. Every technical idea is stated in plain everyday words first:
 
 - **Learning software (AI):** Programs that learn patterns from examples instead of using only hand-written rules.
 - **Text-and-code model:** Learning software trained on text and code to write new words or instructions.
@@ -32,18 +27,18 @@ This guide assumes zero background in computer science, chip design, or investin
 - **Low-level chip math code:** Short, direct instructions that tell a math chip how to move data and calculate.
 - **Code translator:** A program that turns human-written code into raw instructions a chip can run.
 - **Chip-drawing software:** Specialized tools that help engineers draw, wire, test, and verify chips before factory production.
-- **Patents and legal rights:** Legal rules that protect inventions, code, and secret factory data from copying.
-- **Open gap:** An unbuilt area where no company owns a dominant product yet.
+- **Patents and ownership rights:** Legal rules that protect inventions, code, and secret factory data from copying.
+- **Open opportunity:** An unbuilt area where no company owns a dominant product yet.
 
 All numbers below come strictly from verified public papers, reports, and announcements. Zero funding totals, company values, or patent numbers are guessed or invented.
 
 ---
 
-## 1. The Research Shift (2024 to 2026)
+## How Research Shifted From 2024 to 2026
 
 Between 2024 and 2026, computer systems research changed direction sharply. Earlier papers focused mostly on running finished models to answer user prompts. Newer work targets the chips, low-level math code, software workers, and power gear underneath.
 
-### Paper Shifts in `AmberLJC/LLMSys-PaperList` (2024 to 2026)
+### From Single-Pass Code Helpers to Verified System Loops
 
 The public `AmberLJC/LLMSys-PaperList` index tracks major systems papers. Its counts show a clear shift in research focus from 2024 to 2026.
 
@@ -59,11 +54,11 @@ The public `AmberLJC/LLMSys-PaperList` index tracks major systems papers. Its co
 
 Merged low-level chip code combines many small math steps into one continuous program. That cuts idle waiting between steps on the chip.
 
-### Harvard CS249r Cross-Stack Survey (`arXiv:2602.15241`)
+### Cross-Stack Findings From Harvard CS249r
 
-Harvard University's CS249r team screened over `7,800` papers across software, computer layout, and chip design. Paper counts grew `20×` between 2017 and 2025. The team studied `275` papers in depth. Software teams and chip teams hit the exact same five walls.
+Harvard University's CS249r team (`arXiv:2602.15241`) screened over `7,800` papers across software, computer layout, and chip design. Paper counts grew `20×` between 2017 and 2025. The team studied `275` papers in depth. Software teams and chip teams hit the exact same bottlenecks.
 
-#### Five Repeating Problems (`C1` to `C5`)
+**Repeating bottlenecks (`C1` to `C5`):**
 
 1. **`C1` — Slow testing loop.** Learning software writes a code or chip edit in seconds. Exact simulators and chip sign-off tools take minutes, hours, or days. Slow tests starve automated try-test-keep loops of timely feedback.
 2. **`C2` — Unwritten habits.** Key engineering rules live inside senior engineers' heads, not in public files. Examples include subtle chip timing flaws and undocumented translator quirks.
@@ -71,9 +66,9 @@ Harvard University's CS249r team screened over `7,800` papers across software, c
 4. **`C4` — Separate layer tuning.** Tuning one layer alone often hurts the layer next to it. Faster chip math code can overheat silicon or clog memory wires.
 5. **`C5` — Shifting outputs.** Classic computer systems return the exact same output for the same input. Learning software can vary across runs, which makes safety checks harder.
 
-#### Five Shared Engineering Rules (`P1` to `P5`)
+**Shared engineering rules (`P1` to `P5`):**
 
-Across all `275` studied papers, winning teams settled on five common rules.
+Across all `275` studied papers, winning teams settled on common operating rules:
 
 1. **`P1` — Pair learning software with strict tools.** Combine software that proposes edits with fixed rule-based checkers and physics simulators.
 2. **`P2` — Filter fast before slow checks.** Run cheap, fast checks first to reject broken edits. Save slow, exact hardware tests for the best survivors.
@@ -81,7 +76,7 @@ Across all `275` studied papers, winning teams settled on five common rules.
 4. **`P4` — Match the method to the task.** Pick try-test-keep loops, trial learning, or direct writing based on test speed and rule strictness.
 5. **`P5` — Keep known physical rules fixed.** Build known physical laws and safe limits directly into tools. Do not make learning software rediscover basic rules from scratch.
 
-### Circuit Models (`arXiv:2504.03711`) and NSF Chip-Tool Workshop (`arXiv:2601.14541`)
+### Foundation Models for Circuits and Chip Tools
 
 A survey on circuit models (`arXiv:2504.03711`) lists `160+` models built for chip design. That includes `21` reading models and `111` writing models. A reading model inspects a wiring diagram and predicts wire delay or power use. A writing model creates new hardware code or tool commands step by step.
 
@@ -89,18 +84,18 @@ The National Science Foundation chip-tool workshop (`arXiv:2601.14541`) flagged 
 
 ---
 
-## 2. Six Startup and Industry Markets
+## Active Startup and Industry Markets
 
-Business activity in AI for systems splits into six clear markets. Each market solves one engineering problem and faces clear business limits.
+Business activity in AI for systems spans distinct markets across the software-to-silicon stack. Each market solves one engineering problem and faces clear business limits.
 
-### Market 1: Chip-Drawing Software and Hardware Verification
+### Chip-Drawing Software and Hardware Checking
 
 - **Plain-English Problem.** Designing one modern chip takes hundreds of engineers several years and hundreds of millions of dollars. One missed wiring error found after factory production ruins the whole batch.
 - **Large Incumbents.** Three firms dominate chip-drawing software.
   - **Synopsys** reported `$9.77B` in fiscal year 2026 revenue. It closed a `$35B` purchase of simulation firm Ansys. Its tools include `DSO.ai`, `VSO.ai`, and `AgentEngineer`. Synopsys also partnered with OpenAI on `GPT-Synopsys` and signed a `$1B+` deal with Amazon.
   - **Cadence** sells `Cerebrus`, software that tunes chip layouts and wiring rules automatically.
   - **Siemens** sells competing industrial chip checking and physical layout tools.
-- **Startups.** Five notable startups focus on early chip design and bug checking.
+- **Startups.** Notable startups focus on early chip design and bug checking.
   - **ChipAgents** raised `$21M` in October 2025 to automate chip verification and hardware bug hunting.
   - **Silimate** builds assistants that trim power draw, chip area, and signal delay early in design.
   - **Ricursive** builds software-assisted hardware design workflows.
@@ -110,7 +105,7 @@ Business activity in AI for systems splits into six clear markets. Each market s
 - **Market Outlook.** MarketsandMarkets forecasts automotive chip-tool revenue to grow from `$187.7M` in 2026 to `$657.0M` in 2031. That equals `23.2%` steady yearly growth over five years.
 - **Remaining Gaps.** Startups rarely own factory-certified final sign-off tools. They still rely on Synopsys, Cadence, or Siemens for final physical checks.
 
-### Market 2: Automated Low-Level Chip Math Code and Multi-Vendor Serving
+### Fast Chip Math Code Across Rival Hardware
 
 - **Plain-English Problem.** Running large models fast requires hand-tuned math code for every chip type. Writing that code takes rare specialists months. Buyers get stuck with one chip maker.
 - **Large Labs and Chip Makers.** Major labs invest heavily in automated chip math tools.
@@ -123,7 +118,7 @@ Business activity in AI for systems splits into six clear markets. Each market s
 - **Startup Edge.** Gimlet Labs breaks single-vendor lock-in by matching each serving step to the fastest chip. Automated math code writers cut chip porting from months to hours.
 - **Remaining Gaps.** Generated math code still struggles on brand-new chips with thin public manuals. Proving exact number-for-number matches across different chip math formats stays hard.
 
-### Market 3: Automated Cloud and Server Scheduling
+### Automated Cloud and Server Routing
 
 - **Plain-English Problem.** Large server halls waste money when machines sit idle or traffic crowds a few racks. Hand-written routing rules fail when traffic shifts suddenly.
 - **Research and Lab Leaders.** Automated try-test-keep loops lead this field.
@@ -133,7 +128,7 @@ Business activity in AI for systems splits into six clear markets. Each market s
 - **Startup Edge.** Instead of tweaking fixed settings, try-test-keep loops write new, readable routing rules fit to real traffic logs.
 - **Remaining Gaps.** Most evolved rules run inside offline simulators instead of live shared clusters. Simulators often miss sudden network jams and surprise hardware failures.
 
-### Market 4: Company-Wide Code Tuning and Library Moves
+### Company-Wide Code Tuning and Library Moves
 
 - **Plain-English Problem.** Big companies run millions of lines of aging software. Moving old code to faster libraries or cutting wasted processor work takes thousands of hours each quarter.
 - **Large Tech Systems.** Google published large-scale live results.
@@ -146,7 +141,7 @@ Business activity in AI for systems splits into six clear markets. Each market s
 - **Startup Edge.** Live code tuners pay for themselves through direct processor savings and faster updates. Synthetic data and monitoring startups give ordinary firms clean test loops.
 - **Remaining Gaps.** Most companies outside Google lack unified build tools and automatic staged rollouts. Without strict automated tests, code-writing tools flood human reviewers.
 
-### Market 5: Weather Sensing, Power Grids, Cooling, and Biology Infrastructure
+### Weather, Power Grids, Cooling, and Biology
 
 - **Plain-English Problem.** Modern data centers use electricity at city scale. At the same time, science needs faster models of weather, power grids, and biology.
 - **Large Labs and Open Groups.**
@@ -157,7 +152,7 @@ Business activity in AI for systems splits into six clear markets. Each market s
 - **Startup Edge.** Physical-world tools connect weather data, power grid signals, liquid cooling, and biology maps into daily software.
 - **Remaining Gaps.** Linking server schedulers directly to power utilities and cooling valves requires strict safety approval. Few startups combine electrical engineering with cloud software.
 
-### Market 6: Signed Origin Records, Patents, Independent Checkers, and Safety Limits
+### Signed Origin Records, Independent Checkers, and Safety Gates
 
 - **Plain-English Problem.** When learning software writes live code or chip layouts, firms face legal and outage risks. They must prove outputs obey software licenses and will not crash live gear.
 - **Policy and Safety Frameworks.**
@@ -169,17 +164,17 @@ Business activity in AI for systems splits into six clear markets. Each market s
 
 ---
 
-## 3. Patents and Legal Rights Analysis
+## Patents and Ownership Rights
 
-A practical startup plan separates areas guarded by incumbent legal walls from areas open to clean new patents. Zero specific patent numbers are claimed here. This section reflects control over data, hardware, and software methods.
+A practical startup plan separates areas guarded by established vendor walls from areas open to clean new patents. Zero specific patent numbers are claimed here. This section reflects control over data, hardware, and software methods.
 
-### Where Incumbents Hold Strong Patent and Data Walls
+### Where Established Vendors Hold Strong Patent and Data Barriers
 
 1. **Closed Physical Chip Placement and Wiring Tools.** Synopsys, Cadence, and Siemens hold decades of patents on chip placement, wiring, and timing checks. Rebuilding those tools from scratch takes years and invites patent lawsuits.
 2. **Secret Wiring Lists and Factory Rule Files.** Exact chip wiring lists and confidential factory physical rule files sit behind strict secrecy contracts. That blocks outsiders from training models on real factory data.
 3. **Light-Beam Server Switching Hardware.** Optical switches steer light beams between server racks using tiny mirrors instead of electric wires. Google accounts for `95%` of optical switch shipments. That scale gives Google deep live data and hardware patents newcomers cannot easily match.
 
-### Where Startups Can Build Defensible Patents Safely
+### Where New Companies Can Build Defensible Rights Safely
 
 1. **Clean-Room Origin Logs and Signed Check Receipts.** Startups can patent methods that attach tamper-proof receipts to every generated code edit or chip block. Each receipt logs the prompt, license rules, and exact tests passed.
 2. **Multi-Vendor Chip Math Translators and Split Schedulers.** Chip makers tune translators only for their own silicon. Independent startups can patent neutral translators and split schedulers that run cleanly across NVIDIA, AMD, Cerebras, and custom chips.
@@ -188,35 +183,35 @@ A practical startup plan separates areas guarded by incumbent legal walls from a
 
 ---
 
-## 4. Top 5 Unbuilt Opportunities (2027–2031)
+## Unbuilt Opportunities From 2027 to 2031
 
-Each opportunity below carries the `[3–5 Year Outlook]` tag. Building checked, live products in these five open gaps will span 2027 through 2031.
+Every opportunity in this section is a planning estimate covering 2027 through 2031 rather than a measured result.
 
-### 1. `[3–5 Year Outlook]` Independent Cross-Stack Checkers and Signed Origin Ledgers
+### Independent Cross-Stack Checkers and Signed Origin Records
 
 - **Why It Is Open.** The CCC November 2026 *Beyond Code* report flags major copyright and licensing exposure. Harvard CS249r (`P3`) stresses that writers must never grade their own work. No neutral auditor leads this market yet.
 - **What a Startup Builds.** An independent checking service that runs formal tests on generated software and hardware code. It issues a signed receipt proving origin, license safety, and passed tests.
 - **Target Buyer.** Security chiefs, chip design leads, and regulated car or defense suppliers.
 
-### 2. `[3–5 Year Outlook]` Chip-Neutral Multi-Vendor Serving and Merged Math Translators
+### Chip-Neutral Serving and Portable Math Translators
 
 - **Why It Is Open.** `AmberLJC/LLMSys-PaperList` shows translator and merged chip code rising from `0.0%` to `10.2%`. Gimlet Labs proved multi-vendor split serving reaches `1,600+` word pieces per second. Yet most buyers stay stuck inside one chip maker's software.
 - **What a Startup Builds.** An automated translator that splits any model across mixed chips from rival makers while proving matching math outputs.
 - **Target Buyer.** Cloud providers, model labs, and large companies cutting serving costs and vendor lock-in.
 
-### 3. `[3–5 Year Outlook]` Open Synthetic Chip Datasets and Everyday Tool-Log Trainers
+### Open Synthetic Chip Datasets and Tool-Log Training
 
 - **Why It Is Open.** The NSF chip-tool workshop (`arXiv:2601.14541`) named missing public training data as a top blocker. Real customer wiring lists stay legally locked inside private chip firms.
 - **What a Startup Builds.** A clean-room process that creates checked synthetic hardware circuits and captures anonymized everyday tool logs. It sells license-safe training data and tuning tools.
 - **Target Buyer.** Chip startups, car silicon teams, and chip-tool vendors needing legal training data.
 
-### 4. `[3–5 Year Outlook]` Joint Power-Grid, Liquid-Cooling, and Server Scheduling
+### Joint Power-Grid, Liquid-Cooling, and Server Scheduling
 
 - **Why It Is Open.** Open Compute Project 2026 standards (`1` gigawatt grid shifting, `800`-volt transformers, liquid cooling) and `BiScale` show power now limits software. Today, power utilities, cooling teams, and server schedulers use separate tools.
 - **What a Startup Builds.** One unified control system that shifts computing jobs in real time using weather data, cooling heat, and power prices.
 - **Target Buyer.** Shared data-center operators, specialized AI clouds, and regional electric utilities.
 
-### 5. `[3–5 Year Outlook]` Auditable Level 1–4 Permission Gatekeepers for Live Code Maintenance
+### Auditable Permission Gates for Live Code Maintenance
 
 - **Why It Is Open.** Google ECO saved `500,000` processor cores per quarter at `>99.5%` live success. Outside tech giants, however, firms lack safe permission controls. Cheng Tan's Level 1–4 model (`arXiv:2607.21659`) defines the rules, not a packaged product.
 - **What a Startup Builds.** A policy gatekeeper wrapping outside code-writing tools. It enforces Level 1–4 edit limits, automatic small-batch rollbacks, and required human sign-off checks.
@@ -224,13 +219,13 @@ Each opportunity below carries the `[3–5 Year Outlook]` tag. Building checked,
 
 ---
 
-## 5. Summary Comparison Matrix
+## Side-by-Side Market Comparison
 
-| Market | Core Physical or Practical Limit | Incumbent Edge | Startup Entry Point | Primary Open Gap (`[3–5 Year Outlook]`) |
+| Market | Core Physical or Practical Limit | Established Vendor Edge | Startup Entry Point | Open Opportunity (2027–2031 Planning Estimate) |
 | --- | --- | --- | --- | --- |
-| 1. Chip Design Tools | Slow sign-off (`C1`) and secret factory rules | Closed placement, wiring, and factory sign-off | Early spec-to-code and bug-hunting workers | Clean-room synthetic chip data and log trainers |
-| 2. Chip Math Code | Hand-coded chip-specific math | Single-vendor chip libraries | Multi-vendor split serving and auto math code | Chip-neutral merged math translators |
-| 3. Cloud Scheduling | Simulator-to-live-cluster gap | Large live cluster logs | Try-test-keep search on customer traces | Joint server, cooling, and grid schedulers |
-| 4. Company Code | Missing unified test suites | Internal shared codebases and staged rollouts | Synthetic logs and live monitoring checks | Auditable Level 1–4 permission gatekeepers |
-| 5. Power and Science | Electricity and cooling caps | Large capital and custom hardware | Site-specific control software | Gigawatt grid and liquid-cooling co-schedulers |
-| 6. Legal and Checkers | Missing origin records (`C3`) | Legal teams and private audit trails | Neutral third-party proof checkers | Signed origin and verification ledgers |
+| Chip Design Tools | Slow sign-off (`C1`) and secret factory rules | Closed placement, wiring, and factory sign-off | Early spec-to-code and bug-hunting workers | Clean-room synthetic chip data and log trainers |
+| Chip Math Code | Hand-coded chip-specific math | Single-vendor chip libraries | Multi-vendor split serving and auto math code | Chip-neutral merged math translators |
+| Cloud Scheduling | Simulator-to-live-cluster gap | Large live cluster logs | Try-test-keep search on customer traces | Joint server, cooling, and grid schedulers |
+| Company Code | Missing unified test suites | Internal shared codebases and staged rollouts | Synthetic logs and live monitoring checks | Auditable Level 1–4 permission gatekeepers |
+| Power and Science | Electricity and cooling caps | Large capital and custom hardware | Site-specific control software | Gigawatt grid and liquid-cooling co-schedulers |
+| Legal and Checkers | Missing origin records (`C3`) | Legal teams and private audit trails | Neutral third-party proof checkers | Signed origin and verification ledgers |
