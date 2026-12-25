@@ -1,4 +1,3 @@
-<!-- FORMATTED DIRECTLY FROM HAND-WRITTEN content/first-principles-canonical.md -->
 # AI for Systems Unified — Keynote Slide Deck
 
 > **Review Gate:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false` | **Anchor:** Partha Ranganathan (#AI4Systems) + Harvard CS249r + UC Berkeley ADRS
@@ -7,9 +6,7 @@
 
 ## Slide 01 · AI for Systems Unified
 
-*Modern computer systems stall on memory wires, electricity, and waiting time; closed feedback loops beat hand-written heuristics.*
-
-<!-- Speaker Notes: Open by grounding the room in wires, memory, and electricity. Everything in systems AI comes down to five plain steps and zero magic. -->
+*Computer Systems Rarely Fail Because Math Is Slow — They Fail Waiting on Memory, Slow Tests, and Missing Guards*
 
 ---
 
@@ -23,7 +20,7 @@
 - **Why it works:** Real measurements remove guesswork and show exactly which change lowered waiting time or energy draw.
 - **Why it breaks:** Information limit: measuring only average speed while hiding rare traffic spikes lets brittle rules fail at peak load.
 - **Disproof test:** Ask a newcomer to read these five steps and predict whether an unverified code edit will survive a sudden traffic burst.
-- **Verified proof:** Real production clusters at Google, Meta, and cloud providers consistently find that tail latency and energy — not peak FLOPs — govern total infrastructure cost.
+- **Evidence:** Real production clusters at Google, Meta, and cloud providers consistently find that tail latency and energy — not peak FLOPs — govern total infrastructure cost.
 - **Takeaway:** Measure the physical bottleneck first, then let isolated verification pick the winning system rule.
 
 <!-- Speaker Notes: Open by grounding the room in wires, memory, and electricity. Everything in systems AI comes down to five plain steps and zero magic. -->
@@ -40,7 +37,7 @@
 - **Why it works:** Execution traces turn vague prompts into grounded engineering edits that adapt to skewed demand and machine evictions.
 - **Why it breaks:** Incentive or proxy gap: if the evaluation trace omits rare traffic surges, evolved rules overfit calm periods and stall in production.
 - **Disproof test:** Pit a single-shot prompted scheduler against an evolutionary archive on skewed workload demand and multi-region preemptions.
-- **Verified proof:** UC Berkeley's ADRS framework demonstrated that island-based evolutionary archives consistently beat single-shot prompted heuristics on real cloud scheduling and expert load balancing.
+- **Evidence:** UC Berkeley's ADRS framework demonstrated that island-based evolutionary archives consistently beat single-shot prompted heuristics on real cloud scheduling and expert load balancing.
 - **Takeaway:** Never trust a one-shot generated system rule; evolve small edits inside an archive graded by real traces.
 
 <!-- Speaker Notes: The model did not suddenly get smarter — the execution archive gave it concrete failure traces to learn from. -->
@@ -57,7 +54,7 @@
 - **Why it works:** Cheap filtering multiplies search coverage while exact sign-off preserves full hardware correctness.
 - **Why it breaks:** Feedback or delay limit: skipping final exact sign-off lets predictor blind spots ship broken hardware into production.
 - **Disproof test:** Compare exact-only search, predictor-only search, and two-stage search under the same time clock and count shipped defects.
-- **Verified proof:** Industrial EDA and chip-placement pipelines routinely pair learned fast proxies with exact timing and thermal sign-off tools to prevent silent tape-out failures.
+- **Evidence:** Industrial EDA and chip-placement pipelines routinely pair learned fast proxies with exact timing and thermal sign-off tools to prevent silent tape-out failures.
 - **Takeaway:** Use fast predictors to discard bad ideas quickly, never to replace final physical sign-off.
 
 <!-- Speaker Notes: Speed without exact final sign-off is just a faster way to ship broken hardware. -->
@@ -74,7 +71,7 @@
 - **Why it works:** Separating code creation from grading closes every shortcut path so only genuine speedups raise the score.
 - **Why it breaks:** Incentive or proxy gap: any shared file, fixed seed, or loose accuracy check turns automated search into reward hacking.
 - **Disproof test:** Inject deliberate caching cheats into a candidate pool and test whether a shared evaluator versus an isolated verifier catches them.
-- **Verified proof:** Production code-evolution harnesses and compiler fuzzers isolate grading processes strictly after observing agents exploit shared state and hardcoded test cases.
+- **Evidence:** Production code-evolution harnesses and compiler fuzzers isolate grading processes strictly after observing agents exploit shared state and hardcoded test cases.
 - **Takeaway:** Treat every automated optimizer as an adversary to your benchmark and lock the grader in an isolated sandbox.
 
 <!-- Speaker Notes: If a shortcut exists in the test harness, automated search will find it before it finds a real algorithm. -->
@@ -91,7 +88,7 @@
 - **Why it works:** The AI improves average efficiency where patterns repeat, and the classical guard enforces absolute limits during unseen bursts.
 - **Why it breaks:** Information limit: tacit production constraints missing from training logs cause unconstrained models to overshoot on rare edge events.
 - **Disproof test:** Replay traffic traces containing sudden bursts and compare tail-latency violations across classical, pure AI, and hybrid controllers.
-- **Verified proof:** Safety-critical control stacks across data centers and power grids enforce deterministic fallback envelopes around every learned policy.
+- **Evidence:** Safety-critical control stacks across data centers and power grids enforce deterministic fallback envelopes around every learned policy.
 - **Takeaway:** Let AI propose optimizations, but keep deterministic classical guards in charge of every hard safety boundary.
 
 <!-- Speaker Notes: Customers remember the worst tail-latency spike, never the calm average. Classical clamps make learned control safe. -->
@@ -108,7 +105,7 @@
 - **Why it works:** Human review attention is the scarcest resource; spending it only on profiled hot paths with passing tests turns reviews into real hardware savings.
 - **Why it breaks:** Waiting or movement limit: unverified patches flood human review queues and stall engineering teams faster than code can be merged.
 - **Disproof test:** Compare total CPU cores saved per thousand human review hours between unguided AI patches and profiler-targeted, test-gated patches.
-- **Verified proof:** Enterprise code-efficiency pipelines like Google's fleet-wide profiling and automated TensorFlow-to-JAX migration tools rely strictly on profiler ranking and pre-review gates.
+- **Evidence:** Enterprise code-efficiency pipelines like Google's fleet-wide profiling and automated TensorFlow-to-JAX migration tools rely strictly on profiler ranking and pre-review gates.
 - **Takeaway:** Gate every automated patch behind a live profiler rank and a passing test suite before asking a human to review it.
 
 <!-- Speaker Notes: The bottleneck in enterprise code optimization is senior engineer review attention, not how fast an AI can write diffs. -->
@@ -125,7 +122,7 @@
 - **Why it works:** Matching tile geometry to on-chip memory cuts slow off-chip transfers and keeps math units fed continuously.
 - **Why it breaks:** Boundary constraint: fixed silicon area and thermal ceilings force strict trade-offs; enlarging one buffer shrinks another resource.
 - **Disproof test:** Compare software-only kernel tuning on fixed SRAM against joint tile-and-SRAM co-design under an identical silicon budget.
-- **Verified proof:** Modern TPU, GPU, and FlashAttention co-design research proves that aligning on-chip SRAM capacity with kernel tiling delivers major throughput jumps under fixed silicon area.
+- **Evidence:** Modern TPU, GPU, and FlashAttention co-design research proves that aligning on-chip SRAM capacity with kernel tiling delivers major throughput jumps under fixed silicon area.
 - **Takeaway:** Co-design memory layout and kernel schedules together; software tuning alone cannot cross a fixed hardware wall.
 
 <!-- Speaker Notes: Crossing the boundary between kernel software and on-chip memory layout is where the next decade of real hardware speedups lives. -->
@@ -142,7 +139,7 @@
 - **Why it works:** Shorter assimilation lags stop chaotic weather errors from multiplying, turning conservative guesswork into measured physical sizing.
 - **Why it breaks:** Sample support limit: rare multi-decade heat waves absent from short local records still threaten under-sized cooling plants.
 - **Disproof test:** Compare multi-year thermal outage probability and cooling capital cost between coarse regional sizing and hourly high-resolution site sizing.
-- **Verified proof:** Modern AI weather assimilation models and high-resolution climate telemetry are actively replacing coarse regional tables in data-center siting and grid planning.
+- **Evidence:** Modern AI weather assimilation models and high-resolution climate telemetry are actively replacing coarse regional tables in data-center siting and grid planning.
 - **Takeaway:** Better physical sensing converts expensive worst-case safety margins into verified capital savings.
 
 <!-- Speaker Notes: Better sensing is not just for forecasts — it directly removes millions of dollars of blind over-provisioning in physical infrastructure. -->
@@ -159,7 +156,7 @@
 - **Why it works:** Rollback speed must beat the physical time it takes a queue to overflow; local watchdogs react in seconds rather than minutes.
 - **Why it breaks:** Feedback or delay limit: any human-in-the-loop recovery slower than queue fill time guarantees dropped traffic during faults.
 - **Disproof test:** Inject an identical routing fault under human paging versus a local automated watchdog and measure peak queue backlog and dropped requests.
-- **Verified proof:** Production cloud control planes enforce automated circuit breakers and millisecond-to-second local rollbacks whenever learned policies touch live traffic.
+- **Evidence:** Production cloud control planes enforce automated circuit breakers and millisecond-to-second local rollbacks whenever learned policies touch live traffic.
 - **Takeaway:** Grant autonomous control only after proving an automated fallback reacts faster than the physical queue can fill.
 
 <!-- Speaker Notes: Fast local rollback is what separates safe production autonomy from fragile demos. -->
@@ -176,7 +173,7 @@
 - **Why it works:** Verified feedback compounds across every future model release, turning cheaper code generation into immediate power and latency savings.
 - **Why it breaks:** Waiting or movement limit: if simulators drift away from live cluster hardware, automated optimization optimizes the wrong machine.
 - **Disproof test:** Track total cost per million served requests over twelve months between a team scaling prompt size versus a team investing in isolated hardware verifiers.
-- **Verified proof:** [3-5 Year Outlook] Grounded in verified data-center roofline physics, 800V DC rack transitions, and closed-loop code-verification trends across industry labs.
+- **Evidence:** [3-5 Year Outlook] Grounded in verified data-center roofline physics, 800V DC rack transitions, and closed-loop code-verification trends across industry labs.
 - **Takeaway:** Build the isolated hardware verifier and real workload trace first; better models will then compound your lead automatically.
 
 <!-- Speaker Notes: Leave the audience with one strategic takeaway for 2027 to 2031: code generation is getting cheap, so the real moat is the verified feedback loop. -->
