@@ -1,53 +1,86 @@
-# The Tacit Knowledge Problem and Hybrid AI + Classical Tools
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Pinned Sources:**
-> - Arya Tschand, Chenyu Wang, Zishen Wan, ..., Vijay Janapa Reddi (Harvard), *GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*, `arXiv:2602.15241` (Feb 2026).
-> - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).
-> - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
+# Why Unwritten Physical Limits Break Pure AI Tuners—and How Fixed Safety Guards Keep Speed High
 
-## 1. Core Problem: Undocumented Systems Intuition (Tacit Knowledge)
+## Verified Sources Backing This Survey
 
-Production computing systems rely on hard operational constraints that rarely appear cleanly in public codebases or training corpora: thermal throttling envelopes, tail-latency service-level objectives (SLOs) under bursty traffic, lock-contention cliffs, power-delivery limits, and hardware errata.
+- Arya Tschand, Chenyu Wang, Zishen Wan, ..., Vijay Janapa Reddi (Harvard), *GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*, `arXiv:2602.15241` (Feb 2026).
+- Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).
+- Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
 
-In `arXiv:2602.15241`, Tschand et al. designate this recurring obstacle across software, architecture, and silicon as the **tacit knowledge problem**—also highlighted in Partha Ranganathan's `#AI4Systems` Day 23 commentary (`Screenshot_20261223_115501_LinkedIn.jpg`). Because this operational knowledge is unwritten, site-specific, or embedded in decades-old engineering conventions, a pure end-to-end generative model trained on public data lacks the information needed to respect those hidden boundaries.
+This is a draft. No person has reviewed it yet.
 
-Let $\mathcal{K}_{\text{public}}$ denote the information present in training data and $\mathcal{K}_{\text{tacit}}$ denote the undocumented operational constraints governing a live system. Let $\mathcal{S}_{\text{safe}} \subset \mathcal{A}$ be the true feasible set of control actions defined by $\mathcal{K}_{\text{public}} \cup \mathcal{K}_{\text{tacit}}$. An end-to-end AI policy $\pi_{\text{AI}}$ trained only on $\mathcal{K}_{\text{public}}$ optimizes over a larger, unconstrained action set $\mathcal{A}$, producing actions $a_t = \pi_{\text{AI}}(x_t)$ that can exit $\mathcal{S}_{\text{safe}}$ during distribution shifts or traffic bursts.
+## Why Do Pure AI Tuners Break Live Systems Even After Reading Public Code?
 
-## 2. Queueing Physics Under Bursty Traffic
+Live computer systems obey strict physical walls. Public code and online textbooks rarely list those walls.
 
-Consider a server cluster or request scheduler tuning an admission or batching parameter $u_t$ under time-varying arrival rate $\lambda_t$ and service capacity $\mu$. In steady-state M/M/1 queueing, mean latency scales as $1 / (\mu - \lambda)$, which diverges steeply as utilization $\rho_t = \lambda_t / \mu \to 1$.
+- **Heat slowdown limits.** Chips cut their own speed when heat passes an unwritten threshold.
+- **Slowest-reply targets (SLOs).** Customer promises cap the wait of the slowest 1% of replies during bursts.
+- **Shared-lock jams.** When too many tasks wait on one data lock, speed collapses at once.
+- **Power ceilings.** Each server rack and chip can draw only a fixed watt budget safely.
+- **Chip bugs (errata).** Hardware makers find hidden silicon flaws only after shipping.
 
-Under normal traffic ($\rho_t \approx 0.65$), an end-to-end AI tuner that aggressively increases batch size or reduces headroom to maximize average throughput appears to improve steady-state efficiency. However, when a sudden burst pushes $\lambda_t$ close to $\mu$, the undocumented queue-depth or tail-latency safety bound $L_{\text{p99}} \le L_{\max}$ is violated abruptly. Because the model never observed the unwritten site-specific headroom rule in $\mathcal{K}_{\text{public}}$, it cannot infer where the cliff lies before crossing it.
+In `arXiv:2602.15241`, Tschand et al. find this barrier across software, chip layouts, and circuits. They call it the **tacit knowledge problem**: vital know-how engineers use but never write down publicly. Partha Ranganathan highlights the same gap in his `#AI4Systems` Day 23 note (`Screenshot_20261223_115501_LinkedIn.jpg`).
 
-## 3. Design Principle: Hybrid AI Proposals Wrapped in Classical Hard Invariants
+Why does a pure end-to-end AI tuner fail here? It learns only from public data $\mathcal{K}_{\text{public}}$. It never sees the site's unwritten rules $\mathcal{K}_{\text{tacit}}$.
 
-To overcome the tacit knowledge gap without discarding decades of proven engineering, `arXiv:2602.15241` identifies two paired design principles: **embracing hybrid approaches** (combining generative AI with classical deterministic tools) and **building on decades of systems knowledge**.
+- $\mathcal{A}$ is the full set of settings the AI could pick.
+- $\mathcal{S}_{\text{safe}} \subset \mathcal{A}$ is the smaller set of safe settings set by public and unwritten rules.
 
-In a hybrid architecture, responsibilities are partitioned cleanly:
+At step $t$, the AI sees state $x_t$ and picks action $a_t = \pi_{\text{AI}}(x_t)$ across all of $\mathcal{A}$. When traffic shifts, unchecked actions step outside $\mathcal{S}_{\text{safe}}$.
 
-1. **AI Proposal Layer:** The generative model proposes candidate configurations, schedules, or tuning actions $\tilde{a}_t = \pi_{\text{AI}}(x_t)$ to explore high-dimensional trade-offs where hand-tuned heuristics are conservative.
-2. **Classical Deterministic Guard / Projection Layer:** A classical solver, static analyzer, formal checker, or control barrier projects $\tilde{a}_t$ onto the verified safe set $\mathcal{S}_{\text{safe}}(x_t)$ before execution:
+## Why Do Server Wait Times Explode Suddenly When Traffic Spikes?
+
+Consider a server pool tuning setting $u_t$, such as batch size or request intake. Requests arrive at rate $\lambda_t$. Servers finish them at fixed rate $\mu$.
+
+In the standard **M/M/1** queue model (random arrivals, random service times, one server), average wait scales as shown below.
+
+$$\text{Average Wait} \propto \frac{1}{\mu - \lambda}, \qquad \rho_t = \frac{\lambda_t}{\mu}$$
+
+In plain words, wait time depends on spare capacity, $\mu - \lambda$. Utilization $\rho_t$ is how busy the server is. As $\rho_t$ nears 1, spare capacity shrinks to zero and wait time shoots up.
+
+Why does calm-traffic tuning trigger a crash during bursts? Suppose normal traffic sits near $\rho_t \approx 0.65$ (Assumed). A pure AI tuner raises batch size and cuts spare capacity to boost requests per second (throughput).
+
+In calm traffic, throughput looks great. Then a burst pushes $\lambda_t$ near $\mu$. The site's unwritten slowest-1% wait limit ($L_{\text{p99}} \le L_{\max}$) snaps at once. Because $\mathcal{K}_{\text{public}}$ omitted that spare-capacity rule, the AI cannot see the cliff ahead.
+
+## Why Does Pairing AI Proposals With Fixed Classical Guards Prevent Crashes Without Losing Speed?
+
+Harvard's survey (`arXiv:2602.15241`) pairs two rules: **embrace hybrid approaches** and **build on decades of systems knowledge**. Instead of unchecked AI control, a hybrid system uses two layers.
+
+1. **AI proposal layer.** The AI proposes setting $\tilde{a}_t = \pi_{\text{AI}}(x_t)$. It explores complex trade-offs where hand-written rules stay too timid.
+2. **Fixed classical guard layer.** A repeatable rule-based tool checks $\tilde{a}_t$ before it runs. It may be a solver, code checker, logic prover, or control barrier.
+
+The guard moves every unsafe proposal back to the nearest proven safe setting.
 
 $$a_t = \Pi_{\mathcal{S}_{\text{safe}}(x_t)}(\tilde{a}_t) = \arg\min_{a \in \mathcal{S}_{\text{safe}}(x_t)} \|a - \tilde{a}_t\|$$
 
-Examples across the computing stack (`arXiv:2602.15241`) include:
-- **Distributed systems & scheduling:** AI proposes placement or batching adjustments while classical rate limiters, circuit breakers, and admission-control bounds enforce tail-latency and memory ceilings.
-- **Compilers:** AI proposes pass orderings or loop transformations while deterministic compiler verification guarantees semantic equivalence.
-- **Silicon / RTL design:** AI proposes microarchitectural or RTL candidates while classical electronic design automation (EDA) tools enforce design-rule checks (DRC), static timing analysis (STA), and formal equivalence.
+In plain words, action $a_t$ is the safe choice closest ($\arg\min$) to proposal $\tilde{a}_t$. The symbol $\Pi$ marks this move to the safe set. Distance is $\|a - \tilde{a}_t\|$. Safe proposals pass through unchanged.
 
-## 4. Why Hybrid Dominates Pure End-to-End AI
+Compare three designs using throughput reward $R(a_t, x_t)$ and safety break flag $I_{\text{viol}}(a_t, x_t) \in \{0, 1\}$. Here 1 means a broken limit.
 
-Let $R(a_t, x_t)$ be the throughput reward and $I_{\text{viol}}(a_t, x_t) \in \{0, 1\}$ be an indicator of safety or SLO violation.
-- **Pure classical conservative baseline:** Achieves $I_{\text{viol}} = 0$ (zero safety violations) by leaving large static safety margins, sacrificing throughput during calm traffic.
-- **Pure end-to-end AI tuner:** Captures higher throughput during calm intervals, but suffers frequent safety violations ($I_{\text{viol}} = 1$) during bursty regimes because $\mathcal{K}_{\text{tacit}}$ is missing from its weights.
-- **Hybrid AI + classical guard:** Captures the AI's throughput gains whenever $\tilde{a}_t \in \mathcal{S}_{\text{safe}}(x_t)$ and clamps $\tilde{a}_t$ to the boundary whenever a burst threatens an invariant, achieving high throughput **and** $I_{\text{viol}} = 0$.
+- **Pure cautious classical rules.** Hold $I_{\text{viol}} = 0$ via wide fixed margins, but lose calm-traffic throughput.
+- **Pure end-to-end AI tuner.** Wins high calm throughput, but breaks limits in bursts ($I_{\text{viol}} = 1$) without $\mathcal{K}_{\text{tacit}}$.
+- **Hybrid AI plus classical guard.** Keeps AI gains inside $\mathcal{S}_{\text{safe}}(x_t)$ and clamps bursts at the safe edge. It wins high throughput with $I_{\text{viol}} = 0$.
 
-## 5. Fundamental Limit: Information
+## Why Do Classical Guards Work Across Servers, Compilers, and Silicon Chips?
 
-The fundamental limit is **`information`**. A generative model cannot respect constraints that are absent from its training data and runtime context ($\mathcal{K}_{\text{tacit}} \notin \mathcal{K}_{\text{public}}$). Encoding tacit systems constraints explicitly inside classical deterministic guards supplies the missing structural information at runtime, preventing out-of-distribution failures.
+In `arXiv:2602.15241`, this split protects every layer because each layer already has exact checkers.
 
-## 6. Verification Boundary and Falsification Condition
+- **Distributed servers.** AI proposes batching and placement. Rate limiters cap requests per second. Circuit breakers isolate failing servers. Admission control turns away excess load.
+- **Compilers.** AI proposes step orders and loop rewrites. Fixed compiler checks prove the new code computes the exact same result.
+- **Chip circuits (RTL).** AI proposes layouts or circuit code. Classical electronic design automation (EDA) tools enforce manufacturing rules (DRC), signal timing (STA), and formal equivalence.
 
-- **What this analysis establishes:** Wrapping AI tuning proposals inside deterministic classical safety invariants eliminates undocumented latency and capacity violations under bursty traffic while retaining throughput gains over static conservative baselines.
-- **What it does not establish:** A classical guard can only enforce invariants that engineers explicitly encode in $\mathcal{S}_{\text{safe}}$; unencoded failure modes remain unprotected.
-- **Disproof condition:** If a pure end-to-end AI tuner trained without explicit safety constraints achieves zero latency and capacity violations across adversarial bursty traffic regimes while matching hybrid throughput, then classical safety wrappers are unnecessary for that operating regime.
+## Why Can Public Training Data Never Supply Site-Specific Safety Rules?
+
+The root limit here is **`information`**. No AI model can obey a hard rule missing from its training text and live inputs: $\mathcal{K}_{\text{tacit}} \notin \mathcal{K}_{\text{public}}$.
+
+Classical guards fix this gap directly. They encode unwritten limits as explicit live rules. That supplies the missing boundary data at run time.
+
+## What Classical Guards Guarantee, Their Limits, and How to Disprove Them
+
+- **What this shows:** Wrapping AI proposals in fixed classical guards stops burst crashes while keeping throughput gains over timid fixed rules.
+- **What this does not show:** A guard enforces only rules coded into $\mathcal{S}_{\text{safe}}$. Unwritten failure modes stay exposed.
+- **How to prove it wrong:** Train a pure AI tuner with zero safety guards and run fault-inducing bursts. If it hits zero breaks while matching hybrid throughput, guards are unnecessary there.

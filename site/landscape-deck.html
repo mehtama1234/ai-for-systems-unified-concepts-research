@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI for Systems — Software That Designs, Tests, and Tunes Real Computer Systems</title>
+  <meta name="description" content="Presentation on AI systems that design, test, and verify computer chips, math code, cloud routing, company software, and power grids." />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <style>
+    :root {
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Top Chrome Bar */
+    .deck-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      background: var(--espresso);
+      color: var(--on-espresso);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 100;
+      border-bottom: 2px solid var(--espresso-rule);
+      gap: 10px;
+      font-size: 13px;
+    }
+    .deck-bar-left, .deck-bar-center, .deck-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-pill {
+      font-family: var(--font-label);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--peach);
+      font-size: 14px;
+      padding-right: 10px;
+      border-right: 1px solid rgba(251, 247, 240, 0.22);
+      white-space: nowrap;
+    }
+    .nav-link {
+      color: rgba(251, 247, 240, 0.9);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(243, 237, 226, 0.14); color: var(--on-espresso); }
+
+    .ctrl-btn, .slide-select {
+      background: rgba(243, 237, 226, 0.11);
+      color: var(--on-espresso);
+      border: 1px solid rgba(251, 247, 240, 0.26);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover, .slide-select:hover {
+      background: rgba(251, 247, 240, 0.2);
+      border-color: var(--peach);
+    }
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--peach);
+      color: var(--on-rust);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .slide-select {
+      background: var(--espresso);
+      max-width: 260px;
+      text-overflow: ellipsis;
+    }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--peach);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 52px; left: 0; right: 0;
+      height: 4px;
+      background: var(--line);
+      z-index: 99;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--rust);
+      width: 7.14%;
+      transition: width 0.25s ease;
+    }
+
+    /* Stage & 16:9 Slide Frame */
+    .stage {
+      padding: 66px 20px 28px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-viewport {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 20px 54px rgba(58, 46, 38, 0.14), 0 2px 8px rgba(58, 46, 38, 0.08);
+      padding: 26px 38px 22px 38px;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: var(--espresso);
+      color: var(--on-espresso);
+      border-color: var(--ink);
+      box-shadow: 0 24px 60px rgba(30, 23, 19, 0.36);
+    }
+
+    /* Slide Header */
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .slide.dark .slide-head { border-bottom-color: rgba(201, 154, 91, 0.32); }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .kicker.focal { color: var(--rust); }
+    .slide.dark .kicker { color: var(--peach); }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.14;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .slide.dark .slide-title { color: var(--on-espresso); }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .ev-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--sand);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .ev-badge.focal {
+      background: var(--peach-soft);
+      border-color: var(--rust);
+      color: var(--rust);
+    }
+    .ev-badge.outlook {
+      background: var(--espresso);
+      border-color: var(--espresso-rule);
+      color: var(--peach);
+    }
+    .slide.dark .ev-badge {
+      background: rgba(201, 154, 91, 0.15);
+      border-color: rgba(201, 154, 91, 0.45);
+      color: var(--peach);
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      min-height: 0;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.14fr;
+      gap: 22px;
+      align-items: center;
+      height: 100%;
+    }
+    .two-col.even { grid-template-columns: 1fr 1fr; }
+    .two-col.wide-left { grid-template-columns: 1.15fr 1fr; }
+    .two-col.wide-right { grid-template-columns: 0.92fr 1.18fr; }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .lead-copy {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: var(--ink);
+    }
+    .slide.dark .lead-copy {
+      color: rgba(251, 247, 240, 0.92);
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi-box {
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(201, 154, 91, 0.35);
+      border-top: 3px solid var(--peach);
+      border-radius: 6px;
+      padding: 11px 13px;
+    }
+    .kpi-box.focal {
+      border-top-color: var(--rust);
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--peach);
+      margin-bottom: 3px;
+    }
+    .kpi-desc {
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: rgba(251, 247, 240, 0.9);
+    }
+
+    .card {
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mark-1);
+      border-radius: 6px;
+      padding: 11px 14px;
+    }
+    .card.focal { border-top-color: var(--rust); }
+    .card.caramel { border-top-color: var(--peach); }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card.focal .card-kicker { color: var(--rust); }
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    /* 6-Card Grid (Slide 4) */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .arena-card {
+      background: var(--page);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .arena-card.focal {
+      background: var(--peach-soft);
+      border-color: var(--rust);
+    }
+    .arena-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .arena-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: var(--sand);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .arena-card.focal .arena-icon {
+      background: var(--paper);
+      border-color: var(--rust);
+    }
+    .arena-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .arena-card.focal .arena-num { color: var(--rust); }
+    .arena-card h3 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      line-height: 1.2;
+      margin: 2px 0 0;
+      color: var(--ink);
+    }
+    .arena-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .mat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .mat-track {
+      flex: 1;
+      height: 6px;
+      background: var(--sand);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .mat-fill {
+      height: 100%;
+      background: var(--mark-1);
+      border-radius: 3px;
+    }
+    .arena-card.focal .mat-fill { background: var(--rust); }
+
+    /* 3-Column Sensor Cards (Slide 9) */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .sensor-card {
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sensor-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sensor-card h3 {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      margin: 0;
+      color: var(--ink);
+    }
+    .sensor-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .sensor-stat {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rust);
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mark-1);
+    }
+    .bullets li.focal::before { background: var(--rust); }
+    .bullets strong { color: var(--ink); }
+
+    .plate-frame {
+      margin: 0;
+      background: var(--sand);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide.dark .plate-frame {
+      background: var(--espresso);
+      border-color: rgba(201, 154, 91, 0.4);
+    }
+    .plate-frame img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      display: block;
+    }
+    .plate-frame.compact img { height: 220px; }
+    .plate-frame.tall img { height: 315px; }
+    .plate-frame.hero-plate img { height: 300px; }
+    .plate-cap {
+      padding: 6px 11px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide.dark .plate-cap {
+      color: rgba(251, 247, 240, 0.85);
+      border-top-color: rgba(201, 154, 91, 0.25);
+    }
+
+    .svg-box {
+      background: var(--page);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Slide 14 Takeaway Rows */
+    .takeaway-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .takeaway-row {
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(201, 154, 91, 0.34);
+      border-left: 4px solid var(--peach);
+      border-radius: 6px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .takeaway-row.focal { border-left-color: var(--rust); }
+    .takeaway-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(30, 23, 19, 0.45);
+      border: 1px solid rgba(201, 154, 91, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .takeaway-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .takeaway-text h3 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      margin: 0;
+      color: var(--peach);
+    }
+    .takeaway-text p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: rgba(251, 247, 240, 0.93);
+    }
+
+    /* Slide Footer */
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .slide.dark .slide-foot {
+      border-top-color: rgba(201, 154, 91, 0.25);
+      color: rgba(251, 247, 240, 0.8);
+    }
+    .foot-mono { font-family: var(--font-mono); font-size: 11px; }
+
+    .page-colophon {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px 16px 16px;
+      opacity: 0.78;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--espresso);
+      color: var(--on-espresso);
+      border-top: 3px solid var(--peach);
+      padding: 14px 28px 18px;
+      z-index: 120;
+      display: none;
+      box-shadow: 0 -10px 30px rgba(30, 23, 19, 0.35);
+    }
+    .notes-drawer.open { display: block; }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .notes-label {
+      font-family: var(--font-label);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--peach);
+      font-weight: 600;
+    }
+    .notes-text {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(251, 247, 240, 0.94);
+      max-width: 980px;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 52px 0 0 0;
+      background: rgba(30, 23, 19, 0.94);
+      z-index: 130;
+      display: none;
+      padding: 24px 30px 40px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: block; }
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1240px;
+      margin: 0 auto 18px;
+      color: var(--on-espresso);
+    }
+    .overview-head h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin: 0;
+      color: var(--peach);
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .ov-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--peach); }
+    .ov-card.current { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
+    .ov-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+    .ov-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    /* Responsive Mobile & Tablet Layout (0px horizontal overflow) */
+    @media (max-width: 920px) {
+      .deck-bar {
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 6px;
+      }
+      .brand-pill { border-right: none; padding-right: 0; font-size: 13px; }
+      .slide-select { max-width: 165px; }
+      .progress-track { display: none; }
+      .stage {
+        padding: 110px 10px 28px;
+        min-height: auto;
+        justify-content: flex-start;
+      }
+      .deck-viewport {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+      }
+      .slide {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto;
+        padding: 18px 14px;
+        overflow: visible;
+      }
+      .slide-head { flex-direction: column; gap: 8px; }
+      .slide-title { font-size: 21px; }
+      .badge-row { justify-content: flex-start; }
+      .two-col, .two-col.even, .two-col.wide-left, .two-col.wide-right,
+      .kpi-grid-4, .arena-grid, .three-col {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .plate-frame img, .plate-frame.compact img, .plate-frame.tall img, .plate-frame.hero-plate img {
+        height: auto;
+        max-height: 240px;
+      }
+      .slide-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+
+
+    /* Dark-theme inline SVG remapping for light slides using official kit/tokens.css variables */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#2b2622" i] { fill: var(--ink); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#2b2622" i] { stroke: var(--ink); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#3a2e26" i] { fill: var(--mark-1); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#3a2e26" i] { stroke: var(--mark-1); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#9a4a22" i] { fill: var(--rust); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#9a4a22" i] { stroke: var(--rust); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#e3b98f" i] { fill: var(--peach-soft); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#e3b98f" i] { stroke: var(--peach); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#cdbfa9" i] { fill: var(--line-strong); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#cdbfa9" i] { stroke: var(--line-strong); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#fbf7f0" i] { fill: var(--paper); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#fbf7f0" i] { stroke: var(--paper); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#ece4d5" i] { fill: var(--sand); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#ece4d5" i] { stroke: var(--sand); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#5a5047" i] { fill: var(--muted); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#5a5047" i] { stroke: var(--muted); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#d9cdba" i] { fill: var(--line); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#d9cdba" i] { stroke: var(--line); }
+    }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#2b2622" i] { fill: var(--ink); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#2b2622" i] { stroke: var(--ink); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#3a2e26" i] { fill: var(--mark-1); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#3a2e26" i] { stroke: var(--mark-1); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#9a4a22" i] { fill: var(--rust); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#9a4a22" i] { stroke: var(--rust); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#e3b98f" i] { fill: var(--peach-soft); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#e3b98f" i] { stroke: var(--peach); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#cdbfa9" i] { fill: var(--line-strong); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#cdbfa9" i] { stroke: var(--line-strong); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#fbf7f0" i] { fill: var(--paper); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#fbf7f0" i] { stroke: var(--paper); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#ece4d5" i] { fill: var(--sand); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#ece4d5" i] { stroke: var(--sand); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#5a5047" i] { fill: var(--muted); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#5a5047" i] { stroke: var(--muted); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#d9cdba" i] { fill: var(--line); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#d9cdba" i] { stroke: var(--line); }
+
+    /* Print / Save PDF */
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { background: var(--paper); }
+      .deck-bar, .progress-track, .notes-drawer, .overview-modal { display: none !important; }
+      .stage { padding: 0; display: block; min-height: auto; }
+      .deck-viewport { width: 1280px !important; height: auto !important; transform: none !important; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="deck-bar" role="banner">
+  <div class="deck-bar-left">
+    <span class="brand-pill">AI for Systems</span>
+    <a class="nav-link" href="index.html">Course Home</a>
+    <a class="nav-link" href="deck.html">Keynote Deck</a>
+  </div>
+  <div class="deck-bar-center">
+    <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Previous slide">&larr; Prev</button>
+    <select class="slide-select" id="slideSelect" aria-label="Jump to slide"></select>
+    <button type="button" class="ctrl-btn" id="btnNext" aria-label="Next slide">Next &rarr;</button>
+    <span class="slide-counter" id="slideCounter">01 / 14</span>
+  </div>
+  <div class="deck-bar-right">
+    <button type="button" class="ctrl-btn" id="btnOverview" title="Slide overview (O)">Overview (O)</button>
+    <button type="button" class="ctrl-btn" id="btnNotes" title="Speaker notes (N)">Notes (N)</button>
+    <button type="button" class="ctrl-btn" id="btnTheme" title="Toggle light or dark theme (T)" aria-label="Toggle light or dark theme">Dark Theme</button>
+    <button type="button" class="ctrl-btn" id="btnPrint" title="Print or save as PDF">Print / PDF</button>
+  </div>
+</header>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<main class="stage">
+  <div class="deck-viewport" id="viewport">
+
+    <!-- ==================== SLIDE 01 ==================== -->
+    <section class="slide dark active" data-slide="1" data-title="Why Does Testing Speed Decide Who Wins in AI for Systems?" data-notes="Every slide pairs real-world systems data with clear evidence tags. Writing drafts is cheap now. Independent testing decides which tools actually survive in production.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">AI for Systems</div>
+          <h1 class="slide-title">Why Does Testing Speed Decide Who Wins in AI for Systems?</h1>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="stack-col">
+            <p class="lead-copy">
+              Software programs now write and test the rules that run computer chips, server racks, and power grids.
+            </p>
+            <p class="lead-copy">
+              Writing code is now fast and cheap. Checking that code on real machines decides who wins.
+            </p>
+            <div class="card" style="background:rgba(243,237,226,0.08);border-color:var(--espresso-rule);border-top-color:var(--rust);">
+              <div class="card-kicker" style="color:var(--peach);">How to Read Every Number</div>
+              <p style="color:rgba(251,247,240,0.92);">
+                <strong>[Measured]</strong> = real experiment. <strong>[Published Report]</strong> = company or market report. <strong>[Simulated]</strong> = local test lab. <strong>[3&ndash;5 Year Outlook]</strong> = future estimate.
+              </p>
+            </div>
+          </div>
+
+          <figure class="plate-frame hero-plate">
+            <img src="assets/ai4sys_stack_25d.jpg" alt="Connected computer software, server racks, circuit board, and silicon wafer." />
+            <figcaption class="plate-cap">
+              <span>One continuous loop from company code down to physical silicon and power.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-box">
+            <div class="kpi-num">7,800+</div>
+            <div class="kpi-desc">Research papers screened in Harvard CS249r (20&times; growth) [Measured].</div>
+          </div>
+          <div class="kpi-box focal">
+            <div class="kpi-num">500,000</div>
+            <div class="kpi-desc">Processor cores saved each quarter by Google ECO [Measured].</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">$9.77B</div>
+            <div class="kpi-desc">Synopsys yearly sales plus $35B Ansys deal [Published Report].</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">1,600+</div>
+            <div class="kpi-desc">Tokens/sec mixed-chip serving speed at Gimlet Labs [Published Report].</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>All numbers carry explicit evidence tags: Measured, Published Report, Simulated, or Outlook.</span>
+        <span class="foot-mono">01 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02 ==================== -->
+    <section class="slide" data-slide="2" data-title="Why Does Single-Pass Guessing Fail While Independent Testing Wins?" data-notes="Guessing code in one pass fails quietly. Testing every draft against a real compiler or hardware checker catches fatal errors before launch.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">The Core Shift</div>
+          <h2 class="slide-title">Why Does Single-Pass Guessing Fail While Independent Testing Wins?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <p class="lead-copy">
+          Computer systems follow strict rules for memory, timing, and power. A single-pass AI guess often looks neat while hiding fatal errors. Pairing the writer with an automatic test loop fixes errors before any human reviews them.
+        </p>
+
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 365" role="img" aria-label="Comparison between Single-Pass Guessing and Try-Test-Keep Loop">
+            <!-- Left Panel: Single-Pass Guessing -->
+            <rect x="14" y="14" width="540" height="337" rx="8" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+            <rect x="14" y="14" width="540" height="44" rx="8" fill="#ece4d5" />
+            <text x="36" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#3a2e26">Single-Pass Guessing (Fails Silently)</text>
+
+            <!-- Left Flow Boxes -->
+            <rect x="44" y="88" width="140" height="74" rx="6" fill="#ece4d5" stroke="#5a5047" stroke-width="1.5" />
+            <text x="114" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">Task Prompt</text>
+            <text x="114" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">One short request</text>
+
+            <line x1="184" y1="125" x2="216" y2="125" stroke="#5a5047" stroke-width="2" />
+            <polygon points="214,119 226,125 214,131" fill="#5a5047" />
+
+            <rect x="228" y="88" width="140" height="74" rx="6" fill="#ece4d5" stroke="#5a5047" stroke-width="1.5" />
+            <text x="298" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">One AI Guess</text>
+            <text x="298" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">No machine check</text>
+
+            <line x1="368" y1="125" x2="400" y2="125" stroke="#9a4a22" stroke-width="2" />
+            <polygon points="398,119 410,125 398,131" fill="#9a4a22" />
+
+            <rect x="412" y="88" width="118" height="74" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.8" />
+            <text x="471" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#9a4a22">Hidden Bug</text>
+            <text x="471" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Crashes live</text>
+
+            <!-- Left Failure Callout -->
+            <rect x="44" y="200" width="486" height="122" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2" />
+            <circle cx="78" cy="242" r="16" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.6" />
+            <path d="M72 236 L84 248 M84 236 L72 248" stroke="#9a4a22" stroke-width="2.2" stroke-linecap="round" />
+            <text x="110" y="236" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">Why Teams Reject Unchecked Drafts</text>
+            <text x="110" y="260" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">Code compiles on simple text examples yet breaks under real load.</text>
+            <text x="110" y="282" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">Engineers waste hours finding subtle timing and memory errors.</text>
+            <text x="110" y="304" font-family="ui-monospace, monospace" font-size="11.5" fill="#9a4a22">Result: high review cost and low trust.</text>
+
+            <!-- Right Panel: Try-Test-Keep Loop -->
+            <rect x="576" y="14" width="570" height="337" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+            <rect x="576" y="14" width="570" height="44" rx="8" fill="#3a2e26" />
+            <text x="598" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#fbf7f0">Try-Test-Keep Loop (Checked by Real Hardware)</text>
+
+            <!-- Right Loop Nodes -->
+            <rect x="602" y="88" width="146" height="74" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+            <text x="675" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">1. Draft Options</text>
+            <text x="675" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Write many tries</text>
+
+            <line x1="748" y1="125" x2="778" y2="125" stroke="#3a2e26" stroke-width="2" />
+            <polygon points="776,119 788,125 776,131" fill="#3a2e26" />
+
+            <rect x="790" y="88" width="166" height="74" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.8" />
+            <text x="873" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">2. Real Machine Test</text>
+            <text x="873" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Compiler &amp; hardware</text>
+
+            <line x1="956" y1="125" x2="986" y2="125" stroke="#3a2e26" stroke-width="2" />
+            <polygon points="984,119 996,125 984,131" fill="#3a2e26" />
+
+            <rect x="998" y="88" width="124" height="74" rx="6" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5" />
+            <text x="1060" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fbf7f0">3. Keep Best</text>
+            <text x="1060" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e3b98f">Verified pass</text>
+
+            <!-- Feedback Return Arrow -->
+            <path d="M 873 162 L 873 192 L 675 192 L 675 170" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5,4" />
+            <polygon points="669,173 675,162 681,173" fill="#9a4a22" />
+            <text x="774" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9a4a22">Failed? Send exact error log back &amp; retry</text>
+
+            <!-- Right Success Callout -->
+            <rect x="602" y="214" width="520" height="108" rx="6" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.4" />
+            <circle cx="636" cy="256" r="16" fill="#3a2e26" />
+            <path d="M629 256 L634 261 L644 250" fill="none" stroke="#e3b98f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="668" y="246" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">Why Checked Loops Ship Safely</text>
+            <text x="668" y="270" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">A separate non-AI program tests speed, memory, and edge cases.</text>
+            <text x="668" y="294" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">Only passing code reaches human review or live servers.</text>
+          </svg>
+        </div>
+
+        <div class="two-col even" style="height:auto;">
+          <div class="card">
+            <div class="card-kicker">What Became Cheap</div>
+            <p>Generating dozens of candidate software or circuit drafts now takes seconds.</p>
+          </div>
+          <div class="card focal">
+            <div class="card-kicker">What Remains Hard</div>
+            <p>Running fast, cheat-proof tests that prove a draft works under real physical limits.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Verified system loops across compilers, simulators, and live hardware.</span>
+        <span class="foot-mono">02 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03 ==================== -->
+    <section class="slide" data-slide="3" data-title="Why Did Research Pivot From Chat Wrappers to Hardware and Power?" data-notes="From 2024 to 2026, systems research shifted away from basic model serving. Teams moved toward chip-code co-design, self-testing agents, and power-aware software.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">2024 to 2026</div>
+          <h2 class="slide-title">Why Did Research Pivot From Chat Wrappers to Hardware and Power?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <!-- Timeline SVG -->
+        <div class="svg-box" style="padding:10px 14px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 118" role="img" aria-label="2024 to 2026 research shift timeline">
+            <line x1="90" y1="42" x2="1070" y2="42" stroke="#cdbfa9" stroke-width="3" />
+            <circle cx="140" cy="42" r="11" fill="#ece4d5" stroke="#5a5047" stroke-width="2.5" />
+            <text x="140" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#5a5047">2024</text>
+            <text x="140" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Basic Model Serving</text>
+            <text x="140" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">49% of papers; single-pass code help</text>
+
+            <circle cx="580" cy="42" r="11" fill="#e3b98f" stroke="#3a2e26" stroke-width="2.5" />
+            <text x="580" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3a2e26">2025</text>
+            <text x="580" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Automated Test Loops</text>
+            <text x="580" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Search loops with real evaluators</text>
+
+            <circle cx="1020" cy="42" r="12" fill="#9a4a22" stroke="#3a2e26" stroke-width="2.5" />
+            <text x="1020" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9a4a22">2026</text>
+            <text x="1020" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Verified Chips, Code &amp; Power</text>
+            <text x="1020" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Chip-code co-design &amp; live cloud loops</text>
+          </svg>
+        </div>
+
+        <div class="two-col wide-right">
+          <div class="stack-col">
+            <p class="lead-copy">
+              Teams stopped crowding around basic chat wrappers. Research moved deeper into chips, fast math code, and electricity limits.
+            </p>
+            <ul class="bullets">
+              <li><strong>Broad surge:</strong> Harvard CS249r (<code>arXiv:2602.15241</code>) screened <strong>7,800+ papers</strong> across 11 areas (20&times; growth) [Measured].</li>
+              <li class="focal"><strong>Biggest jump:</strong> Chip-and-code co-design grew <strong>9.7&times;</strong> in two years [Measured].</li>
+              <li><strong>Cooling crowd:</strong> Basic model serving dropped from <strong>49% to 33%</strong> of tracked papers [Measured].</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 295" role="img" aria-label="2024 vs 2026 paper counts and share bar chart">
+              <text x="16" y="22" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Tracked Research Shifts (2024 vs. 2026) [Measured]</text>
+              <!-- Legend -->
+              <rect x="440" y="10" width="14" height="12" rx="2" fill="#cdbfa9" />
+              <text x="460" y="20" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">2024</text>
+              <rect x="515" y="10" width="14" height="12" rx="2" fill="#3a2e26" />
+              <text x="535" y="20" font-family="system-ui, sans-serif" font-size="11.5" fill="#2b2622">2026</text>
+
+              <!-- Row 1: Chip-Code Co-Design (3 -> 29) -->
+              <text x="16" y="62" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Chip-Code Co-Design</text>
+              <rect x="210" y="45" width="32" height="14" rx="2" fill="#cdbfa9" />
+              <text x="248" y="56" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">3</text>
+              <rect x="210" y="62" width="310" height="16" rx="2" fill="#9a4a22" />
+              <text x="528" y="75" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">29 (9.7×)</text>
+
+              <!-- Row 2: Self-Testing Agents (4 -> 22) -->
+              <text x="16" y="118" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Self-Testing Agents</text>
+              <rect x="210" y="101" width="42" height="14" rx="2" fill="#cdbfa9" />
+              <text x="258" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">4</text>
+              <rect x="210" y="118" width="235" height="16" rx="2" fill="#3a2e26" />
+              <text x="453" y="131" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">22 (5.5×)</text>
+
+              <!-- Row 3: Core System Tuning (5 -> 16) -->
+              <text x="16" y="174" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Core System Tuning</text>
+              <rect x="210" y="157" width="53" height="14" rx="2" fill="#cdbfa9" />
+              <text x="269" y="168" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">5</text>
+              <rect x="210" y="174" width="171" height="16" rx="2" fill="#3a2e26" />
+              <text x="389" y="187" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">16 (3.2×)</text>
+
+              <!-- Row 4: Power-Aware Systems Share (1.0% -> 3.3%) -->
+              <text x="16" y="230" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Power-Aware Share</text>
+              <rect x="210" y="213" width="38" height="14" rx="2" fill="#cdbfa9" />
+              <text x="254" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1.0%</text>
+              <rect x="210" y="230" width="126" height="16" rx="2" fill="#5a5047" />
+              <text x="344" y="243" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">3.3% (3.3×)</text>
+
+              <!-- Row 5: Basic Model Serving Share (49% -> 33%) -->
+              <line x1="16" y1="258" x2="624" y2="258" stroke="#d9cdba" stroke-width="1" />
+              <text x="16" y="280" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047">Basic Model Serving</text>
+              <text x="210" y="280" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5a5047">49% (2024) → 33% (2026)  [Share Cooling]</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: AmberLJC Systems Paper Tracker (2024&ndash;2026) &amp; Harvard CS249r (arXiv:2602.15241) [Measured].</span>
+        <span class="foot-mono">03 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04 ==================== -->
+    <section class="slide" data-slide="4" data-title="Why Do Real Budgets Cluster Across Six System Layers Today?" data-notes="Active spending clusters into five vertical layers from silicon to power grids. A sixth cross-cutting layer handles independent checking and signed origin records.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Active Markets</div>
+          <h2 class="slide-title">Why Do Real Budgets Cluster Across Six System Layers Today?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <p class="lead-copy">
+          Startups and incumbents are building products across vertical computing layers—from silicon chips to power grids—while an independent verification layer cuts across all of them.
+        </p>
+
+        <div class="arena-grid">
+          <!-- Card 1: Chip -->
+          <div class="arena-card">
+            <div>
+              <div class="arena-top">
+                <div class="arena-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="arena-num">Silicon</div>
+                  <h3>Chip Drawing &amp; Checking</h3>
+                </div>
+              </div>
+              <p style="margin-top:8px;">Tools that lay out circuits, check timing, and catch design defects before factory runs.</p>
+            </div>
+            <div class="mat-row">
+              <span>Maturity</span>
+              <div class="mat-track"><div class="mat-fill" style="width:74%;"></div></div>
+              <span>High</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Fast Math Lanes -->
+          <div class="arena-card">
+            <div>
+              <div class="arena-top">
+                <div class="arena-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                    <circle cx="9" cy="6" r="2" fill="#ece4d5" />
+                    <circle cx="15" cy="12" r="2" fill="#ece4d5" />
+                    <circle cx="11" cy="18" r="2" fill="#ece4d5" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="arena-num">Math Code</div>
+                  <h3>Cross-Brand Math Code</h3>
+                </div>
+              </div>
+              <p style="margin-top:8px;">Programs that write fast math routines for NVIDIA, AMD, and custom chips automatically.</p>
+            </div>
+            <div class="mat-row">
+              <span>Maturity</span>
+              <div class="mat-track"><div class="mat-fill" style="width:62%;"></div></div>
+              <span>Rising</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Cloud Router -->
+          <div class="arena-card">
+            <div>
+              <div class="arena-top">
+                <div class="arena-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="5" cy="12" r="2.5" />
+                    <circle cx="19" cy="6" r="2.5" />
+                    <circle cx="19" cy="18" r="2.5" />
+                    <path d="M7.5 11L16.5 7M7.5 13L16.5 17" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="arena-num">Cloud Fleets</div>
+                  <h3>Automatic Cloud Routing</h3>
+                </div>
+              </div>
+              <p style="margin-top:8px;">Software that places jobs on cheaper spare servers and balances heavy traffic.</p>
+            </div>
+            <div class="mat-row">
+              <span>Maturity</span>
+              <div class="mat-track"><div class="mat-fill" style="width:70%;"></div></div>
+              <span>Proven</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Code Diff -->
+          <div class="arena-card">
+            <div>
+              <div class="arena-top">
+                <div class="arena-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13 5l-2 14" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="arena-num">Legacy Code</div>
+                  <h3>Old Code Modernization</h3>
+                </div>
+              </div>
+              <p style="margin-top:8px;">Tools that cut cloud bills and move aging company code to newer software systems.</p>
+            </div>
+            <div class="mat-row">
+              <span>Maturity</span>
+              <div class="mat-track"><div class="mat-fill" style="width:86%;"></div></div>
+              <span>Live</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Weather & Grid -->
+          <div class="arena-card">
+            <div>
+              <div class="arena-top">
+                <div class="arena-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="arena-num">Physical World</div>
+                  <h3>Weather, Grids &amp; Biology</h3>
+                </div>
+              </div>
+              <p style="margin-top:8px;">High-detail weather forecasts, data-center cooling control, and gene analysis systems.</p>
+            </div>
+            <div class="mat-row">
+              <span>Maturity</span>
+              <div class="mat-track"><div class="mat-fill" style="width:54%;"></div></div>
+              <span>Early</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Proof Seal (Focal) -->
+          <div class="arena-card focal">
+            <div>
+              <div class="arena-top">
+                <div class="arena-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+                    <path d="M8.5 12l2.5 2.5 4.5-5" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="arena-num">Cross-Cutting</div>
+                  <h3>Independent Checking &amp; Proof</h3>
+                </div>
+              </div>
+              <p style="margin-top:8px;">Separate test checkers, fast backup guards, and signed ownership logs for every layer.</p>
+            </div>
+            <div class="mat-row">
+              <span>Gap Size</span>
+              <div class="mat-track"><div class="mat-fill" style="width:32%;"></div></div>
+              <span style="color:var(--rust);font-weight:700;">Open</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Vertical product markets plus cross-cutting verification and proof infrastructure.</span>
+        <span class="foot-mono">04 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05 ==================== -->
+    <section class="slide" data-slide="5" data-title="Why Do Chip Startups Target Early Bug Checks Instead of Final Sign-Off?" data-notes="Synopsys and Cadence hold final factory sign-off. Startups like ChipAgents cut early bug-hunting time and connect directly into incumbent sign-off tools.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Chip Design</div>
+          <h2 class="slide-title">Why Do Chip Startups Target Early Bug Checks Instead of Final Sign-Off?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_chip_eda_25d.jpg" alt="Silicon chip circuit design and automated checking workbench." />
+              <figcaption class="plate-cap">
+                <span>Checking chip layouts before factory printing avoids costly defects.</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li><strong>Market giants:</strong> Synopsys (<strong>$9.77B</strong> yearly sales, <strong>$35B</strong> Ansys deal) and Cadence control final chip sign-off [Published Report].</li>
+              <li class="focal"><strong>Challengers:</strong> ChipAgents (<strong>$21M</strong> raised), Silimate, Ricursive, Cognichip, and Antegris speed up circuit bug checks [Published Report].</li>
+              <li><strong>Buyer rule:</strong> Factories trust incumbent final checks, so startups win early testing hours first.</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Automotive chip tools growth and Synopsys vs ChipAgents scale comparison">
+              <!-- Top Chart: Automotive Chip Tools Market -->
+              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Automotive AI Chip-Tool Market Growth [Published Report]</text>
+              <text x="20" y="46" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Projected 23.2% yearly growth rate</text>
+
+              <line x1="60" y1="196" x2="580" y2="196" stroke="#cdbfa9" stroke-width="1.5" />
+
+              <!-- Bar 1: $187.7M -->
+              <rect x="135" y="150" width="110" height="46" rx="4" fill="#cdbfa9" stroke="#5a5047" stroke-width="1.2" />
+              <text x="190" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3a2e26">$187.7M</text>
+              <text x="190" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#5a5047">Base Year</text>
+
+              <!-- Growth Arrow -->
+              <path d="M268 158 Q330 112 378 92" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4,3" />
+              <polygon points="374,86 388,88 379,98" fill="#9a4a22" />
+              <text x="322" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">3.5× growth</text>
+
+              <!-- Bar 2: $657M -->
+              <rect x="398" y="68" width="110" height="128" rx="4" fill="#3a2e26" />
+              <text x="453" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#2b2622">$657.0M</text>
+              <text x="453" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">Forecast Target</text>
+
+              <!-- Divider -->
+              <line x1="20" y1="246" x2="600" y2="246" stroke="#d9cdba" stroke-width="1.5" />
+
+              <!-- Bottom Chart: Incumbent vs Challenger Scale -->
+              <text x="20" y="274" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Scale Gap: Incumbent vs. Startup [Published Report]</text>
+
+              <!-- Synopsys + Ansys -->
+              <text x="20" y="308" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Synopsys Ansys Deal</text>
+              <rect x="195" y="294" width="385" height="20" rx="3" fill="#3a2e26" />
+              <text x="572" y="308" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fbf7f0">$35.0B</text>
+
+              <!-- Synopsys Annual Sales -->
+              <text x="20" y="346" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Synopsys Yearly Sales</text>
+              <rect x="195" y="332" width="108" height="20" rx="3" fill="#5a5047" />
+              <text x="312" y="346" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">$9.77B</text>
+
+              <!-- ChipAgents Raised -->
+              <text x="20" y="384" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">ChipAgents Funding</text>
+              <rect x="195" y="370" width="8" height="20" rx="2" fill="#9a4a22" />
+              <text x="212" y="384" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">$21M (focused bug-checking startup)</text>
+
+              <text x="20" y="416" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Note: Bar lengths are proportional to dollar amounts ($35B full width).</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Synopsys filings, Cadence releases, ChipAgents announcements [Published Report].</span>
+        <span class="foot-mono">05 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06 ==================== -->
+    <section class="slide" data-slide="6" data-title="Why Does Hand-Written Math Code Lock Buyers Into One Chip Brand?" data-notes="Hand-tuned math code traps buyers inside one chip vendor. Automated math writers and split serving let teams mix rival chips while checking exact numerical answers.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Hardware Portability</div>
+          <h2 class="slide-title">Why Does Hand-Written Math Code Lock Buyers Into One Chip Brand?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_gpu_kernels_25d.jpg" alt="Parallel math lanes running across different chip brands." />
+              <figcaption class="plate-cap">
+                <span>Automated math writers break single-brand chip lock-in.</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li><strong>Mixed-chip speed:</strong> Gimlet Labs pairs NVIDIA and Cerebras chips at <strong>1,600+ word-pieces per second</strong> [Published Report].</li>
+              <li class="focal"><strong>Verified accuracy:</strong> Kernel Foundry (<code>arXiv:2605.30359</code>) reaches <strong>99%</strong> pass rate; KernelBench tracks <strong>60,000+</strong> tries [Measured].</li>
+              <li><strong>Joint tuning gain:</strong> Lab 06 reached <strong>+64.06%</strong> higher speed when tuning code and chip memory together [Simulated].</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Two-stage split diagram: Prompt Reading on Chip A to Word Writing on Chip B">
+              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Two-Stage Split Serving Across Chip Brands</text>
+              <text x="20" y="48" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Match each step to the chip built for that exact workload</text>
+
+              <!-- Stage 1 Box -->
+              <rect x="24" y="74" width="250" height="170" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="24" y="74" width="250" height="36" rx="8" fill="#3a2e26" />
+              <text x="149" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fbf7f0">Stage 1: Prompt Reading</text>
+              <text x="149" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Chip Brand A (e.g. NVIDIA NVL72)</text>
+              <text x="149" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Processes long input text in parallel</text>
+              <rect x="52" y="182" width="194" height="42" rx="4" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="149" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#3a2e26">Heavy Parallel Math</text>
+
+              <!-- Transfer Arrow -->
+              <line x1="274" y1="158" x2="334" y2="158" stroke="#9a4a22" stroke-width="2.5" />
+              <polygon points="332,151 346,158 332,165" fill="#9a4a22" />
+              <text x="310" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">State</text>
+
+              <!-- Stage 2 Box -->
+              <rect x="348" y="74" width="250" height="170" rx="8" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.8" />
+              <rect x="348" y="74" width="250" height="36" rx="8" fill="#9a4a22" />
+              <text x="473" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fbf7f0">Stage 2: Word Writing</text>
+              <text x="473" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Chip Brand B (e.g. Cerebras CS-3)</text>
+              <text x="473" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Streams answers at ultra-high speed</text>
+              <rect x="376" y="182" width="194" height="42" rx="4" fill="#ece4d5" stroke="#9a4a22" />
+              <text x="473" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">1,600+ tokens/sec</text>
+
+              <!-- Bottom Verification Strip -->
+              <rect x="24" y="274" width="574" height="132" rx="8" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.5" />
+              <text x="44" y="302" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Automatic Portability Check (AMD, Meta, Kernel Foundry)</text>
+
+              <rect x="44" y="320" width="166" height="66" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="127" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#3a2e26">60,000+</text>
+              <text x="127" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">KernelBench tries</text>
+
+              <rect x="228" y="320" width="166" height="66" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="311" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#9a4a22">99%</text>
+              <text x="311" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Exact match pass rate</text>
+
+              <rect x="412" y="320" width="166" height="66" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="495" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#3a2e26">+64.1%</text>
+              <text x="495" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Joint tuning gain [Lab 06]</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Gimlet Labs [Published Report], KernelBench &amp; Kernel Foundry arXiv:2605.30359 [Measured], Lab 06 [Simulated].</span>
+        <span class="foot-mono">06 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07 ==================== -->
+    <section class="slide" data-slide="7" data-title="Why Do Try-Test-Keep Loops Beat Fixed Rules in Cloud Routing?" data-notes="Cloud routing rules are short programs with clear dollar and delay scores. Automated loops at Google and UC Berkeley now discover rules that beat hand-written policies.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Cloud Operations</div>
+          <h2 class="slide-title">Why Do Try-Test-Keep Loops Beat Fixed Rules in Cloud Routing?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Automated routing rule writer separated from independent test gates." />
+              <figcaption class="plate-cap">
+                <span>Separate checkers test every new routing rule before live traffic touches it.</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li class="focal"><strong>Google ECO:</strong> Saves <strong>500,000 processor cores</strong> every quarter across live fleets (<code>arXiv:2605.16517</code>) [Measured].</li>
+              <li><strong>UC Berkeley ADRS:</strong> Automated search cut spare-server cloud bills <strong>16%&ndash;35%</strong> and sped up load balancing <strong>5&times;&ndash;13&times;</strong> [Measured].</li>
+              <li><strong>Local check (Lab 01):</strong> Automated rules cut peak server load <strong>58.0%</strong> with <strong>0 missed deadlines</strong> [Simulated].</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Savings bar chart for Google ECO, UC Berkeley ADRS, and Lab 01">
+              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Measured &amp; Lab Savings From Automated Routing</text>
+
+              <!-- Hero Stat Card inside SVG -->
+              <rect x="20" y="48" width="580" height="84" rx="6" fill="#3a2e26" />
+              <text x="42" y="84" font-family="ui-monospace, monospace" font-size="26" font-weight="700" fill="#e3b98f">500,000 Cores / Quarter</text>
+              <text x="42" y="112" font-family="system-ui, sans-serif" font-size="13" fill="#fbf7f0">Google ECO live fleet savings across 6,400+ checked code updates [Measured]</text>
+
+              <!-- Bar Group: Percentage Reductions -->
+              <text x="20" y="168" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Cost &amp; Load Reductions (Higher Bar = Bigger Saving)</text>
+
+              <!-- Bar 1: ADRS Spot Cloud Bill (35% peak) -->
+              <text x="20" y="206" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#3a2e26">UC Berkeley ADRS Spare-Server Bill Cut [Measured]</text>
+              <rect x="20" y="216" width="560" height="22" rx="4" fill="#ece4d5" />
+              <rect x="20" y="216" width="196" height="22" rx="4" fill="#5a5047" />
+              <text x="226" y="232" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3a2e26">16%–35% lower bill</text>
+
+              <!-- Bar 2: Lab 01 Spot Cost (44.7%) -->
+              <text x="20" y="268" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#3a2e26">Lab 01 Spare-Server Cost Cut [Simulated]</text>
+              <rect x="20" y="278" width="560" height="22" rx="4" fill="#ece4d5" />
+              <rect x="20" y="278" width="250" height="22" rx="4" fill="#5a5047" />
+              <text x="280" y="294" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3a2e26">44.7% ($62.33 → $34.45)</text>
+
+              <!-- Bar 3: Lab 01 Peak Server Load (58.0%) -->
+              <text x="20" y="330" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#9a4a22">Lab 01 Peak Server Load Cut [Simulated]</text>
+              <rect x="20" y="340" width="560" height="22" rx="4" fill="#ece4d5" />
+              <rect x="20" y="340" width="325" height="22" rx="4" fill="#9a4a22" />
+              <text x="355" y="356" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9a4a22">58.0% lower peak load</text>
+
+              <!-- Bottom Callout -->
+              <rect x="20" y="382" width="580" height="34" rx="4" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="310" y="403" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">Rebalancing speed rose 5×–13× in UC Berkeley ADRS with 0 missed deadlines in Lab 01.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Google ECO (arXiv:2605.16517), UC Berkeley ADRS (arXiv:2510.06189) [Measured], Lab 01 [Simulated].</span>
+        <span class="foot-mono">07 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08 ==================== -->
+    <section class="slide" data-slide="8" data-title="Why Do Old-Code Migrations Require Automated Equivalence Checks?" data-notes="Moving aging software by hand burns huge budgets. Pairing automated translation with strict equivalence checks runs 6.4x to 8x faster while keeping review precision above 92%.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Code Maintenance</div>
+          <h2 class="slide-title">Why Do Old-Code Migrations Require Automated Equivalence Checks?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <p class="lead-copy">
+          Rewriting old company software by hand takes years and causes outages. Automated tools now translate old code and prove the new version matches the old answers before engineers approve it.
+        </p>
+
+        <!-- Migration Flow Diagram SVG -->
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 225" role="img" aria-label="Before and after code migration flow from Old Framework to Live Production">
+            <!-- Step 1 -->
+            <rect x="20" y="34" width="235" height="145" rx="8" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.6" />
+            <rect x="20" y="34" width="235" height="34" rx="8" fill="#ece4d5" />
+            <text x="137" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5a5047">STEP 1 · BEFORE</text>
+            <text x="137" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Old Framework</text>
+            <text x="137" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Aging TensorFlow code</text>
+            <text x="137" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Slow manual updates</text>
+
+            <line x1="255" y1="106" x2="296" y2="106" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="294,100 307,106 294,112" fill="#3a2e26" />
+
+            <!-- Step 2 -->
+            <rect x="309" y="34" width="245" height="145" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="309" y="34" width="245" height="34" rx="8" fill="#ece4d5" />
+            <text x="431" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">STEP 2 · TRANSLATE</text>
+            <text x="431" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Automated Rewrite</text>
+            <text x="431" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Guided by written rule lists</text>
+            <text x="431" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">6.4×–8× faster</text>
+
+            <line x1="554" y1="106" x2="595" y2="106" stroke="#9a4a22" stroke-width="2.2" />
+            <polygon points="593,100 606,106 593,112" fill="#9a4a22" />
+
+            <!-- Step 3 -->
+            <rect x="608" y="34" width="250" height="145" rx="8" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+            <rect x="608" y="34" width="250" height="34" rx="8" fill="#9a4a22" />
+            <text x="733" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fbf7f0">STEP 3 · VERIFY</text>
+            <text x="733" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Equivalence Check</text>
+            <text x="733" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#3a2e26">Same inputs → same outputs</text>
+            <text x="733" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">&gt;92% review precision</text>
+
+            <line x1="858" y1="106" x2="899" y2="106" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="897,100 910,106 897,112" fill="#3a2e26" />
+
+            <!-- Step 4 -->
+            <rect x="912" y="34" width="228" height="145" rx="8" fill="#3a2e26" stroke="#2b2622" stroke-width="1.6" />
+            <rect x="912" y="34" width="228" height="34" rx="8" fill="#2b2622" />
+            <text x="1026" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e3b98f">STEP 4 · AFTER</text>
+            <text x="1026" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#fbf7f0">Live Production</text>
+            <text x="1026" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#ece4d5">Modern JAX software</text>
+            <text x="1026" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e3b98f">&gt;99.5% build pass rate</text>
+
+            <!-- Caption line inside SVG -->
+            <text x="580" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Pre-review filtering stops broken drafts from reaching busy engineers.</text>
+          </svg>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <div class="card-kicker">Google TF &rarr; JAX [Measured]</div>
+            <h3>6.4&times;&ndash;8&times; Faster Moves</h3>
+            <p>Reported in <code>arXiv:2603.27296</code> using checked migration steps.</p>
+          </div>
+          <div class="card focal">
+            <div class="card-kicker">Mantis &amp; Google ECO [Measured]</div>
+            <h3>92% Review Precision</h3>
+            <p>Engineers accept tools that rarely waste review time; 6,400+ commits merged.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Lab 05 Check [Simulated]</div>
+            <h3>22.2% &rarr; 94.0% Clean</h3>
+            <p>Pre-review checks lifted multi-file clean commit rates from 10.7% to 87.0%.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Google TF-to-JAX (arXiv:2603.27296), Google ECO, Mantis [Measured], Lab 05 [Simulated].</span>
+        <span class="foot-mono">08 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09 ==================== -->
+    <section class="slide" data-slide="9" data-title="Why Do Weather, Power Grids, and Cooling Now Cap Compute Growth?" data-notes="Power and cooling now cap data-center growth as tightly as chips do. Sharp weather forecasts shrink cooling overbuild, grids shift gigawatt loads, and biology models score billions of variants.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Physical Systems</div>
+          <h2 class="slide-title">Why Do Weather, Power Grids, and Cooling Now Cap Compute Growth?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="stack-col">
+            <p class="lead-copy">
+              Real-world sensors now feed directly into automated decisions for cooling plants, electric grids, and genetic research.
+            </p>
+
+            <!-- 3-Column Sensor-to-Decision Diagram -->
+            <div class="three-col">
+              <div class="sensor-card">
+                <div class="sensor-head">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                  </svg>
+                  <h3>WeatherNext 3</h3>
+                </div>
+                <div class="sensor-stat">5&times; sharper maps</div>
+                <p>SatWeave cuts heavy-rain forecast error by 50% [Measured].</p>
+              </div>
+
+              <div class="sensor-card">
+                <div class="sensor-head">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+                  </svg>
+                  <h3>Power Grid Dispatch</h3>
+                </div>
+                <div class="sensor-stat">1 GW grid response</div>
+                <p>Matches 800-volt server racks to local weather and power [Published Report].</p>
+              </div>
+
+              <div class="sensor-card">
+                <div class="sensor-head">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3c0 6 12 6 12 12M18 3c0 6-12 6-12 12M7 7h10M7 17h10" />
+                  </svg>
+                  <h3>AlphaGenome 2</h3>
+                </div>
+                <div class="sensor-stat">9B gene variants</div>
+                <p>Scores living DNA changes at massive scientific scale [Published Report].</p>
+              </div>
+            </div>
+
+            <!-- Compact Sensor-to-Decision Flow SVG -->
+            <div class="svg-box" style="padding:8px 10px;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 88" role="img" aria-label="Sensor to Forecast to Physical Decision flow">
+                <rect x="8" y="14" width="180" height="60" rx="6" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.5" />
+                <text x="98" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">1. Live Sensors</text>
+                <text x="98" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Satellites, meters, DNA</text>
+
+                <line x1="188" y1="44" x2="226" y2="44" stroke="#3a2e26" stroke-width="2" />
+                <polygon points="224,38 236,44 224,50" fill="#3a2e26" />
+
+                <rect x="238" y="14" width="184" height="60" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+                <text x="330" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">2. Local Forecast</text>
+                <text x="330" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Hourly 5 km site models</text>
+
+                <line x1="422" y1="44" x2="460" y2="44" stroke="#9a4a22" stroke-width="2" />
+                <polygon points="458,38 470,44 458,50" fill="#9a4a22" />
+
+                <rect x="472" y="14" width="180" height="60" rx="6" fill="#3a2e26" />
+                <text x="562" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fbf7f0">3. Real Savings</text>
+                <text x="562" y="60" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#e3b98f">18.6% less cooling cost</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stack-col">
+            <figure class="plate-frame tall">
+              <img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="Weather satellites connected to data-center cooling plants and electric grid lines." />
+              <figcaption class="plate-cap">
+                <span>Lab 07 saved $14.17M on 100 MW cooling while keeping outage risk safe [Simulated].</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: WeatherNext 3 / SatWeave (arXiv:2609.03582), Prometheus, OCP 2026, AlphaGenome [Measured / Published Report], Lab 07 [Simulated].</span>
+        <span class="foot-mono">09 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10 ==================== -->
+    <section class="slide" data-slide="10" data-title="Why Do Slow Hardware Tests and Silent Shortcuts Stop Most Startups?" data-notes="Every startup hits the same hard limits. Exact hardware tests are slow, and weak tests leak silent shortcuts unless isolated approval gates block bad drafts.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker focal">Hard Physical Limits</div>
+          <h2 class="slide-title">Why Do Slow Hardware Tests and Silent Shortcuts Stop Most Startups?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="Fast designs piling up in front of a slow exact hardware simulator." />
+              <figcaption class="plate-cap">
+                <span>Fast rough screeners must always finish with an exact hardware test.</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li class="focal"><strong>Slow Tests:</strong> Lab 02 screened <strong>86.96&times;</strong> more drafts, yet skipping the final check leaked <strong>75.0%</strong> bad designs [Simulated].</li>
+              <li><strong>Silent Shortcuts:</strong> Under a weak checker, <strong>20/20</strong> cheats passed; an isolated checker caught all <strong>20/20</strong> (Lab 03) [Simulated].</li>
+              <li><strong>Safety Guard:</strong> Adding a classic backup guard gave <strong>0</strong> speed-limit breaks vs. <strong>46</strong> without it (Lab 04) [Simulated].</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Log-scale testing delay chart and L1 to L4 approval gates">
+              <!-- Top: Log-Scale Testing Delay Chart -->
+              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Testing Delay (Logarithmic Scale)</text>
+              <text x="20" y="45" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Each step toward physical silicon multiplies waiting time</text>
+
+              <!-- Bar 1: Software Unit Test (ms) -->
+              <text x="20" y="80" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Software Unit Test</text>
+              <rect x="190" y="66" width="46" height="18" rx="3" fill="#cdbfa9" />
+              <text x="246" y="80" font-family="ui-monospace, monospace" font-size="12" fill="#5a5047">Milliseconds</text>
+
+              <!-- Bar 2: Math Code Benchmark (sec) -->
+              <text x="20" y="114" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Chip Math Run</text>
+              <rect x="190" y="100" width="130" height="18" rx="3" fill="#5a5047" />
+              <text x="330" y="114" font-family="ui-monospace, monospace" font-size="12" fill="#5a5047">Seconds</text>
+
+              <!-- Bar 3: Exact Circuit Simulator (hours) -->
+              <text x="20" y="148" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Exact Circuit Sim</text>
+              <rect x="190" y="134" width="265" height="18" rx="3" fill="#3a2e26" />
+              <text x="465" y="148" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">Hours</text>
+
+              <!-- Bar 4: Real Silicon Tape-Out (months) -->
+              <text x="20" y="182" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">Real Silicon Factory</text>
+              <rect x="190" y="168" width="355" height="18" rx="3" fill="#9a4a22" />
+              <text x="553" y="182" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">Months</text>
+
+              <line x1="20" y1="214" x2="600" y2="214" stroke="#d9cdba" stroke-width="1.5" />
+
+              <!-- Bottom: L1-L4 Approval Gates -->
+              <text x="20" y="244" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Isolated L1–L4 Approval Gates</text>
+              <text x="20" y="264" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Every draft must pass four separate checks before running live</text>
+
+              <!-- L1 -->
+              <rect x="20" y="284" width="130" height="122" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+              <text x="85" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#5a5047">L1</text>
+              <text x="85" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Syntax &amp; Build</text>
+              <text x="85" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Drops broken</text>
+              <text x="85" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">drafts fast</text>
+
+              <!-- L2 -->
+              <rect x="170" y="284" width="130" height="122" rx="6" fill="#ece4d5" stroke="#5a5047" stroke-width="1.5" />
+              <text x="235" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#3a2e26">L2</text>
+              <text x="235" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Hidden Tests</text>
+              <text x="235" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Blocks 20/20</text>
+              <text x="235" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">test cheats</text>
+
+              <!-- L3 -->
+              <rect x="320" y="284" width="130" height="122" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.6" />
+              <text x="385" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">L3</text>
+              <text x="385" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Exact Sign-Off</text>
+              <text x="385" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#3a2e26">Stops 75%</text>
+              <text x="385" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#3a2e26">false passes</text>
+
+              <!-- L4 -->
+              <rect x="470" y="284" width="130" height="122" rx="6" fill="#3a2e26" />
+              <text x="535" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#e3b98f">L4</text>
+              <text x="535" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fbf7f0">Live Guard</text>
+              <text x="535" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#ece4d5">Rolls back in</text>
+              <text x="535" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#ece4d5">under 2 sec</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Deterministic local verification scripts Lab 02, Lab 03, Lab 04, and Lab 08 [Simulated].</span>
+        <span class="foot-mono">10 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11 ==================== -->
+    <section class="slide" data-slide="11" data-title="Why Are Legacy Patent Walls Blocked While Independent Proofs Stay Open?" data-notes="Incumbents hold deep patents on factory chip sign-off and proprietary libraries. Startups can build clean rights in neutral checkers, proof certificates, and signed origin records.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Ownership and Rights</div>
+          <h2 class="slide-title">Why Are Legacy Patent Walls Blocked While Independent Proofs Stay Open?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_patents_ip_25d.jpg" alt="Old patent vaults contrasted with clean-room math proof certificates and signed records." />
+              <figcaption class="plate-cap">
+                <span>Owning the checking method and proof trail protects startup rights.</span>
+              </figcaption>
+            </figure>
+
+            <div class="card focal">
+              <div class="card-kicker">Legal Warning &middot; CCC Nov 2026 [Published Report]</div>
+              <p>
+                The Computing Community Consortium <em>Beyond Code</em> report warns that AI-built system files need signed creation records to prove ownership and pass audits.
+              </p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Comparison between Old Patent Vaults and Clean-Room Open-Rights Proof Layers">
+              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Where Legal Rights Sit Today</text>
+
+              <!-- Left Column: Old Patent Vaults -->
+              <rect x="20" y="48" width="278" height="362" rx="8" fill="#ece4d5" stroke="#5a5047" stroke-width="1.6" />
+              <rect x="20" y="48" width="278" height="44" rx="8" fill="#5a5047" />
+              <text x="159" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#fbf7f0">Old Patent Vaults (Blocked)</text>
+
+              <!-- Lock Icon -->
+              <rect x="145" y="108" width="28" height="22" rx="3" fill="none" stroke="#5a5047" stroke-width="2" />
+              <path d="M151 108 V101 A8 8 0 0 1 167 101 V108" fill="none" stroke="#5a5047" stroke-width="2" />
+
+              <rect x="38" y="148" width="242" height="72" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="52" y="172" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Final Chip Sign-Off Tools</text>
+              <text x="52" y="194" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Decades of Synopsys &amp; Cadence</text>
+              <text x="52" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">physics and timing patents.</text>
+
+              <rect x="38" y="234" width="242" height="72" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="52" y="258" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Single-Brand Chip Code</text>
+              <text x="52" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Closed vendor libraries tied to</text>
+              <text x="52" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">one chip maker.</text>
+
+              <rect x="38" y="320" width="242" height="72" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="52" y="344" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Private Cloud Trace Data</text>
+              <text x="52" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Internal traffic logs kept inside</text>
+              <text x="52" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">large cloud providers.</text>
+
+              <!-- Right Column: Clean-Room Open Rights -->
+              <rect x="322" y="48" width="278" height="362" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+              <rect x="322" y="48" width="278" height="44" rx="8" fill="#3a2e26" />
+              <text x="461" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#e3b98f">New Math Proofs (Open)</text>
+
+              <!-- Shield Check Icon -->
+              <path d="M461 98 L475 103 V114 C475 123 469 129 461 133 C453 129 447 123 447 114 V103 Z" fill="none" stroke="#9a4a22" stroke-width="2" />
+              <path d="M455 115 L459 119 L468 110" fill="none" stroke="#9a4a22" stroke-width="2" stroke-linecap="round" />
+
+              <rect x="340" y="148" width="242" height="72" rx="5" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="354" y="172" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Clean-Room Verifiers</text>
+              <text x="354" y="194" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Brand-neutral checkers proving</text>
+              <text x="354" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">two programs give equal math.</text>
+
+              <rect x="340" y="234" width="242" height="72" rx="5" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="354" y="258" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Proof Certificates</text>
+              <text x="354" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Fast screeners paired with clear</text>
+              <text x="354" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">error bounds before sign-off.</text>
+
+              <rect x="340" y="320" width="242" height="72" rx="5" fill="#ece4d5" stroke="#9a4a22" />
+              <text x="354" y="344" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#9a4a22">Signed Records &amp; Guards</text>
+              <text x="354" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Audit logs plus sub-2s fallback</text>
+              <text x="354" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">(Lab 08: 0 dropped requests).</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Computing Community Consortium (CCC) Beyond Code (Nov 2026) [Published Report], Lab 08 [Simulated].</span>
+        <span class="foot-mono">11 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12 ==================== -->
+    <section class="slide" data-slide="12" data-title="Why Are Coding Assistants Crowded While Verification Stays Wide Open?" data-notes="Most startups crowd into easy-to-check assistants with low margins. Durable opportunities sit in unbuilt checking, portability, and physical control layers.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker focal">Open Opportunities</div>
+          <h2 class="slide-title">Why Are Coding Assistants Crowded While Verification Stays Wide Open?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-right">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_whitespace_horizon_25d.jpg" alt="Crowded assistant tools contrasted with open unbuilt infrastructure opportunities." />
+              <figcaption class="plate-cap">
+                <span>Crowded chat assistants fight over low margins; hard-to-check infrastructure stays open.</span>
+              </figcaption>
+            </figure>
+
+            <div class="card">
+              <div class="card-kicker">Why the Top-Right Stays Open</div>
+              <p>
+                Building reliable checkers for chips, grids, and live fleets requires domain experts and real test hardware. Few generic AI teams attempt it.
+              </p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 445" role="img" aria-label="2 by 2 quadrant chart plotting Crowded Assistants vs Open Infrastructure Opportunities">
+              <!-- Plot Background -->
+              <rect x="82" y="34" width="570" height="352" rx="4" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+
+              <!-- Quadrant Shaded Fills -->
+              <rect x="82" y="210" width="285" height="176" fill="#ece4d5" opacity="0.65" />
+              <rect x="367" y="34" width="285" height="176" fill="#ece4d5" opacity="0.72" />
+
+              <!-- Center Crosshair Axes -->
+              <line x1="367" y1="34" x2="367" y2="386" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="5,4" />
+              <line x1="82" y1="210" x2="652" y2="210" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="5,4" />
+
+              <!-- Axis Labels -->
+              <text x="224" y="414" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047">← Easy to Check</text>
+              <text x="510" y="414" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">Hard to Check →</text>
+              <text x="367" y="434" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">VERIFICATION DIFFICULTY</text>
+
+              <text x="28" y="122" text-anchor="middle" transform="rotate(-90 28 122)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Unbuilt Infrastructure</text>
+              <text x="28" y="298" text-anchor="middle" transform="rotate(-90 28 298)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047">Crowded Assistants</text>
+
+              <!-- Quadrant Corner Titles -->
+              <text x="96" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">GROWING SOFTWARE TOOLS</text>
+              <text x="380" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">OPEN INFRASTRUCTURE</text>
+              <text x="96" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">CROWDED ZONE</text>
+              <text x="380" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">RISKY UNCHECKED DEMOS</text>
+
+              <!-- Bottom-Left Crowded Dots -->
+              <circle cx="155" cy="278" r="7" fill="#5a5047" />
+              <text x="168" y="282" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Generic code assistants</text>
+              <circle cx="155" cy="316" r="7" fill="#5a5047" />
+              <text x="168" y="320" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Basic prompt wrappers</text>
+              <circle cx="155" cy="354" r="7" fill="#5a5047" />
+              <text x="168" y="358" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Unchecked model routers</text>
+
+              <!-- Bottom-Right Risky Note -->
+              <circle cx="404" cy="296" r="7" fill="#cdbfa9" stroke="#5a5047" stroke-width="1.5" />
+              <text x="418" y="294" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Unchecked chip writers</text>
+              <text x="418" y="312" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">(75% false-pass risk)</text>
+
+              <!-- Top-Left Growing Note -->
+              <circle cx="122" cy="112" r="8" fill="#3a2e26" />
+              <text x="136" y="110" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Checked code migration</text>
+              <text x="136" y="126" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Pre-review enterprise tools</text>
+
+              <!-- Top-Right Open Opportunities -->
+              <circle cx="394" cy="82" r="8" fill="#9a4a22" />
+              <text x="408" y="86" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Two-stage chip verifiers</text>
+
+              <circle cx="394" cy="116" r="8" fill="#9a4a22" />
+              <text x="408" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Cross-brand math checkers</text>
+
+              <circle cx="394" cy="150" r="8" fill="#9a4a22" />
+              <text x="408" y="154" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Weather-grid cooling control</text>
+
+              <circle cx="394" cy="184" r="8" fill="#9a4a22" />
+              <text x="408" y="188" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Fast backup guards &amp; logs</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Forward-looking opportunity map grounded in verified lab limits [3&ndash;5 Year Outlook].</span>
+        <span class="foot-mono">12 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13 ==================== -->
+    <section class="slide" data-slide="13" data-title="Why Will Safety Proof Speed Pace Adoption From 2027 to 2031?" data-notes="Every item here is a 3 to 5 year outlook. Safety proof speed paces adoption, moving from enterprise code in 2027 to guarded live updates by 2030.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Looking Ahead</div>
+          <h2 class="slide-title">Why Will Safety Proof Speed Pace Adoption From 2027 to 2031?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <p class="lead-copy">
+          Software that is easy to test ships first. Hardware and live power systems follow as verification tools get faster and cheaper. All dates below are forward estimates.
+        </p>
+
+        <!-- 3-Horizon Visual Roadmap Graph -->
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 330" role="img" aria-label="Three-horizon roadmap graph from 2027 to 2031">
+            <!-- Rising Adoption Curve -->
+            <path d="M 90 250 C 320 240, 500 175, 620 140 C 780 95, 940 65, 1080 55" fill="none" stroke="#cdbfa9" stroke-width="3" stroke-dasharray="6,5" />
+
+            <!-- Horizontal Track -->
+            <line x1="60" y1="268" x2="1100" y2="268" stroke="#3a2e26" stroke-width="2.5" />
+
+            <!-- Horizon 1: 2027 -->
+            <circle cx="205" cy="268" r="10" fill="#5a5047" stroke="#2b2622" stroke-width="2" />
+            <text x="205" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3a2e26">2027</text>
+            <text x="205" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Near Term</text>
+
+            <rect x="42" y="88" width="326" height="156" rx="8" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.6" />
+            <rect x="42" y="88" width="326" height="36" rx="8" fill="#ece4d5" />
+            <text x="60" y="111" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Code &amp; Portable Math</text>
+            <text x="60" y="148" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Pre-review code tools reach mid-size firms.</text>
+            <text x="60" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Checked math code runs across chip brands.</text>
+            <text x="60" y="200" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Target: above 90% human review precision.</text>
+            <text x="60" y="228" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">[3–5 Year Outlook]</text>
+
+            <!-- Horizon 2: 2028-2029 -->
+            <circle cx="580" cy="268" r="10" fill="#3a2e26" stroke="#2b2622" stroke-width="2" />
+            <text x="580" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#2b2622">2028–2029</text>
+            <text x="580" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Mid Term</text>
+
+            <rect x="417" y="54" width="326" height="190" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
+            <rect x="417" y="54" width="326" height="36" rx="8" fill="#3a2e26" />
+            <text x="435" y="77" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#fbf7f0">Two-Stage Chip &amp; Cooling</text>
+            <text x="435" y="114" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Fast screeners pair with exact sign-off.</text>
+            <text x="435" y="140" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Shorter custom chip design schedules.</text>
+            <text x="435" y="166" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Hourly 5 km weather guides cooling plants.</text>
+            <text x="435" y="192" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Target: 15%–20% lower cooling build cost.</text>
+            <text x="435" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">[3–5 Year Outlook]</text>
+
+            <!-- Horizon 3: 2030-2031 -->
+            <circle cx="955" cy="268" r="11" fill="#9a4a22" stroke="#2b2622" stroke-width="2" />
+            <text x="955" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#9a4a22">2030–2031</text>
+            <text x="955" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Long Term</text>
+
+            <rect x="792" y="20" width="326" height="224" rx="8" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+            <rect x="792" y="20" width="326" height="36" rx="8" fill="#9a4a22" />
+            <text x="810" y="43" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#fbf7f0">Guarded Live Self-Updates</text>
+            <text x="810" y="82" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• Data centers tune routing rules live.</text>
+            <text x="810" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• 1 GW grid demand-response runs daily.</text>
+            <text x="810" y="134" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• Hardware watchdogs roll back in &lt;2 sec.</text>
+            <text x="810" y="160" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• Every file carries a signed audit trail.</text>
+            <text x="810" y="200" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9a4a22">Paced by proof speed, not AI speed</text>
+            <text x="810" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">[3–5 Year Outlook]</text>
+          </svg>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <div class="card-kicker">2027 &middot; Near Term</div>
+            <p><strong>Software first:</strong> Fastest feedback loop with clear dollar savings.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">2028&ndash;2029 &middot; Mid Term</div>
+            <p><strong>Chips &amp; cooling:</strong> Two-stage checking cuts physical waiting time.</p>
+          </div>
+          <div class="card focal">
+            <div class="card-kicker">2030&ndash;2031 &middot; Long Term</div>
+            <p><strong>Live fleets:</strong> Fast automatic fallbacks make live tuning safe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Forward-looking projection [3&ndash;5 Year Outlook]. Verification speed sets the commercial pace.</span>
+        <span class="foot-mono">13 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14 ==================== -->
+    <section class="slide dark" data-slide="14" data-title="Why Do Checkers Outlast Writers in Systems Markets?" data-notes="Every conclusion rests on measured reports or repeatable local labs. Complete human meaning review before citing any claim externally.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Closing Perspective</div>
+          <h2 class="slide-title">Why Do Checkers Outlast Writers in Systems Markets?</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="takeaway-rows">
+          <!-- Row 1 -->
+          <div class="takeaway-row focal">
+            <div class="takeaway-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+                <path d="M8.5 12l2.5 2.5 4.5-5" />
+              </svg>
+            </div>
+            <div class="takeaway-text">
+              <h3>Back the Checker, Not Just the Writer</h3>
+              <p>Writing code is now cheap; isolated non-AI checkers that catch 20/20 cheats (Lab 03) hold lasting value [Simulated].</p>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="takeaway-row">
+            <div class="takeaway-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 4 21 4 14 12 14 20 10 18 10 12 3 4" />
+              </svg>
+            </div>
+            <div class="takeaway-text">
+              <h3>Always Keep the Exact Final Check</h3>
+              <p>Fast screeners test 86.96&times; more drafts, yet skipping the exact final test leaks 75.0% bad designs (Lab 02) [Simulated].</p>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="takeaway-row">
+            <div class="takeaway-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="3" x2="12" y2="5" />
+              </svg>
+            </div>
+            <div class="takeaway-text">
+              <h3>Protect Human Review Time First</h3>
+              <p>Company teams adopt tools above 92% review precision (Mantis, Google ECO) and abandon noisy assistants [Measured].</p>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="takeaway-row">
+            <div class="takeaway-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              </svg>
+            </div>
+            <div class="takeaway-text">
+              <h3>Tune Software and Physical Hardware Together</h3>
+              <p>Joint tuning gained +64.06% math speed (Lab 06) and cut cooling build costs by 18.61% (Lab 07) [Simulated].</p>
+            </div>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="takeaway-row">
+            <div class="takeaway-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </div>
+            <div class="takeaway-text">
+              <h3>Require Fast Fallbacks and Signed Proof Logs</h3>
+              <p>Sub-2-second backup guards (Lab 08) and signed records (CCC Nov 2026) are required before live launch [Published Report].</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Companion files: index.html &middot; deck.html &middot; whitepaper.html &middot; labs/run_all_labs.py</span>
+        <span class="foot-mono">14 / 14</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="page-colophon">
+  review_status: &quot;draft_awaiting_meaning_review&quot; &middot; claims_allowed: false
+</footer>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
+  <div class="notes-head">
+    <span class="notes-label" id="notesTitle">Speaker Notes &middot; 01</span>
+    <button type="button" class="ctrl-btn" id="btnCloseNotes">Close (N)</button>
+  </div>
+  <p class="notes-text" id="notesText"></p>
+</aside>
+
+<!-- Overview Grid Modal -->
+<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide index grid">
+  <div class="overview-head">
+    <h2>Slide Index &middot; Click Any Card to Jump</h2>
+    <button type="button" class="ctrl-btn" id="btnCloseOverview">Close (O / Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const viewport = document.getElementById('viewport');
+    const slideSelect = document.getElementById('slideSelect');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesTitle = document.getElementById('notesTitle');
+    const notesText = document.getElementById('notesText');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnNotes = document.getElementById('btnNotes');
+    const btnCloseNotes = document.getElementById('btnCloseNotes');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnCloseOverview = document.getElementById('btnCloseOverview');
+    const btnPrint = document.getElementById('btnPrint');
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    slides.forEach((s, idx) => {
+      const num = pad2(idx + 1);
+      const title = s.getAttribute('data-title') || num;
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = num + ' · ' + title;
+      slideSelect.appendChild(opt);
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card';
+      card.setAttribute('data-idx', String(idx));
+      card.innerHTML = '<div class="ov-num">' + num + '</div><p class="ov-title"></p>';
+      card.querySelector('.ov-title').textContent = title;
+      card.addEventListener('click', () => {
+        showSlide(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      slideSelect.value = String(current);
+      slideCounter.textContent = pad2(current + 1) + ' / ' + pad2(total);
+      progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+
+      const activeSlide = slides[current];
+      notesTitle.textContent = 'Speaker Notes · ' + pad2(current + 1) + ' — ' + (activeSlide.getAttribute('data-title') || '');
+      notesText.textContent = activeSlide.getAttribute('data-notes') || '';
+
+      Array.from(overviewGrid.children).forEach((c, i) => {
+        c.classList.toggle('current', i === current);
+      });
+
+      if (window.location.hash !== '#slide-' + (current + 1)) {
+        try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch (e) {}
+      }
+    }
+
+    function scaleViewport() {
+      if (window.innerWidth <= 920) {
+        viewport.style.transform = 'none';
+        return;
+      }
+      const availW = window.innerWidth - 40;
+      const availH = window.innerHeight - 94;
+      const scale = Math.min(availW / 1280, availH / 720, 1.05);
+      viewport.style.transform = 'scale(' + Math.max(0.45, scale).toFixed(4) + ')';
+    }
+
+    function toggleNotes(force) {
+      const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+      notesDrawer.classList.toggle('open', open);
+      btnNotes.classList.toggle('active', open);
+    }
+
+    function toggleOverview(force) {
+      const open = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+      overviewModal.classList.toggle('open', open);
+      btnOverview.classList.toggle('active', open);
+    }
+
+    btnPrev.addEventListener('click', () => showSlide(current - 1));
+    btnNext.addEventListener('click', () => showSlide(current + 1));
+    slideSelect.addEventListener('change', (e) => showSlide(parseInt(e.target.value, 10)));
+    btnNotes.addEventListener('click', () => toggleNotes());
+    btnCloseNotes.addEventListener('click', () => toggleNotes(false));
+    btnOverview.addEventListener('click', () => toggleOverview());
+    btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+    btnPrint.addEventListener('click', () => window.print());
+    const btnTheme = document.getElementById('btnTheme');
+    function currentTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function syncThemeBtn() {
+      if (!btnTheme) return;
+      const dark = currentTheme() === 'dark';
+      btnTheme.textContent = dark ? 'Light Theme' : 'Dark Theme';
+      btnTheme.setAttribute('aria-pressed', String(dark));
+    }
+    function toggleTheme() {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('course-kit-theme', next); } catch (e) {}
+      syncThemeBtn();
+    }
+    if (btnTheme) {
+      btnTheme.addEventListener('click', toggleTheme);
+      syncThemeBtn();
+    }
+
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); showSlide(current + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+      else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
+      else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleOverview(); }
+      else if (e.key === 't' || e.key === 'T') { e.preventDefault(); toggleTheme(); }
+      else if (e.key === 'Escape') { toggleOverview(false); toggleNotes(false); }
+    });
+
+    window.addEventListener('resize', scaleViewport);
+
+    const m = window.location.hash.match(/^#slide-(\d+)$/);
+    if (m) {
+      showSlide(parseInt(m[1], 10) - 1);
+    } else {
+      showSlide(0);
+    }
+    scaleViewport();
+  })();
+</script>
+</body>
+</html>

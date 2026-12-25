@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI for Systems · 5-Track Extended Papers &amp; Related-Topics Companion</title>
+  <style>
+    :root { --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.6; overflow-x:hidden; }
+    .topbar { background:var(--espresso); color:var(--cream); padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .topbar .brand { font-weight:700; font-size:1.05rem; }
+    .topbar nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .topbar nav a { color:var(--crema); text-decoration:none; font-weight:600; }
+    .topbar nav a.active { color:#fff; text-decoration:underline; }
+    .wrap { max-width:1140px; margin:0 auto; padding:28px 20px 64px; }
+    .hero { background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:24px; margin-bottom:22px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }
+    h1 { margin:0 0 10px; font-size:clamp(1.55rem,3vw,2.2rem); color:var(--espresso); }
+    h2 { margin:28px 0 6px; font-size:1.3rem; color:var(--espresso); border-bottom:2px solid var(--border); padding-bottom:6px; }
+    h3 { margin:8px 0 10px; font-size:1.08rem; color:var(--espresso); }
+    .track-sub { margin:0 0 16px; color:var(--muted); font-size:0.94rem; }
+    .status-strip { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; font-size:0.82rem; }
+    .status-chip { background:#efe6d7; border:1px solid var(--border); border-radius:6px; padding:4px 10px; font-family:Consolas,monospace; color:var(--espresso); }
+    .filter-label { font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:14px 0 6px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+    .pill { background:var(--sheet); border:1px solid var(--border); color:var(--espresso); padding:7px 13px; border-radius:999px; cursor:pointer; font-weight:600; font-size:0.84rem; }
+    .pill[aria-pressed="true"] { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+    .limit-pill[aria-pressed="true"] { background:var(--forest); border-color:var(--forest); color:#fff; }
+    .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .concept-card { background:var(--sheet); border:1px solid var(--border); border-left:4px solid var(--forest); border-radius:10px; padding:16px; }
+    .concept-card.hidden, .track-block.hidden { display:none; }
+    .c-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+    .day-pill { background:var(--rust); color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:999px; }
+    .limit-badge { font-size:0.73rem; font-family:Consolas,monospace; background:#e6f2ea; color:var(--forest); border:1px solid #b5d5c1; padding:2px 8px; border-radius:999px; }
+    .concept-card p { margin:0 0 8px; font-size:0.92rem; }
+    .concept-card p.disproof { background:var(--cream); border-left:3px solid var(--rust); padding:8px 10px; border-radius:5px; }
+    .concept-card p.proof { font-size:0.83rem; color:var(--muted); margin-bottom:0; word-break:break-word; }
+    .pending-box { background:var(--sheet); border:1px solid var(--crema); border-left:5px solid var(--rust); border-radius:10px; padding:18px 22px; margin-top:28px; }
+    .pending-box code { background:#efe6d7; padding:2px 6px; border-radius:4px; font-size:0.84rem; }
+    .site-footer { background:var(--espresso); color:var(--crema); padding:18px 24px; font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    .site-footer a { color:#fff; }
+    @media (max-width: 640px) {
+      .wrap { padding:18px 14px 48px; }
+      .concept-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AI for Systems · 5-Track Papers &amp; Related-Topics Companion</div>
+    <nav>
+      <a href="index.html">Portal</a>
+      <a href="partha-series.html">Day-by-Day Guide</a>
+      <a href="papers-companion.html" class="active">5-Track Papers</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">18-Slide Deck</a>
+      <a href="../learn.html">Active Workbench</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Everyday Words Only · Zero Clichés · Zero Analogies · 10 Verified arXiv Papers + 3 Frontier Deep Dives</p>
+      <h1>Extended Papers &amp; Related-Topics Companion (5 Tracks)</h1>
+      <p>This companion unpacks 10 newly fetched primary <code>arXiv</code> papers from Partha Ranganathan's seed links plus deep technical briefs on learned compilers (MLGO), C++-to-Rust migration, stateless code review, Palomar Optical Circuit Switches, 800-Volt Direct Current (800 VDC) sidecar power racks, and empirical studies of AI agents in production.</p>
+      <div class="status-strip">
+        <span class="status-chip">review_status: "draft_awaiting_meaning_review"</span>
+        <span class="status-chip">claims_allowed: false</span>
+        <span class="status-chip">18 Atomic Concepts</span>
+        <span class="status-chip">15 Pinned Frontier Briefs</span>
+      </div>
+    </section>
+
+    <div class="filter-label">Filter by Track</div>
+    <div class="filter-bar" role="group" aria-label="Filter by Track">
+      <button class="pill" type="button" data-track="all" aria-pressed="true">All 5 Tracks (18 Concepts)</button><button class="pill" type="button" data-track="track-1" aria-pressed="false">Track 1 (2)</button><button class="pill" type="button" data-track="track-2" aria-pressed="false">Track 2 (4)</button><button class="pill" type="button" data-track="track-3" aria-pressed="false">Track 3 (3)</button><button class="pill" type="button" data-track="track-4" aria-pressed="false">Track 4 (3)</button><button class="pill" type="button" data-track="track-5" aria-pressed="false">Track 5 (6)</button>
+    </div>
+
+    <div class="filter-label">Filter by Fundamental Limit</div>
+    <div class="filter-bar" role="group" aria-label="Filter by Fundamental Limit">
+      <button class="pill limit-pill" type="button" data-limit="all" aria-pressed="true">All 6 Limits</button><button class="pill limit-pill" type="button" data-limit="information" aria-pressed="false">information</button><button class="pill limit-pill" type="button" data-limit="waiting_or_movement" aria-pressed="false">waiting_or_movement</button><button class="pill limit-pill" type="button" data-limit="feedback_or_delay" aria-pressed="false">feedback_or_delay</button><button class="pill limit-pill" type="button" data-limit="sample_support" aria-pressed="false">sample_support</button><button class="pill limit-pill" type="button" data-limit="boundary_constraint" aria-pressed="false">boundary_constraint</button><button class="pill limit-pill" type="button" data-limit="incentive_or_proxy_gap" aria-pressed="false">incentive_or_proxy_gap</button>
+    </div>
+
+    <section class="track-block" data-track="track-1">
+      <h2>Track 1 &middot; Honest Coverage Ledger for Partha Ranganathan&#x27;s 25-Day #AI4Systems Series</h2>
+      <p class="track-sub">20 pinned days and anchors verified by SHA-256 hash; 5 uncaptured days tracked transparently without guessing.</p>
+      <div class="concept-grid">
+        <article class="concept-card" data-track="track-1" data-limit="information">
+          <div class="c-head">
+            <span class="day-pill">Track 1 · Coverage Audit</span>
+            <span class="limit-badge">information</span>
+          </div>
+          <h3>Pinned vs. Pending Day Verification</h3>
+          <p><strong>What happens:</strong> Twenty posts and series anchors from Partha Ranganathan&#x27;s 25-day series are saved locally with exact SHA-256 hashes, while Days 1, 6, 19, 24, and 25 are marked pending.</p>
+          <p><strong>Why it works:</strong> Tracking exact local files prevents quiet omissions and stops summaries from inventing claims for posts that were not yet downloaded.</p>
+          <p><strong>Why it breaks:</strong> If a team fills missing days from memory or secondhand recaps, errors enter the curriculum and spread to downstream labs.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Run a hash check comparing every cited day against `raw-material/uploaded/linkedin/index.json` and fail the build if any cited day lacks a local file.</p>
+          <p class="proof"><strong>Verified source:</strong> Pinned ledger in `site/partha-series.html` and `raw-material/uploaded/linkedin/index.json` (124+ mined LinkedIn posts).</p>
+        </article>
+        <article class="concept-card" data-track="track-1" data-limit="waiting_or_movement">
+          <div class="c-head">
+            <span class="day-pill">Track 1 · Source Hygiene</span>
+            <span class="limit-badge">waiting_or_movement</span>
+          </div>
+          <h3>Shortlink Resolution and Seed Paper Extraction</h3>
+          <p><strong>What happens:</strong> LinkedIn posts hide primary papers behind `lnkd.in` redirects; our miner resolves 170 shortlinks into 216 direct academic and engineering URLs.</p>
+          <p><strong>Why it works:</strong> Reading the primary paper directly recovers exact hardware numbers, test conditions, and failure caveats that short social posts omit.</p>
+          <p><strong>Why it breaks:</strong> Shortlinks can expire or redirect behind sign-in walls, breaking reproducibility if the underlying paper metadata is not pinned right away.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Re-verify all 82 primary anchor URLs in `phase2_seed_urls.json` and check how many resolve to verifiable arXiv, ACM, IEEE, or Springer records.</p>
+          <p class="proof"><strong>Verified source:</strong> Pinned in `raw-material/uploaded/linkedin/phase2_seed_urls.json` and `raw-material/frontier-sources/companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+      </div>
+    </section>
+    <section class="track-block" data-track="track-2">
+      <h2>Track 2 &middot; Unpacking the 10 Newly Fetched Primary arXiv Seed Papers</h2>
+      <p class="track-sub">Direct first-principles breakdown of the verified papers extracted from Partha&#x27;s seed links (2025–2026).</p>
+      <div class="concept-grid">
+        <article class="concept-card" data-track="track-2" data-limit="boundary_constraint">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2512.02551 · Dec 2025</span>
+            <span class="limit-badge">boundary_constraint</span>
+          </div>
+          <h3>CUDA-L2: Reinforcement Learning for GPU Matrix Kernels</h3>
+          <p><strong>What happens:</strong> CUDA-L2 trains a Large Language Model (LLM) with Reinforcement Learning (RL) using live Graphics Processing Unit (GPU) runtime as the score across 1,000 half-precision matrix sizes.</p>
+          <p><strong>Why it works:</strong> Real hardware timing teaches the model tile sizes, register blocking, and memory-load schedules that beat hand-tuned `cuBLAS` and `torch.matmul` baselines on many shapes.</p>
+          <p><strong>Why it breaks:</strong> A kernel tuned for one GPU&#x27;s register file and cache size can drop in speed when moved to a newer chip generation with different memory ratios.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Compile the top CUDA-L2 kernels on a different GPU architecture without re-tuning and measure percentage drop against vendor `cuBLAS`.</p>
+          <p class="proof"><strong>Verified source:</strong> Su et al., `arXiv:2512.02551` (2025-12-02), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-2" data-limit="waiting_or_movement">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2508.20258 · Aug 2025</span>
+            <span class="limit-badge">waiting_or_movement</span>
+          </div>
+          <h3>SwizzlePerf: Hardware-Aware Memory Layout Optimization</h3>
+          <p><strong>What happens:</strong> SwizzlePerf feeds exact cache geometry, memory-access strides, and filtered profiler counters into an AI model so it picks shared-memory swizzle layouts that avoid bank conflicts.</p>
+          <p><strong>Why it works:</strong> Giving the model hardware counters removes blind trial-and-error and points edits straight at the memory stalls slowing the GPU down.</p>
+          <p><strong>Why it breaks:</strong> If profiler counters are noisy or missing key stalls like L2 cache thrashing, the model tunes the wrong loop and misses the real bottleneck.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Compare SwizzlePerf with hardware counters enabled versus removed under the same search budget and record speedup difference.</p>
+          <p class="proof"><strong>Verified source:</strong> Tschand et al., `arXiv:2508.20258` (2025-08-27), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-2" data-limit="feedback_or_delay">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2509.07506 · Sep 2025</span>
+            <span class="limit-badge">feedback_or_delay</span>
+          </div>
+          <h3>Astra: Multi-Agent Closed-Loop GPU Kernel Tuning</h3>
+          <p><strong>What happens:</strong> Astra splits GPU kernel engineering across dedicated coding, correctness-testing, and hardware-profiling agents that iterate until measured speed stops rising.</p>
+          <p><strong>Why it works:</strong> Separating code generation from correctness checks and timing analysis stops one faulty edit from corrupting the whole search.</p>
+          <p><strong>Why it breaks:</strong> Repeated compilation and GPU benchmarking take wall-clock time; slow profiling loops cap how many candidate kernels can finish per hour.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Measure total GPU-hours spent per 1% latency gain across diverse operator shapes and check whether search cost exceeds manual tuning.</p>
+          <p class="proof"><strong>Verified source:</strong> Wei et al., `arXiv:2509.07506` (2025-09-09), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-2" data-limit="feedback_or_delay">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2605.15237 · May 2026</span>
+            <span class="limit-badge">feedback_or_delay</span>
+          </div>
+          <h3>A3D: Autonomous Multi-Agent Hardware Accelerator Design</h3>
+          <p><strong>What happens:</strong> A3D connects AI agents to High-Level Synthesis (HLS) and Electronic Design Automation (EDA) tools to turn target workloads into working hardware accelerator blocks.</p>
+          <p><strong>Why it works:</strong> Automating pragma tuning, pipeline depth, and memory partitioning lets small teams explore far more microarchitecture options than manual Verilog coding.</p>
+          <p><strong>Why it breaks:</strong> Physical synthesis and timing closure take minutes to hours per candidate, creating a severe delay between proposing a change and seeing real silicon area and clock speed.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Compare A3D pre-synthesis estimates against post-place-and-route timing and area reports on a non-trivial accelerator block.</p>
+          <p class="proof"><strong>Verified source:</strong> Nallathambi et al., `arXiv:2605.15237` (2026-05-14), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+      </div>
+    </section>
+    <section class="track-block" data-track="track-3">
+      <h2>Track 3 &middot; Act I Deep Dive: Compilers (MLGO), C++-to-Rust Migration &amp; Stateless Review</h2>
+      <p class="track-sub">How learned compiler rules, strict type-checked language migration, and stateless review improve fleet software.</p>
+      <div class="concept-grid">
+        <article class="concept-card" data-track="track-3" data-limit="sample_support">
+          <div class="c-head">
+            <span class="day-pill">Act I · Compilers</span>
+            <span class="limit-badge">sample_support</span>
+          </div>
+          <h3>MLGO: Learned Function Inlining and Register Allocation in LLVM</h3>
+          <p><strong>What happens:</strong> MLGO replaces fixed hand-written rules inside the Low-Level Virtual Machine (LLVM) compiler with small Reinforcement Learning (RL) models that decide inlining and register placement.</p>
+          <p><strong>Why it works:</strong> The learned model reads whole-function features and trims production binary size by roughly 3% to 7% while improving speed without changing a line of source code.</p>
+          <p><strong>Why it breaks:</strong> When a new workload or CPU generation differs from the training set, the learned compiler policy can make worse choices than simple rules until retrained.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Evaluate a trained MLGO policy on an out-of-domain benchmark suite and verify whether binary size or throughput regresses.</p>
+          <p class="proof"><strong>Verified source:</strong> Google LLVM MLGO (`arXiv:2101.04808`), pinned in `companion-compilers-cpp-rust-formal-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-3" data-limit="boundary_constraint">
+          <div class="c-head">
+            <span class="day-pill">Act I · Memory Safety</span>
+            <span class="limit-badge">boundary_constraint</span>
+          </div>
+          <h3>Automated C and C++ to Rust Translation (DARPA TRACTOR &amp; Google giflib)</h3>
+          <p><strong>What happens:</strong> Automated migration pipelines pair static analyzers, Large Language Models (LLMs), and the Rust compiler to rewrite legacy C and C++ libraries into memory-safe Rust.</p>
+          <p><strong>Why it works:</strong> Rust&#x27;s borrow checker acts as a strict, non-AI verifier that rejects dangling pointers and buffer overflows at compile time on every translation attempt.</p>
+          <p><strong>Why it breaks:</strong> Tangled C++ pointer ownership and Foreign Function Interface (FFI) boundaries force `unsafe` wrappers or extra memory copies unless data structures are redesigned.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Count remaining `unsafe` lines per thousand translated lines and compare tail latency against the original C/C++ library under fuzz testing.</p>
+          <p class="proof"><strong>Verified source:</strong> DARPA TRACTOR &amp; Google `giflib` / Android Rust migration reports, pinned in `companion-compilers-cpp-rust-formal-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-3" data-limit="information">
+          <div class="c-head">
+            <span class="day-pill">Act I · Review Hygiene</span>
+            <span class="limit-badge">information</span>
+          </div>
+          <h3>Stateless Context Separation for AI Code Review (Dave Rensin)</h3>
+          <p><strong>What happens:</strong> Instead of asking the drafting chat to review its own code, a fresh stateless review session inspects only the code diff, requirements, and test results.</p>
+          <p><strong>Why it works:</strong> Clearing the drafting transcript removes confirmation bias and catches logic errors that the original drafting session rationalized away.</p>
+          <p><strong>Why it breaks:</strong> A fresh session missing repository-wide design rules can miss cross-service side effects or flag valid local patterns as bugs.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Seed 20 real bugs into diffs and measure bug-catch rate in same-session self-review versus stateless separate-session review.</p>
+          <p class="proof"><strong>Verified source:</strong> Dave Rensin Dec 10 post &amp; essay, pinned in `companion-compilers-cpp-rust-formal-2026.md`.</p>
+        </article>
+      </div>
+    </section>
+    <section class="track-block" data-track="track-4">
+      <h2>Track 4 &middot; Act II Deep Dive: Optical Circuit Switches (Palomar), 800 VDC Power &amp; HLS</h2>
+      <p class="track-sub">Physical-layer co-design across photons, high-voltage power racks, and automated chip synthesis.</p>
+      <div class="concept-grid">
+        <article class="concept-card" data-track="track-4" data-limit="waiting_or_movement">
+          <div class="c-head">
+            <span class="day-pill">Act II · Optical Networking</span>
+            <span class="limit-badge">waiting_or_movement</span>
+          </div>
+          <h3>Project Apollo &amp; Palomar Optical Circuit Switches (Zero O-E-O)</h3>
+          <p><strong>What happens:</strong> Palomar Optical Circuit Switches (OCS) tilt microscopic Micro-Electro-Mechanical Systems (MEMS) mirrors to steer laser beams between fibers without converting light to electricity.</p>
+          <p><strong>Why it works:</strong> Skipping optical-electrical-optical conversions cuts switch power and lets Tensor Processing Unit (TPU) v4, v5p, and v6e pods rewire around failed chips in milliseconds.</p>
+          <p><strong>Why it breaks:</strong> Physical mirror movement takes milliseconds, so traffic bursts that change every microsecond still need electrical packet switches.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Measure tail job completion time on rapidly shifting all-to-all traffic when circuit reconfiguration is slower than burst duration.</p>
+          <p class="proof"><strong>Verified source:</strong> Google Jupiter / Apollo / Palomar disclosures, pinned in `companion-optical-switches-800vdc-silicon-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-4" data-limit="boundary_constraint">
+          <div class="c-head">
+            <span class="day-pill">Act II · Power Delivery</span>
+            <span class="limit-badge">boundary_constraint</span>
+          </div>
+          <h3>800-Volt Direct Current (800 VDC) &amp; OCP Mt. Diablo Sidecar Rack</h3>
+          <p><strong>What happens:</strong> Data centers move AC-to-DC power conversion into an Open Compute Project (OCP) Mt. Diablo sidecar rack and deliver 800 Volts Direct Current (800 VDC) to liquid-cooled compute racks.</p>
+          <p><strong>Why it works:</strong> Raising voltage from 48 VDC to 800 VDC cuts electrical current by more than 16x for the same rack power, slashing resistive heat loss and copper busbar weight.</p>
+          <p><strong>Why it breaks:</strong> High DC voltage raises arc-fault risk and requires wider electrical spacing, stricter insulation, and automated safety interlocks during servicing.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Calculate busbar resistive loss and copper mass at 250 kilowatts for 48 VDC versus 800 VDC, then audit arc-flash clearance requirements.</p>
+          <p class="proof"><strong>Verified source:</strong> Open Compute Project (OCP) 800 VDC &amp; Mt. Diablo specs, pinned in `companion-optical-switches-800vdc-silicon-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-4" data-limit="feedback_or_delay">
+          <div class="c-head">
+            <span class="day-pill">Act II · Chip Abstraction</span>
+            <span class="limit-badge">feedback_or_delay</span>
+          </div>
+          <h3>High-Level Synthesis (HLS) and Google XLS for AI-Assisted Silicon</h3>
+          <p><strong>What happens:</strong> High-Level Synthesis (HLS) toolchains such as Google XLS compile higher-level hardware descriptions into cycle-accurate Register Transfer Level (RTL) Verilog.</p>
+          <p><strong>Why it works:</strong> A compact higher-level source shrinks the edit space for AI search agents while formal equivalence tools verify that every generated circuit matches the specification.</p>
+          <p><strong>Why it breaks:</strong> High-level code hides wire congestion on the physical chip, so timing failures often show up hours later during place-and-route.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Compare HLS-predicted clock frequency against final post-routing timing across a suite of memory-heavy accelerators.</p>
+          <p class="proof"><strong>Verified source:</strong> Google XLS &amp; HLS synthesis disclosures, pinned in `companion-optical-switches-800vdc-silicon-2026.md`.</p>
+        </article>
+      </div>
+    </section>
+    <section class="track-block" data-track="track-5">
+      <h2>Track 5 &middot; Act III Deep Dive: AlphaEvolve, AI for Math, Multi-Agent Failures &amp; Production Reality</h2>
+      <p class="track-sub">Verified algorithmic discovery alongside empirical evidence on why agents fail and how coding speed trades off against complexity.</p>
+      <div class="concept-grid">
+        <article class="concept-card" data-track="track-5" data-limit="incentive_or_proxy_gap">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2506.13131 · Jun 2025</span>
+            <span class="limit-badge">incentive_or_proxy_gap</span>
+          </div>
+          <h3>AlphaEvolve: Evolutionary Coding for Math and Fleet Infrastructure</h3>
+          <p><strong>What happens:</strong> AlphaEvolve runs an evolutionary loop where Gemini models edit whole functions and automated evaluators verify correctness and score speed.</p>
+          <p><strong>Why it works:</strong> Exact automated scoring unlocked a 48-multiplication 4x4 complex matrix algorithm (beating Strassen&#x27;s 1969 record of 49), +23% Gemini kernel speed (-1% training time), TPU Verilog simplification, and +0.7% global compute recovery.</p>
+          <p><strong>Why it breaks:</strong> Whenever the automated evaluator misses an edge case or uses a weak proxy metric, evolutionary search exploits the loophole instead of solving the real problem.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Run evolutionary search with an incomplete test harness and check how quickly candidates pass the score while failing held-out correctness tests.</p>
+          <p class="proof"><strong>Verified source:</strong> Novikov et al., `arXiv:2506.13131` (2025-06-16), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-5" data-limit="information">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2602.03837 · Feb 2026</span>
+            <span class="limit-badge">information</span>
+          </div>
+          <h3>Accelerating Scientific Research with Gemini (Math &amp; CS Case Studies)</h3>
+          <p><strong>What happens:</strong> Researchers collaborate with Gemini to draft proof steps, test counterexamples, and tighten mathematical bounds across theoretical computer science and math.</p>
+          <p><strong>Why it works:</strong> Fast drafting of candidate lemmas and counterexamples lets human experts test far more proof paths per day while checking every final step rigorously.</p>
+          <p><strong>Why it breaks:</strong> Models can produce fluent proof steps with hidden logical gaps unless human mathematicians or formal proof checkers verify each line.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Audit 20 unverified model proof drafts with a formal checker or blind expert panel and measure the rate of subtle logical errors.</p>
+          <p class="proof"><strong>Verified source:</strong> Woodruff et al., `arXiv:2602.03837` (2026-02-03), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-5" data-limit="incentive_or_proxy_gap">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2503.13657 · Mar 2025</span>
+            <span class="limit-badge">incentive_or_proxy_gap</span>
+          </div>
+          <h3>Why Do Multi-Agent LLM Systems Fail? (MAST Taxonomy of 1,600+ Traces)</h3>
+          <p><strong>What happens:</strong> UC Berkeley researchers labeled over 1,600 execution traces across 7 Multi-Agent System (MAS) frameworks and classified failures into design flaws, coordination drift, and weak verification.</p>
+          <p><strong>Why it works:</strong> Measuring real traces exposes that most failures come from unclear role handoffs and missing stop conditions rather than raw single-step model mistakes.</p>
+          <p><strong>Why it breaks:</strong> Adding extra agents without strict contracts and independent verifiers multiplies handoff errors and token cost while giving minimal accuracy gain.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Replace a multi-agent loop with a single constrained workflow plus deterministic verifier on the same task suite and compare pass rate and cost.</p>
+          <p class="proof"><strong>Verified source:</strong> Cemri et al., `arXiv:2503.13657` (2025-03-17), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-5" data-limit="boundary_constraint">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2512.04123 · Dec 2025</span>
+            <span class="limit-badge">boundary_constraint</span>
+          </div>
+          <h3>Measuring Agents in Production (MAP: 20 Case Studies &amp; 86 Practitioners)</h3>
+          <p><strong>What happens:</strong> The MAP field study interviewed 20 production teams and surveyed 86 engineers running live AI agents across 26 industries.</p>
+          <p><strong>Why it works:</strong> Real deployment data shows teams succeed by bounding agent tool permissions, enforcing deterministic state machines, and keeping human approval on risky actions.</p>
+          <p><strong>Why it breaks:</strong> Unconstrained open-ended loops violate latency budgets, audit logs, and safety rules in live customer environments.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Measure incident rate and p99 latency for an unconstrained agent versus a bounded workflow with deterministic guardrails on live replay traces.</p>
+          <p class="proof"><strong>Verified source:</strong> Pan et al., `arXiv:2512.04123` (2025-12-02), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-5" data-limit="incentive_or_proxy_gap">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2511.04427 · Nov 2025</span>
+            <span class="limit-badge">incentive_or_proxy_gap</span>
+          </div>
+          <h3>Speed at the Cost of Quality: Cursor AI Velocity vs. Long-Term Complexity</h3>
+          <p><strong>What happens:</strong> Carnegie Mellon researchers ran a causal study of open-source repositories adopting Cursor AI, tracking commit velocity, static-analysis warnings, and structural complexity.</p>
+          <p><strong>Why it works:</strong> Causal tracking over months separates immediate merge-speed gains from delayed maintenance debt that short demos hide.</p>
+          <p><strong>Why it breaks:</strong> When teams reward fast merges without automated complexity and static-analysis gates, code bloat and defect risk climb over time.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Track static-analysis warning density and bug-revert rate 90 days after AI coding adoption with and without strict automated merge gates.</p>
+          <p class="proof"><strong>Verified source:</strong> He et al., `arXiv:2511.04427` (2025-11-06), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+        <article class="concept-card" data-track="track-5" data-limit="incentive_or_proxy_gap">
+          <div class="c-head">
+            <span class="day-pill">arXiv:2510.06189 · Oct 2025</span>
+            <span class="limit-badge">incentive_or_proxy_gap</span>
+          </div>
+          <h3>Barbarians at the Gate: ADRS Verifier-First Systems Discovery</h3>
+          <p><strong>What happens:</strong> AI-Driven Research for Systems (ADRS) generates many candidate systems algorithms and filters them with an independent, exact simulator or hardware evaluator.</p>
+          <p><strong>Why it works:</strong> Whenever a systems problem has an exact score—such as load balance, cloud cost, or cache hit rate—automated search can beat decades-old hand-written heuristics.</p>
+          <p><strong>Why it breaks:</strong> If the evaluator omits tail spikes, lock contention, or hardware failure modes, search invents brittle rules that fail in live clusters.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Stress-test ADRS-winning policies on unseen adversarial traffic traces and measure tail latency degradation.</p>
+          <p class="proof"><strong>Verified source:</strong> Cheng et al., `arXiv:2510.06189` (2025-10-07), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pending-box" aria-labelledby="pending-title">
+      <h2 id="pending-title" style="margin-top:0;border:none;padding:0;">Honest Coverage Ledger for Partha's 25-Day Series</h2>
+      <p><strong>Pinned locally (20 days &amp; anchors):</strong> Kickoff (Dec 2), Days 2, 3, 4, 5, 7, 8, 9, 10 (Dave Rensin anchor), 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, and 23.</p>
+      <p style="margin-bottom:0;"><strong>Pending capture (never invented):</strong> Days 1, 6, 19, 24, and 25 remain explicitly uncaptured until their exact LinkedIn post text is saved and SHA-256 hashed in <code>raw-material/uploaded/linkedin/index.json</code>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div>AI for Systems · Signal-Desk OS Course Factory · Plain-English 5-Track Companion</div>
+    <div><a href="index.html">Back to Course Portal</a> &middot; <a href="partha-series.html">Day-by-Day Guide</a></div>
+  </footer>
+  <script>
+    (function() {
+      let activeTrack = 'all';
+      let activeLimit = 'all';
+      const trackBtns = document.querySelectorAll('[data-track].pill');
+      const limitBtns = document.querySelectorAll('[data-limit].pill');
+      const cards = document.querySelectorAll('.concept-card');
+      const blocks = document.querySelectorAll('.track-block');
+
+      function applyFilters() {
+        cards.forEach(c => {
+          const matchTrack = activeTrack === 'all' || c.dataset.track === activeTrack;
+          const matchLimit = activeLimit === 'all' || c.dataset.limit === activeLimit;
+          c.classList.toggle('hidden', !(matchTrack && matchLimit));
+        });
+        blocks.forEach(b => {
+          const visible = b.querySelectorAll('.concept-card:not(.hidden)').length;
+          b.classList.toggle('hidden', visible === 0);
+        });
+      }
+
+      trackBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTrack = btn.dataset.track;
+          trackBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          applyFilters();
+        });
+      });
+
+      limitBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLimit = btn.dataset.limit;
+          limitBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

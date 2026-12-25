@@ -1,91 +1,139 @@
-# Agentic GPU Kernels and Microarchitecture Search
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Evidence Status:** Draft synthesis grounded in verified arXiv preprints (`arXiv:2602.22425`, `arXiv:2605.30359`, `arXiv:2602.15241`, `arXiv:2609.03582`) and inspected local primary artifacts (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`, SHA-256 `9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c`).
+# Agentic GPU Kernels and Internal Chip Layout Search
 
-## 1. The Core Systems Problem
+## Sources this survey pins
 
-Modern compute performance is governed by tight physical boundaries between software schedules, compiler code generation, CPU/GPU microarchitecture, and silicon area and power budgets. Historically, software engineers tuned kernels for fixed hardware while computer architects tuned hardware structures for fixed benchmark binaries.
+- `arXiv:2602.22425` (ArchAgent).
+- `arXiv:2605.30359` (Kernel Foundry).
+- `arXiv:2602.15241`.
+- `arXiv:2609.03582`.
+- Local file `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`, SHA-256 `9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c`.
 
-Optimizing a single layer in isolation hits a hard ceiling:
-- A GPU kernel author cannot exceed on-chip SRAM capacity, register file width, or global memory bandwidth fixed by the silicon.
-- A CPU microarchitect optimizing branch prediction, cache replacement, or hardware prefetching cannot recover lost instruction-level parallelism when the compiler emits poorly scheduled memory streams.
+**Evidence status:** Draft synthesis grounded in verified arXiv preprints and inspected local primary artifacts. A preprint is a paper posted publicly before formal review. An arXiv ID is the label a paper has on arXiv.org. The SHA-256 value is a fingerprint of the screenshot file. If even one byte changes, the fingerprint changes. No person has reviewed this draft yet.
 
-Recent agentic systems attack both layers—and the boundary between them—using two distinct mechanisms: diagnosis-driven GPU kernel optimization (`arXiv:2605.30359`) and evolutionary microarchitecture search inside cycle-level simulators (`arXiv:2602.22425`).
+## Why does tuning software alone or chip layout alone hit a hard physical ceiling?
 
-## 2. First-Principles Physics and Performance Models
+Computer speed depends on four layers. Each layer sets physical limits on the others.
 
-### 2.1 The Roofline and On-Chip Capacity Boundary
+- **Software schedules** set the order in which a program runs its work.
+- A **compiler** turns human code into raw chip instructions.
+- **Internal chip layout** sets where a chip puts its memories, predictors, and data paths.
+- **Silicon area** is the physical space on the chip. **Power budget** is its electricity cap.
 
-For any compute kernel performing $W$ floating-point operations while moving $Q$ bytes between off-chip DRAM and on-chip compute units, operational intensity is $I = W / Q$ (FLOPs/byte). Attainable throughput is strictly bounded by:
+In the past, software teams and chip teams worked apart. Software engineers tuned **kernels** for fixed chips. A kernel is a small, heavily used program, such as multiplying two number tables. Chip designers tuned hardware rules for fixed test programs called **benchmarks**.
+
+Why does tuning just one side stall? Because the frozen layer sets a hard physical wall.
+
+- A **GPU (graphics processing unit)** runs thousands of math steps at once. A GPU kernel writer cannot beat three fixed chip limits. First is **SRAM (static random-access memory)**, the tiny fast memory on the chip. Second is the **register file**, the tiny set of storage slots per worker. Third is **memory bandwidth**, how many bytes per second flow from outside memory.
+- A **CPU (central processing unit)** runs general computer tasks. A CPU designer may improve **branch prediction** (guessing which way code goes). They may improve **cache replacement** (choosing which data to drop when fast memory fills). They may improve **hardware prefetching** (fetching data early). Yet none of these can recover **instruction-level parallelism**—running several instructions at once—if the compiler orders memory reads poorly.
+
+Recent **agentic** systems tackle both layers. An agentic system is an AI that writes code, runs tools, reads results, and retries. Two methods stand out:
+
+- **Diagnosis-driven GPU kernel tuning** (`arXiv:2605.30359`) measures the exact slowdown first.
+- **Automated try-test-keep loops in cycle-level simulators** (`arXiv:2602.22425`) test many hardware rules. A cycle-level simulator models a chip one clock tick at a time.
+
+## Why does chip memory size cap how fast a math program can run?
+
+A kernel runs $W$ **floating-point operations** (decimal math steps). It moves $Q$ bytes between outside **DRAM (dynamic random-access memory)** and on-chip math units. Its **operational intensity** is $I = W / Q$ (math steps per byte moved).
+
+The top speed the kernel can reach obeys the **roofline** limit:
+
 $$P_{\text{att}} = \min\!\left(P_{\text{peak}},\; I \cdot B_{\text{HBM}}\right)$$
-where $P_{\text{peak}}$ is peak compute throughput and $B_{\text{HBM}}$ is off-chip memory bandwidth.
 
-Tiling a matrix multiplication or attention kernel of tile size $T$ raises operational intensity approximately as $I(T) \propto T$, because data reuse inside on-chip SRAM scales with tile dimension. However, the tile must fit within on-chip shared memory $C_{\text{SRAM}}$ and the per-thread register file $R_{\text{max}}$:
+In plain words: reachable speed $P_{\text{att}}$ is the smaller of two numbers. $P_{\text{peak}}$ is the chip's top math speed. $I \cdot B_{\text{HBM}}$ is how fast outside memory feeds it. Here $B_{\text{HBM}}$ is the speed of **HBM (high-bandwidth memory)**, the outside memory on AI chips.
+
+Why do many kernels run far below top chip speed? Moving bytes from outside memory takes far more time and energy than doing math. A kernel that moves many bytes per math step waits on memory.
+
+**Tiling** fights this physical limit. It splits large number tables into small square blocks called **tiles**. It loads each tile into on-chip SRAM once and reuses it many times. This powers matrix multiplication and **attention**, a core step in language models.
+
+With tile side $T$, reuse grows roughly with $T$: $I(T) \propto T$. Double the tile side, and each byte does roughly twice as much math.
+
+Why can you not make tiles infinitely large? Every tile must fit inside on-chip memory $C_{\text{SRAM}}$. Working values must also fit inside each worker's register limit $R_{\text{max}}$:
+
 $$c_1 T^2 \cdot s_{\text{elem}} \le C_{\text{SRAM}}, \qquad r(T) \le R_{\text{max}}$$
-Once $T$ hits either constraint, further software-only tuning cannot increase $I(T)$ without spilling registers to local memory or stalling warps on bank conflicts.
 
-### 2.2 Hardware-Counter Diagnosis vs. Blind Kernel Search
+In plain words: the left rule keeps tile memory inside on-chip SRAM. Here $T^2$ is the entries per tile, $s_{\text{elem}}$ is bytes per entry, and $c_1$ is the number of active tiles. The right rule keeps registers used, $r(T)$, inside the hardware limit $R_{\text{max}}$.
 
-Let a GPU kernel have execution time $t_{\text{exec}}$ decomposed into compute cycles, memory-stall cycles, and synchronization/bank-conflict overhead:
+Push $T$ past either physical wall, and speed drops fast. Values **spill** out of fast registers into slow local memory. Groups of GPU workers, called **warps**, also hit **bank conflicts**. A bank conflict happens when workers read the same memory slice at once and must take turns.
+
+## Why do blind AI code edits fail on graphics chips while measured edits reach 99% correctness?
+
+Total GPU kernel run time splits into four physical parts:
+
 $$t_{\text{exec}} = \max\!\left(t_{\text{compute}},\; t_{\text{mem}}\right) + t_{\text{conflict}} + t_{\text{spill}}$$
 
-An unguided LLM performing blind code edits perturbs syntax across a huge space of invalid or neutral transformations. Because GPU kernels require exact thread-index bounds, barrier placement, and floating-point accumulation order, blind edits exhibit low correctness rates and waste evaluations on transformations that do not target the active bottleneck.
+In plain words: math time ($t_{\text{compute}}$) and memory-wait time ($t_{\text{mem}}$) overlap. The slower one sets the base time. Bank conflicts ($t_{\text{conflict}}$) and spilled registers ($t_{\text{spill}}$) add extra wasted time on top.
 
-Diagnosis-driven optimization inspects hardware profiler counters first (e.g., memory throughput utilization, shared-memory bank conflict counts, register count per thread, warp stall reasons). Knowing which term dominates $t_{\text{exec}}$ restricts candidate edits to the specific transformation class (memory coalescing, vectorized loads, padding to remove bank conflicts, or register-pressure reduction) and pairs every edit with automated numerical equivalence verification.
+Why do blind edits from a **large language model (LLM)** fail so often? GPU code demands exact worker index bounds. It demands exact **barriers** (points where workers wait for each other). Rounding order also matters. Blind rewrites break these rules or edit code that is not causing the delay.
 
-### 2.3 Evolutionary Microarchitecture Search Under Simulator Latency
+**Kernel Foundry** (`arXiv:2605.30359`) replaces blind guessing with a measure-first loop:
 
-In CPU microarchitecture design, instructions per cycle ($\text{IPC}$) depends on a vector of hardware policies $\theta_h$ (prefetcher, cache replacement, branch predictor) subject to on-chip storage budget $S(\theta_h) \le S_{\text{max}}$ and lookup latency $L(\theta_h) \le L_{\text{max}}$:
+- It reads **hardware profiler counters** first. These record bandwidth use, bank conflicts, register counts, and warp stalls.
+- It finds which term in $t_{\text{exec}}$ takes the most time.
+- It picks targeted fixes for that exact cause. **Memory coalescing** lines up neighboring reads into one trip. **Vectorized loads** read several values at once. **Padding** spaces data apart to stop bank conflicts. Other edits cut register use.
+- It checks every edit against a trusted reference. The numbers must match, and memory reads must stay in bounds.
+
+Every edit targets a measured physical cause and passes automatic checks. Kernel Foundry reports **`99%` correctness** across generated GPU kernels (Measured, the paper reports). It also removes memory stalls and bank conflicts.
+
+## Why do slow chip simulators stall AI hardware design, and how does an automated try-test-keep loop break the stall?
+
+In CPU design, a key score is **instructions per cycle (IPC)**. IPC is the average instructions finished per clock tick. It depends on hardware rules $\theta_h$ for prefetching, cache replacement, and branch prediction. These rules must fit chip storage $S_{\text{max}}$ and lookup time $L_{\text{max}}$:
+
 $$\max_{\theta_h} \; \text{IPC}(\theta_h; \mathcal{T}) \quad \text{subject to} \quad S(\theta_h) \le S_{\text{max}},\; L(\theta_h) \le L_{\text{max}}$$
-where $\mathcal{T}$ is a suite of execution traces.
 
-Evaluating a candidate policy inside a cycle-accurate simulator like ChampSim takes time $T_{\text{sim}}$ per trace, creating what `arXiv:2602.15241` calls the **feedback loop crisis**: LLM generation takes seconds, while cycle-level simulation and silicon sign-off take minutes to hours. Evolutionary search loops (such as AlphaEvolve + ChampSim in ArchAgent) mitigate this bottleneck by maintaining a diverse population of compiled, verified C++ policies, filtering invalid builds immediately, and allocating full trace evaluations only to candidates that pass fast proxy checks.
+In plain words: choose hardware rules with the highest IPC across recorded program runs (**execution traces** $\mathcal{T}$). The rules must stay inside physical storage and timing limits.
 
-### 2.4 Cross-Boundary Co-Design Gain
+Why does AI chip design stall here? The survey `arXiv:2602.15241` calls this the **feedback loop crisis**. An LLM writes a new hardware rule in seconds. Testing it in a **cycle-accurate simulator** like ChampSim takes $T_{\text{sim}}$ minutes. Final **silicon sign-off** checks take hours.
 
-Consider joint optimization over software schedule $\theta_s$ and hardware parameters $\theta_h$:
+**ArchAgent** (`arXiv:2602.22425`) pairs AlphaEvolve with ChampSim in an automated try-test-keep loop:
+
+- It keeps a varied pool of valid C++ hardware rules that compile and pass checks.
+- It drops rules that fail to compile at once, wasting zero simulator time.
+- It runs slow full traces only on rules that pass fast **proxy checks**.
+- ChampSim acts as an independent checker. It measures IPC and **miss rate** (how often data is missing from fast memory).
+
+Keeping the writer separate from the simulator stops made-up speed claims from surviving.
+
+## Why does designing software and internal chip layout together beat tuning either one alone?
+
+Let $\theta_s$ be the software schedule and $\theta_h$ be the hardware layout. Joint design solves:
+
 $$P^*_{\text{co-design}} = \max_{(\theta_s, \theta_h) \in \mathcal{F}} P(\theta_s, \theta_h)$$
-Because the feasible region $\mathcal{F}$ couples software resource demands to hardware capacities ($R(\theta_s) \le R_{\text{max}}(\theta_h)$ and $M(\theta_s) \le C_{\text{SRAM}}(\theta_h)$), coordinate-wise single-layer optimization gets trapped on the boundary:
+
+In plain words: $P^*_{\text{co-design}}$ is the top speed from choosing software and hardware together. Here $\mathcal{F}$ is the set of allowed pairs.
+
+The allowed set ties both layers together. Software registers must fit hardware registers: $R(\theta_s) \le R_{\text{max}}(\theta_h)$. Software tiles must fit on-chip memory: $M(\theta_s) \le C_{\text{SRAM}}(\theta_h)$.
+
+Fixing either layer traps you below that joint peak:
+
 $$\max_{\theta_s} P(\theta_s, \theta_h^{(0)}) \le P^*_{\text{co-design}}, \qquad \max_{\theta_h} P(\theta_s^{(0)}, \theta_h) \le P^*_{\text{co-design}}$$
-Jointly shifting silicon allocation (for example, trading marginal ALU area for larger SRAM or register file capacity) while re-tiling the kernel reaches operating points strictly infeasible to either layer alone.
 
-## 3. Verified Empirical Evidence
+In plain words: tuning software on fixed hardware $\theta_h^{(0)}$ cannot beat joint design. Tuning hardware for fixed software $\theta_s^{(0)}$ cannot beat it either.
 
-### 3.1 ArchAgent: Evolutionary CPU Microarchitecture Search (`arXiv:2602.22425`)
+Consider a concrete trade. Designers give up a tiny slice of **ALUs (arithmetic logic units)**, the math circuits. They spend that chip area on extra SRAM or registers. Re-tiling the kernel to use that extra memory reaches speeds neither side could reach alone.
 
-ArchAgent (`arXiv:2602.22425`) combines an AlphaEvolve-style evolutionary LLM loop with the ChampSim CPU microarchitecture simulator:
-- The agent synthesizes and mutates concrete C++ implementations of microarchitectural policies (such as cache replacement and prefetching logic).
-- ChampSim serves as an objective, deterministic verifier measuring IPC and miss-rate metrics across standardized execution traces.
-- Strict separation between candidate generation and simulator verification prevents hallucinated speedups from surviving selection.
+Both `arXiv:2602.15241` (inspected in `Screenshot_20261223_115501_LinkedIn.jpg`) and `arXiv:2609.03582` draw the same lesson. Key hardware details rarely appear in public text. Examples include memory bank layouts, **instruction-order stalls**, and hidden compiler steps. This is the **tacit knowledge problem**. Agents overcome it only by pairing AI with classical compilers, profilers, and cycle-level simulators.
 
-### 3.2 Kernel Foundry: Diagnosis-Driven GPU Kernel Optimization (`arXiv:2605.30359`)
+## Why can a winning design in a simulator still fail on real silicon?
 
-Kernel Foundry (`arXiv:2605.30359`) replaces blind LLM kernel rewriting with a diagnosis-driven loop:
-- Hardware profiler telemetry identifies the exact active bottleneck before generating a kernel transformation.
-- Automated correctness tests validate numerical and memory-safety equivalence against reference implementations at every iteration.
-- This disciplined diagnosis-and-verification loop achieves **`99%` correctness** across generated GPU kernels while systematically eliminating memory stalls and bank conflicts.
+The root limit here is **`boundary_constraint`**. Physical SRAM size, register counts, memory bandwidth, chip area, and power budgets cap every single-layer fix.
 
-### 3.3 Cross-Layer Design Principles (`arXiv:2602.15241`, `arXiv:2609.03582`)
+Even strong simulator wins break in three real ways:
 
-Both `arXiv:2602.15241` (inspected in `Screenshot_20261223_115501_LinkedIn.jpg`) and `arXiv:2609.03582` emphasize that software and hardware teams hit identical structural walls:
-- **Feedback loop crisis:** Fast generative search outpaces slow compilers, simulators, and RTL sign-off.
-- **Tacit knowledge problem:** Hardware quirks (bank layouts, pipeline hazards, undocumented compiler passes) rarely appear cleanly in training corpora and must be surfaced via direct profiler or simulator feedback.
-- **Hybrid AI + classical tools:** Evolutionary or diagnosis-driven agents succeed when coupled to deterministic compilers, profilers, and cycle-level simulators.
+- **Simulator gaps:** Fast traces often skip real chip effects. They may omit shared memory contention, cross-core sync traffic, and heat throttling. Rules tuned to a simple simulator can run slower on real chips.
+- **Incomplete kernel tests:** A GPU kernel may pass clean table sizes yet fail on odd real sizes. It can read past memory bounds or hit **race conditions** (timing bugs when two workers edit one value at once).
+- **Unbuildable circuits:** A hardware rule raising IPC in ChampSim can still fail on silicon. Its **RTL (register-transfer level)** circuit may fail **timing closure** (run too slow for the clock) or exceed chip area limits.
 
-## 4. Fundamental Limit and Failure Boundaries
+## Pinned evidence table
 
-- **Fundamental limit:** `boundary_constraint` — hard physical and architectural limits (on-chip SRAM capacity, register file size, memory bandwidth, silicon area/power budgets, and hardware-software interface boundaries) that cap isolated single-layer tuning.
-- **Where the approach breaks:**
-  1. **Proxy-simulator mismatch:** If a fast simulator trace omits real-world memory contention, coherence traffic, or power throttling, an evolved microarchitecture policy can overfit the simulator and regress on real silicon.
-  2. **Incomplete correctness tests:** A GPU kernel passing unit tests on aligned tensor shapes can still trigger out-of-bounds memory accesses or race conditions on unaligned production shapes.
-  3. **Area and timing closure:** A microarchitectural policy that improves IPC in ChampSim is unusable if its combinational logic fails clock-frequency timing closure or exceeds silicon area budgets during physical RTL synthesis.
-
-## 5. Pinned Evidence Table
-
-| Artifact / Citation | Role in Synthesis | Verification Scope |
+| Source or file | What it adds here | How it was checked |
 | --- | --- | --- |
-| `arXiv:2602.22425` | ArchAgent: AlphaEvolve + ChampSim CPU microarchitecture search | Cited empirical framework |
-| `arXiv:2605.30359` | Kernel Foundry: diagnosis-driven GPU kernel optimization (`99%` correctness) | Cited empirical framework |
-| `arXiv:2602.15241` | Feedback loop crisis, tacit knowledge problem, hybrid AI + classical tools | Inspected via `Screenshot_20261223_115501_LinkedIn.jpg` (`9f054f03343e7425...`) |
-| `arXiv:2609.03582` | Cross-layer hardware-software AI systems context | Cited empirical framework |
-| `labs/lab06_gpu_kernel_and_arch_search.py` | Deterministic Zero-GPU roofline, diagnosis-driven kernel, and co-design lab | Local executable verification |
+| `arXiv:2602.22425` | ArchAgent: AlphaEvolve plus ChampSim automated try-test-keep loop for CPU design rules | Cited empirical framework |
+| `arXiv:2605.30359` | Kernel Foundry: measure-then-edit GPU kernel tuning (`99%` correctness, Measured, the paper reports) | Cited empirical framework |
+| `arXiv:2602.15241` | Feedback loop crisis, tacit knowledge problem, hybrid AI plus classical tools | Inspected via `Screenshot_20261223_115501_LinkedIn.jpg` (`9f054f03343e7425...`) |
+| `arXiv:2609.03582` | Context on AI systems spanning hardware and software layers | Cited empirical framework |
+| `labs/lab06_gpu_kernel_and_arch_search.py` | Local simulation of the roofline limit, measure-then-edit kernel tuning, and joint design; repeatable with no GPU | Run locally |

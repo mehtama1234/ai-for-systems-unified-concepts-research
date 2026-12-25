@@ -1,58 +1,141 @@
-# AI-Driven Research for Systems (ADRS) and Evolutionary Algorithm Discovery
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Pinned Sources:**
-> - Audrey Cheng, Shu Liu, Melissa Pan, Zhifei Li, et al. (UC Berkeley), *Barbarians at the Gate: How AI is Upending Systems Research*, `arXiv:2510.06189` (Oct 2025).
-> - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
-> - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`).
+# Why Automated Try-Test-Keep Loops Beat Hand-Written Rules in Computer Systems
 
-## 1. Core Problem and First-Principles Formulation
+## Sources Pinned to This Survey
 
-Systems engineering relies on control policies, scheduling heuristics, and resource-placement algorithms that map runtime state $x \in \mathcal{X}$ to discrete allocation decisions $a = \pi(x) \in \mathcal{A}$. For decades, human researchers designed each policy $\pi$ by hand, iterating over weeks or months of profiling and code edits.
+- Audrey Cheng, Shu Liu, Melissa Pan, Zhifei Li, et al. (UC Berkeley), *Barbarians at the Gate: How AI is Upending Systems Research*, `arXiv:2510.06189` (Oct 2025).
+- Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
+- Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`).
 
-AI-Driven Research for Systems (ADRS), introduced in `arXiv:2510.06189` and expanded in `arXiv:2512.14806`, reformulates algorithm design as black-box program search over an executable policy space $\Pi$:
+This is a draft summary. No person has reviewed it yet. An arXiv ID is a paper label on arXiv.org, a public research website.
+
+## Why Do Hand-Written Computer Rules Take Months to Improve?
+
+Large computer systems make millions of small choices every second. Each choice follows a small decision rule. People often call this a **policy** or a **fixed rule of thumb**.
+
+One rule picks which waiting job runs next. Another rule picks which chip handles each piece of work. Every rule reads the current state and returns one action.
+
+$$a = \pi(x), \quad x \in \mathcal{X}, \quad a \in \mathcal{A}$$
+
+In plain words, $x$ is the current state, such as waiting lines and free memory. $\mathcal{X}$ is the set of all possible states. $\pi$ is the rule, $a$ is the chosen action, and $\mathcal{A}$ is the set of allowed actions.
+
+Why did people spend weeks or months writing one rule by hand? Because physical machines have hard walls. Memory runs out, wires saturate, and chips wait on each other.
+
+A human engineer must measure the machine, guess a code change, and measure again. Each cycle takes hours or days of human time. Only a few dozen ideas get tested in a month.
+
+## Why Can Software Test Computer Rules Automatically When It Cannot Grade Essays?
+
+AI-Driven Research for Systems (ADRS) lets software search for better rules directly. The first paper (`arXiv:2510.06189`) introduced ADRS. The second paper (`arXiv:2512.14806`) expanded it.
+
+Why does automated search work here when it fails on essays or art? Because a computer rule can be run on real machines or on a step-by-step simulator. The run outputs exact physical numbers: wait time, jobs finished per second, and dollar cost.
+
+Both `arXiv:2510.06189` and Partha Ranganathan's Day 23 note (`Screenshot_20261223_115455_LinkedIn.jpg`) highlight this fact. Essays need human taste. Computer rules have an exact, runnable score.
+
+Each candidate rule is a short program. The search only sees the final score, not why the score happened. The search goal is written below.
 
 $$\pi^* = \arg\max_{\pi \in \Pi} \; \mathbb{E}_{w \sim \mathcal{W}}\!\left[V(\pi, w)\right] \quad \text{subject to} \quad C(\pi, w) = 1 \; \forall w \in \mathcal{W}_{\text{valid}}$$
 
-Here $w \in \mathcal{W}$ is a systems workload trace, $V(\pi, w)$ is a deterministic performance score (such as negative tail latency, throughput, or negative cloud dollar cost), and $C(\pi, w) \in \{0, 1\}$ is a hard correctness predicate (such as capacity bounds, deadlock freedom, or output equivalence).
+In plain words, find the rule $\pi^*$ with the highest average score among valid rules.
 
-Why does this formulation work specifically in systems research? As noted in `arXiv:2510.06189` and highlighted in Partha Ranganathan's `#AI4Systems` Day 23 commentary (`Screenshot_20261223_115455_LinkedIn.jpg`), systems problems admit **objective, executable verifiers**. Unlike open-ended prose or aesthetic tasks, a candidate policy $\pi$ can be compiled and executed against a real system or deterministic simulator to obtain exact measurements of latency, throughput, and cost.
+- $\Pi$ is the set of all programs the search can write.
+- $w$ is one **workload trace**, a recorded list of real past jobs.
+- $\mathcal{W}$ is the group of test traces.
+- $V(\pi, w)$ is the repeatable score of rule $\pi$ on trace $w$.
+- $\mathbb{E}$ means the average across traces.
+- $C(\pi, w)$ is a strict pass-or-fail check on valid traces $\mathcal{W}_{\text{valid}}$. It returns 1 only if the rule obeys every hard limit, such as machine count and exact output.
 
-## 2. Why Single-Shot Prompting Fails and Evolutionary Search Succeeds
+## Why Does Asking an AI Once Almost Always Miss the Best Rule?
 
-A single-shot language model call samples one program $\pi_0 \sim p_\theta(\pi \mid \text{prompt})$ from its prior over code seen during training. In systems optimization, the objective landscape $J(\pi) = \mathbb{E}_{w}[V(\pi, w)]$ is non-convex, discontinuous, and sensitive to discrete integer constraints. A single sample almost always lands on a textbook greedy heuristic or suffers a subtle edge-case bug.
+A language model writes code from a written request, called a prompt. Asking once takes one random draw from what the model learned.
 
-ADRS frameworks—including `OpenEvolve`, `GEPA`, and `ShinkaEvolve` evaluated across ten case studies in `arXiv:2512.14806`—replace single-shot generation with an **island-based evolutionary archive**:
+$$\pi_0 \sim p_\theta(\pi \mid \text{prompt})$$
 
-1. **Population Partitioning (Islands):** Candidate programs are grouped into $M$ semi-isolated sub-populations (islands) $P_1, \dots, P_M$. Each island evolves independently for $K$ steps before periodic migration shares top programs across islands. This prevents premature collapse onto a single local optimum.
-2. **Guided Mutation and Crossover:** At generation $t$, a parent program $\pi_p$ and high-scoring inspiration programs $\{\pi_i\}$ are sampled from an island archive. A code-generating model proposes a diff $\Delta \pi$ conditioned on the verifier's execution traces and error diagnostics.
-3. **Deterministic Scoring and Selection:** The candidate $\pi' = \pi_p \oplus \Delta \pi$ is evaluated on the workload suite $\mathcal{W}$. Only candidates passing $C(\pi', w) = 1$ enter the archive, ranked by $J(\pi')$ and behavioral diversity descriptors.
+In plain words, $\pi_0$ is one program drawn at random from the model's learned habits $p_\theta$. The symbol $\theta$ stands for the model's stored weights.
 
-The expected best score after $T$ independent single-shot trials grows only with the extreme-value tail of the static prior $p_\theta$. In contrast, evolutionary search shifts the sampling distribution $p_t(\pi)$ upward every generation by conditioning on verified high-fitness parents and diagnostic failure logs, enabling discovery of non-obvious mathematical structures.
+The average score across test traces is written below.
 
-## 3. Concrete Systems Mechanisms: MoE Load Balancing and Multi-Region Spot Scheduling
+$$J(\pi) = \mathbb{E}_{w}[V(\pi, w)]$$
 
-Two flagship systems domains studied in `arXiv:2510.06189` and `arXiv:2512.14806` illustrate how discrete math governs systems performance:
+In plain words, $J(\pi)$ is the mean score of program $\pi$ over all test traces.
 
-### 3.1 Mixture-of-Experts (MoE) Inference Load Balancing
-Consider $E$ logical experts with token demand counts $d_1, \dots, d_E$ and $R \ge E$ physical GPU replica slots. Each expert $i$ must receive an integer count $r_i \ge 1$ of physical replicas such that $\sum_{i=1}^E r_i = R$. The per-replica load on expert $i$ is $d_i / r_i$, and the synchronous barrier latency of the MoE layer is determined by the maximum per-replica load:
+Why does one try almost always fail to find the best rule? Because real hardware choices are whole numbers, not smooth dials. You can rent three machines or four machines, never 3.4 machines.
+
+One tiny code edit can cause a sharp cliff in speed. A single try usually outputs a textbook greedy rule that grabs the cheapest option right now. Or it hides a small bug that crashes on rare traffic.
+
+## Why Does an Automated Try-Test-Keep Loop Beat Repeated Fresh Guesses?
+
+ADRS replaces one-shot guesses with an **automated try-test-keep loop**. The loop keeps a stored library of working programs, called an archive.
+
+The paper `arXiv:2512.14806` tests three tools across ten case studies (Measured, reported in the paper). The tools are `OpenEvolve`, `GEPA`, and `ShinkaEvolve`. They split stored programs into separate groups, called islands.
+
+1. **Split stored programs into separate groups.** Programs sit in $M$ groups, $P_1, \dots, P_M$. Each group runs alone for $K$ rounds before sharing top winners. One group alone settles on one decent answer too early.
+2. **Make targeted edits using failure logs.** In round $t$, the loop picks a parent program $\pi_p$ and top examples $\{\pi_i\}$. The code writer reads error logs and proposes an edit $\Delta \pi$.
+3. **Run, filter, and keep varied winners.** The new program is $\pi' = \pi_p \oplus \Delta \pi$, meaning the parent plus the edit. It runs on every trace in $\mathcal{W}$. Only programs with $C(\pi', w) = 1$ enter the archive, ranked by score $J(\pi')$ and behavior variety.
+
+Why does this beat making $T$ fresh guesses? Fresh guesses always draw from the same fixed spread $p_\theta$. Improvement relies only on rare luck.
+
+The try-test-keep loop shifts its draw spread $p_t(\pi)$ every round. Each new round starts from verified winners and real error logs. That feedback climbs steep cliffs that blind guesses miss.
+
+## Why Do Whole-Number Limits Decide Speed in Chip Sharing and Cloud Renting?
+
+Both `arXiv:2510.06189` and `arXiv:2512.14806` test this loop on two real systems problems. Both show how hard physical limits control speed and cost.
+
+### Why One Slow Chip Holds Back an Entire Mixture-of-Experts Model
+
+A Mixture-of-Experts (MoE) AI model splits work across $E$ smaller parts, called experts. Input text breaks into small pieces called tokens. Expert $i$ receives $d_i$ tokens.
+
+There are $R$ graphics chip (GPU) slots, with $R \ge E$. Each expert gets $r_i \ge 1$ copies, called replicas, so every slot is filled: $\sum_{i=1}^E r_i = R$.
+
+Each replica of expert $i$ processes $d_i / r_i$ tokens. All chips must finish before the next layer can start. That shared wait point is a barrier.
 
 $$L_{\max}(\mathbf{r}) = \max_{1 \le i \le E} \frac{d_i}{r_i}$$
 
-A naive greedy heuristic assigns one replica per expert and then iteratively allocates remaining replicas in fixed batches or by raw demand rank without recomputing fractional quotas. By contrast, **Hamilton's Apportionment (Largest Remainder Method)** computes each expert's exact proportional quota $q_i = (d_i / \sum_j d_j) \cdot R$, assigns $r_i = \max(1, \lfloor q_i \rfloor)$, and distributes the remaining $R - \sum_i r_i$ slots to the experts with the largest fractional remainders $q_i - \lfloor q_i \rfloor$ (or, for minimax load, iteratively increments $r_i$ for $\arg\max_i d_i / r_i$). Evolutionary search discovers quota-based and minimax integer allocation rules that eliminate straggler GPUs and reduce maximum per-replica imbalance.
+In plain words, $L_{\max}$ is the heaviest load on any single chip copy. The list $\mathbf{r}$ holds all copy counts. Because every chip waits for the slowest one, lowering $L_{\max}$ cuts total wait time directly.
 
-### 3.2 Multi-Region Cloud Spot Scheduling
-In multi-region spot scheduling (`arXiv:2510.06189`, `arXiv:2512.14806`), a batch job requiring $W$ compute-hours before deadline $D$ can run across regions $k \in \{1, \dots, K\}$ with time-varying spot prices $c_k(t)$, preemption probabilities $p_k(t)$, and fallback on-demand price $c_{\text{od}} \gg c_k(t)$. Switching regions incurs checkpoint migration overhead $\tau_{\text{mig}}$.
+A simple greedy rule hands out extra slots in fixed chunks without updating fair shares. Two better rules beat it.
 
-A myopic greedy scheduler always picks the lowest spot price at time $t$ and ignores remaining slack $S(t) = (D - t) - W_{\text{rem}}(t)$. When spot capacity is preempted late in the window, the myopic policy is forced onto expensive on-demand instances. An evolved slack-aware policy tracks the ratio of remaining work to remaining deadline, switches proactively only when expected savings exceed migration cost plus preemption risk, and reserves on-demand fallback strictly when $S(t)$ falls below a safety threshold. Across the UC Berkeley case studies (`arXiv:2510.06189`), ADRS achieved up to **5.0x runtime improvements** or **50% cost reductions** compared with human-designed baselines.
+**Hamilton's Apportionment** (Largest Remainder Method) works in three steps:
 
-## 4. Fundamental Limit: The Incentive / Proxy Gap
+1. Compute each expert's exact share: $q_i = (d_i / \sum_j d_j) \cdot R$. That is its token fraction times total slots.
+2. Give each expert its rounded-down share, at least one: $r_i = \max(1, \lfloor q_i \rfloor)$.
+3. Give the $R - \sum_i r_i$ leftover slots to experts with the largest leftover fractions, $q_i - \lfloor q_i \rfloor$.
 
-The fundamental limit exposed by ADRS is the **`incentive_or_proxy_gap`**. Evolutionary search optimizes the exact scalar score returned by the verifier $V(\pi, w)$, not the human researcher's unstated engineering intent.
+A **minimax** rule aims straight at the slowest chip. It adds one copy to $\arg\max_i d_i / r_i$, the expert with the heaviest load per copy.
 
-If the evaluator workload $\mathcal{W}_{\text{eval}}$ omits bursty traffic spikes, cold-start migration delays, or hardware memory limits, the evolutionary loop relentlessly exploits those omissions. As `arXiv:2512.14806` concludes, automating algorithm search moves the human bottleneck upstream: researchers must now invest their primary effort in **problem formulation, workload diversity, and faithful verifier design** so that high verifier scores genuinely correspond to production systems performance.
+The automated try-test-keep loop discovers both share-based and minimax rules. It removes slow straggler chips and balances the barrier wait.
 
-## 5. Verification Boundary and Falsification Condition
+### Why Chasing the Cheapest Spot Price Triggers Expensive Emergency Bills
 
-- **What this analysis establishes:** Evolutionary archive search conditioned on executable verifier feedback systematically outperforms single-shot code generation on discrete systems allocation problems where exact objective metrics exist.
-- **What it does not establish:** ADRS does not guarantee optimality on unseen workload distributions absent from $\mathcal{W}_{\text{eval}}$, nor does it eliminate the cost of building realistic simulators.
-- **Disproof condition:** If a single-shot prompt without iterative execution feedback matches or beats an island-based evolutionary archive across randomized MoE demand skews and multi-region spot preemption traces under identical compute budgets, then iterative evolutionary search is unnecessary for these systems problems.
+Cloud providers rent spare computers cheaply as **spot** machines. The provider can reclaim a spot machine suddenly, called preemption. **On-demand** machines cost much more ($c_{\text{od}} \gg c_k(t)$) but never get reclaimed.
+
+A batch job needs $W$ compute hours before deadline $D$. It can run in any of $K$ data center regions, $k \in \{1, \dots, K\}$. Region $k$ has spot price $c_k(t)$ and reclaim chance $p_k(t)$.
+
+Moving a job to another region costs time $\tau_{\text{mig}}$ to save progress and copy files. A greedy rule always chases the lowest spot price right now. It ignores spare time, called **slack**.
+
+$$S(t) = (D - t) - W_{\text{rem}}(t)$$
+
+In plain words, slack $S(t)$ is time left before the deadline minus remaining work $W_{\text{rem}}(t)$.
+
+Why does the greedy rule fail? If spot machines get reclaimed late, slack hits zero. The system must pay steep on-demand prices to avoid missing the deadline.
+
+An evolved slack-aware rule checks remaining work against remaining time. It switches regions only when expected savings beat move time and reclaim risk. It buys on-demand machines only when slack drops below a safety margin.
+
+In `arXiv:2510.06189`, UC Berkeley measured ADRS against human-written rules. ADRS achieved up to **5.0x** faster run time (Measured) and up to **50%** lower cost (Measured).
+
+## Why Does Chasing a Test Score Still Break Real Systems?
+
+The root limit here is **`incentive_or_proxy_gap`**. The automated loop raises the exact test score $V(\pi, w)$, not the unspoken goal in an engineer's head.
+
+Suppose test traces $\mathcal{W}_{\text{eval}}$ leave out traffic spikes, machine startup delays, or memory ceilings. The search will exploit every missing check. The winning rule scores high in tests and crashes in real life.
+
+The paper `arXiv:2512.14806` notes that human effort shifts earlier. Engineers now spend their time writing exact problem rules, gathering varied real traces, and keeping test scores aligned with real machines.
+
+## What This Shows, Its Limits, and How to Disprove It
+
+- **What this shows:** An automated try-test-keep loop with runnable feedback beats one-shot AI guesses on whole-number systems allocation problems.
+- **What this does not show:** ADRS cannot guarantee good rules for traffic patterns missing from $\mathcal{W}_{\text{eval}}$. It still requires realistic simulators.
+- **How to prove it wrong:** Give both methods the exact same compute budget on random MoE demand traces and multi-region spot-reclaim traces. If one prompt with zero run feedback matches or beats the island-based loop, then repeated try-test-keep search is unnecessary here.

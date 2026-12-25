@@ -1,57 +1,107 @@
-# The Feedback Loop Crisis and Two-Stage Surrogate Verifiers
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Pinned Sources:**
-> - Arya Tschand, Chenyu Wang, Zishen Wan, ..., Vijay Janapa Reddi (Harvard), *GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*, `arXiv:2602.15241` (Feb 2026).
-> - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
-> - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).
+# Why Slow Exact Checking Stalls AI System Design—and How a Fast Rough Checker Restores Speed Safely
 
-## 1. Core Problem: The Generation–Verification Speed Mismatch
+## Verified Sources Backing This Survey
 
-Across the computing stack—from distributed software runtimes down to compiler passes, microarchitecture simulators, and RTL silicon synthesis—generative models produce candidate designs in seconds. Exact verification, however, requires running full compilation toolchains, cycle-accurate simulators, place-and-route flows, or physical timing sign-off that take minutes, hours, or days.
+- Arya Tschand, Chenyu Wang, Zishen Wan, ..., Vijay Janapa Reddi (Harvard), *GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*, `arXiv:2602.15241` (Feb 2026).
+- Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
+- Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).
 
-In `arXiv:2602.15241` (analyzing more than 275 papers across 11 application areas and 3 stack layers), Tschand et al. identify this recurring bottleneck as the **feedback loop crisis**, also emphasized in Partha Ranganathan's `#AI4Systems` Day 23 commentary (`Screenshot_20261223_115501_LinkedIn.jpg`).
+This is a draft. No person has reviewed it yet.
 
-Let $t_g$ be the wall-clock time for a generative model to propose one candidate design, and let $t_v$ be the wall-clock time for the exact ground-truth verifier to evaluate it. For a sequential search budget of total wall-clock time $T$, the number of verified iterations is:
+## Why Does Exact Checking Physically Take Hours Instead of Seconds?
+
+An AI writer can propose a new computer design in seconds. That design might be distributed software across many servers, a compiler step that turns code into chip instructions, an **internal chip layout**, or a written chip circuit description (RTL).
+
+Checking whether that design truly works takes minutes, hours, or days. Why does exact checking take so long? Because a real chip has billions of tiny switches and wires.
+
+An exact check must trace electricity, heat, and timing one clock tick at a time. It must place every circuit part, route every wire, and confirm every signal arrives on time. Skipping those physical steps hides fatal faults.
+
+In `arXiv:2602.15241`, Tschand et al. review more than 275 papers across 11 areas and 3 computing layers (Measured, reported by the paper). They call this delay the **feedback loop crisis**. Partha Ranganathan highlights the same wall in his `#AI4Systems` Day 23 note (`Screenshot_20261223_115501_LinkedIn.jpg`).
+
+## Why Does Making an AI Ten Times Faster Produce Zero Extra Checked Designs?
+
+Count how many designs can finish a full exact check inside a fixed time budget.
+
+- Let $t_g$ be the clock time for the AI to write one design.
+- Let $t_v$ be the clock time for the exact checker to judge it.
+- Let $T$ be the total clock time allowed for the whole search.
+
+In a one-by-one loop, the total count of checked designs is written below.
 
 $$N_{\text{exact}} = \left\lfloor \frac{T}{t_g + t_v} \right\rfloor$$
 
-When $t_g = 2\text{ seconds}$ and a hardware sign-off simulator takes $t_v = 3600\text{ seconds}$ (60 minutes), the speed ratio is $t_v / t_g = 1800$. Over a 24-hour search budget ($T = 86400\text{ s}$), a naive loop completes at most $N_{\text{exact}} = 23$ verified evaluations. Making the AI generator 10x faster ($t_g = 0.2\text{ s}$) changes $N_{\text{exact}}$ from 23 to 23—zero measurable gain. By Amdahl's Law applied to iterative search, the verification step dominates total latency whenever $t_v \gg t_g$.
+In plain words, divide total time $T$ by the time for one write-and-check cycle, then round down. $N_{\text{exact}}$ is the number of designs that complete exact checking.
 
-## 2. Two-Stage Surrogate Pre-Screening Mathematics
+Consider a worked example with assumed inputs, not lab measurements:
 
-To break the verification bottleneck without sacrificing final correctness, `arXiv:2602.15241` distills the principle of **designing for continuous feedback** via hierarchical or multi-fidelity verification.
+- The AI takes $t_g = 2\text{ s}$ per design (Assumed).
+- The exact hardware checker takes $t_v = 3600\text{ s}$, or 60 minutes (Assumed).
+- Checking is 1800 times slower than writing ($t_v / t_g = 1800$, Assumed).
+- The search runs for 24 hours, so $T = 86400\text{ s}$ (Assumed).
 
-Consider a two-stage pipeline:
-1. **Stage 1 (Fast Surrogate Pre-Screener):** A learned or analytical surrogate model $\hat{f}(x)$ evaluates each candidate in time $t_s \ll t_v$ (for example, $t_s = 1\text{ second}$). Only candidates with predicted score $\hat{f}(x) \ge \tau$ advance to Stage 2.
-2. **Stage 2 (Exact Sign-Off Verifier):** The ground-truth simulator or synthesis toolchain $f(x)$ runs only on the fraction $\alpha \in (0, 1]$ of candidates that pass the surrogate threshold $\tau$.
+This loop finishes at most $N_{\text{exact}} = 23$ checked designs (Assumed). Now make the AI 10 times faster, so $t_g = 0.2\text{ s}$ (Assumed). The checked count stays at 23.
 
-The expected wall-clock time per generated candidate drops from $t_g + t_v$ to:
+Why did a 10x faster AI yield zero extra designs? **Amdahl's Law** gives the root cause. The slowest unshared step caps total speed. Whenever $t_v \gg t_g$, the slow checker eats almost every second of wall-clock time.
+
+## Why Does Adding a Fast Rough Checker Multiply Search Speed Without Losing Safety?
+
+In `arXiv:2602.15241`, the authors advise designing for continuous feedback through two-stage checking. A **fast rough checker** predicts the exact checker's score in about a second. It can be a small learned predictor or a simple math formula.
+
+The two-stage loop runs in strict order:
+
+1. **Stage 1: fast rough pre-screen.** The fast rough checker scores design $x$ as $\hat{f}(x)$ in time $t_s \ll t_v$, such as $t_s = 1\text{ s}$ (Assumed). Only designs with $\hat{f}(x) \ge \tau$ advance.
+2. **Stage 2: mandatory exact check.** The slow exact tool computes the true score $f(x)$ only for designs that pass cutoff $\tau$. Let $\alpha \in (0, 1]$ be the fraction of designs that pass Stage 1.
+
+Why does this multiply speed while keeping safety? Stage 1 discards weak designs cheaply. Stage 2 still blocks every unsafe design before real use.
+
+The average time spent per proposed design drops to the formula below.
 
 $$\mathbb{E}[t_{\text{2-stage}}] = t_g + t_s + \alpha \cdot t_v$$
 
-The effective candidate screening throughput multiplier over exact-only verification is:
+In plain words, every design pays the AI write time $t_g$ and the rough check time $t_s$. Only the small passing share $\alpha$ pays the slow exact check $t_v$.
+
+The resulting speed-up factor in designs screened per hour is written below.
 
 $$S(\alpha) = \frac{t_g + t_v}{t_g + t_s + \alpha \cdot t_v}$$
 
-For $t_g = 2\text{ s}$, $t_s = 1\text{ s}$, $t_v = 3600\text{ s}$, and a pass rate $\alpha = 0.05$ (5% of candidates sent to full sign-off), the average time per candidate drops from $3602\text{ s}$ to $183\text{ s}$—a **19.7x throughput increase** in screened candidates per wall-clock hour.
+In plain words, divide the old single-stage time by the new two-stage average time. $S(\alpha)$ shows how many times more designs get screened in the same clock time.
 
-## 3. Surrogate Error, Recall, and False-Accept Risk
+Plug in assumed inputs: $t_g = 2\text{ s}$, $t_s = 1\text{ s}$, $t_v = 3600\text{ s}$, and $\alpha = 0.05$ (5% pass rate, Assumed). Average time per design falls from $3602\text{ s}$ to $183\text{ s}$ (Assumed). That gives a **19.7x** rise in designs screened per hour (Assumed).
 
-A fast surrogate is never exact. Suppose the surrogate prediction is $\hat{f}(x) = f(x) + \varepsilon$, where $\varepsilon$ is approximation error with standard deviation $\sigma_s$. Two distinct failure modes govern system reliability:
+## Why Must a Fast Rough Checker Never Replace the Final Exact Check?
 
-1. **False Rejects (Lost Recall):** A genuinely high-performing candidate satisfies $f(x) \ge y^*$ but is discarded because $\hat{f}(x) < \tau$. Raising $\tau$ reduces $\alpha$ (increasing throughput) but increases false rejects.
-2. **False Accepts (Wasted Sign-Off or Unsafe Release):** A bad candidate with $f(x) < y_{\text{safe}}$ passes the surrogate ($\hat{f}(x) \ge \tau$).
-   - If the surrogate is used **only as a pre-screener** before mandatory exact sign-off, a false accept wastes one $t_v$ slot of simulator time, reducing net efficiency, but **zero** invalid designs reach production because Stage 2 catches them.
-   - If the surrogate is mistakenly used **to replace** exact sign-off, false accepts escape directly into deployment—causing timing violations, memory corruption, or SLA breaches.
+A fast rough checker always carries prediction error. Write its score as $\hat{f}(x) = f(x) + \varepsilon$, where $\varepsilon$ is the error and $\sigma_s$ is its typical spread (standard deviation).
 
-In evolutionary search (`arXiv:2512.14806`), surrogate drift creates an additional hazard: as the generator evolves designs outside the surrogate's training distribution, $\sigma_s$ grows. Calibration therefore requires continuously updating the surrogate using every new exact evaluation $(x, f(x))$ produced by Stage 2, closing a multi-fidelity feedback loop.
+This error creates two opposite mistakes:
 
-## 4. Fundamental Limit: Feedback or Delay
+- **False rejects (missed winners).** A great design has true score $f(x) \ge y^*$, yet the rough checker scores $\hat{f}(x) < \tau$ and drops it. Raising cutoff $\tau$ shrinks $\alpha$ and speeds up screening, but lowers recall by dropping more good designs.
+- **False passes (escaped bad designs).** An unsafe design has true score $f(x) < y_{\text{safe}}$, yet the rough checker scores $\hat{f}(x) \ge \tau$.
 
-The fundamental limit is **`feedback_or_delay`**. Physical and computational verification imposes a nonzero latency floor $t_v$ required to simulate signal propagation, memory contention, or transistor timing. When decision generation outpaces verification delay by three orders of magnitude, search stalls unless verification is factored into cheap, informative early filters coupled with exact final sign-off.
+Why must Stage 2 stay mandatory? When the fast rough checker is only a pre-screen, a false pass merely wastes one simulator slot of time $t_v$. Stage 2 catches it, so zero broken designs ship.
 
-## 5. Verification Boundary and Falsification Condition
+If teams drop Stage 2 and trust the rough checker alone, false passes hit live hardware. That causes late chip signals (timing violations), damaged memory data, and broken customer speed promises (SLA breaches).
 
-- **What this analysis establishes:** Factoring verification into a calibrated fast surrogate pre-screener plus exact final sign-off increases the number of high-quality verified designs discovered per unit wall-clock time while preserving zero-defect final sign-off.
-- **What it does not establish:** A surrogate model alone cannot certify physical or functional correctness; removing exact Stage 2 sign-off introduces non-zero false-accept escapes.
-- **Disproof condition:** If a surrogate model's rank correlation with the exact simulator drops near zero (random filtering), then the expected number of true high-performing candidates found per wall-clock hour under two-stage filtering will fail to beat exact-only search, disproving the surrogate's utility.
+## Why Does a Fast Rough Checker Lose Accuracy During Long Search Runs?
+
+An **automated try-test-keep loop** (studied in `arXiv:2512.14806`) mutates and combines top designs round after round. Soon the search enters new design regions far from the rough checker's original training examples.
+
+Why does the rough checker fail there? Because it has never seen those shapes before, so its error spread $\sigma_s$ grows.
+
+The fix is continuous retraining. Every Stage 2 run yields a fresh exact pair $(x, f(x))$. Feeding every exact result back into the fast rough checker keeps its predictions aligned with the current search region.
+
+## Why Can Checking Delay Never Drop to Zero?
+
+The root physical limit here is **`feedback_or_delay`**. Exact checking has an irreducible minimum time $t_v > 0$.
+
+A checker must still compute signal travel times, memory traffic clashes, and switch transitions. When design writing runs a thousand times faster than exact checking, search stalls. Splitting checking into a fast early filter and an exact final gate is the causal fix.
+
+## What This Proves, Its Limits, and How to Disprove It
+
+- **What this proves:** Pairing a calibrated fast rough checker with a mandatory exact final check finds more verified designs per hour while letting zero broken designs pass.
+- **What this does not prove:** A fast rough checker alone can never prove physical or logical safety. Removing Stage 2 guarantees escaped faults.
+- **How to prove it wrong:** Measure how closely the rough checker's rankings match the exact simulator. If ranking match drops near zero (random filtering) and the two-stage loop fails to beat exact-only search in verified good designs per hour, the rough checker adds no value.
