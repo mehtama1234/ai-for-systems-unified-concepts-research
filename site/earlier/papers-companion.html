@@ -12,7 +12,7 @@
     .topbar .brand { font-weight:700; font-size:1.05rem; }
     .topbar nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
     .topbar nav a { color:var(--crema); text-decoration:none; font-weight:600; }
-    .topbar nav a.active { color:#fff; text-decoration:underline; }
+    .topbar nav a.active { color:#fbf8f2; text-decoration:underline; }
     .wrap { max-width:1140px; margin:0 auto; padding:28px 20px 64px; }
     .hero { background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:24px; margin-bottom:22px; }
     .eyebrow { text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }
@@ -26,12 +26,12 @@
     .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
     .pill { background:var(--sheet); border:1px solid var(--border); color:var(--espresso); padding:7px 13px; border-radius:999px; cursor:pointer; font-weight:600; font-size:0.84rem; }
     .pill[aria-pressed="true"] { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
-    .limit-pill[aria-pressed="true"] { background:var(--forest); border-color:var(--forest); color:#fff; }
+    .limit-pill[aria-pressed="true"] { background:var(--forest); border-color:var(--forest); color:#fbf8f2; }
     .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
     .concept-card { background:var(--sheet); border:1px solid var(--border); border-left:4px solid var(--forest); border-radius:10px; padding:16px; }
     .concept-card.hidden, .track-block.hidden { display:none; }
     .c-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
-    .day-pill { background:var(--rust); color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:999px; }
+    .day-pill { background:var(--rust); color:#fbf8f2; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:999px; }
     .limit-badge { font-size:0.73rem; font-family:Consolas,monospace; background:#e6f2ea; color:var(--forest); border:1px solid #b5d5c1; padding:2px 8px; border-radius:999px; }
     .concept-card p { margin:0 0 8px; font-size:0.92rem; }
     .concept-card p.disproof { background:var(--cream); border-left:3px solid var(--rust); padding:8px 10px; border-radius:5px; }
@@ -39,12 +39,24 @@
     .pending-box { background:var(--sheet); border:1px solid var(--crema); border-left:5px solid var(--rust); border-radius:10px; padding:18px 22px; margin-top:28px; }
     .pending-box code { background:#efe6d7; padding:2px 6px; border-radius:4px; font-size:0.84rem; }
     .site-footer { background:var(--espresso); color:var(--crema); padding:18px 24px; font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-    .site-footer a { color:#fff; }
+    .site-footer a { color:#fbf8f2; }
     @media (max-width: 640px) {
       .wrap { padding:18px 14px 48px; }
       .concept-grid { grid-template-columns:1fr; }
     }
   </style>
+<style id="s2s-house-kit">
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
+body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif}
+code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
 </head>
 <body>
   <header class="topbar">

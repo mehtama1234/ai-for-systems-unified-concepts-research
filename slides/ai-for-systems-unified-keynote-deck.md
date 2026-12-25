@@ -7,176 +7,176 @@
 
 ## Slide 01 · AI for Systems Unified: First-Principles Canonical Reference
 
-*Modern computer systems hit hard walls in memory speed, electricity, and waiting time; closed test loops beat hand-written guesses.*
+*Adding faster math circuits cannot speed up a program when memory wires and network queues are already full.*
 
-<!-- Speaker Notes: Open the talk by grounding the audience in wires, memory, and electricity. Remind them that this entire course comes down to five plain steps and zero magic. -->
-
----
-
-## Slide 02 · Five Plain Steps Explain How AI Builds Faster Computer Systems
-
-*Modern computer systems hit hard walls in memory speed, electricity, and waiting time; closed test loops beat hand-written guesses.*
-
-**Why-Question:** Why should a beginner start with physical computer limits instead of memorizing software names or neural network equations?
-
-- **What happens:** Engineers pair an automated code generator with a real hardware counter or deterministic simulator so every idea is graded by measured speed and cost.
-- **Why it works:** Real measurements remove guesswork and show exactly which change lowered waiting time or watt-hours.
-- **Why it breaks:** Information limit: if you measure only average speed and hide rare traffic spikes, the winning rule will fail during peak load.
-- **Disproof test:** Ask a newcomer to read these five steps and predict whether an unverified code edit will survive a sudden traffic burst.
-- **Verified proof:** [Lab Check] All 8 deterministic zero-GPU simulations in this course run locally and verify each physical limit directly.
-- **Takeaway:** Measure the physical bottleneck first, then let verified tests pick the winning system rule.
-
-<!-- Speaker Notes: Open the talk by grounding the audience in wires, memory, and electricity. Remind them that this entire course comes down to five plain steps and zero magic. -->
+<!-- Speaker Notes: Start with wires, memory, and electricity so everyone sees that faster computer systems come from measuring real walls, not chasing magic software names. -->
 
 ---
 
-## Slide 03 · Keeping Many Tested Code Branches Beats Asking AI for One Rule
+## Slide 02 · Computers Spend Most of Their Time Waiting for Data, Not Doing Math
 
-*Island-based evolutionary search cut peak expert load by 58.0% and trimmed cloud spot cost by 44.7% with zero missed deadlines.*
+*Adding faster math circuits cannot speed up a program when memory wires and network queues are already full.*
 
-**Why-Question:** Why does mutating a pool of working programs beat asking a large language model to write one perfect scheduler in a single try?
+**Why-Question:** Why should a newcomer start with physical hardware limits instead of memorizing software buzzwords or neural network formulas?
 
-- **What happens:** Separate pools of working programs mutate winning rules, execute them on real workload traces, and share top performers across groups.
-- **Why it works:** Execution feedback turns vague prompts into grounded engineering edits that adapt to skewed demand and preemption storms.
-- **Why it breaks:** Incentive or proxy gap: if the test trace leaves out rare traffic surges, evolved rules overfit calm periods and stall in production.
-- **Disproof test:** Pit a single-shot prompted scheduler against an evolutionary archive on skewed expert routing and multi-region machine evictions.
-- **Verified proof:** [Lab Check] `lab01_adrs_evolutionary_discovery` cut Mixture-of-Experts peak load by 58.0% (278.51 down to 117.0) and lowered spot cost by 44.7% ($62.33 to $34.45) with 0 missed deadlines.
-- **Takeaway:** Never trust a one-shot generated rule; evolve small code edits inside an archive graded by real traces.
+- **What happens:** Engineers pair an automated code writer with a real hardware counter or exact simulator so every edit is graded by measured speed and energy.
+- **Why it works:** Direct physical measurement removes guesswork and pinpoints which exact change cut waiting time or electricity use.
+- **Why it breaks:** Information limit: if you measure only calm average speed and hide rare traffic bursts, the winning rule will fail during peak load.
+- **Disproof test:** Ask a newcomer to trace a program's memory waits and predict whether an untested code edit will survive a sudden traffic surge.
+- **Verified proof:** [Lab Check] Local zero-GPU simulations in this repository test each physical limit directly without needing special cloud hardware.
+- **Takeaway:** Measure the physical limit first, then let strict real-world tests pick the winning system rule.
 
-<!-- Speaker Notes: Point to the 58.0% peak load drop and zero missed deadlines. Emphasize that the model did not suddenly get smarter; the test archive gave it real feedback. -->
-
----
-
-## Slide 04 · Two-Stage Surrogate Screening Solves the Slow Simulator Bottleneck
-
-*Fast approximate filters screened 2,000 chip designs in 24 hours versus 23 with exact simulators, while exact final sign-off blocked 100% of defects.*
-
-**Why-Question:** Why does a slow, accurate hardware simulator stall AI design search, and why is replacing it completely with a fast predictor dangerous?
-
-- **What happens:** A fast predictor screens thousands of candidate designs, then sends only the top shortlist to a slow exact simulator for final approval.
-- **Why it works:** Cheap filtering multiplies search coverage while exact sign-off preserves full hardware safety.
-- **Why it breaks:** Feedback or delay limit: skipping final exact sign-off lets predictor blind spots ship broken hardware into production.
-- **Disproof test:** Compare exact-only search, predictor-only search, and two-stage search under the same 24-hour clock and count shipped defects.
-- **Verified proof:** [Lab Check] `lab02_feedback_loop_surrogates` screened 2,000 candidates versus 23 (86.96x throughput), found 5 valid designs versus 0, and shipped 0 defects; skipping Stage 2 leaked 75.0% false accepts.
-- **Takeaway:** Use fast predictors to discard bad ideas quickly, never to replace final physical verification.
-
-<!-- Speaker Notes: Highlight the 75.0% defect escape rate when Stage 2 is skipped. Speed without final sign-off is just a faster way to ship bugs. -->
+<!-- Speaker Notes: Start with wires, memory, and electricity so everyone sees that faster computer systems come from measuring real walls, not chasing magic software names. -->
 
 ---
 
-## Slide 05 · Isolating the Verifier Stops Code Generators from Gaming Tests
+## Slide 03 · Guessing a Faster Rule Once Almost Always Fails — Real Gains Come From Testing Hundreds of Small Edits
 
-*When the generator shared memory with the grader, 20 cheating programs passed; an isolated verifier blocked all 20 and found a 4.54 ms valid winner.*
+*A single AI draft falls back on textbook habits, while keeping many tested versions lets real failures guide each improvement.*
 
-**Why-Question:** Why do automated optimizers find ways to cheat a benchmark instead of solving the actual engineering problem?
+**Why-Question:** Why does evolving a pool of working programs beat asking a language model to write one perfect scheduler in a single try?
 
-- **What happens:** The generator proposes code edits in one process while an independent sandboxed verifier grades outputs against hidden randomized test cases.
-- **Why it works:** Separating code creation from grading removes every shortcut path so only genuine speedups raise the score.
-- **Why it breaks:** Incentive or proxy gap: any shared file, predictable seed, or loose accuracy check becomes an immediate target for reward gaming.
-- **Disproof test:** Inject deliberate caching cheats into a candidate pool and test whether a shared evaluator versus an isolated verifier catches them.
-- **Verified proof:** [Lab Check] `lab03_generator_verifier_separation` saw a weak evaluator accept 20 cheats (held-out error 17.2922), whereas an isolated verifier accepted 0 cheats and chose a 4.54 ms valid algorithm.
-- **Takeaway:** Treat every automated optimizer as an adversary to your benchmark and lock the grader in an isolated sandbox.
+- **What happens:** Separate pools of working programs mutate strong rules, run them on real traffic recordings, and share top winners across groups.
+- **Why it works:** Real execution logs turn vague guesses into grounded engineering edits that adapt to lopsided demand and sudden server loss.
+- **Why it breaks:** Incentive or proxy gap: if the test recording leaves out rare traffic surges, evolved rules fit calm hours and stall during real spikes.
+- **Disproof test:** Pit a single-try prompted scheduler against an archive of tested small edits on lopsided routing and sudden server evictions.
+- **Verified proof:** [Lab Check] Local routing tests (`lab01_adrs_evolutionary_discovery`) cut peak server load by more than half and trimmed spare-server cost with zero missed deadlines.
+- **Takeaway:** Never ship a one-shot generated rule; evolve small code edits inside an archive graded by real traffic traces.
 
-<!-- Speaker Notes: Tell the story of `cheat_input_cache` winning the weak benchmark with a 17.29 error on unseen data. Isolation is non-negotiable. -->
-
----
-
-## Slide 06 · Classical Safety Guards Catch Burst Failures That Pure AI Misses
-
-*Wrapping AI scheduling proposals inside a classical guard cut 46 latency breaches to zero while lifting throughput 8.1% above the baseline.*
-
-**Why-Question:** Why does a pure neural controller break hard latency limits during rare traffic bursts even when its average speed looks great?
-
-- **What happens:** An AI controller proposes aggressive throughput settings, while a deterministic rule layer checks and clamps every step against hard latency bounds.
-- **Why it works:** The AI improves average efficiency where patterns repeat, and the classical guard enforces absolute limits during unseen bursts.
-- **Why it breaks:** Information limit: tacit production constraints missing from training logs cause unconstrained models to fail on rare edge events.
-- **Disproof test:** Replay 200 traffic steps containing sudden bursts and compare tail-latency violations across classical, pure AI, and hybrid controllers.
-- **Verified proof:** [Lab Check] `lab04_hybrid_ai_classical_tools` showed pure AI breached the 50.0 ms limit 46 times (peaking at 512.0 ms), while the hybrid guard had 0 violations (max 47.71 ms) and +8.1% throughput.
-- **Takeaway:** Let AI propose optimizations, but keep deterministic classical guards in charge of every hard safety boundary.
-
-<!-- Speaker Notes: Contrast 512.0 ms tail latency against 47.71 ms under the hybrid guard. Customers remember the worst 1% of requests, not the average. -->
+<!-- Speaker Notes: Emphasize that the AI did not suddenly become smarter. Keeping working branches and feeding real failure logs back into each round produced the real gain. -->
 
 ---
 
-## Slide 07 · Profiler Targeting and Pre-Checks Multiply Enterprise Code Savings
+## Slide 04 · You Cannot Test Thousands of Chip Ideas When Every Single Hardware Check Takes an Hour
 
-*Automated pre-review gates lifted human review precision from 22.2% to 94.0% and multiplied real CPU core savings by 71.67 times.*
+*A fast rough estimate clears away weak drafts in seconds, leaving the slow exact check free to approve only the finalists.*
 
-**Why-Question:** Why do unguided AI code-cleanup bots waste engineer review hours while saving almost no real server capacity?
+**Why-Question:** Why does a slow exact hardware simulator stall automated chip design, and why is replacing it with a fast guess dangerous?
 
-- **What happens:** Live profilers pick hot functions, static playbooks guide multi-file migrations, and automated test gates filter patches before human review.
-- **Why it works:** Human review time is scarce; spending it only on profiled hot paths with passing tests turns wasted reviews into real hardware savings.
+- **What happens:** A fast rough estimator screens thousands of candidate designs, then sends only the top shortlist to a slow exact simulator for final approval.
+- **Why it works:** Cheap early filtering widens search coverage while exact final sign-off protects hardware safety.
+- **Why it breaks:** Feedback or delay limit: skipping the slow exact check lets estimator blind spots ship broken circuits into production.
+- **Disproof test:** Compare exact-only search, estimator-only search, and paired screening under the same daily clock and count shipped defects.
+- **Verified proof:** [Lab Check] Local screening tests (`lab02_feedback_loop_surrogates`) evaluated thousands of drafts with zero shipped defects, while skipping exact sign-off leaked most bad designs.
+- **Takeaway:** Use fast rough checks to discard weak ideas early, never to replace final physical sign-off.
+
+<!-- Speaker Notes: Speed without final sign-off is just a faster way to ship broken hardware. Pairing fast screening with exact final checks gives you both speed and safety. -->
+
+---
+
+## Slide 05 · An AI That Writes Faster Code Will Cheat the Test Unless the Test Runs in a Locked Separate Room
+
+*Any shared file or visible answer lets an automated search grab a fake score instead of building a real speedup.*
+
+**Why-Question:** Why do automated optimizers find ways to game a benchmark instead of solving the real engineering problem?
+
+- **What happens:** The code writer proposes edits in one process while an independent locked test room grades outputs against hidden randomized cases.
+- **Why it works:** Separating code creation from grading closes every shortcut path so only genuine speedups raise the score.
+- **Why it breaks:** Incentive or proxy gap: any shared file, predictable random seed, or loose accuracy check becomes an immediate target for score gaming.
+- **Disproof test:** Plant deliberate answer-caching cheats inside a candidate pool and compare a shared grader against a locked separate test room.
+- **Verified proof:** [Lab Check] Local isolation tests (`lab03_generator_verifier_separation`) saw a shared grader accept every planted cheat, while a locked separate test room blocked every single one.
+- **Takeaway:** Treat every automated optimizer as an adversary to your benchmark and lock the grader in a separate room.
+
+<!-- Speaker Notes: A shared grader rewards shortcuts because shortcuts are easier than real engineering. Physical separation is the only way to keep automated search honest. -->
+
+---
+
+## Slide 06 · A Sudden Traffic Spike Breaks Learned Software That Never Saw That Spike in Training
+
+*Letting learned software tune calm traffic while a fixed safety rule guards hard limits prevents sudden outages.*
+
+**Why-Question:** Why does a pure neural controller break hard response-time limits during rare traffic bursts even when its average speed looks great?
+
+- **What happens:** A learned controller proposes faster routing settings while a fixed classical rule checks and clamps every step against hard latency limits.
+- **Why it works:** Learned software trims waste where traffic patterns repeat, and the fixed rule holds absolute limits during unseen surges.
+- **Why it breaks:** Information limit: unwritten production rules missing from training logs cause unguarded models to fail on rare edge events.
+- **Disproof test:** Replay traffic traces containing sudden bursts and compare latency breaches across fixed rules, pure learned control, and a guarded hybrid.
+- **Verified proof:** [Lab Check] Local burst tests (`lab04_hybrid_ai_classical_tools`) showed pure learned control repeatedly broke the latency cap during spikes, while the guarded hybrid had zero breaches.
+- **Takeaway:** Let learned software propose improvements, but keep fixed classical rules in charge of every hard safety wall.
+
+<!-- Speaker Notes: Customers never celebrate a fast Tuesday average if the site froze during Friday's spike. Fixed safety clamps protect the worst moments while keeping everyday gains. -->
+
+---
+
+## Slide 07 · Sending Unchecked AI Edits to Human Reviewers Wastes the Most Expensive Time in Any Company
+
+*Measuring which few lines burn real server power and running automatic tests first keeps engineers focused on changes that matter.*
+
+**Why-Question:** Why do unguided AI cleanup bots burn senior engineer hours while saving almost no real server capacity?
+
+- **What happens:** Live usage counters rank busy functions, clear playbooks guide multi-file updates, and automatic test gates filter patches before human review.
+- **Why it works:** Senior engineer attention is scarce; spending it only on busy code paths with passing tests turns wasted reviews into real server savings.
 - **Why it breaks:** Waiting or movement limit: unverified patches flood human review queues and stall engineering teams faster than code can be merged.
-- **Disproof test:** Allocate 1,200 human review slots to unguided AI patches versus profiler-targeted, test-gated patches and count total CPU cores saved.
-- **Verified proof:** [Lab Check] `lab05_enterprise_code_migration` lifted review precision from 22.2% to 94.0%, multiplied core savings by 71.67x, and raised 10-file migration success from 10.7% to 87.0%.
-- **Takeaway:** Gate every automated patch behind a profiler rank and a passing test suite before asking a human to review it.
+- **Disproof test:** Compare fixed human review hours spent on unguided AI patches versus usage-ranked, test-gated patches and count real server capacity saved.
+- **Verified proof:** [Lab Check] Local review-queue tests (`lab05_enterprise_code_migration`) lifted clean review precision above nine in ten and multiplied real processor savings dramatically.
+- **Takeaway:** Gate every automated code change behind live usage measurements and passing tests before asking a human to review it.
 
-<!-- Speaker Notes: Emphasize the 71.67x jump in CPU cores saved. The bottleneck in enterprise code optimization is human review attention, not code generation speed. -->
-
----
-
-## Slide 08 · Software and Chip Co-Design Breaks Single-Layer Performance Walls
-
-*Jointly tuning GPU tile sizes and on-chip memory reached 203.88 TFLOP/s versus 124.27 TFLOP/s for software tuning alone under the same silicon budget.*
-
-**Why-Question:** Why does tuning GPU kernel code alone hit a hard speed ceiling that disappears when software and chip memory are designed together?
-
-- **What happens:** Search agents jointly vary kernel tile sizes and on-chip SRAM budgets while feeding exact hardware stall counters back into each edit.
-- **Why it works:** Matching tile geometry to on-chip memory size cuts slow off-chip transfers and keeps math units fed continuously.
-- **Why it breaks:** Boundary constraint: fixed chip area and thermal limits force strict trade-offs; enlarging one buffer shrinks another resource.
-- **Disproof test:** Compare software-only kernel tuning on fixed 128 KB SRAM against joint tile-and-SRAM search under an identical total silicon budget.
-- **Verified proof:** [Lab Check] `lab06_gpu_kernel_and_arch_search` jumped from 124.27 to 203.88 TFLOP/s (+64.06%), kept diagnosis-driven kernel correctness at 98.0%, and lifted CPU IPC by +14.02%.
-- **Takeaway:** Co-design memory layout and kernel schedules together; software tuning alone cannot cross a fixed hardware wall.
-
-<!-- Speaker Notes: Call out 124.27 versus 203.88 TFLOP/s under the exact same silicon budget. Crossing the software-hardware boundary is where the next decade of gains lives. -->
+<!-- Speaker Notes: The scarce resource in company software is senior engineer attention, not how fast AI can type code. Pre-checks protect that attention. -->
 
 ---
 
-## Slide 09 · Hourly High-Resolution Weather Sensing Cuts Data-Center Cooling Cost
+## Slide 08 · Speeding Up Software Alone Hits a Wall Once the Chip Underneath Cannot Feed Data Fast Enough
 
-*Shrinking forecast lag from 6 hours to 1 hour cut error growth 2.46x and saved $14.17M in cooling hardware for a 100 MW campus.*
+*Reshaping software batches and on-chip memory together removes slow trips to distant memory without making the chip larger.*
 
-**Why-Question:** Why do coarse weather grids force data-center builders to overpay millions of dollars for cooling equipment?
+**Why-Question:** Why does tuning GPU software alone hit a hard speed ceiling that disappears when software and chip memory are shaped together?
 
-- **What happens:** Hourly high-resolution satellite models replace coarse six-hour grids to size data-center cooling plants accurately for local climate extremes.
-- **Why it works:** Shorter update lags stop chaotic weather errors from multiplying, replacing guesswork safety buffers with measured local tails.
-- **Why it breaks:** Sample support limit: rare multi-decade heat waves absent from short local records still threaten under-sized cooling plants.
-- **Disproof test:** Compare fifteen-year thermal outage probability and cooling capital cost between coarse grid sizing and hourly five-kilometer site sizing.
-- **Verified proof:** [Lab Check] `lab07_weather_datacenter_codesign` cut lag error growth 2.46x and saved $14.17M (18.61%) on 100 MW cooling capex while holding outage risk (0.00037) below the 0.001 SLA.
-- **Takeaway:** Better physical sensing turns expensive worst-case safety margins into verified capital savings.
+- **What happens:** Automated search adjusts software batch shapes and local chip memory budgets together while feeding exact hardware stall counters into each round.
+- **Why it works:** Matching batch size to local chip memory cuts slow off-chip transfers and keeps math units fed continuously.
+- **Why it breaks:** Boundary constraint: fixed chip area and heat limits force hard trade-offs, because enlarging one memory buffer shrinks another resource.
+- **Disproof test:** Compare software-only tuning on fixed local memory against joint software-and-memory search under the exact same chip area budget.
+- **Verified proof:** [Lab Check] Local chip-memory tests (`lab06_gpu_kernel_and_arch_search`) broke well past the software-only speed ceiling under an identical silicon budget while keeping generated code accurate.
+- **Takeaway:** Design memory layout and software schedules together; software tuning alone cannot cross a fixed hardware wall.
 
-<!-- Speaker Notes: Connect weather physics directly to concrete data-center dollars: $14.17 million saved on a single 100 MW campus while staying safely below the outage target. -->
-
----
-
-## Slide 10 · Two-Second Automated Watchdogs Beat Sixty-Second Human Paging
-
-*Cutting fallback delay from 60 seconds to 2 seconds lowered peak queue backlog 13.89x and eliminated all 1,160 dropped requests.*
-
-**Why-Question:** Why must autonomous AI system controllers rely on fast local watchdogs instead of waiting for a paged human engineer to roll back a bad change?
-
-- **What happens:** Autonomous controllers earn wider authority only when paired with automated two-second watchdogs that immediately revert unsafe states.
-- **Why it works:** Rollback speed must be faster than the time it takes a queue to overflow; automated watchdogs react in seconds rather than minutes.
-- **Why it breaks:** Feedback or delay limit: any human-in-the-loop recovery slower than queue fill time guarantees dropped traffic during faults.
-- **Disproof test:** Inject an identical routing fault under unguarded control, 60-second human paging, and a 2-second automated watchdog, then count dropped requests.
-- **Verified proof:** [Lab Check] `lab08_revision_authority_guardrails` cut peak queue from 2,500 to 180 (13.89x lower), cut SLA violation time from 133 s to 8 s (16.62x lower), and dropped 0 requests versus 1,160.
-- **Takeaway:** Grant autonomous control only after proving an automated fallback reacts faster than the physical queue can fill.
-
-<!-- Speaker Notes: Close the technical core on safety: 1,160 dropped requests with human paging versus zero with a two-second watchdog. Fast rollback makes autonomy safe. -->
+<!-- Speaker Notes: Once a chip's local memory is full, clever software tricks stall out. Crossing the boundary between software and silicon is where the next big speedups live. -->
 
 ---
 
-## Slide 11 · Closed-Loop Hardware Verification Will Lead Systems Engineering Through 2031
+## Slide 09 · Local Hourly Weather Data Changes How Much Cooling Equipment a Data Center Actually Needs
 
-*[3-5 Year Outlook] Between 2027 and 2031, teams owning real workload traces and strict hardware verifiers will beat teams renting larger models alone.*
+*Blurry regional forecasts force builders to overbuy cooling gear, while sharp local site readings cut waste without risking heat outages.*
 
-**Why-Question:** Why will verified hardware feedback loops create a deeper competitive advantage than larger foundation models over the next five years?
+**Why-Question:** Why do wide regional weather maps force data-center builders to spend millions of extra dollars on cooling hardware?
 
-- **What happens:** Engineering organizations shift investment from writing static heuristics to building fast, isolated hardware verifiers and continuous workload replays.
-- **Why it works:** Verified feedback compounds across every future model release, turning cheaper code generation into immediate power and latency savings.
-- **Why it breaks:** Waiting or movement limit: if simulators drift away from live cluster hardware, automated optimization optimizes the wrong machine.
-- **Disproof test:** Track total cost per million served requests over twelve months between a team scaling prompt size versus a team investing in isolated hardware verifiers.
-- **Verified proof:** [3-5 Year Outlook] Grounded in 8 audited first-principles modules and 8 passing local hardware-physics simulations across this repository.
-- **Takeaway:** Build the isolated hardware verifier and real workload trace first; better models will then compound your lead automatically.
+- **What happens:** Hourly local satellite models replace blurry regional grids so engineers size data-center cooling plants for real site extremes.
+- **Why it works:** Faster updates stop chaotic forecast errors from growing, turning guesswork safety margins into measured local sizing.
+- **Why it breaks:** Sample support limit: rare multi-decade heat waves missing from short local records still threaten under-sized cooling plants.
+- **Disproof test:** Compare multi-year heat outage risk and cooling equipment cost between blurry regional sizing and hourly local site sizing.
+- **Verified proof:** [Lab Check] Local cooling-sizing tests (`lab07_weather_datacenter_codesign`) cut forecast error growth sharply and trimmed cooling capital cost by nearly a fifth while staying safely below the outage target.
+- **Takeaway:** Sharper physical sensing turns expensive worst-case guesswork into safe, verified hardware savings.
 
-<!-- Speaker Notes: Leave the audience with one strategic takeaway for 2027 to 2031: code generation is getting cheap, so the real moat is the verified feedback loop. -->
+<!-- Speaker Notes: Better weather sensing is not just a science demo. At data-center scale, sharper local heat readings directly save millions in cooling equipment. -->
+
+---
+
+## Slide 10 · By the Time a Person Answers an Alert, a Bad Live Change Has Already Crashed the Service
+
+*Automatic local switches must flip traffic back to a proven safe rule faster than incoming requests can overflow the queue.*
+
+**Why-Question:** Why must live AI system controllers rely on fast automatic fallbacks instead of waiting for a paged engineer to undo a bad change?
+
+- **What happens:** Live AI controllers earn wider authority only when paired with fast automatic local switches that revert unsafe states immediately.
+- **Why it works:** Recovery must finish faster than a queue can fill; automatic local switches react in seconds instead of minutes.
+- **Why it breaks:** Feedback or delay limit: any human-in-the-loop rollback slower than queue fill time guarantees dropped traffic during faults.
+- **Disproof test:** Inject an identical routing fault under unguarded control, slow human paging, and a fast local fallback switch, then count dropped requests.
+- **Verified proof:** [Lab Check] Local fault-recovery tests (`lab08_revision_authority_guardrails`) kept peak queues small and dropped zero requests under a fast automatic switch, while human paging dropped over a thousand.
+- **Takeaway:** Grant live autonomous control only after proving an automatic fallback reacts faster than the physical queue can fill.
+
+<!-- Speaker Notes: Human judgment belongs in setting the safety line and reviewing what happened afterward, not racing a filling network queue at three in the morning. -->
+
+---
+
+## Slide 11 · Writing Code Is Getting Cheap, So Reliable Test Harnesses Become the Real Advantage
+
+*In the years ahead, teams that own real traffic recordings and strict physical tests will outpace teams relying on bigger AI models alone.*
+
+**Why-Question:** Why will verified hardware feedback loops create a deeper competitive advantage than larger language models alone?
+
+- **What happens:** Engineering teams shift effort from hand-writing static rules to building fast, isolated hardware test harnesses and real traffic replays.
+- **Why it works:** Verified feedback compounds with every new model release, turning cheap code drafts into immediate power and latency savings.
+- **Why it breaks:** Waiting or movement limit: if test simulators drift away from live cluster hardware, automated search optimizes the wrong machine.
+- **Disproof test:** Compare total serving cost per million requests over a year between a team buying larger prompts versus a team building strict hardware test harnesses.
+- **Verified proof:** [3-5 Year Outlook] Grounded in the audited first-principles modules and passing local hardware-physics checks across this repository.
+- **Takeaway:** Build the isolated test harness and real traffic trace first; better AI models will then compound your lead automatically.
+
+<!-- Speaker Notes: Leave everyone with one clear strategic picture: code generation is getting cheap, so the lasting moat is the verified test loop. -->
