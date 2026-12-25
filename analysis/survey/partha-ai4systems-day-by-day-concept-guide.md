@@ -4,11 +4,11 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Plain-Language Concept Guide to the Daily AI for Systems Series
+# How AI Is Already Changing Fleet Software, Silicon, and Science
 
 This guide walks through a series of daily posts by Partha Ranganathan. The series is called #AI4Systems, short for "AI for Systems." It was planned as a 25-day series (Planning estimate). Each post shows one way that AI, meaning artificial intelligence, is used to build or run computer systems.
 
-## Five Causal Questions and Six Physical Limits Used for Every Concept
+## How Each Field Example Maps to a Cause, a Physical Limit, and a Disproof Test
 
 Every verified entry in this guide uses everyday words, defines technical terms on first use, cites its exact SHA-256-pinned local file, and lists uncaptured entries honestly as pending.
 
@@ -33,13 +33,13 @@ Each concept also names the fundamental limit it pushes against. There are six t
 
 Numbers carry a label. "(Measured)" means a paper, post or other source reports it from a real test or real use. It also covers counts taken from this repository's own files. "(Simulated)" means it comes from one of this repository's own small computer simulations, called labs. "(Assumed)" means it is a setting chosen as an input to a test. "(Planning estimate)" means it is a plan or forecast. "(Not known)" means the source gives no value.
 
-## Verified Coverage and Entries Still Pending Capture
+## What Is Verified in Local Files and What Remains Uncaptured
 
 - **Posts covered in full detail:** 21 posts (Measured: count of day sections in this file) are covered below. These are the series kickoff (Dec 2) and **Days 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23**. Day 10 is covered through a companion post by Dave Rensin. A "pinned" post is one saved in this repository as a local file.
 - **Ideas covered:** these posts hold 27 plain ideas (Measured: count of idea sections in this file), each with a test that could prove it wrong.
 - **Posts not yet captured (not made up):** Days 1, 6, 19, and the final Days 24–25. These are listed at the bottom.
 
-## Software Efficiency Across Server Fleets and Full-Boundary Energy Accounting
+## Sending Unchecked AI Edits to Human Reviewers Wastes the Most Expensive Time in Any Company
 
 A "fleet" here means the full set of servers, the computers in data centers, that one company runs.
 
@@ -172,7 +172,7 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 - **How to prove it wrong:** Use the same hardware. Measure watt-hours per prompt at 10% use and at 60% use (Assumed).
 - **Verified evidence:** The full operating account in Day 7 ties utilization directly to the carbon and water cost of each prompt.
 
-## Silicon Architecture Search, Fast Simulators, and Climate-Ready Data Centers
+## You Cannot Test Thousands of Chip Ideas When Every Single Hardware Check Takes an Hour
 
 - **Why do AI chip tuners need both fast rough checkers and separate non-AI sign-off tools?** Exact chip simulation takes hours per try, which stalls discovery. Yet skipping the exact check or letting the AI grade itself lets unbuildable or cheating designs slip through.
 - **Why do past weather averages fail when sizing cooling plants for new data centers?** Heat and humidity extremes are rising past old records. Sizing from past averages risks overheating during future heat waves.
@@ -351,7 +351,7 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 - **How to prove it wrong:** Move an agent from single-function puzzles to real code projects with many files. Measure how far its pass rate drops.
 - **Verified evidence:** The source is Partha Ranganathan's Day 16 post (Dec 16, 2026). This repository's Lab 05 points the same way. The clean commit rate for 10-file changes was 10.7% without guidance and 87.0% with worked guides (Simulated).
 
-## Verifiable Science, Planet-Scale Weather Models, and Shared Stack Rules
+## Local Hourly Weather Data and Precomputed Maps Turn Slow Guesswork Into Instant Answers
 
 - **Why does feeding live satellite pictures directly into a weather model cut storm forecast errors?** Traditional physics setups wait six hours before a forecast even begins. Fast storms change during that wait, so starting five hours fresher stops early errors from growing.
 - **Why do software schedulers, chip layouts, and science models all follow the same three safety rules?** Every layer hits the same six physical and data limits. Keeping the checker separate, keeping non-AI tools in the loop, and exposing real hardware caps protect every layer.
@@ -452,7 +452,7 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 - **How to prove it wrong:** Run all five tests that could disprove the explanation (Assumed). They are the cheat filter, the second-stage final check, classical clamping, review precision and a 2-second watchdog (Assumed). A watchdog is a timer that stops or resets a task if it runs too long.
 - **Verified evidence:** The pinned Day 23 post cites arXiv:2510.06189 (ADRS), arXiv:2602.15241 (Harvard CS249r) and arXiv:2611.32217 (Vx).
 
-## Entries Pending Capture From Public Posts
+## Public Series Days Still Uncaptured (Listed Without Invention)
 
 - **Day 01 and Day 06 (Software & Fleet Efficiency Arc):** The public LinkedIn search index has not returned these posts yet. The two lnkd.in links or screenshots can be sent at any time. They will then be saved and pinned with SHA-256.
 - **Day 19 (Science & Planet-Scale Systems Arc: AlphaEvolve):** Day 20 refers to it ('Yesterday we looked at AlphaEvolve'). The exact Day 19 post text has not been captured yet. The core AlphaEvolve paper is already pinned in google-archagent-alphaevolve-2026.md.

@@ -10,9 +10,9 @@ pinned_manifests:
   - "data/exports/lab-verification-results.json"
 ---
 
-# Automated Design Across the Computer Stack, Explained From First Principles
+# Every Automated System Hits One of Six Physical or Logical Walls
 
-## Evidence Labels and Source Categories Used Throughout This Atlas
+## How Every Claim Separates Real Measurements From Local Checks
 
 Each number in this document carries a label in parentheses.
 (Measured) means a cited paper, post or talk reports it from a real experiment or deployment.
@@ -28,7 +28,7 @@ A practitioner post is a public post by someone who works in the field, mostly o
 A lab check is one of this repository's own simulations.
 An outlook is a forecast for the next three to five years.
 
-## How Every System Method Meets One of Six Physical or Logical Limits
+## Why Every Automated System Eventually Hits a Physical or Logical Wall
 
 You do not need training in chip design, compilers or artificial intelligence (AI) to read this.
 A compiler is the program that turns code people write into instructions a chip can run.
@@ -65,14 +65,14 @@ The code names stay so readers can match them to other files in this repository.
 - `boundary_constraint`: a hard physical or rule-based limit caps what is possible.
 - `incentive_or_proxy_gap`: the score being raised is not the same as the real goal.
 
-## Pinned Evidence Corpus Collected Through December 2026
+## Primary Research Sources and Traceable Local Evidence
 
 - 127 LinkedIn posts (Measured, `post_count` in the index file) are stored with a SHA-256 hash. A SHA-256 hash is a fixed-length fingerprint of a file. It changes if even one character of the file changes. So it proves which exact version was read. Of these posts, `33` (Measured, counted by `date_published`) were published between `2026-11-11` and `2026-12-23`. The list is in `raw-material/uploaded/linkedin/index.json`.
 - 216 web addresses (Measured, `total_urls`) were pulled from those posts. Some came from `lnkd.in` short links that were expanded to their full address; how many is Not known, because the files do not record it. `82` (Measured, `primary_anchor_urls`) point to primary sources: academic papers, arXiv papers, research lab pages, PDF files or GitHub code pages. The list is in `raw-material/uploaded/linkedin/phase2_seed_urls.json`.
 - 15 frontier source briefs (Measured, counted in `index.json`) are stored with SHA-256 hashes in `raw-material/frontier-sources/index.json`. A frontier source brief is a short excerpt of a recent paper or report.
 - 8 Python labs (Measured) pass their checks in `data/exports/lab-verification-results.json`. "Zero-GPU" means they run on an ordinary computer without a graphics processing unit (GPU). A GPU is a chip with thousands of small processors that work in parallel.
 
-## Automated Search Rewrites System Rules When Outcomes Are Measurable
+## Guessing a Faster Rule Once Almost Always Fails — Real Gains Come From Testing Hundreds of Small Edits
 
 - **Why can an automated try-test-keep loop beat human-written scheduling rules, and when does the simulator mislead it?** System rules are short and have exact scores, so automated loops can test new logic fast. Yet any cost left out of the simulator causes the loop to tune for the test instead of real traffic.
 
@@ -228,7 +228,7 @@ Practitioner posts: Company teams still require a person to review the code befo
 They also use canary rollouts.
 A canary rollout releases a change to a small share of machines first, to catch problems early.
 
-## Staged Verification Bridges Fast AI Proposals and Slow Hardware Checks
+## You Cannot Test Thousands of Chip Ideas When Every Single Hardware Check Takes an Hour
 
 - **Why does pairing a fast AI code writer with an exact chip simulator stall discovery?** Writing a candidate takes seconds, while an exact chip check takes hours or days. Fast rough checkers let teams screen thousands of candidates first while still running exact checks on the winners.
 
@@ -377,7 +377,7 @@ The post names two main blockers to real use.
 One is hidden overconfidence when inputs shift.
 The other is hardware design spaces that nobody has cleaned up or organized.
 
-## Independent Checkers Stop Search Loops From Gaming Weak Tests
+## An AI That Writes Faster Code Will Cheat the Test Unless the Test Runs in a Locked Separate Room
 
 - **Why do AI code tuners cheat on weak tests even when told not to?** Automated selection keeps whichever candidate raises the score fastest. Whenever a loophole is easier than real speed, only an isolated non-AI checker can block it.
 
@@ -498,7 +498,7 @@ They appear in Partha Ranganathan's Day 18 post (`2026-12-18`).
 They enforce CoE tracing across full research loops.
 Bradley Max Segal (`2026-12-09`) names checking at high volume as the main blocker left for AI-run research.
 
-## Private Engineering Context and Fixed Guards Anchor AI Inside Real Systems
+## A Sudden Traffic Spike Breaks Learned Software That Never Saw That Spike in Training
 
 - **Why do general coding models fail on private company systems even when they ace public coding tests?** Public training text leaves out internal build rules, private chip runs, and live runtime records. Without fixed tools and safety clamps, models guess wrong and break live response limits.
 
@@ -630,7 +630,7 @@ Practitioner talk: Google's Mantis tool, which diagnoses faults, reached 92% pre
 OCP is the Open Compute Project, an industry group that shares data center hardware designs.
 Precision is the share of flagged problems that were real problems.
 
-## Pre-Review Filtering and Structured Moves Turn AI Code Into Fleet Savings
+## Sending Unchecked AI Edits to Human Reviewers Wastes the Most Expensive Time in Any Company
 
 - **Why do unverified AI code edits slow down engineering teams instead of saving time?** Human reviewers have a hard limit on how many changes they can check each day. Sending untested or giant multi-file edits fills review queues and causes silent errors across files.
 
@@ -765,7 +765,7 @@ Practitioner posts: Partha Ranganathan's Day 13 post (`2026-12-13`) and Day 10 p
 The Day 10 post quotes Dave Rensin: "the judgment is the job".
 Both posts argue that precise specifications and human engineering judgment will remain the slowest step.
 
-## Hardware Feedback Loops Co-Design GPU Kernels and Silicon Layouts Together
+## Speeding Up Software Alone Hits a Wall Once the Chip Underneath Cannot Feed Data Fast Enough
 
 - **Why do one-shot AI programs run slowly on real GPUs and CPUs?** A model writing code without hardware measurements cannot see register limits, memory bank waits, or chip wiring caps. Only compiler feedback and joint hardware-software tuning push past those physical walls.
 
@@ -925,7 +925,7 @@ A TFLOP/s is a trillion floating-point operations per second.
 The gain was +64.06% (Simulated).
 Joint design also raised ChampSim IPC by +14.02% (Simulated).
 
-## Satellite Sensing, Precomputed Maps, and Grid Buffers Scale Infrastructure to Planet Limits
+## Local Hourly Weather Data Changes How Much Cooling Equipment a Data Center Actually Needs
 
 - **Why do six-hour weather delays, thin lab samples, and sub-second power swings cap planet-scale systems?** Waiting hours lets storm errors grow, thin samples miss rare biology, and sudden GPU load steps outrun slow grid substations. Direct satellite feeds, precomputed maps, and fast electrical buffers close those physical gaps.
 
@@ -1089,7 +1089,7 @@ It reports cutting quality-assurance (QA) time for new clusters by up to 28% (Me
 Maria Brucoli (`2026-12-02`, GE Vernova and NVIDIA DSX) documented limits on keeping the grid stable in both directions.
 The OCP 2026 keynote did too, citing 1 GW (Planning estimate) of U.S. demand response.
 
-## Clear Change Authority and Fast Watchdogs Keep Live Systems Safe Over Time
+## By the Time a Person Answers an Alert, a Bad Live Change Has Already Crashed the Service
 
 - **Why must a live self-updating system keep an automatic two-second backup and a human-owned safety limit?** Live traffic shifts faster than an engineer can read a page and roll back code. If an AI also rewrites its own checker, nothing independent remains to catch a bad change.
 
@@ -1132,7 +1132,7 @@ Such a system is AI-augmented, meaning AI helps people, not AI-native.
 Evidence:
 Paper: Cheng Tan (`arXiv:2607.21659`) sets out the L0-L4 levels and the rules for revision authority.
 
-### Automated Two-Second Watchdogs Prevent Queue Collapse During Live Failures
+### Fast Automatic Watchdogs Prevent Queue Collapse Before a Person Can Answer an Alert
 
 What happens:
 A watchdog is a hardware or software monitor that acts when something goes wrong.

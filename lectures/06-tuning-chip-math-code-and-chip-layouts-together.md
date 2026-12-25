@@ -3,7 +3,7 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Tuning Chip Math Code and Chip Layouts Together
+# Speeding Up Software Alone Hits a Wall Once the Chip Underneath Cannot Feed Data Fast Enough
 
 Modern AI runs on graphics chips packed with thousands of tiny math circuits. Software teams write tight math programs to feed those circuits. Hardware teams lay out the silicon memories and control rules inside the chip. For decades, those two teams worked behind separate walls. That split hits a hard physical ceiling.
 
@@ -45,7 +45,7 @@ Step through four design choices on the exact same silicon area budget:
 
 With `T = 224` on `320 KB` of fast memory, reachable speed jumps to `203.88 TFLOP/s`. That is `64.06%` faster than software-only tuning under the exact same silicon budget. Giving up a small slice of idle math circuits to buy fast memory produces much higher real speed.
 
-## Why do blind AI edits fail on graphics chips while measured edits reach 99% correctness?
+## Why Do Blind AI Edits Fail on Graphics Chips While Profiler-Guided Edits Hold Up?
 
 Graphics-chip math code is unforgiving. Thousands of workers run at once and share tiny memory banks. One wrong index reads past memory bounds. One missing wait point scrambles shared numbers. Two workers reading the same memory slice at once cause a lane clash and must take turns.
 

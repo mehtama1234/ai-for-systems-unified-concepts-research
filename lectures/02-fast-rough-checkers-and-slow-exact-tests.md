@@ -3,7 +3,7 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Fast Rough Checkers and Slow Exact Tests
+# You Cannot Test Thousands of Chip Ideas When Every Single Hardware Check Takes an Hour
 
 An AI code writer can draft a new server rule, compiler pass, or chip layout in two seconds. Proving that the design actually works on real hardware can take an hour or a full day.
 

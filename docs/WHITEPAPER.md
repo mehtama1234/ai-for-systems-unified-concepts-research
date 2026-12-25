@@ -78,7 +78,7 @@ In `lab08_revision_authority_guardrails` (`4`-level L1–L4 authority ladder, gr
 - **Human Paging (`60 s` delay):** Peak queue hit **2,500.0**, SLA violation lasted **133 s**, and **1,160.0** requests were dropped (unguarded: `137 s`, `2,900.0` dropped).
 - **Automated Watchdog (`2 s` delay):** Peak queue dropped **13.89x** to **180.0**, SLA violation time fell **16.62x** to **8 s**, and **0.0** requests were dropped.
 
-## Reproducible Verification Ledger Across All 8 Systems Mechanisms
+## How Every Systems Experiment Tests Speed, Memory, and Verification
 
 | # | Mechanism | Fundamental Limit | Key Verified Lab Result |
 | --- | --- | --- | --- |

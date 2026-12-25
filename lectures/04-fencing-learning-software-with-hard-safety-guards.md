@@ -3,7 +3,7 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Fencing Learning Software With Hard Safety Guards
+# A Sudden Traffic Spike Breaks Learned Software That Never Saw That Spike in Training
 
 An AI tuner trained on public code and calm traffic logs can look brilliant in a test lab. Put that same unchecked tuner on a live server cluster, and one traffic spike can cause an outage.
 

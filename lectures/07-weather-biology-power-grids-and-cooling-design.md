@@ -3,7 +3,7 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Weather, Biology, Power Grids, and Cooling Design
+# Local Hourly Weather Data Changes How Much Cooling Equipment a Data Center Actually Needs
 
 Forecasting local storms, sizing a data-center cooling plant for `15` years, and mapping human DNA look unrelated at first glance. Each one actually hits the exact same physical limit. All three study huge natural systems where real measurements arrive late, cover too little ground, or cost too much to repeat.
 
@@ -17,7 +17,7 @@ Every physical system has far more moving parts than sensors can watch at once. 
 
 In every case, sparse or slow real-world data sets the ceiling. Clever math alone cannot replace missing measurements.
 
-## Why does waiting six hours to launch a weather forecast multiply storm errors?
+## Why Does Waiting for Slow Physics Solvers Multiply Fast Storm Forecast Errors?
 
 Earth's atmosphere is chaotic. Tiny errors in starting air readings do not stay small. They multiply by the same factor during every equal stretch of time.
 
@@ -64,7 +64,7 @@ In the `131,400`-hour simulation, the true `99.9`th-percentile site wet-bulb tem
 
 Subtract `\$61.95M` from `\$76.12M`. Sharper site data saves `\$14.17M` (`18.61%`) on one building. Its 15-year overheat share stays at `0.000373`, well below the `0.001` uptime limit.
 
-## Why does precomputing nine billion DNA answers once beat running a model for every question?
+## Why Does Precomputing a Reference Biology Atlas Once Beat Running a Model for Every Question?
 
 Living cells pack millions of active chemical parts into tiny spaces. AlphaFold 2 solved the 50-year protein-shape problem. It published over `200 million` structures used by `3+ million` researchers across `190+` countries (Day 22 posts, `Screenshot_20261223_115801_LinkedIn.jpg` through `115812`). AlphaFold 3 extended shape and binding predictions to proteins, DNA, RNA, and small drug molecules.
 
