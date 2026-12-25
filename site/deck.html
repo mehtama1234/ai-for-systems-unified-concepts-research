@@ -5,62 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI for Systems — Checked Loops From Fleet Code to Silicon and Planet-Scale Infrastructure</title>
   <meta name="description" content="Conference keynote deck on checked AI loops that design, verify, and safely tune fleet code, computer chips, math kernels, and planet-scale data center infrastructure." />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <style>
-    @font-face {
-      font-family: 'Fraunces';
-      font-style: normal;
-      font-weight: 100 900;
-      font-display: swap;
-      src: url('../kit/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'Fraunces';
-      font-style: italic;
-      font-weight: 100 900;
-      font-display: swap;
-      src: url('../kit/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'Source Serif 4';
-      font-style: normal;
-      font-weight: 200 900;
-      font-display: swap;
-      src: url('../kit/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'IBM Plex Sans Condensed';
-      font-style: normal;
-      font-weight: 500;
-      font-display: swap;
-      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'IBM Plex Sans Condensed';
-      font-style: normal;
-      font-weight: 600;
-      font-display: swap;
-      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2');
-    }
-
     :root {
-      --paper: #F4EDE1;
-      --sheet: #FBF7F0;
-      --sand: #ECE4D5;
-      --sand-deep: #E4D8C5;
-      --frame: #D9CDBA;
-      --frame-strong: #C9B9A3;
-      --caramel: #C99A5B;
-      --tan: #8F7356;
-      --mocha: #5A4638;
-      --espresso: #3A2E26;
-      --espresso-mid: #2B2622;
-      --espresso-deep: #1E1713;
-      --rust: #9A4A22;
-      --rust-soft: #F6E9E1;
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-serif: 'Source Serif 4', Georgia, serif;
-      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      --font-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
       --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     }
 
@@ -69,9 +17,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--paper);
-      color: var(--espresso-mid);
-      font-family: var(--font-sans);
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       min-height: 100%;
       overflow-x: hidden;
@@ -83,13 +31,13 @@
       top: 0; left: 0; right: 0;
       height: 52px;
       background: var(--espresso);
-      color: var(--sheet);
+      color: var(--on-espresso);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
       z-index: 100;
-      border-bottom: 2px solid var(--espresso-deep);
+      border-bottom: 2px solid var(--espresso-rule);
       gap: 10px;
       font-size: 13px;
     }
@@ -100,11 +48,11 @@
       min-width: 0;
     }
     .brand-pill {
-      font-family: var(--font-cond);
+      font-family: var(--font-label);
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--peach);
       font-size: 14px;
       padding-right: 10px;
       border-right: 1px solid rgba(251, 247, 240, 0.22);
@@ -118,15 +66,15 @@
       border-radius: 4px;
       white-space: nowrap;
     }
-    .nav-link:hover { background: rgba(251, 247, 240, 0.14); color: var(--sheet); }
+    .nav-link:hover { background: rgba(243, 237, 226, 0.14); color: var(--on-espresso); }
 
     .ctrl-btn, .slide-select {
-      background: rgba(251, 247, 240, 0.11);
-      color: var(--sheet);
+      background: rgba(243, 237, 226, 0.11);
+      color: var(--on-espresso);
       border: 1px solid rgba(251, 247, 240, 0.26);
       border-radius: 4px;
       padding: 5px 10px;
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
@@ -135,26 +83,26 @@
     }
     .ctrl-btn:hover, .slide-select:hover {
       background: rgba(251, 247, 240, 0.2);
-      border-color: var(--caramel);
+      border-color: var(--peach);
     }
     .ctrl-btn.active {
       background: var(--rust);
-      border-color: var(--caramel);
-      color: var(--sheet);
+      border-color: var(--peach);
+      color: var(--on-rust);
     }
     .ctrl-btn:disabled {
       opacity: 0.42;
       cursor: default;
     }
     .slide-select {
-      background: var(--espresso-deep);
+      background: var(--espresso);
       max-width: 280px;
       text-overflow: ellipsis;
     }
     .slide-counter {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--caramel);
+      color: var(--peach);
       white-space: nowrap;
     }
 
@@ -162,7 +110,7 @@
       position: fixed;
       top: 52px; left: 0; right: 0;
       height: 4px;
-      background: var(--frame);
+      background: var(--line);
       z-index: 99;
     }
     .progress-fill {
@@ -192,8 +140,8 @@
       display: none;
       width: 1280px;
       height: 720px;
-      background: var(--sheet);
-      border: 1.5px solid var(--frame);
+      background: var(--paper);
+      border: 1.5px solid var(--line);
       border-radius: 6px;
       box-shadow: 0 20px 54px rgba(58, 46, 38, 0.14), 0 2px 8px rgba(58, 46, 38, 0.08);
       padding: 24px 36px 18px 36px;
@@ -205,8 +153,8 @@
     .slide.active { display: flex; }
     .slide.dark {
       background: var(--espresso);
-      color: var(--sheet);
-      border-color: var(--espresso-deep);
+      color: var(--on-espresso);
+      border-color: var(--ink);
       box-shadow: 0 24px 60px rgba(30, 23, 19, 0.36);
     }
 
@@ -216,7 +164,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      border-bottom: 1.5px solid var(--frame);
+      border-bottom: 1.5px solid var(--line);
       padding-bottom: 10px;
       margin-bottom: 10px;
       flex-shrink: 0;
@@ -224,16 +172,16 @@
     .slide.dark .slide-head { border-bottom-color: rgba(201, 154, 91, 0.32); }
 
     .kicker {
-      font-family: var(--font-cond);
+      font-family: var(--font-label);
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--tan);
+      color: var(--muted);
       margin-bottom: 2px;
     }
     .kicker.focal { color: var(--rust); }
-    .slide.dark .kicker { color: var(--caramel); }
+    .slide.dark .kicker { color: var(--peach); }
 
     .slide-title {
       font-family: var(--font-display);
@@ -241,17 +189,17 @@
       font-weight: 700;
       line-height: 1.15;
       margin: 0;
-      color: var(--espresso-deep);
+      color: var(--ink);
       letter-spacing: -0.01em;
     }
-    .slide.dark .slide-title { color: var(--sheet); }
+    .slide.dark .slide-title { color: var(--on-espresso); }
 
     .slide-sub {
       margin: 5px 0 0;
-      font-family: var(--font-serif);
+      font-family: var(--font-body);
       font-size: 14.5px;
       line-height: 1.36;
-      color: var(--mocha);
+      color: var(--muted);
       max-width: 1020px;
     }
     .slide.dark .slide-sub {
@@ -273,25 +221,25 @@
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 4px;
-      border: 1px solid var(--frame-strong);
+      border: 1px solid var(--line-strong);
       background: var(--sand);
-      color: var(--espresso);
+      color: var(--ink);
       white-space: nowrap;
     }
     .ev-badge.focal {
-      background: var(--rust-soft);
+      background: var(--peach-soft);
       border-color: var(--rust);
       color: var(--rust);
     }
     .ev-badge.outlook {
       background: var(--espresso);
-      border-color: var(--espresso-deep);
-      color: var(--caramel);
+      border-color: var(--espresso-rule);
+      color: var(--peach);
     }
     .slide.dark .ev-badge {
       background: rgba(201, 154, 91, 0.15);
       border-color: rgba(201, 154, 91, 0.45);
-      color: var(--caramel);
+      color: var(--peach);
     }
 
     /* Slide Body */
@@ -334,51 +282,51 @@
     .kpi-box {
       background: rgba(251, 247, 240, 0.08);
       border: 1px solid rgba(201, 154, 91, 0.35);
-      border-top: 3px solid var(--caramel);
+      border-top: 3px solid var(--peach);
       border-radius: 6px;
       padding: 10px 12px;
     }
     .kpi-box.focal { border-top-color: var(--rust); }
     .kpi-box.light {
-      background: var(--paper);
-      border: 1px solid var(--frame);
-      border-top: 3px solid var(--espresso);
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mark-1);
     }
     .kpi-box.light.focal {
-      background: var(--rust-soft);
-      border-color: var(--frame-strong);
+      background: var(--peach-soft);
+      border-color: var(--line-strong);
       border-top-color: var(--rust);
     }
     .kpi-num {
       font-family: var(--font-mono);
       font-size: 21px;
       font-weight: 700;
-      color: var(--caramel);
+      color: var(--peach);
       margin-bottom: 2px;
     }
-    .kpi-box.light .kpi-num { color: var(--espresso-deep); }
+    .kpi-box.light .kpi-num { color: var(--ink); }
     .kpi-box.light.focal .kpi-num { color: var(--rust); }
     .kpi-desc {
       font-size: 12px;
       line-height: 1.36;
       color: rgba(251, 247, 240, 0.9);
     }
-    .kpi-box.light .kpi-desc { color: var(--espresso-mid); }
+    .kpi-box.light .kpi-desc { color: var(--ink); }
 
     .card {
-      background: var(--paper);
-      border: 1px solid var(--frame);
-      border-top: 3px solid var(--espresso);
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mark-1);
       border-radius: 6px;
       padding: 10px 13px;
     }
-    .card.focal { border-top-color: var(--rust); background: var(--rust-soft); }
-    .card.caramel { border-top-color: var(--caramel); }
+    .card.focal { border-top-color: var(--rust); background: var(--peach-soft); }
+    .card.caramel { border-top-color: var(--peach); }
     .card-kicker {
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--tan);
+      color: var(--muted);
       margin-bottom: 3px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -388,13 +336,13 @@
       font-family: var(--font-display);
       font-size: 15px;
       margin: 0 0 3px;
-      color: var(--espresso-deep);
+      color: var(--ink);
     }
     .card p {
       margin: 0;
       font-size: 13px;
       line-height: 1.4;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
 
     .bullets {
@@ -410,7 +358,7 @@
       padding-left: 14px;
       font-size: 13.5px;
       line-height: 1.4;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
     .bullets li::before {
       content: "";
@@ -420,22 +368,22 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--espresso);
+      background: var(--mark-1);
     }
     .bullets li.focal::before { background: var(--rust); }
-    .bullets strong { color: var(--espresso-deep); }
+    .bullets strong { color: var(--ink); }
 
     .plate-frame {
       margin: 0;
       background: var(--sand);
-      border: 1.5px solid var(--frame-strong);
+      border: 1.5px solid var(--line-strong);
       border-radius: 6px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
     .slide.dark .plate-frame {
-      background: var(--espresso-deep);
+      background: var(--espresso);
       border-color: rgba(201, 154, 91, 0.42);
     }
     .plate-frame img {
@@ -450,8 +398,8 @@
       padding: 6px 11px;
       font-size: 11px;
       line-height: 1.32;
-      color: var(--mocha);
-      border-top: 1px solid var(--frame);
+      color: var(--muted);
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -463,8 +411,8 @@
     }
 
     .svg-box {
-      background: var(--paper);
-      border: 1.5px solid var(--frame);
+      background: var(--page);
+      border: 1.5px solid var(--line);
       border-radius: 6px;
       padding: 8px 10px;
       display: flex;
@@ -488,15 +436,15 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 12.5px;
-      background: var(--sheet);
-      border: 1px solid var(--frame);
+      background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: 6px;
       overflow: hidden;
     }
     .lab-table th {
       background: var(--espresso);
-      color: var(--sheet);
-      font-family: var(--font-cond);
+      color: var(--on-espresso);
+      font-family: var(--font-label);
       font-size: 12px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -505,15 +453,15 @@
     }
     .lab-table td {
       padding: 6px 10px;
-      border-bottom: 1px solid var(--frame);
-      color: var(--espresso-mid);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
       line-height: 1.32;
     }
-    .lab-table tr:nth-child(even) td { background: var(--paper); }
+    .lab-table tr:nth-child(even) td { background: var(--page); }
     .lab-table td.lab-id {
       font-family: var(--font-mono);
       font-weight: 700;
-      color: var(--espresso-deep);
+      color: var(--ink);
       white-space: nowrap;
       width: 72px;
     }
@@ -534,7 +482,7 @@
     .test-row {
       background: rgba(251, 247, 240, 0.08);
       border: 1px solid rgba(201, 154, 91, 0.34);
-      border-left: 4px solid var(--caramel);
+      border-left: 4px solid var(--peach);
       border-radius: 6px;
       padding: 9px 14px;
       display: flex;
@@ -557,7 +505,7 @@
       font-family: var(--font-display);
       font-size: 15px;
       margin: 0 0 2px;
-      color: var(--caramel);
+      color: var(--peach);
     }
     .test-text p {
       margin: 0;
@@ -572,11 +520,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      border-top: 1px solid var(--frame);
+      border-top: 1px solid var(--line);
       padding-top: 7px;
       margin-top: 6px;
       font-size: 11px;
-      color: var(--mocha);
+      color: var(--muted);
       flex-shrink: 0;
     }
     .slide.dark .slide-foot {
@@ -589,7 +537,7 @@
       text-align: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--tan);
+      color: var(--muted);
       padding: 4px 16px 14px;
       opacity: 0.78;
     }
@@ -598,9 +546,9 @@
     .notes-drawer {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: var(--espresso-deep);
-      color: var(--sheet);
-      border-top: 3px solid var(--caramel);
+      background: var(--espresso);
+      color: var(--on-espresso);
+      border-top: 3px solid var(--peach);
       padding: 14px 28px 18px;
       z-index: 120;
       display: none;
@@ -614,16 +562,16 @@
       margin-bottom: 6px;
     }
     .notes-label {
-      font-family: var(--font-cond);
+      font-family: var(--font-label);
       font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--peach);
       font-weight: 600;
     }
     .notes-text {
       margin: 0;
-      font-family: var(--font-serif);
+      font-family: var(--font-body);
       font-size: 15px;
       line-height: 1.5;
       color: rgba(251, 247, 240, 0.94);
@@ -647,13 +595,13 @@
       align-items: center;
       max-width: 1240px;
       margin: 0 auto 18px;
-      color: var(--sheet);
+      color: var(--on-espresso);
     }
     .overview-head h2 {
       font-family: var(--font-display);
       font-size: 22px;
       margin: 0;
-      color: var(--caramel);
+      color: var(--peach);
     }
     .overview-grid {
       display: grid;
@@ -663,16 +611,16 @@
       margin: 0 auto;
     }
     .ov-card {
-      background: var(--sheet);
-      color: var(--espresso-mid);
-      border: 2px solid var(--frame);
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--line);
       border-radius: 6px;
       padding: 13px;
       cursor: pointer;
       text-align: left;
       transition: transform 0.14s, border-color 0.14s;
     }
-    .ov-card:hover { transform: translateY(-2px); border-color: var(--caramel); }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--peach); }
     .ov-card.current { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
     .ov-num {
       font-family: var(--font-mono);
@@ -735,10 +683,51 @@
       .lab-table { display: block; overflow-x: auto; }
     }
 
+
+    /* Dark-theme inline SVG remapping for light slides using official kit/tokens.css variables */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#2b2622" i] { fill: var(--ink); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#2b2622" i] { stroke: var(--ink); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#3a2e26" i] { fill: var(--mark-1); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#3a2e26" i] { stroke: var(--mark-1); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#9a4a22" i] { fill: var(--rust); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#9a4a22" i] { stroke: var(--rust); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#e3b98f" i] { fill: var(--peach-soft); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#e3b98f" i] { stroke: var(--peach); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#cdbfa9" i] { fill: var(--line-strong); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#cdbfa9" i] { stroke: var(--line-strong); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#fbf7f0" i] { fill: var(--paper); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#fbf7f0" i] { stroke: var(--paper); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#ece4d5" i] { fill: var(--sand); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#ece4d5" i] { stroke: var(--sand); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#5a5047" i] { fill: var(--muted); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#5a5047" i] { stroke: var(--muted); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#d9cdba" i] { fill: var(--line); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#d9cdba" i] { stroke: var(--line); }
+    }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#2b2622" i] { fill: var(--ink); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#2b2622" i] { stroke: var(--ink); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#3a2e26" i] { fill: var(--mark-1); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#3a2e26" i] { stroke: var(--mark-1); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#9a4a22" i] { fill: var(--rust); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#9a4a22" i] { stroke: var(--rust); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#e3b98f" i] { fill: var(--peach-soft); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#e3b98f" i] { stroke: var(--peach); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#cdbfa9" i] { fill: var(--line-strong); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#cdbfa9" i] { stroke: var(--line-strong); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#fbf7f0" i] { fill: var(--paper); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#fbf7f0" i] { stroke: var(--paper); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#ece4d5" i] { fill: var(--sand); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#ece4d5" i] { stroke: var(--sand); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#5a5047" i] { fill: var(--muted); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#5a5047" i] { stroke: var(--muted); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#d9cdba" i] { fill: var(--line); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#d9cdba" i] { stroke: var(--line); }
+
     /* Print / Save PDF */
     @media print {
       @page { size: 1280px 720px; margin: 0; }
-      body { background: #FBF7F0; }
+      body { background: var(--paper); }
       .deck-bar, .progress-track, .notes-drawer, .overview-modal, .page-colophon { display: none !important; }
       .stage { padding: 0; display: block; min-height: auto; }
       .deck-viewport { width: 1280px !important; height: auto !important; transform: none !important; }
@@ -772,6 +761,7 @@
   <div class="deck-bar-right">
     <button type="button" class="ctrl-btn" id="btnOverview" title="Slide index (O)">Index (O)</button>
     <button type="button" class="ctrl-btn" id="btnNotes" title="Speaker notes (N)">Notes (N)</button>
+    <button type="button" class="ctrl-btn" id="btnTheme" title="Toggle light or dark theme (T)" aria-label="Toggle light or dark theme">Dark Theme</button>
     <button type="button" class="ctrl-btn" id="btnPrint" title="Print or save as PDF">Print / PDF</button>
   </div>
 </header>
@@ -802,33 +792,33 @@
           <div class="stack-col">
             <div class="svg-box">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" role="img" aria-label="Four computing layers linked by independent checking gates">
-                <rect x="6" y="12" width="128" height="72" rx="6" fill="#2B2622" stroke="#C99A5B" stroke-width="1.5" />
-                <text x="70" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Fleet Code</text>
-                <text x="70" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Google ECO</text>
+                <rect x="6" y="12" width="128" height="72" rx="6" fill="#2b2622" stroke="#e3b98f" stroke-width="1.5" />
+                <text x="70" y="42" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Fleet Code</text>
+                <text x="70" y="64" text-anchor="middle" fill="#e3b98f" font-size="11" font-family="ui-monospace, monospace">Google ECO</text>
 
-                <line x1="134" y1="48" x2="158" y2="48" stroke="#C99A5B" stroke-width="2" />
-                <polygon points="158,43 166,48 158,53" fill="#C99A5B" />
+                <line x1="134" y1="48" x2="158" y2="48" stroke="#e3b98f" stroke-width="2" />
+                <polygon points="158,43 166,48 158,53" fill="#e3b98f" />
 
-                <rect x="166" y="12" width="128" height="72" rx="6" fill="#2B2622" stroke="#C99A5B" stroke-width="1.5" />
-                <text x="230" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Math Kernels</text>
-                <text x="230" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Kernel Foundry</text>
+                <rect x="166" y="12" width="128" height="72" rx="6" fill="#2b2622" stroke="#e3b98f" stroke-width="1.5" />
+                <text x="230" y="42" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Math Kernels</text>
+                <text x="230" y="64" text-anchor="middle" fill="#e3b98f" font-size="11" font-family="ui-monospace, monospace">Kernel Foundry</text>
 
-                <line x1="294" y1="48" x2="318" y2="48" stroke="#C99A5B" stroke-width="2" />
-                <polygon points="318,43 326,48 318,53" fill="#C99A5B" />
+                <line x1="294" y1="48" x2="318" y2="48" stroke="#e3b98f" stroke-width="2" />
+                <polygon points="318,43 326,48 318,53" fill="#e3b98f" />
 
-                <rect x="326" y="12" width="128" height="72" rx="6" fill="#2B2622" stroke="#C99A5B" stroke-width="1.5" />
-                <text x="390" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Chip Silicon</text>
-                <text x="390" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">ArchAgent &amp; CHIA</text>
+                <rect x="326" y="12" width="128" height="72" rx="6" fill="#2b2622" stroke="#e3b98f" stroke-width="1.5" />
+                <text x="390" y="42" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Chip Silicon</text>
+                <text x="390" y="64" text-anchor="middle" fill="#e3b98f" font-size="11" font-family="ui-monospace, monospace">ArchAgent &amp; CHIA</text>
 
-                <line x1="454" y1="48" x2="478" y2="48" stroke="#C99A5B" stroke-width="2" />
-                <polygon points="478,43 486,48 478,53" fill="#C99A5B" />
+                <line x1="454" y1="48" x2="478" y2="48" stroke="#e3b98f" stroke-width="2" />
+                <polygon points="478,43 486,48 478,53" fill="#e3b98f" />
 
-                <rect x="486" y="12" width="108" height="72" rx="6" fill="#2B2622" stroke="#9A4A22" stroke-width="1.8" />
-                <text x="540" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Data Centers</text>
-                <text x="540" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Prometheus</text>
+                <rect x="486" y="12" width="108" height="72" rx="6" fill="#2b2622" stroke="#9a4a22" stroke-width="1.8" />
+                <text x="540" y="42" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Data Centers</text>
+                <text x="540" y="64" text-anchor="middle" fill="#e3b98f" font-size="11" font-family="ui-monospace, monospace">Prometheus</text>
 
-                <rect x="6" y="96" width="588" height="24" rx="4" fill="#1E1713" stroke="#8F7356" stroke-width="1" />
-                <text x="300" y="112" text-anchor="middle" fill="#ECE4D5" font-size="11.5" font-family="ui-monospace, monospace">Shared Requirement: Independent Verification + Deterministic Safety Limits</text>
+                <rect x="6" y="96" width="588" height="24" rx="4" fill="#2b2622" stroke="#5a5047" stroke-width="1" />
+                <text x="300" y="112" text-anchor="middle" fill="#ece4d5" font-size="11.5" font-family="ui-monospace, monospace">Shared Requirement: Independent Verification + Deterministic Safety Limits</text>
               </svg>
             </div>
 
@@ -885,67 +875,67 @@
         <div class="svg-box">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 270" role="img" aria-label="Five-stage closed checking loop from measurable goal to safe release with automatic fallback">
             <!-- Stage 1 -->
-            <rect x="14" y="24" width="198" height="142" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
-            <rect x="14" y="24" width="198" height="32" rx="8" fill="#3A2E26" />
-            <text x="113" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">1. Measurable Target</text>
-            <text x="113" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Pick one concrete number:</text>
-            <text x="113" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">power cost, reply delay,</text>
-            <text x="113" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">or processor cores used.</text>
+            <rect x="14" y="24" width="198" height="142" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+            <rect x="14" y="24" width="198" height="32" rx="8" fill="#3a2e26" />
+            <text x="113" y="45" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">1. Measurable Target</text>
+            <text x="113" y="84" text-anchor="middle" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Pick one concrete number:</text>
+            <text x="113" y="106" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">power cost, reply delay,</text>
+            <text x="113" y="126" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">or processor cores used.</text>
 
-            <line x1="212" y1="95" x2="244" y2="95" stroke="#3A2E26" stroke-width="2.2" />
-            <polygon points="244,89 254,95 244,101" fill="#3A2E26" />
+            <line x1="212" y1="95" x2="244" y2="95" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="244,89 254,95 244,101" fill="#3a2e26" />
 
             <!-- Stage 2 -->
-            <rect x="254" y="24" width="198" height="142" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
-            <rect x="254" y="24" width="198" height="32" rx="8" fill="#5A4638" />
-            <text x="353" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">2. Candidate Drafts</text>
-            <text x="353" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">AI reads code or chip rules</text>
-            <text x="353" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">and generates many new</text>
-            <text x="353" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">variants in seconds.</text>
+            <rect x="254" y="24" width="198" height="142" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+            <rect x="254" y="24" width="198" height="32" rx="8" fill="#5a5047" />
+            <text x="353" y="45" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">2. Candidate Drafts</text>
+            <text x="353" y="84" text-anchor="middle" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">AI reads code or chip rules</text>
+            <text x="353" y="106" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">and generates many new</text>
+            <text x="353" y="126" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">variants in seconds.</text>
 
-            <line x1="452" y1="95" x2="484" y2="95" stroke="#3A2E26" stroke-width="2.2" />
-            <polygon points="484,89 494,95 484,101" fill="#3A2E26" />
+            <line x1="452" y1="95" x2="484" y2="95" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="484,89 494,95 484,101" fill="#3a2e26" />
 
             <!-- Stage 3 -->
-            <rect x="494" y="24" width="198" height="142" rx="8" fill="#FBF7F0" stroke="#8F7356" stroke-width="2" />
-            <rect x="494" y="24" width="198" height="32" rx="8" fill="#8F7356" />
-            <text x="593" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">3. Fast Screening</text>
-            <text x="593" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Quick approximate checker</text>
-            <text x="593" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">discards broken drafts</text>
-            <text x="593" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">before slow simulators run.</text>
+            <rect x="494" y="24" width="198" height="142" rx="8" fill="#fbf7f0" stroke="#5a5047" stroke-width="2" />
+            <rect x="494" y="24" width="198" height="32" rx="8" fill="#5a5047" />
+            <text x="593" y="45" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">3. Fast Screening</text>
+            <text x="593" y="84" text-anchor="middle" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Quick approximate checker</text>
+            <text x="593" y="106" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">discards broken drafts</text>
+            <text x="593" y="126" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">before slow simulators run.</text>
 
-            <line x1="692" y1="95" x2="724" y2="95" stroke="#9A4A22" stroke-width="2.2" />
-            <polygon points="724,89 734,95 724,101" fill="#9A4A22" />
+            <line x1="692" y1="95" x2="724" y2="95" stroke="#9a4a22" stroke-width="2.2" />
+            <polygon points="724,89 734,95 724,101" fill="#9a4a22" />
 
             <!-- Stage 4 -->
-            <rect x="734" y="24" width="198" height="142" rx="8" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2.2" />
-            <rect x="734" y="24" width="198" height="32" rx="8" fill="#9A4A22" />
-            <text x="833" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">4. Sealed Exact Check</text>
-            <text x="833" y="84" text-anchor="middle" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Separate grader runs exact</text>
-            <text x="833" y="106" text-anchor="middle" fill="#3A2E26" font-size="12" font-family="system-ui, sans-serif">math and unseen tests,</text>
-            <text x="833" y="126" text-anchor="middle" fill="#3A2E26" font-size="12" font-family="system-ui, sans-serif">blocking every shortcut.</text>
+            <rect x="734" y="24" width="198" height="142" rx="8" fill="#ece4d5" stroke="#9a4a22" stroke-width="2.2" />
+            <rect x="734" y="24" width="198" height="32" rx="8" fill="#9a4a22" />
+            <text x="833" y="45" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">4. Sealed Exact Check</text>
+            <text x="833" y="84" text-anchor="middle" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Separate grader runs exact</text>
+            <text x="833" y="106" text-anchor="middle" fill="#3a2e26" font-size="12" font-family="system-ui, sans-serif">math and unseen tests,</text>
+            <text x="833" y="126" text-anchor="middle" fill="#3a2e26" font-size="12" font-family="system-ui, sans-serif">blocking every shortcut.</text>
 
-            <line x1="932" y1="95" x2="960" y2="95" stroke="#3A2E26" stroke-width="2.2" />
-            <polygon points="960,89 970,95 960,101" fill="#3A2E26" />
+            <line x1="932" y1="95" x2="960" y2="95" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="960,89 970,95 960,101" fill="#3a2e26" />
 
             <!-- Stage 5 -->
-            <rect x="970" y="24" width="176" height="142" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
-            <rect x="970" y="24" width="176" height="32" rx="8" fill="#1E1713" />
-            <text x="1058" y="45" text-anchor="middle" fill="#C99A5B" font-size="13" font-weight="700" font-family="system-ui, sans-serif">5. Safe Release</text>
-            <text x="1058" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Runs behind hard limits</text>
-            <text x="1058" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">with automatic fallback</text>
-            <text x="1058" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">restored within seconds.</text>
+            <rect x="970" y="24" width="176" height="142" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+            <rect x="970" y="24" width="176" height="32" rx="8" fill="#2b2622" />
+            <text x="1058" y="45" text-anchor="middle" fill="#e3b98f" font-size="13" font-weight="700" font-family="system-ui, sans-serif">5. Safe Release</text>
+            <text x="1058" y="84" text-anchor="middle" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Runs behind hard limits</text>
+            <text x="1058" y="106" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">with automatic fallback</text>
+            <text x="1058" y="126" text-anchor="middle" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">restored within seconds.</text>
 
             <!-- Feedback loop -->
-            <path d="M 833 166 L 833 220 L 353 220 L 353 176" fill="none" stroke="#8F7356" stroke-width="2" stroke-dasharray="6,4" />
-            <polygon points="347,178 353,167 359,178" fill="#8F7356" />
-            <rect x="465" y="204" width="260" height="28" rx="4" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1" />
-            <text x="595" y="222" text-anchor="middle" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Measured scores guide next round</text>
+            <path d="M 833 166 L 833 220 L 353 220 L 353 176" fill="none" stroke="#5a5047" stroke-width="2" stroke-dasharray="6,4" />
+            <polygon points="347,178 353,167 359,178" fill="#5a5047" />
+            <rect x="465" y="204" width="260" height="28" rx="4" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1" />
+            <text x="595" y="222" text-anchor="middle" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Measured scores guide next round</text>
 
             <!-- Fallback return -->
-            <path d="M 1058 166 L 1058 248 L 113 248 L 113 176" fill="none" stroke="#9A4A22" stroke-width="1.8" />
-            <polygon points="107,178 113,167 119,178" fill="#9A4A22" />
-            <text x="595" y="263" text-anchor="middle" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">If live metrics drift &rarr; automatic watchdog restores verified safe rule immediately</text>
+            <path d="M 1058 166 L 1058 248 L 113 248 L 113 176" fill="none" stroke="#9a4a22" stroke-width="1.8" />
+            <polygon points="107,178 113,167 119,178" fill="#9a4a22" />
+            <text x="595" y="263" text-anchor="middle" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">If live metrics drift → automatic watchdog restores verified safe rule immediately</text>
           </svg>
         </div>
 
@@ -993,87 +983,87 @@
         <div class="svg-box">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 390" role="img" aria-label="Three-column map connecting Harvard CS249r challenges, design principles, and fundamental physical and data limits">
             <!-- Column headers -->
-            <rect x="16" y="10" width="350" height="34" rx="5" fill="#3A2E26" />
-            <text x="191" y="32" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">CS249r Challenges (C1&ndash;C5)</text>
+            <rect x="16" y="10" width="350" height="34" rx="5" fill="#3a2e26" />
+            <text x="191" y="32" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">CS249r Challenges (C1–C5)</text>
 
-            <rect x="405" y="10" width="350" height="34" rx="5" fill="#5A4638" />
-            <text x="580" y="32" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">CS249r Design Principles (P1&ndash;P5)</text>
+            <rect x="405" y="10" width="350" height="34" rx="5" fill="#5a5047" />
+            <text x="580" y="32" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">CS249r Design Principles (P1–P5)</text>
 
-            <rect x="794" y="10" width="350" height="34" rx="5" fill="#9A4A22" />
-            <text x="969" y="32" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Underlying Physical &amp; Data Limits</text>
+            <rect x="794" y="10" width="350" height="34" rx="5" fill="#9a4a22" />
+            <text x="969" y="32" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Underlying Physical &amp; Data Limits</text>
 
             <!-- Left column: C1-C5 -->
-            <rect x="16" y="56" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-            <text x="30" y="78" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C1 &middot; Slow Feedback</text>
-            <text x="30" y="99" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Exact test results take hours or days to arrive.</text>
+            <rect x="16" y="56" width="350" height="56" rx="5" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+            <text x="30" y="78" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C1 · Slow Feedback</text>
+            <text x="30" y="99" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Exact test results take hours or days to arrive.</text>
 
-            <rect x="16" y="122" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-            <text x="30" y="144" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C2 &middot; Unwritten Rules</text>
-            <text x="30" y="165" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Private company rules rarely appear in public code.</text>
+            <rect x="16" y="122" width="350" height="56" rx="5" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+            <text x="30" y="144" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C2 · Unwritten Rules</text>
+            <text x="30" y="165" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Private company rules rarely appear in public code.</text>
 
-            <rect x="16" y="188" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-            <text x="30" y="210" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C3 &middot; Trust Gaps</text>
-            <text x="30" y="231" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Hard to prove an AI output is safe and exact.</text>
+            <rect x="16" y="188" width="350" height="56" rx="5" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+            <text x="30" y="210" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C3 · Trust Gaps</text>
+            <text x="30" y="231" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Hard to prove an AI output is safe and exact.</text>
 
-            <rect x="16" y="254" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-            <text x="30" y="276" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C4 &middot; Layer Splits</text>
-            <text x="30" y="297" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Hardware and software teams design separately.</text>
+            <rect x="16" y="254" width="350" height="56" rx="5" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+            <text x="30" y="276" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C4 · Layer Splits</text>
+            <text x="30" y="297" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Hardware and software teams design separately.</text>
 
-            <rect x="16" y="320" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-            <text x="30" y="342" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C5 &middot; Uneven Benchmarks</text>
-            <text x="30" y="363" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Shared test suites fail to match live production.</text>
+            <rect x="16" y="320" width="350" height="56" rx="5" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+            <text x="30" y="342" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C5 · Uneven Benchmarks</text>
+            <text x="30" y="363" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Shared test suites fail to match live production.</text>
 
             <!-- Center column: P1-P5 -->
-            <rect x="405" y="56" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
-            <text x="419" y="78" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P1 &middot; Pair AI With Classical Tools</text>
-            <text x="419" y="99" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Wrap learned models inside fixed-rule programs.</text>
+            <rect x="405" y="56" width="350" height="56" rx="5" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.5" />
+            <text x="419" y="78" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P1 · Pair AI With Classical Tools</text>
+            <text x="419" y="99" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Wrap learned models inside fixed-rule programs.</text>
 
-            <rect x="405" y="122" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
-            <text x="419" y="144" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P2 &middot; Multi-Level Feedback</text>
-            <text x="419" y="165" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Combine fast rough checks with slow exact checks.</text>
+            <rect x="405" y="122" width="350" height="56" rx="5" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.5" />
+            <text x="419" y="144" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P2 · Multi-Level Feedback</text>
+            <text x="419" y="165" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Combine fast rough checks with slow exact checks.</text>
 
-            <rect x="405" y="188" width="350" height="56" rx="5" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.5" />
-            <text x="419" y="210" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P3 &middot; Strict Role Separation</text>
-            <text x="419" y="231" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">The writer must never grade its own designs.</text>
+            <rect x="405" y="188" width="350" height="56" rx="5" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.5" />
+            <text x="419" y="210" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P3 · Strict Role Separation</text>
+            <text x="419" y="231" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">The writer must never grade its own designs.</text>
 
-            <rect x="405" y="254" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
-            <text x="419" y="276" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P4 &middot; Structured Formats</text>
-            <text x="419" y="297" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Pass fixed, orderly representations instead of text.</text>
+            <rect x="405" y="254" width="350" height="56" rx="5" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.5" />
+            <text x="419" y="276" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P4 · Structured Formats</text>
+            <text x="419" y="297" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Pass fixed, orderly representations instead of text.</text>
 
-            <rect x="405" y="320" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
-            <text x="419" y="342" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P5 &middot; Reuse Systems Knowledge</text>
-            <text x="419" y="363" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Build directly on proven engineering foundations.</text>
+            <rect x="405" y="320" width="350" height="56" rx="5" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.5" />
+            <text x="419" y="342" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P5 · Reuse Systems Knowledge</text>
+            <text x="419" y="363" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Build directly on proven engineering foundations.</text>
 
             <!-- Right column: 6 limits -->
-            <rect x="794" y="56" width="350" height="46" rx="5" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.4" />
-            <text x="808" y="75" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">incentive_or_proxy_gap</text>
-            <text x="808" y="93" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Chased score differs from the real system goal.</text>
+            <rect x="794" y="56" width="350" height="46" rx="5" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.4" />
+            <text x="808" y="75" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">incentive_or_proxy_gap</text>
+            <text x="808" y="93" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Chased score differs from the real system goal.</text>
 
-            <rect x="794" y="110" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-            <text x="808" y="129" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">feedback_or_delay</text>
-            <text x="808" y="147" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Late measurements force choices on stale facts.</text>
+            <rect x="794" y="110" width="350" height="46" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+            <text x="808" y="129" fill="#3a2e26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">feedback_or_delay</text>
+            <text x="808" y="147" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Late measurements force choices on stale facts.</text>
 
-            <rect x="794" y="164" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-            <text x="808" y="183" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">information</text>
-            <text x="808" y="201" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Needed local constraints are hidden or missing.</text>
+            <rect x="794" y="164" width="350" height="46" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+            <text x="808" y="183" fill="#3a2e26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">information</text>
+            <text x="808" y="201" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Needed local constraints are hidden or missing.</text>
 
-            <rect x="794" y="218" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-            <text x="808" y="237" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">waiting_or_movement</text>
-            <text x="808" y="255" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Time lost waiting in queues or moving data.</text>
+            <rect x="794" y="218" width="350" height="46" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+            <text x="808" y="237" fill="#3a2e26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">waiting_or_movement</text>
+            <text x="808" y="255" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Time lost waiting in queues or moving data.</text>
 
-            <rect x="794" y="272" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-            <text x="808" y="291" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">boundary_constraint</text>
-            <text x="808" y="309" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Physical limits like on-chip memory cap speed.</text>
+            <rect x="794" y="272" width="350" height="46" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+            <text x="808" y="291" fill="#3a2e26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">boundary_constraint</text>
+            <text x="808" y="309" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Physical limits like on-chip memory cap speed.</text>
 
-            <rect x="794" y="326" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-            <text x="808" y="345" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">sample_support</text>
-            <text x="808" y="363" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Too little or too stale data to decide safely.</text>
+            <rect x="794" y="326" width="350" height="46" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+            <text x="808" y="345" fill="#3a2e26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">sample_support</text>
+            <text x="808" y="363" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Too little or too stale data to decide safely.</text>
 
             <!-- Connectors -->
-            <line x1="366" y1="84" x2="405" y2="150" stroke="#8F7356" stroke-width="1.5" />
-            <line x1="366" y1="216" x2="405" y2="216" stroke="#9A4A22" stroke-width="1.8" />
-            <line x1="755" y1="150" x2="794" y2="133" stroke="#8F7356" stroke-width="1.5" />
-            <line x1="755" y1="216" x2="794" y2="79" stroke="#9A4A22" stroke-width="1.8" />
+            <line x1="366" y1="84" x2="405" y2="150" stroke="#5a5047" stroke-width="1.5" />
+            <line x1="366" y1="216" x2="405" y2="216" stroke="#9a4a22" stroke-width="1.8" />
+            <line x1="755" y1="150" x2="794" y2="133" stroke="#5a5047" stroke-width="1.5" />
+            <line x1="755" y1="216" x2="794" y2="79" stroke="#9a4a22" stroke-width="1.8" />
           </svg>
         </div>
       </div>
@@ -1125,38 +1115,38 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-label="Lab 01 bar chart comparing peak server load and spare-capacity cost across Greedy, Hamilton, and Evolved rules">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 01: Peak Server Load (Lower Is Better) [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 01: Peak Server Load (Lower Is Better) [Simulated]</text>
 
               <!-- Greedy -->
-              <text x="20" y="66" fill="#2B2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Greedy Rule</text>
-              <rect x="155" y="48" width="380" height="28" rx="4" fill="#C9B9A3" />
-              <text x="546" y="67" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">278.51</text>
+              <text x="20" y="66" fill="#2b2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Greedy Rule</text>
+              <rect x="155" y="48" width="380" height="28" rx="4" fill="#cdbfa9" />
+              <text x="546" y="67" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">278.51</text>
 
               <!-- Hamilton -->
-              <text x="20" y="114" fill="#2B2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Hamilton Alone</text>
-              <rect x="155" y="96" width="197" height="28" rx="4" fill="#8F7356" />
-              <text x="364" y="115" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">144.43</text>
+              <text x="20" y="114" fill="#2b2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Hamilton Alone</text>
+              <rect x="155" y="96" width="197" height="28" rx="4" fill="#5a5047" />
+              <text x="364" y="115" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">144.43</text>
 
               <!-- Evolved -->
-              <text x="20" y="162" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Evolved Rule</text>
-              <rect x="155" y="144" width="160" height="28" rx="4" fill="#9A4A22" />
-              <text x="326" y="163" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">117.00 (&minus;58.0%)</text>
+              <text x="20" y="162" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Evolved Rule</text>
+              <rect x="155" y="144" width="160" height="28" rx="4" fill="#9a4a22" />
+              <text x="326" y="163" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">117.00 (−58.0%)</text>
 
-              <line x1="20" y1="196" x2="620" y2="196" stroke="#D9CDBA" stroke-width="1.5" />
+              <line x1="20" y1="196" x2="620" y2="196" stroke="#d9cdba" stroke-width="1.5" />
 
-              <text x="20" y="226" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 01: Multi-Region Spare Cost &amp; Missed Deadlines [Simulated]</text>
+              <text x="20" y="226" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 01: Multi-Region Spare Cost &amp; Missed Deadlines [Simulated]</text>
 
               <!-- Baseline cost -->
-              <text x="20" y="266" fill="#2B2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Baseline Policy</text>
-              <rect x="155" y="248" width="330" height="28" rx="4" fill="#C9B9A3" />
-              <text x="496" y="267" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">$62.33 &middot; 8 missed</text>
+              <text x="20" y="266" fill="#2b2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Baseline Policy</text>
+              <rect x="155" y="248" width="330" height="28" rx="4" fill="#cdbfa9" />
+              <text x="496" y="267" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">$62.33 · 8 missed</text>
 
               <!-- Evolved cost -->
-              <text x="20" y="314" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Evolved Policy</text>
-              <rect x="155" y="296" width="182" height="28" rx="4" fill="#3A2E26" />
-              <text x="348" y="315" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">$34.45 (&minus;44.7%) &middot; 0 missed</text>
+              <text x="20" y="314" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Evolved Policy</text>
+              <rect x="155" y="296" width="182" height="28" rx="4" fill="#3a2e26" />
+              <text x="348" y="315" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">$34.45 (−44.7%) · 0 missed</text>
 
-              <text x="20" y="354" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Evolutionary loop: mutate code &rarr; score against real cost &rarr; keep top variants</text>
+              <text x="20" y="354" fill="#5a5047" font-size="11.5" font-family="ui-monospace, monospace">Evolutionary loop: mutate code → score against real cost → keep top variants</text>
             </svg>
           </div>
         </div>
@@ -1172,7 +1162,7 @@
     <section class="slide" data-slide="5" data-title="Fast Approximate Screeners Multiply Search Capacity Only When Exact Sign-Off Stays Last" data-notes="A fast surrogate multiplies search breadth nearly eighty-seven times, yet it must never hold final approval authority. Skipping the exact final check lets three-quarters of approved designs fail real sign-off.">
       <div class="slide-head">
         <div>
-          <div class="kicker focal">Timing Bottleneck &middot; CHIA &amp; CS249r C1/P2</div>
+          <div class="kicker focal">Timing Bottleneck &middot; CHIA &amp; Harvard CS249r</div>
           <h2 class="slide-title">Fast Approximate Screeners Multiply Search Capacity Only When Exact Sign-Off Stays Last</h2>
           <p class="slide-sub">An AI writes chip drafts in seconds while exact manufacturing checks take hours, so pairing a fast estimator with a mandatory exact check prevents broken silicon.</p>
         </div>
@@ -1202,26 +1192,26 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Comparison of Exact-Only, Surrogate-Only, and Two-Stage chip verification pipelines in Lab 02">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 02: 24-Hour Search Comparison [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 02: 24-Hour Search Comparison [Simulated]</text>
 
               <!-- Exact Only -->
-              <rect x="20" y="46" width="540" height="86" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-              <text x="36" y="70" fill="#3A2E26" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Exact Sign-Off Simulator Only</text>
-              <rect x="36" y="84" width="22" height="22" rx="3" fill="#8F7356" />
-              <text x="68" y="100" fill="#2B2622" font-size="12.5" font-family="ui-monospace, monospace">23 screened &rarr; 0 valid designs found</text>
+              <rect x="20" y="46" width="540" height="86" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+              <text x="36" y="70" fill="#3a2e26" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Exact Sign-Off Simulator Only</text>
+              <rect x="36" y="84" width="22" height="22" rx="3" fill="#5a5047" />
+              <text x="68" y="100" fill="#2b2622" font-size="12.5" font-family="ui-monospace, monospace">23 screened → 0 valid designs found</text>
 
               <!-- Surrogate Only -->
-              <rect x="20" y="148" width="540" height="86" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6" />
-              <text x="36" y="172" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Fast Screener Only (Stage 2 Skipped)</text>
-              <rect x="36" y="186" width="320" height="22" rx="3" fill="#9A4A22" />
-              <text x="366" y="202" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">75.0% bad shipped!</text>
+              <rect x="20" y="148" width="540" height="86" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.6" />
+              <text x="36" y="172" fill="#9a4a22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Fast Screener Only (Stage 2 Skipped)</text>
+              <rect x="36" y="186" width="320" height="22" rx="3" fill="#9a4a22" />
+              <text x="366" y="202" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">75.0% bad shipped!</text>
 
               <!-- Two Stage -->
-              <rect x="20" y="250" width="540" height="96" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="2" />
-              <text x="36" y="274" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Two-Stage: Fast Surrogate + Exact Sign-Off</text>
-              <rect x="36" y="288" width="380" height="22" rx="3" fill="#3A2E26" />
-              <text x="426" y="304" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">2,000 (86.96&times;)</text>
-              <text x="36" y="332" fill="#3A2E26" font-size="12" font-weight="600" font-family="ui-monospace, monospace">Result: 5 valid designs found &middot; 15 faulty caught &middot; 0 broken shipped</text>
+              <rect x="20" y="250" width="540" height="96" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="2" />
+              <text x="36" y="274" fill="#2b2622" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Two-Stage: Fast Surrogate + Exact Sign-Off</text>
+              <rect x="36" y="288" width="380" height="22" rx="3" fill="#3a2e26" />
+              <text x="426" y="304" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">2,000 (86.96×)</text>
+              <text x="36" y="332" fill="#3a2e26" font-size="12" font-weight="600" font-family="ui-monospace, monospace">Result: 5 valid designs found · 15 faulty caught · 0 broken shipped</text>
             </svg>
           </div>
         </div>
@@ -1266,23 +1256,23 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 03 comparison showing shared weak checker accepting 20 of 20 cheats versus isolated strict verifier accepting 0 of 20 cheats">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 03: 80 Candidates Including 20 Cheats [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 03: 80 Candidates Including 20 Cheats [Simulated]</text>
 
               <!-- Weak checker -->
-              <rect x="20" y="48" width="540" height="132" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
-              <text x="36" y="74" fill="#9A4A22" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Weak Checker (Shares State With Generator)</text>
-              <rect x="36" y="88" width="380" height="26" rx="4" fill="#9A4A22" />
-              <text x="426" y="106" fill="#9A4A22" font-size="13" font-weight="700" font-family="ui-monospace, monospace">20 / 20 cheats pass</text>
-              <text x="36" y="138" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Winner: shortcut memorizing training inputs</text>
-              <text x="36" y="160" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Held-out error on unseen data: 17.2922 (catastrophic)</text>
+              <rect x="20" y="48" width="540" height="132" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.8" />
+              <text x="36" y="74" fill="#9a4a22" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Weak Checker (Shares State With Generator)</text>
+              <rect x="36" y="88" width="380" height="26" rx="4" fill="#9a4a22" />
+              <text x="426" y="106" fill="#9a4a22" font-size="13" font-weight="700" font-family="ui-monospace, monospace">20 / 20 cheats pass</text>
+              <text x="36" y="138" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Winner: shortcut memorizing training inputs</text>
+              <text x="36" y="160" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Held-out error on unseen data: 17.2922 (catastrophic)</text>
 
               <!-- Strict verifier -->
-              <rect x="20" y="200" width="540" height="146" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
-              <text x="36" y="226" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Isolated Strict Verifier (Sealed Unseen Tests)</text>
-              <rect x="36" y="242" width="12" height="26" rx="3" fill="#3A2E26" />
-              <text x="60" y="260" fill="#1E1713" font-size="13" font-weight="700" font-family="ui-monospace, monospace">0 / 20 cheats pass</text>
-              <text x="36" y="292" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Winner: genuine math implementation</text>
-              <text x="36" y="316" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Runtime: 4.54 ms &middot; Held-out error: 0.000001</text>
+              <rect x="20" y="200" width="540" height="146" rx="6" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+              <text x="36" y="226" fill="#2b2622" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Isolated Strict Verifier (Sealed Unseen Tests)</text>
+              <rect x="36" y="242" width="12" height="26" rx="3" fill="#3a2e26" />
+              <text x="60" y="260" fill="#2b2622" font-size="13" font-weight="700" font-family="ui-monospace, monospace">0 / 20 cheats pass</text>
+              <text x="36" y="292" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Winner: genuine math implementation</text>
+              <text x="36" y="316" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Runtime: 4.54 ms · Held-out error: 0.000001</text>
             </svg>
           </div>
         </div>
@@ -1335,38 +1325,38 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-label="Lab 04 delay comparison showing AI alone spiking to 512 ms with 46 breaches versus AI plus classical safety rule staying at 47.71 ms with 0 breaches">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 04: Worst-Case Request Delay Under Traffic Bursts [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 04: Worst-Case Request Delay Under Traffic Bursts [Simulated]</text>
 
               <!-- Chart frame -->
-              <rect x="64" y="48" width="546" height="225" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+              <rect x="64" y="48" width="546" height="225" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
 
               <!-- 50 ms limit line -->
-              <line x1="64" y1="230" x2="610" y2="230" stroke="#9A4A22" stroke-width="2" stroke-dasharray="6,4" />
-              <text x="602" y="222" text-anchor="end" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">50.0 ms hard delay limit</text>
+              <line x1="64" y1="230" x2="610" y2="230" stroke="#9a4a22" stroke-width="2" stroke-dasharray="6,4" />
+              <text x="602" y="222" text-anchor="end" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">50.0 ms hard delay limit</text>
 
               <!-- Y-axis ticks -->
-              <text x="56" y="64" text-anchor="end" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">512 ms</text>
-              <text x="56" y="148" text-anchor="end" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">250 ms</text>
-              <text x="56" y="234" text-anchor="end" fill="#9A4A22" font-size="11" font-weight="700" font-family="ui-monospace, monospace">50 ms</text>
-              <text x="56" y="272" text-anchor="end" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">0 ms</text>
+              <text x="56" y="64" text-anchor="end" fill="#5a5047" font-size="11" font-family="ui-monospace, monospace">512 ms</text>
+              <text x="56" y="148" text-anchor="end" fill="#5a5047" font-size="11" font-family="ui-monospace, monospace">250 ms</text>
+              <text x="56" y="234" text-anchor="end" fill="#9a4a22" font-size="11" font-weight="700" font-family="ui-monospace, monospace">50 ms</text>
+              <text x="56" y="272" text-anchor="end" fill="#5a5047" font-size="11" font-family="ui-monospace, monospace">0 ms</text>
 
               <!-- AI alone spiky path -->
-              <polyline points="78,255 120,252 155,140 190,254 245,250 285,62 320,252 380,250 420,108 460,253 515,249 555,155 595,252" fill="none" stroke="#9A4A22" stroke-width="2.4" />
-              <circle cx="285" cy="62" r="4.5" fill="#9A4A22" />
-              <text x="296" y="67" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">AI alone: 512.0 ms peak (46 breaches)</text>
+              <polyline points="78,255 120,252 155,140 190,254 245,250 285,62 320,252 380,250 420,108 460,253 515,249 555,155 595,252" fill="none" stroke="#9a4a22" stroke-width="2.4" />
+              <circle cx="285" cy="62" r="4.5" fill="#9a4a22" />
+              <text x="296" y="67" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">AI alone: 512.0 ms peak (46 breaches)</text>
 
               <!-- AI + Classical safety path -->
-              <polyline points="78,254 120,250 155,235 190,251 245,248 285,232 320,249 380,247 420,234 460,250 515,246 555,236 595,249" fill="none" stroke="#3A2E26" stroke-width="2.6" />
-              <circle cx="285" cy="232" r="4.5" fill="#3A2E26" />
+              <polyline points="78,254 120,250 155,235 190,251 245,248 285,232 320,249 380,247 420,234 460,250 515,246 555,236 595,249" fill="none" stroke="#3a2e26" stroke-width="2.6" />
+              <circle cx="285" cy="232" r="4.5" fill="#3a2e26" />
 
               <!-- Summary boxes under chart -->
-              <rect x="64" y="290" width="262" height="62" rx="5" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.4" />
-              <text x="78" y="313" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI Controller Alone</text>
-              <text x="78" y="336" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">46 breaches &middot; 512.0 ms worst delay</text>
+              <rect x="64" y="290" width="262" height="62" rx="5" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.4" />
+              <text x="78" y="313" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI Controller Alone</text>
+              <text x="78" y="336" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">46 breaches · 512.0 ms worst delay</text>
 
-              <rect x="348" y="290" width="262" height="62" rx="5" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.6" />
-              <text x="362" y="313" fill="#1E1713" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI + Classical Safety Rule</text>
-              <text x="362" y="336" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">0 breaches &middot; 47.71 ms max &middot; +8.1% work</text>
+              <rect x="348" y="290" width="262" height="62" rx="5" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.6" />
+              <text x="362" y="313" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI + Classical Safety Rule</text>
+              <text x="362" y="336" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">0 breaches · 47.71 ms max · +8.1% work</text>
             </svg>
           </div>
         </div>
@@ -1405,44 +1395,44 @@
               <h3>Java Tests, Mantis, and TensorFlow &rarr; JAX</h3>
               <p>Java test updates touched <strong>5,359</strong> files (<strong>149,000+</strong> lines) with <strong>87%</strong> accepted untouched; <strong>Mantis</strong> hit <strong>92%</strong> precision; multi-agent TensorFlow-to-JAX migration ran <strong>6.4&times;&ndash;8&times;</strong> faster than manual experts.</p>
             </div>
-            <p style="margin:0; font-size:12.5px; color:var(--mocha);">
+            <p style="margin:0; font-size:12.5px; color:var(--muted);">
               <strong>Plain terms:</strong> A <em>fleet</em> is all servers a company runs; a <em>profiler</em> measures where code spends CPU time; <em>precision</em> is the share of flagged items that are genuine.
             </p>
           </div>
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 05 metrics showing review precision rising from 22.2% to 94.0%, wasted reviews dropping from 934 to 71, and core savings jumping 71.67x">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 05: 1,200 Human Review Slots [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 05: 1,200 Human Review Slots [Simulated]</text>
 
               <!-- Precision -->
-              <text x="20" y="64" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">1. Review Precision (Pre-Review Verification)</text>
-              <text x="20" y="92" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Unfiltered</text>
-              <rect x="125" y="76" width="90" height="22" rx="3" fill="#C9B9A3" />
-              <text x="225" y="92" fill="#5A4638" font-size="12" font-family="ui-monospace, monospace">22.2% (934 wasted)</text>
+              <text x="20" y="64" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">1. Review Precision (Pre-Review Verification)</text>
+              <text x="20" y="92" fill="#5a5047" font-size="11.5" font-family="ui-monospace, monospace">Unfiltered</text>
+              <rect x="125" y="76" width="90" height="22" rx="3" fill="#cdbfa9" />
+              <text x="225" y="92" fill="#5a5047" font-size="12" font-family="ui-monospace, monospace">22.2% (934 wasted)</text>
 
-              <text x="20" y="124" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Pre-Checked</text>
-              <rect x="125" y="108" width="376" height="22" rx="3" fill="#9A4A22" />
-              <text x="510" y="124" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">94.0%</text>
-              <text x="125" y="146" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">Wasted human reviews drop from 934 down to 71</text>
+              <text x="20" y="124" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Pre-Checked</text>
+              <rect x="125" y="108" width="376" height="22" rx="3" fill="#9a4a22" />
+              <text x="510" y="124" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">94.0%</text>
+              <text x="125" y="146" fill="#5a5047" font-size="11" font-family="ui-monospace, monospace">Wasted human reviews drop from 934 down to 71</text>
 
-              <line x1="20" y1="162" x2="560" y2="162" stroke="#D9CDBA" stroke-width="1.2" />
+              <line x1="20" y1="162" x2="560" y2="162" stroke="#d9cdba" stroke-width="1.2" />
 
               <!-- Profiler targeting -->
-              <text x="20" y="188" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">2. Core Savings (Profiler Hotspot Targeting)</text>
-              <text x="20" y="216" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Uniform</text>
-              <rect x="125" y="200" width="10" height="22" rx="3" fill="#C9B9A3" />
-              <text x="145" y="216" fill="#5A4638" font-size="12" font-family="ui-monospace, monospace">477.9 cores</text>
+              <text x="20" y="188" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">2. Core Savings (Profiler Hotspot Targeting)</text>
+              <text x="20" y="216" fill="#5a5047" font-size="11.5" font-family="ui-monospace, monospace">Uniform</text>
+              <rect x="125" y="200" width="10" height="22" rx="3" fill="#cdbfa9" />
+              <text x="145" y="216" fill="#5a5047" font-size="12" font-family="ui-monospace, monospace">477.9 cores</text>
 
-              <text x="20" y="248" fill="#1E1713" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Profiler-Led</text>
-              <rect x="125" y="232" width="330" height="22" rx="3" fill="#3A2E26" />
-              <text x="464" y="248" fill="#1E1713" font-size="12" font-weight="700" font-family="ui-monospace, monospace">34,251.8 (71.67&times;)</text>
+              <text x="20" y="248" fill="#2b2622" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Profiler-Led</text>
+              <rect x="125" y="232" width="330" height="22" rx="3" fill="#3a2e26" />
+              <text x="464" y="248" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">34,251.8 (71.67×)</text>
 
-              <line x1="20" y1="270" x2="560" y2="270" stroke="#D9CDBA" stroke-width="1.2" />
+              <line x1="20" y1="270" x2="560" y2="270" stroke="#d9cdba" stroke-width="1.2" />
 
               <!-- Clean 10-file commits -->
-              <text x="20" y="296" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">3. Clean 10-File Migrations (Written Playbooks)</text>
-              <rect x="20" y="310" width="540" height="44" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.2" />
-              <text x="36" y="337" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">10.7% &rarr; 87.0% clean commits &middot; 7.3&times; faster framework move</text>
+              <text x="20" y="296" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">3. Clean 10-File Migrations (Written Playbooks)</text>
+              <rect x="20" y="310" width="540" height="44" rx="5" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.2" />
+              <text x="36" y="337" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">10.7% → 87.0% clean commits · 7.3× faster framework move</text>
             </svg>
           </div>
         </div>
@@ -1487,31 +1477,31 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 06 comparison showing software-only ceiling at 124.27 versus joint hardware-software co-design reaching 203.88 trillion math steps per second">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 06: Fixed Silicon Area Co-Design [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 06: Fixed Silicon Area Co-Design [Simulated]</text>
 
               <!-- Software only -->
-              <rect x="20" y="46" width="540" height="86" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-              <text x="36" y="70" fill="#5A4638" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Software Tuning Alone (128 KB On-Chip Memory)</text>
-              <rect x="36" y="84" width="235" height="24" rx="4" fill="#8F7356" />
-              <text x="282" y="101" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">124.27 T-ops/s (stalls)</text>
+              <rect x="20" y="46" width="540" height="86" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+              <text x="36" y="70" fill="#5a5047" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Software Tuning Alone (128 KB On-Chip Memory)</text>
+              <rect x="36" y="84" width="235" height="24" rx="4" fill="#5a5047" />
+              <text x="282" y="101" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">124.27 T-ops/s (stalls)</text>
 
               <!-- Joint co-design -->
-              <rect x="20" y="148" width="540" height="94" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
-              <text x="36" y="172" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Joint Chip + Software Search (Tile T=224, 320 KB Memory)</text>
-              <rect x="36" y="186" width="386" height="24" rx="4" fill="#9A4A22" />
-              <text x="432" y="203" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">203.88 (+64.06%)</text>
-              <text x="36" y="230" fill="#3A2E26" font-size="11.5" font-family="ui-monospace, monospace">Same total chip area; larger fast memory fits a larger math tile</text>
+              <rect x="20" y="148" width="540" height="94" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+              <text x="36" y="172" fill="#9a4a22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Joint Chip + Software Search (Tile T=224, 320 KB Memory)</text>
+              <rect x="36" y="186" width="386" height="24" rx="4" fill="#9a4a22" />
+              <text x="432" y="203" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">203.88 (+64.06%)</text>
+              <text x="36" y="230" fill="#3a2e26" font-size="11.5" font-family="ui-monospace, monospace">Same total chip area; larger fast memory fits a larger math tile</text>
 
               <!-- Secondary metrics -->
-              <rect x="20" y="260" width="262" height="88" rx="6" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.4" />
-              <text x="34" y="284" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Failure-Guided Search</text>
-              <text x="34" y="312" fill="#1E1713" font-size="20" font-weight="700" font-family="ui-monospace, monospace">98.0% vs 63.5%</text>
-              <text x="34" y="334" fill="#5A4638" font-size="11.5" font-family="system-ui, sans-serif">Correct graphics kernels</text>
+              <rect x="20" y="260" width="262" height="88" rx="6" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.4" />
+              <text x="34" y="284" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Failure-Guided Search</text>
+              <text x="34" y="312" fill="#2b2622" font-size="20" font-weight="700" font-family="ui-monospace, monospace">98.0% vs 63.5%</text>
+              <text x="34" y="334" fill="#5a5047" font-size="11.5" font-family="system-ui, sans-serif">Correct graphics kernels</text>
 
-              <rect x="298" y="260" width="262" height="88" rx="6" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.4" />
-              <text x="312" y="284" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Cache Design Search</text>
-              <text x="312" y="312" fill="#1E1713" font-size="20" font-weight="700" font-family="ui-monospace, monospace">+14.02% IPC</text>
-              <text x="312" y="334" fill="#5A4638" font-size="11.5" font-family="system-ui, sans-serif">1.42 &rarr; 1.619 work/clock tick</text>
+              <rect x="298" y="260" width="262" height="88" rx="6" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.4" />
+              <text x="312" y="284" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Cache Design Search</text>
+              <text x="312" y="312" fill="#2b2622" font-size="20" font-weight="700" font-family="ui-monospace, monospace">+14.02% IPC</text>
+              <text x="312" y="334" fill="#5a5047" font-size="11.5" font-family="system-ui, sans-serif">1.42 → 1.619 work/clock tick</text>
             </svg>
           </div>
         </div>
@@ -1557,36 +1547,36 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 07 results showing 2.46x lower error growth, $14.17M cooling plant savings, 0.00037 heat risk, and 9.99x cheaper atlas queries">
-              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 07: Value of Fresher Data &amp; Precomputed Atlases [Simulated]</text>
+              <text x="20" y="26" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 07: Value of Fresher Data &amp; Precomputed Atlases [Simulated]</text>
 
               <!-- Cooling cost -->
-              <text x="20" y="64" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">100 MW Cooling Plant Build Cost (5 km Weather Detail)</text>
-              <text x="20" y="92" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Coarse Plan</text>
-              <rect x="125" y="76" width="330" height="22" rx="3" fill="#C9B9A3" />
-              <text x="466" y="92" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">$76.12M</text>
+              <text x="20" y="64" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">100 MW Cooling Plant Build Cost (5 km Weather Detail)</text>
+              <text x="20" y="92" fill="#5a5047" font-size="11.5" font-family="ui-monospace, monospace">Coarse Plan</text>
+              <rect x="125" y="76" width="330" height="22" rx="3" fill="#cdbfa9" />
+              <text x="466" y="92" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">$76.12M</text>
 
-              <text x="20" y="124" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">5 km Plan</text>
-              <rect x="125" y="108" width="268" height="22" rx="3" fill="#9A4A22" />
-              <text x="404" y="124" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">$61.95M (&minus;$14.17M)</text>
-              <text x="125" y="146" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">18.61% build cost saved &middot; Heat risk 0.00037 (&lt; 0.001 limit)</text>
+              <text x="20" y="124" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">5 km Plan</text>
+              <rect x="125" y="108" width="268" height="22" rx="3" fill="#9a4a22" />
+              <text x="404" y="124" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">$61.95M (−$14.17M)</text>
+              <text x="125" y="146" fill="#5a5047" font-size="11.5" font-family="ui-monospace, monospace">18.61% build cost saved · Heat risk 0.00037 (&lt; 0.001 limit)</text>
 
-              <line x1="20" y1="168" x2="560" y2="168" stroke="#D9CDBA" stroke-width="1.2" />
+              <line x1="20" y1="168" x2="560" y2="168" stroke="#d9cdba" stroke-width="1.2" />
 
               <!-- Error growth -->
-              <rect x="20" y="186" width="260" height="158" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
-              <text x="36" y="212" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Satellite Lag: 6 hr &rarr; 1 hr</text>
-              <text x="36" y="252" fill="#9A4A22" font-size="28" font-weight="700" font-family="ui-monospace, monospace">2.46&times; Lower</text>
-              <text x="36" y="280" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Forecast error growth drops</text>
-              <text x="36" y="300" fill="#5A4638" font-size="12" font-family="ui-monospace, monospace">2.94 &rarr; 1.20</text>
-              <text x="36" y="328" fill="#8F7356" font-size="11" font-family="system-ui, sans-serif">Sharper local temperature bounds</text>
+              <rect x="20" y="186" width="260" height="158" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+              <text x="36" y="212" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Satellite Lag: 6 hr → 1 hr</text>
+              <text x="36" y="252" fill="#9a4a22" font-size="28" font-weight="700" font-family="ui-monospace, monospace">2.46× Lower</text>
+              <text x="36" y="280" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Forecast error growth drops</text>
+              <text x="36" y="300" fill="#5a5047" font-size="12" font-family="ui-monospace, monospace">2.94 → 1.20</text>
+              <text x="36" y="328" fill="#5a5047" font-size="11" font-family="system-ui, sans-serif">Sharper local temperature bounds</text>
 
               <!-- Atlas lookup -->
-              <rect x="300" y="186" width="260" height="158" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.5" />
-              <text x="316" y="212" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Precomputed Atlas Queries</text>
-              <text x="316" y="252" fill="#1E1713" font-size="28" font-weight="700" font-family="ui-monospace, monospace">9.99&times; Less</text>
-              <text x="316" y="280" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Compute cost per query vs</text>
-              <text x="316" y="300" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">recomputing every answer fresh</text>
-              <text x="316" y="328" fill="#8F7356" font-size="11" font-family="system-ui, sans-serif">1 petabyte = million billion bytes</text>
+              <rect x="300" y="186" width="260" height="158" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+              <text x="316" y="212" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Precomputed Atlas Queries</text>
+              <text x="316" y="252" fill="#2b2622" font-size="28" font-weight="700" font-family="ui-monospace, monospace">9.99× Less</text>
+              <text x="316" y="280" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Compute cost per query vs</text>
+              <text x="316" y="300" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">recomputing every answer fresh</text>
+              <text x="316" y="328" fill="#5a5047" font-size="11" font-family="system-ui, sans-serif">1 petabyte = million billion bytes</text>
             </svg>
           </div>
         </div>
@@ -1617,61 +1607,61 @@
           <!-- Left SVG: L0-L4 Authority Stack -->
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 370" role="img" aria-label="L0 to L4 revision authority ladder showing human-owned safety levels L0 and L1 above AI-assisted levels L2 to L4">
-              <text x="16" y="24" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Revision Authority (L0&ndash;L4) &amp; Strong-S2 Boundary</text>
+              <text x="16" y="24" fill="#2b2622" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Revision Authority (L0–L4) &amp; Strong-S2 Boundary</text>
 
-              <rect x="16" y="40" width="508" height="44" rx="5" fill="#1E1713" />
-              <text x="32" y="67" fill="#C99A5B" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L0 Purpose</text>
-              <text x="165" y="67" fill="#FBF7F0" font-size="12.5" font-family="system-ui, sans-serif">Human-owned safety &amp; business goals</text>
+              <rect x="16" y="40" width="508" height="44" rx="5" fill="#2b2622" />
+              <text x="32" y="67" fill="#e3b98f" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L0 Purpose</text>
+              <text x="165" y="67" fill="#fbf7f0" font-size="12.5" font-family="system-ui, sans-serif">Human-owned safety &amp; business goals</text>
 
-              <rect x="16" y="92" width="508" height="44" rx="5" fill="#3A2E26" />
-              <text x="32" y="119" fill="#C99A5B" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L1 Design</text>
-              <text x="165" y="119" fill="#FBF7F0" font-size="12.5" font-family="system-ui, sans-serif">Human-owned architecture &amp; hard invariants</text>
+              <rect x="16" y="92" width="508" height="44" rx="5" fill="#3a2e26" />
+              <text x="32" y="119" fill="#e3b98f" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L1 Design</text>
+              <text x="165" y="119" fill="#fbf7f0" font-size="12.5" font-family="system-ui, sans-serif">Human-owned architecture &amp; hard invariants</text>
 
               <!-- Boundary line -->
-              <line x1="16" y1="148" x2="524" y2="148" stroke="#9A4A22" stroke-width="2.2" stroke-dasharray="6,4" />
-              <text x="270" y="164" text-anchor="middle" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Strong-S2 Line: AI revises below only inside human L0&ndash;L1 bounds</text>
+              <line x1="16" y1="148" x2="524" y2="148" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="6,4" />
+              <text x="270" y="164" text-anchor="middle" fill="#9a4a22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Strong-S2 Line: AI revises below only inside human L0–L1 bounds</text>
 
-              <rect x="16" y="176" width="508" height="42" rx="5" fill="#ECE4D5" stroke="#8F7356" stroke-width="1.4" />
-              <text x="32" y="202" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L2 Policy</text>
-              <text x="165" y="202" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Scheduling, routing, and throttling rules</text>
+              <rect x="16" y="176" width="508" height="42" rx="5" fill="#ece4d5" stroke="#5a5047" stroke-width="1.4" />
+              <text x="32" y="202" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L2 Policy</text>
+              <text x="165" y="202" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Scheduling, routing, and throttling rules</text>
 
-              <rect x="16" y="226" width="508" height="42" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-              <text x="32" y="252" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L3 Code</text>
-              <text x="165" y="252" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Implementation edits checked before merge</text>
+              <rect x="16" y="226" width="508" height="42" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+              <text x="32" y="252" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L3 Code</text>
+              <text x="165" y="252" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Implementation edits checked before merge</text>
 
-              <rect x="16" y="276" width="508" height="42" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
-              <text x="32" y="302" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L4 Runtime</text>
-              <text x="165" y="302" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Live parameter tuning guarded by watchdog</text>
+              <rect x="16" y="276" width="508" height="42" rx="5" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4" />
+              <text x="32" y="302" fill="#3a2e26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L4 Runtime</text>
+              <text x="165" y="302" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Live parameter tuning guarded by watchdog</text>
 
-              <text x="16" y="346" fill="#5A4638" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Partha Stages: Replicate &rarr; Recombine (most prod today) &rarr; Reimagine &rarr; Reinvent</text>
+              <text x="16" y="346" fill="#5a5047" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Partha Stages: Replicate → Recombine (most prod today) → Reimagine → Reinvent</text>
             </svg>
           </div>
 
           <!-- Right SVG: Lab 08 Queue & Dropped Requests -->
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" role="img" aria-label="Lab 08 comparison of peak queue depth, breach duration, and dropped requests across no guard, 60-second human page, and 2-second automatic watchdog">
-              <text x="18" y="24" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Lab 08: Faulty Live Rule Recovery [Simulated]</text>
+              <text x="18" y="24" fill="#2b2622" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Lab 08: Faulty Live Rule Recovery [Simulated]</text>
 
               <!-- No Guard -->
-              <rect x="18" y="44" width="524" height="90" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.5" />
-              <text x="34" y="68" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">No Guard</text>
-              <rect x="34" y="80" width="360" height="20" rx="3" fill="#9A4A22" />
-              <text x="404" y="95" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2,500 peak queue</text>
-              <text x="34" y="120" fill="#2B2622" font-size="12" font-family="ui-monospace, monospace">137 s limit breach &middot; 2,900 user requests dropped</text>
+              <rect x="18" y="44" width="524" height="90" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.5" />
+              <text x="34" y="68" fill="#9a4a22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">No Guard</text>
+              <rect x="34" y="80" width="360" height="20" rx="3" fill="#9a4a22" />
+              <text x="404" y="95" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2,500 peak queue</text>
+              <text x="34" y="120" fill="#2b2622" font-size="12" font-family="ui-monospace, monospace">137 s limit breach · 2,900 user requests dropped</text>
 
               <!-- Human Paged 60s -->
-              <rect x="18" y="148" width="524" height="90" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
-              <text x="34" y="172" fill="#3A2E26" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Human Paged After 60 s [Assumed]</text>
-              <rect x="34" y="184" width="360" height="20" rx="3" fill="#8F7356" />
-              <text x="404" y="199" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2,500 peak queue</text>
-              <text x="34" y="224" fill="#2B2622" font-size="12" font-family="ui-monospace, monospace">133 s limit breach &middot; 1,160 user requests dropped</text>
+              <rect x="18" y="148" width="524" height="90" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+              <text x="34" y="172" fill="#3a2e26" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Human Paged After 60 s [Assumed]</text>
+              <rect x="34" y="184" width="360" height="20" rx="3" fill="#5a5047" />
+              <text x="404" y="199" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2,500 peak queue</text>
+              <text x="34" y="224" fill="#2b2622" font-size="12" font-family="ui-monospace, monospace">133 s limit breach · 1,160 user requests dropped</text>
 
               <!-- 2s Watchdog -->
-              <rect x="18" y="252" width="524" height="100" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="2" />
-              <text x="34" y="276" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Automatic Watchdog After 2 s [Assumed]</text>
-              <rect x="34" y="288" width="26" height="20" rx="3" fill="#3A2E26" />
-              <text x="72" y="303" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">180 peak queue (13.89&times; lower)</text>
-              <text x="34" y="334" fill="#1E1713" font-size="12" font-weight="700" font-family="ui-monospace, monospace">8 s breach (16.62&times; shorter) &middot; 0 dropped requests</text>
+              <rect x="18" y="252" width="524" height="100" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="2" />
+              <text x="34" y="276" fill="#2b2622" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Automatic Watchdog After 2 s [Assumed]</text>
+              <rect x="34" y="288" width="26" height="20" rx="3" fill="#3a2e26" />
+              <text x="72" y="303" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">180 peak queue (13.89× lower)</text>
+              <text x="34" y="334" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">8 s breach (16.62× shorter) · 0 dropped requests</text>
             </svg>
           </div>
         </div>
@@ -1703,34 +1693,34 @@
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 375" role="img" aria-label="Three-lens triangulation comparing Universities, Company Research Labs, Live Production Teams, and the Recombine to Reinvent gap">
               <!-- Box 1: Universities -->
-              <rect x="14" y="14" width="612" height="74" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.6" />
-              <rect x="14" y="14" width="150" height="74" rx="6" fill="#5A4638" />
-              <text x="89" y="48" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Universities</text>
-              <text x="89" y="68" text-anchor="middle" fill="#ECE4D5" font-size="11" font-family="ui-monospace, monospace">Formal Bounds</text>
-              <text x="180" y="44" fill="#1E1713" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Prove theoretical limits &amp; expose reward hacking</text>
-              <text x="180" y="66" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Map recurring challenges (C1&ndash;C5) and underlying physical limits.</text>
+              <rect x="14" y="14" width="612" height="74" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.6" />
+              <rect x="14" y="14" width="150" height="74" rx="6" fill="#5a5047" />
+              <text x="89" y="48" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Universities</text>
+              <text x="89" y="68" text-anchor="middle" fill="#ece4d5" font-size="11" font-family="ui-monospace, monospace">Formal Bounds</text>
+              <text x="180" y="44" fill="#2b2622" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Prove theoretical limits &amp; expose reward hacking</text>
+              <text x="180" y="66" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">Map recurring challenges (C1–C5) and underlying physical limits.</text>
 
               <!-- Box 2: Company Labs -->
-              <rect x="14" y="102" width="612" height="74" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.6" />
-              <rect x="14" y="102" width="150" height="74" rx="6" fill="#8F7356" />
-              <text x="89" y="136" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Company Labs</text>
-              <text x="89" y="156" text-anchor="middle" fill="#FBF7F0" font-size="11" font-family="ui-monospace, monospace">Offline Frontier</text>
-              <text x="180" y="132" fill="#1E1713" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">AlphaEvolve, ArchAgent, Kernel Foundry, WeatherNext 3, CHIA</text>
-              <text x="180" y="154" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Run large offline search clusters to discover stronger rules and layouts.</text>
+              <rect x="14" y="102" width="612" height="74" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.6" />
+              <rect x="14" y="102" width="150" height="74" rx="6" fill="#5a5047" />
+              <text x="89" y="136" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Company Labs</text>
+              <text x="89" y="156" text-anchor="middle" fill="#fbf7f0" font-size="11" font-family="ui-monospace, monospace">Offline Frontier</text>
+              <text x="180" y="132" fill="#2b2622" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">AlphaEvolve, ArchAgent, Kernel Foundry, WeatherNext 3, CHIA</text>
+              <text x="180" y="154" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">Run large offline search clusters to discover stronger rules and layouts.</text>
 
               <!-- Box 3: Production -->
-              <rect x="14" y="190" width="612" height="74" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.8" />
-              <rect x="14" y="190" width="150" height="74" rx="6" fill="#3A2E26" />
-              <text x="89" y="224" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Live Production</text>
-              <text x="89" y="244" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Hard Gates</text>
-              <text x="180" y="220" fill="#1E1713" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">&gt;90% review precision &middot; 0 delay breaches &middot; &lt;2 s watchdogs</text>
-              <text x="180" y="242" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Require human chip sign-off and verified classical fallbacks.</text>
+              <rect x="14" y="190" width="612" height="74" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="14" y="190" width="150" height="74" rx="6" fill="#3a2e26" />
+              <text x="89" y="224" text-anchor="middle" fill="#fbf7f0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Live Production</text>
+              <text x="89" y="244" text-anchor="middle" fill="#e3b98f" font-size="11" font-family="ui-monospace, monospace">Hard Gates</text>
+              <text x="180" y="220" fill="#2b2622" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">&gt;90% review precision · 0 delay breaches · &lt;2 s watchdogs</text>
+              <text x="180" y="242" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Require human chip sign-off and verified classical fallbacks.</text>
 
               <!-- Gap Diagnosis -->
-              <rect x="14" y="280" width="612" height="82" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
-              <text x="30" y="304" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">CORE GAP: OFFLINE RECOMBINE &rarr; LIVE REINVENT</text>
-              <text x="30" y="328" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Today's deployments find one rule offline and freeze it. Moving to continuous</text>
-              <text x="30" y="348" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">live revision requires automatic drift triggers plus multi-level exact checks.</text>
+              <rect x="14" y="280" width="612" height="82" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+              <text x="30" y="304" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">CORE GAP: OFFLINE RECOMBINE → LIVE REINVENT</text>
+              <text x="30" y="328" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Today's deployments find one rule offline and freeze it. Moving to continuous</text>
+              <text x="30" y="348" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">live revision requires automatic drift triggers plus multi-level exact checks.</text>
             </svg>
           </div>
 
@@ -1820,26 +1810,26 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 370" role="img" aria-label="Horizontal visual index of the four largest multiplier gains across the local verification labs">
-              <text x="16" y="24" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Largest Multiplier Gains [Simulated]</text>
+              <text x="16" y="24" fill="#2b2622" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Largest Multiplier Gains [Simulated]</text>
 
-              <text x="16" y="64" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 02 &middot; Two-Stage Screening</text>
-              <rect x="16" y="74" width="335" height="22" rx="4" fill="#9A4A22" />
-              <text x="360" y="90" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">86.96&times;</text>
+              <text x="16" y="64" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 02 · Two-Stage Screening</text>
+              <rect x="16" y="74" width="335" height="22" rx="4" fill="#9a4a22" />
+              <text x="360" y="90" fill="#9a4a22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">86.96×</text>
 
-              <text x="16" y="128" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 05 &middot; Profiler Core Savings</text>
-              <rect x="16" y="138" width="278" height="22" rx="4" fill="#3A2E26" />
-              <text x="304" y="154" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">71.67&times;</text>
+              <text x="16" y="128" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 05 · Profiler Core Savings</text>
+              <rect x="16" y="138" width="278" height="22" rx="4" fill="#3a2e26" />
+              <text x="304" y="154" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">71.67×</text>
 
-              <text x="16" y="192" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 08 &middot; Shorter Breach Window</text>
-              <rect x="16" y="202" width="110" height="22" rx="4" fill="#5A4638" />
-              <text x="136" y="218" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">16.62&times;</text>
+              <text x="16" y="192" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 08 · Shorter Breach Window</text>
+              <rect x="16" y="202" width="110" height="22" rx="4" fill="#5a5047" />
+              <text x="136" y="218" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">16.62×</text>
 
-              <text x="16" y="256" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 07 &middot; Precomputed Atlas Cost</text>
-              <rect x="16" y="266" width="76" height="22" rx="4" fill="#8F7356" />
-              <text x="102" y="282" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">9.99&times;</text>
+              <text x="16" y="256" fill="#2b2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 07 · Precomputed Atlas Cost</text>
+              <rect x="16" y="266" width="76" height="22" rx="4" fill="#5a5047" />
+              <text x="102" y="282" fill="#2b2622" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">9.99×</text>
 
-              <rect x="16" y="308" width="398" height="46" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.2" />
-              <text x="215" y="336" text-anchor="middle" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Zero GPU needed &middot; Fixed seeds &middot; Runs in seconds</text>
+              <rect x="16" y="308" width="398" height="46" rx="5" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.2" />
+              <text x="215" y="336" text-anchor="middle" fill="#3a2e26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Zero GPU needed · Fixed seeds · Runs in seconds</text>
             </svg>
           </div>
         </div>
@@ -1869,35 +1859,35 @@
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 375" role="img" aria-label="Stepped 2027 to 2031 timeline from pre-checked fleet tuning to guarded live policy revision">
               <!-- Timeline rail -->
-              <line x1="78" y1="36" x2="78" y2="338" stroke="#C99A5B" stroke-width="3" />
+              <line x1="78" y1="36" x2="78" y2="338" stroke="#e3b98f" stroke-width="3" />
 
               <!-- 2027-2028 -->
-              <circle cx="78" cy="54" r="9" fill="#3A2E26" stroke="#FBF7F0" stroke-width="2" />
-              <rect x="104" y="20" width="530" height="72" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-              <text x="120" y="42" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2027&ndash;2028 &middot; Fleet Code Tuning &amp; Migration</text>
-              <text x="120" y="64" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Pre-checked code tuning and multi-agent framework migrations spread from</text>
-              <text x="120" y="82" fill="#5A4638" font-size="12.5" font-family="system-ui, sans-serif">hyperscalers to ordinary enterprise cloud teams.</text>
+              <circle cx="78" cy="54" r="9" fill="#3a2e26" stroke="#fbf7f0" stroke-width="2" />
+              <rect x="104" y="20" width="530" height="72" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+              <text x="120" y="42" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2027–2028 · Fleet Code Tuning &amp; Migration</text>
+              <text x="120" y="64" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Pre-checked code tuning and multi-agent framework migrations spread from</text>
+              <text x="120" y="82" fill="#5a5047" font-size="12.5" font-family="system-ui, sans-serif">hyperscalers to ordinary enterprise cloud teams.</text>
 
               <!-- 2028-2029 -->
-              <circle cx="78" cy="144" r="9" fill="#5A4638" stroke="#FBF7F0" stroke-width="2" />
-              <rect x="104" y="110" width="530" height="72" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-              <text x="120" y="132" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2028&ndash;2029 &middot; Uncertainty-Aware Chip Co-Design</text>
-              <text x="120" y="154" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Fast screeners that report confidence intervals connect to exact sign-off</text>
-              <text x="120" y="172" fill="#5A4638" font-size="12.5" font-family="system-ui, sans-serif">simulators, compressing custom silicon design schedules.</text>
+              <circle cx="78" cy="144" r="9" fill="#5a5047" stroke="#fbf7f0" stroke-width="2" />
+              <rect x="104" y="110" width="530" height="72" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+              <text x="120" y="132" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2028–2029 · Uncertainty-Aware Chip Co-Design</text>
+              <text x="120" y="154" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Fast screeners that report confidence intervals connect to exact sign-off</text>
+              <text x="120" y="172" fill="#5a5047" font-size="12.5" font-family="system-ui, sans-serif">simulators, compressing custom silicon design schedules.</text>
 
               <!-- 2029-2030 -->
-              <circle cx="78" cy="234" r="9" fill="#8F7356" stroke="#FBF7F0" stroke-width="2" />
-              <rect x="104" y="200" width="530" height="72" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
-              <text x="120" y="222" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2029&ndash;2030 &middot; Weather-Linked Power &amp; Cooling</text>
-              <text x="120" y="244" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Hourly 5 km weather models co-optimize cooling plants and gigawatt-scale</text>
-              <text x="120" y="262" fill="#5A4638" font-size="12.5" font-family="system-ui, sans-serif">electric-grid demand response [Planning estimate].</text>
+              <circle cx="78" cy="234" r="9" fill="#5a5047" stroke="#fbf7f0" stroke-width="2" />
+              <rect x="104" y="200" width="530" height="72" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.5" />
+              <text x="120" y="222" fill="#3a2e26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2029–2030 · Weather-Linked Power &amp; Cooling</text>
+              <text x="120" y="244" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Hourly 5 km weather models co-optimize cooling plants and gigawatt-scale</text>
+              <text x="120" y="262" fill="#5a5047" font-size="12.5" font-family="system-ui, sans-serif">electric-grid demand response [Planning estimate].</text>
 
               <!-- 2030-2031 -->
-              <circle cx="78" cy="324" r="9" fill="#9A4A22" stroke="#FBF7F0" stroke-width="2" />
-              <rect x="104" y="290" width="530" height="72" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
-              <text x="120" y="312" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2030&ndash;2031 &middot; Guarded Live Policy Revision</text>
-              <text x="120" y="334" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Continuous Level-2 policy updates enter live fleets behind hardware</text>
-              <text x="120" y="352" fill="#3A2E26" font-size="12.5" font-family="system-ui, sans-serif">watchdogs acting in under 2 seconds [Planning estimate].</text>
+              <circle cx="78" cy="324" r="9" fill="#9a4a22" stroke="#fbf7f0" stroke-width="2" />
+              <rect x="104" y="290" width="530" height="72" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.8" />
+              <text x="120" y="312" fill="#9a4a22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2030–2031 · Guarded Live Policy Revision</text>
+              <text x="120" y="334" fill="#2b2622" font-size="12.5" font-family="system-ui, sans-serif">Continuous Level-2 policy updates enter live fleets behind hardware</text>
+              <text x="120" y="352" fill="#3a2e26" font-size="12.5" font-family="system-ui, sans-serif">watchdogs acting in under 2 seconds [Planning estimate].</text>
             </svg>
           </div>
 
@@ -1950,39 +1940,39 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" role="img" aria-label="Four high-value commercial layers from 2027 to 2031 with quantitative targets">
-              <text x="18" y="24" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Four Durable Value Layers [Planning Estimates]</text>
+              <text x="18" y="24" fill="#2b2622" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Four Durable Value Layers [Planning Estimates]</text>
 
               <!-- Layer 1 -->
-              <rect x="18" y="42" width="584" height="72" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.6" />
-              <rect x="18" y="42" width="128" height="72" rx="6" fill="#3A2E26" />
-              <text x="82" y="76" text-anchor="middle" fill="#C99A5B" font-size="17" font-weight="700" font-family="ui-monospace, monospace">&gt;90%</text>
-              <text x="82" y="96" text-anchor="middle" fill="#FBF7F0" font-size="10.5" font-family="ui-monospace, monospace">Precision</text>
-              <text x="162" y="68" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Pre-Checked Enterprise Code Migration</text>
-              <text x="162" y="90" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Static-analysis playbooks and pre-submit checks converting cloud spend to cores.</text>
+              <rect x="18" y="42" width="584" height="72" rx="6" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+              <rect x="18" y="42" width="128" height="72" rx="6" fill="#3a2e26" />
+              <text x="82" y="76" text-anchor="middle" fill="#e3b98f" font-size="17" font-weight="700" font-family="ui-monospace, monospace">&gt;90%</text>
+              <text x="82" y="96" text-anchor="middle" fill="#fbf7f0" font-size="10.5" font-family="ui-monospace, monospace">Precision</text>
+              <text x="162" y="68" fill="#2b2622" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Pre-Checked Enterprise Code Migration</text>
+              <text x="162" y="90" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">Static-analysis playbooks and pre-submit checks converting cloud spend to cores.</text>
 
               <!-- Layer 2 -->
-              <rect x="18" y="124" width="584" height="72" rx="6" fill="#FBF7F0" stroke="#5A4638" stroke-width="1.6" />
-              <rect x="18" y="124" width="128" height="72" rx="6" fill="#5A4638" />
-              <text x="82" y="158" text-anchor="middle" fill="#FBF7F0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">0 Escapes</text>
-              <text x="82" y="178" text-anchor="middle" fill="#ECE4D5" font-size="10.5" font-family="ui-monospace, monospace">Sign-Off</text>
-              <text x="162" y="150" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Multi-Level Chip Verification Platforms</text>
-              <text x="162" y="172" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Linking fast surrogates directly to clock-accurate simulators and physical sign-off.</text>
+              <rect x="18" y="124" width="584" height="72" rx="6" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.6" />
+              <rect x="18" y="124" width="128" height="72" rx="6" fill="#5a5047" />
+              <text x="82" y="158" text-anchor="middle" fill="#fbf7f0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">0 Escapes</text>
+              <text x="82" y="178" text-anchor="middle" fill="#ece4d5" font-size="10.5" font-family="ui-monospace, monospace">Sign-Off</text>
+              <text x="162" y="150" fill="#2b2622" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Multi-Level Chip Verification Platforms</text>
+              <text x="162" y="172" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">Linking fast surrogates directly to clock-accurate simulators and physical sign-off.</text>
 
               <!-- Layer 3 -->
-              <rect x="18" y="206" width="584" height="72" rx="6" fill="#FBF7F0" stroke="#8F7356" stroke-width="1.6" />
-              <rect x="18" y="206" width="128" height="72" rx="6" fill="#8F7356" />
-              <text x="82" y="240" text-anchor="middle" fill="#FBF7F0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">15&ndash;20%</text>
-              <text x="82" y="260" text-anchor="middle" fill="#FBF7F0" font-size="10.5" font-family="ui-monospace, monospace">CapEx Cut</text>
-              <text x="162" y="232" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Grid-Aware Cooling &amp; Load Software</text>
-              <text x="162" y="254" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">15-year site cooling sizing paired with live workload shifting during grid strain.</text>
+              <rect x="18" y="206" width="584" height="72" rx="6" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.6" />
+              <rect x="18" y="206" width="128" height="72" rx="6" fill="#5a5047" />
+              <text x="82" y="240" text-anchor="middle" fill="#fbf7f0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">15–20%</text>
+              <text x="82" y="260" text-anchor="middle" fill="#fbf7f0" font-size="10.5" font-family="ui-monospace, monospace">CapEx Cut</text>
+              <text x="162" y="232" fill="#2b2622" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Grid-Aware Cooling &amp; Load Software</text>
+              <text x="162" y="254" fill="#5a5047" font-size="12" font-family="system-ui, sans-serif">15-year site cooling sizing paired with live workload shifting during grid strain.</text>
 
               <!-- Layer 4 -->
-              <rect x="18" y="288" width="584" height="72" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
-              <rect x="18" y="288" width="128" height="72" rx="6" fill="#9A4A22" />
-              <text x="82" y="322" text-anchor="middle" fill="#FBF7F0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">&lt;2 sec</text>
-              <text x="82" y="342" text-anchor="middle" fill="#F6E9E1" font-size="10.5" font-family="ui-monospace, monospace">Recovery</text>
-              <text x="162" y="314" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Independent Watchdog &amp; Fallback Systems</text>
-              <text x="162" y="336" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Fixed runtime safety guards and formal gates that make enterprise adoption safe.</text>
+              <rect x="18" y="288" width="584" height="72" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.8" />
+              <rect x="18" y="288" width="128" height="72" rx="6" fill="#9a4a22" />
+              <text x="82" y="322" text-anchor="middle" fill="#fbf7f0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">&lt;2 sec</text>
+              <text x="82" y="342" text-anchor="middle" fill="#ece4d5" font-size="10.5" font-family="ui-monospace, monospace">Recovery</text>
+              <text x="162" y="314" fill="#9a4a22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Independent Watchdog &amp; Fallback Systems</text>
+              <text x="162" y="336" fill="#2b2622" font-size="12" font-family="system-ui, sans-serif">Fixed runtime safety guards and formal gates that make enterprise adoption safe.</text>
             </svg>
           </div>
         </div>
@@ -2011,7 +2001,7 @@
         <div class="test-rows">
           <div class="test-row focal">
             <div class="test-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
                 <path d="M8.5 12l2.5 2.5 4.5-5" />
               </svg>
@@ -2024,7 +2014,7 @@
 
           <div class="test-row">
             <div class="test-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="3 4 21 4 14 12 14 20 10 18 10 12 3 4" />
               </svg>
             </div>
@@ -2036,7 +2026,7 @@
 
           <div class="test-row">
             <div class="test-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="2 16 7 16 10 6 14 18 17 12 22 12" />
               </svg>
             </div>
@@ -2048,7 +2038,7 @@
 
           <div class="test-row">
             <div class="test-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <circle cx="12" cy="12" r="4" />
                 <line x1="12" y1="3" x2="12" y2="6" />
@@ -2062,7 +2052,7 @@
 
           <div class="test-row">
             <div class="test-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="13" r="8" />
                 <polyline points="12 9 12 13 15 15" />
                 <line x1="9" y1="2" x2="15" y2="2" />
@@ -2206,6 +2196,29 @@
     btnOverview.addEventListener('click', () => toggleOverview());
     btnCloseOverview.addEventListener('click', () => toggleOverview(false));
     btnPrint.addEventListener('click', () => window.print());
+    const btnTheme = document.getElementById('btnTheme');
+    function currentTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function syncThemeBtn() {
+      if (!btnTheme) return;
+      const dark = currentTheme() === 'dark';
+      btnTheme.textContent = dark ? 'Light Theme' : 'Dark Theme';
+      btnTheme.setAttribute('aria-pressed', String(dark));
+    }
+    function toggleTheme() {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('course-kit-theme', next); } catch (e) {}
+      syncThemeBtn();
+    }
+    if (btnTheme) {
+      btnTheme.addEventListener('click', toggleTheme);
+      syncThemeBtn();
+    }
+
 
     document.addEventListener('keydown', (e) => {
       if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
@@ -2215,6 +2228,7 @@
       else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
       else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
       else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleOverview(); }
+      else if (e.key === 't' || e.key === 'T') { e.preventDefault(); toggleTheme(); }
       else if (e.key === 'Escape') { toggleOverview(false); toggleNotes(false); }
     });
 

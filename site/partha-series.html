@@ -12,46 +12,46 @@
 <link rel="stylesheet" href="../kit/math/katex.min.css">
 <script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-  /* Visual-first coffee-cream-espresso-occasional-rust palette */
+  /* Sense-to-Silicon kit/tokens.css theme-native styling */
   .wp-nav-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .wp-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid #C9B9A3;background:#FBF7F0;color:#2B2622;text-decoration:none;font-family:var(--font-label);font-size:.82rem;font-weight:600;letter-spacing:.02em;transition:background .15s,border-color .15s}
-  .wp-pill:hover{background:#ECE4D5;border-color:#8F7356}
-  .wp-pill.accent{background:#F6E9E1;border-color:#9A4A22;color:#9A4A22}
+  .wp-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--font-label);font-size:.82rem;font-weight:600;letter-spacing:.02em;transition:background .15s,border-color .15s}
+  .wp-pill:hover{background:var(--peach-soft);border-color:var(--rust)}
+  .wp-pill.accent{background:var(--peach-soft);border-color:var(--rust);color:var(--rust)}
   .wp-sec-head{display:flex;align-items:flex-start;gap:10px}
-  .wp-sec-icon{width:22px;height:22px;flex:0 0 22px;margin-top:4px;color:#3A2E26}
-  .wp-fig{margin:24px 0;padding:18px;background:#FBF7F0;border:1px solid #D9CDBA;border-radius:8px;overflow:hidden}
-  .wp-fig-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #E4D8C5}
-  .wp-fig-title{font-family:var(--font-label);font-size:.9rem;font-weight:600;color:#2B2622;letter-spacing:.03em;text-transform:uppercase}
-  .wp-fig-tag{font-family:var(--font-label);font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid #C9B9A3;background:#F4EDE1;color:#5A4638}
-  .wp-fig-tag.rust{border-color:#9A4A22;background:#F6E9E1;color:#9A4A22}
+  .wp-sec-icon{width:22px;height:22px;flex:0 0 22px;margin-top:4px;color:var(--ink)}
+  .wp-fig{margin:24px 0;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .wp-fig-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+  .wp-fig-title{font-family:var(--font-label);font-size:.9rem;font-weight:600;color:var(--ink);letter-spacing:.03em;text-transform:uppercase}
+  .wp-fig-tag{font-family:var(--font-label);font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--sand);color:var(--muted)}
+  .wp-fig-tag.rust{border-color:var(--rust);background:var(--peach-soft);color:var(--rust)}
   .wp-svg-wrap{width:100%;overflow:hidden}
   .wp-svg-wrap svg{display:block;width:100%;height:auto;max-width:100%}
-  .wp-fig figcaption{margin-top:12px;padding-top:10px;border-top:1px solid #ECE4D5;font-size:.9rem;line-height:1.45;color:#5A4638}
-  .wp-plate{margin:22px 0;background:#FBF7F0;border:1px solid #D9CDBA;border-radius:8px;overflow:hidden}
+  .wp-fig figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.45;color:var(--muted)}
+  .wp-plate{margin:22px 0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .wp-plate img{display:block;width:100%;height:auto}
-  .wp-plate figcaption{padding:12px 16px;font-size:.88rem;line-height:1.45;color:#5A4638;border-top:1px solid #E4D8C5;background:#F4EDE1}
+  .wp-plate figcaption{padding:12px 16px;font-size:.88rem;line-height:1.45;color:var(--muted);border-top:1px solid var(--line);background:var(--sand)}
   .wp-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
-  .wp-stat{background:#FBF7F0;border:1px solid #D9CDBA;border-top:3px solid #3A2E26;border-radius:6px;padding:12px 14px}
-  .wp-stat.rust{border-top-color:#9A4A22}
-  .wp-stat b{display:block;font-family:var(--font-display);font-size:1.35rem;color:#1E1713;line-height:1.15}
-  .wp-stat.rust b{color:#9A4A22}
-  .wp-stat span{display:block;margin-top:4px;font-size:.84rem;line-height:1.35;color:#5A4638}
-  .at-card{margin:18px 0;padding:18px 20px;background:#FBF7F0;border:1px solid #D9CDBA;border-left:4px solid #3A2E26;border-radius:6px}
-  .at-card.rust-edge{border-left-color:#9A4A22}
-  .at-card h3{margin:0 0 10px 0;font-family:var(--font-display);font-size:1.18rem;line-height:1.3;color:#1E1713}
-  .at-card h4{margin:14px 0 8px 0;font-family:var(--font-display);font-size:1.05rem;line-height:1.35;color:#2B2622}
-  .at-card p{margin:8px 0;line-height:1.6;color:#2B2622}
-  .at-card ul{margin:8px 0 8px 20px;padding:0;color:#2B2622}
+  .wp-stat{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:6px;padding:12px 14px}
+  .wp-stat.rust{border-top-color:var(--rust)}
+  .wp-stat b{display:block;font-family:var(--font-display);font-size:1.35rem;color:var(--ink);line-height:1.15}
+  .wp-stat.rust b{color:var(--rust)}
+  .wp-stat span{display:block;margin-top:4px;font-size:.84rem;line-height:1.35;color:var(--muted)}
+  .at-card{margin:18px 0;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:6px}
+  .at-card.rust-edge{border-left-color:var(--rust)}
+  .at-card h3{margin:0 0 10px 0;font-family:var(--font-display);font-size:1.18rem;line-height:1.3;color:var(--ink)}
+  .at-card h4{margin:14px 0 8px 0;font-family:var(--font-display);font-size:1.05rem;line-height:1.35;color:var(--ink)}
+  .at-card p{margin:8px 0;line-height:1.6;color:var(--ink)}
+  .at-card ul{margin:8px 0 8px 20px;padding:0;color:var(--ink)}
   .at-card li{margin:6px 0;line-height:1.55}
   .at-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-  .at-badge{display:inline-block;font-family:var(--font-label);font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:999px;background:#ECE4D5;color:#3A2E26;border:1px solid #C9B9A3}
-  .at-badge.rust{background:#F6E9E1;color:#9A4A22;border-color:#9A4A22}
-  .at-src{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:#5A4638;background:#F4EDE1;padding:2px 8px;border-radius:4px;border:1px solid #E4D8C5;word-break:break-all}
-  .at-concept{margin:14px 0 0 0;padding:14px 16px;background:#F4EDE1;border:1px solid #E4D8C5;border-radius:6px}
-  .at-jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px 0;padding:14px 16px;background:#FBF7F0;border:1px solid #D9CDBA;border-radius:8px;align-items:center}
-  .at-jump-label{font-family:var(--font-label);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#5A4638;margin-right:4px}
-  .at-jump a{font-family:var(--font-label);font-size:.82rem;font-weight:600;color:#2B2622;text-decoration:none;padding:4px 10px;border-radius:999px;background:#F4EDE1;border:1px solid #D9CDBA}
-  .at-jump a:hover{background:#ECE4D5;border-color:#8F7356}
+  .at-badge{display:inline-block;font-family:var(--font-label);font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sand);color:var(--ink);border:1px solid var(--line-strong)}
+  .at-badge.rust{background:var(--peach-soft);color:var(--rust);border-color:var(--rust)}
+  .at-src{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:var(--muted);background:var(--sand);padding:2px 8px;border-radius:4px;border:1px solid var(--line);word-break:break-all}
+  .at-concept{margin:14px 0 0 0;padding:14px 16px;background:var(--page);border:1px solid var(--line);border-radius:6px}
+  .at-jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;align-items:center}
+  .at-jump-label{font-family:var(--font-label);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:4px}
+  .at-jump a{font-family:var(--font-label);font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--page);border:1px solid var(--line)}
+  .at-jump a:hover{background:var(--peach-soft);border-color:var(--rust)}
   .ck-tw{max-width:100%;overflow-x:auto}
 </style>
 </head>
@@ -166,62 +166,62 @@
     <span class="wp-fig-tag">Kickoff &amp; Days 02–07</span>
   </div>
   <div class="wp-svg-wrap">
-    <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Software and fleet efficiency arc connecting hardware counters, CogniPort, Gemini mid-training, Project Tern, ECO, and energy metering">
+    <svg class="kit-scene" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Software and fleet efficiency arc connecting hardware counters, CogniPort, Gemini mid-training, Project Tern, ECO, and energy metering">
       <defs>
         <marker id="ps-arr-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1L9 5L0 9z" fill="#3A2E26"/>
+          <path d="M0 1L9 5L0 9z" fill="#3a2e26"/>
         </marker>
       </defs>
-      <rect x="0" y="0" width="880" height="250" rx="8" fill="#F4EDE1"/>
-      <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">FLEET-SCALE SOFTWARE LOOP: MEASURED HARDWARE FEEDBACK AT EVERY STEP</text>
+      <rect x="0" y="0" width="880" height="250" rx="8" fill="#ece4d5"/>
+      <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5a5047">FLEET-SCALE SOFTWARE LOOP: MEASURED HARDWARE FEEDBACK AT EVERY STEP</text>
 
       <!-- Step 1 -->
-      <rect x="28" y="54" width="150" height="156" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="40" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#1E1713">COGNIPORT</text>
-      <text x="40" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">x86 to Arm moves</text>
-      <text x="40" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#3A2E26">30,000+ apps</text>
-      <text x="40" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">38,156 commits</text>
-      <text x="40" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">DRUDGERY</text>
+      <rect x="28" y="54" width="150" height="156" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="40" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">COGNIPORT</text>
+      <text x="40" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">x86 to Arm moves</text>
+      <text x="40" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#3a2e26">30,000+ apps</text>
+      <text x="40" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">38,156 commits</text>
+      <text x="40" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">DRUDGERY</text>
 
-      <line x1="178" y1="132" x2="196" y2="132" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
+      <line x1="178" y1="132" x2="196" y2="132" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
 
       <!-- Step 2 -->
-      <rect x="200" y="54" width="150" height="156" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="212" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#1E1713">GEMINI INTERNAL</text>
-      <text x="212" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">Mid-training on traces</text>
-      <text x="212" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#3A2E26">+16.80%</text>
-      <text x="212" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">code survival rate</text>
-      <text x="212" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">DEVELOPMENT</text>
+      <rect x="200" y="54" width="150" height="156" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="212" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">GEMINI INTERNAL</text>
+      <text x="212" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">Mid-training on traces</text>
+      <text x="212" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#3a2e26">+16.80%</text>
+      <text x="212" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">code survival rate</text>
+      <text x="212" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">DEVELOPMENT</text>
 
-      <line x1="350" y1="132" x2="368" y2="132" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
+      <line x1="350" y1="132" x2="368" y2="132" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
 
       <!-- Step 3 -->
-      <rect x="372" y="54" width="150" height="156" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="384" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#1E1713">PROJECT TERN</text>
-      <text x="384" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">TF to JAX splitting</text>
-      <text x="384" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#3A2E26">6.4x – 8x</text>
-      <text x="384" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">faster migrations</text>
-      <text x="384" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">DESIGN</text>
+      <rect x="372" y="54" width="150" height="156" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="384" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">PROJECT TERN</text>
+      <text x="384" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">TF to JAX splitting</text>
+      <text x="384" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#3a2e26">6.4x – 8x</text>
+      <text x="384" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">faster migrations</text>
+      <text x="384" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">DESIGN</text>
 
-      <line x1="522" y1="132" x2="540" y2="132" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
+      <line x1="522" y1="132" x2="540" y2="132" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
 
       <!-- Step 4 (Rust highlight) -->
-      <rect x="544" y="54" width="150" height="156" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6"/>
-      <text x="556" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#9A4A22">GOOGLE ECO</text>
-      <text x="556" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3A2E26">Pre-review filter</text>
-      <text x="556" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#9A4A22">500k cores/qtr</text>
-      <text x="556" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3A2E26">&gt;99.5% success</text>
-      <text x="556" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#9A4A22">REVIEW GATE</text>
+      <rect x="544" y="54" width="150" height="156" rx="6" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6"/>
+      <text x="556" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#9a4a22">GOOGLE ECO</text>
+      <text x="556" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3a2e26">Pre-review filter</text>
+      <text x="556" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#9a4a22">500k cores/qtr</text>
+      <text x="556" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3a2e26">&gt;99.5% success</text>
+      <text x="556" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">REVIEW GATE</text>
 
-      <line x1="694" y1="132" x2="712" y2="132" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
+      <line x1="694" y1="132" x2="712" y2="132" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-1)"/>
 
       <!-- Step 5 -->
-      <rect x="716" y="54" width="136" height="156" rx="6" fill="#3A2E26" stroke="#2B2622" stroke-width="1.5"/>
-      <text x="728" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#E3B98F">FULL METER</text>
-      <text x="728" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#E5DACB">Chip + idle + plant</text>
-      <text x="728" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#F3EDE2">0.24 Wh</text>
-      <text x="728" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#E5DACB">~5 drops water</text>
-      <text x="728" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#C99A5B">ACCOUNTING</text>
+      <rect x="716" y="54" width="136" height="156" rx="6" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5"/>
+      <text x="728" y="78" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#fbf7f0">FULL METER</text>
+      <text x="728" y="98" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#ece4d5">Chip + idle + plant</text>
+      <text x="728" y="122" font-family="IBM Plex Sans Condensed, sans-serif" font-size="17" font-weight="600" fill="#fbf7f0">0.24 Wh</text>
+      <text x="728" y="144" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#ece4d5">~5 drops water</text>
+      <text x="728" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#ece4d5">ACCOUNTING</text>
     </svg>
   </div>
   <figcaption>Fleet software gains compound when automated build, profiler, and pre-review checks protect human engineers and tie work to full-building energy use (Measured).</figcaption>
@@ -318,56 +318,56 @@
     <span class="wp-fig-tag rust">Days 08–16</span>
   </div>
   <div class="wp-svg-wrap">
-    <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silicon and data center arc connecting ArchAgent, Concorde, fresh specification review, CoCo grounded queries, XLS synthesis, and Prometheus cooling">
+    <svg class="kit-scene" viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silicon and data center arc connecting ArchAgent, Concorde, fresh specification review, CoCo grounded queries, XLS synthesis, and Prometheus cooling">
       <defs>
         <marker id="ps-arr-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1L9 5L0 9z" fill="#3A2E26"/>
+          <path d="M0 1L9 5L0 9z" fill="#3a2e26"/>
         </marker>
       </defs>
-      <rect x="0" y="0" width="880" height="260" rx="8" fill="#F4EDE1"/>
-      <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">HARDWARE DESIGN LOOP: GUARDED SEARCH FROM CACHE RULES TO COOLING PLANTS</text>
+      <rect x="0" y="0" width="880" height="260" rx="8" fill="#ece4d5"/>
+      <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5a5047">HARDWARE DESIGN LOOP: GUARDED SEARCH FROM CACHE RULES TO COOLING PLANTS</text>
 
       <!-- Card 1 -->
-      <rect x="28" y="52" width="194" height="176" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6"/>
-      <text x="42" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9A4A22">ARCHAGENT + CHECKER</text>
-      <text x="42" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2B2622">Evolves CPU cache rules</text>
-      <text x="42" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2B2622">behind non-AI verifier.</text>
-      <text x="42" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#9A4A22">&gt;5.3% IPC gain</text>
-      <text x="42" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3A2E26">Google multi-core traces</text>
-      <text x="42" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#9A4A22">ANTI-CHEAT GATE</text>
+      <rect x="28" y="52" width="194" height="176" rx="6" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6"/>
+      <text x="42" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9a4a22">ARCHAGENT + CHECKER</text>
+      <text x="42" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2b2622">Evolves CPU cache rules</text>
+      <text x="42" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2b2622">behind non-AI verifier.</text>
+      <text x="42" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#9a4a22">&gt;5.3% IPC gain</text>
+      <text x="42" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3a2e26">Google multi-core traces</text>
+      <text x="42" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">ANTI-CHEAT GATE</text>
 
-      <line x1="222" y1="140" x2="244" y2="140" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-2)"/>
+      <line x1="222" y1="140" x2="244" y2="140" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-2)"/>
 
       <!-- Card 2 -->
-      <rect x="248" y="52" width="194" height="176" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="262" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">CONCORDE SURROGATE</text>
-      <text x="262" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Queuing math + small ML</text>
-      <text x="262" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">before exact simulation.</text>
-      <text x="262" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#3A2E26">150M / hour</text>
-      <text x="262" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">chip configs screened</text>
-      <text x="262" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">TWO-STAGE CHECK</text>
+      <rect x="248" y="52" width="194" height="176" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="262" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2b2622">CONCORDE SURROGATE</text>
+      <text x="262" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">Queuing math + small ML</text>
+      <text x="262" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">before exact simulation.</text>
+      <text x="262" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#3a2e26">150M / hour</text>
+      <text x="262" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">chip configs screened</text>
+      <text x="262" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">TWO-STAGE CHECK</text>
 
-      <line x1="442" y1="140" x2="464" y2="140" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-2)"/>
+      <line x1="442" y1="140" x2="464" y2="140" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-2)"/>
 
       <!-- Card 3 -->
-      <rect x="468" y="52" width="194" height="176" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="482" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">COCO &amp; ABSTENTION</text>
-      <text x="482" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">SQL-grounded chip queries,</text>
-      <text x="482" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">fresh spec reviews, XLS.</text>
-      <text x="482" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#3A2E26">0 SLO breaks</text>
-      <text x="482" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">with clamping (Lab 04)</text>
-      <text x="482" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">HONEST CONFIDENCE</text>
+      <rect x="468" y="52" width="194" height="176" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="482" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2b2622">COCO &amp; ABSTENTION</text>
+      <text x="482" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">SQL-grounded chip queries,</text>
+      <text x="482" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">fresh spec reviews, XLS.</text>
+      <text x="482" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#3a2e26">0 SLO breaks</text>
+      <text x="482" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">with clamping (Lab 04)</text>
+      <text x="482" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">HONEST CONFIDENCE</text>
 
-      <line x1="662" y1="140" x2="684" y2="140" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-2)"/>
+      <line x1="662" y1="140" x2="684" y2="140" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-2)"/>
 
       <!-- Card 4 -->
-      <rect x="688" y="52" width="164" height="176" rx="6" fill="#3A2E26" stroke="#2B2622" stroke-width="1.5"/>
-      <text x="702" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#E3B98F">PROMETHEUS</text>
-      <text x="702" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#E5DACB">Wet-bulb cooling</text>
-      <text x="702" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#E5DACB">across 30 sites.</text>
-      <text x="702" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#F3EDE2">+11% to +48%</text>
-      <text x="702" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#E5DACB">needed cooling cap</text>
-      <text x="702" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#C99A5B">CLIMATE PHYSICS</text>
+      <rect x="688" y="52" width="164" height="176" rx="6" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5"/>
+      <text x="702" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#fbf7f0">PROMETHEUS</text>
+      <text x="702" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#ece4d5">Wet-bulb cooling</text>
+      <text x="702" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#ece4d5">across 30 sites.</text>
+      <text x="702" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#fbf7f0">+11% to +48%</text>
+      <text x="702" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#ece4d5">needed cooling cap</text>
+      <text x="702" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#ece4d5">CLIMATE PHYSICS</text>
     </svg>
   </div>
   <figcaption>Across silicon and buildings, fast approximate models expand exploration only when paired with independent anti-cheat checkers, calibrated fallbacks, and physical limits.</figcaption>
@@ -423,7 +423,7 @@
 </div>
 </article><article class="at-card rust-edge">
   <div class="at-meta"><span class="at-badge">Day 12 · Dec 12, 2026 · CoCo</span><span class="at-src">raw-material/uploaded/linkedin/2026-12-12-partha-ranganathan-day12-638166790144.md</span></div>
-  <h3>Grounded Database Queries Keep Next-Generation Chip Assistants Accurate</h3>
+  <h3>Grounded Database Queries Keep New Chip Design Assistants Accurate</h3>
   
   <div class="at-concept">
   <div class="at-meta"><span class="at-badge">Limit: information</span></div>
@@ -491,56 +491,56 @@
     <span class="wp-fig-tag">Days 17–23</span>
   </div>
   <div class="wp-svg-wrap">
-    <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Science and planet-scale systems arc connecting AI Co-Scientist, ScientistOne and Two evidence chains, DuoDiscover, WeatherNext 3, and AlphaGenome">
+    <svg class="kit-scene" viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Science and planet-scale systems arc connecting AI Co-Scientist, ScientistOne and Two evidence chains, DuoDiscover, WeatherNext 3, and AlphaGenome">
       <defs>
         <marker id="ps-arr-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1L9 5L0 9z" fill="#3A2E26"/>
+          <path d="M0 1L9 5L0 9z" fill="#3a2e26"/>
         </marker>
       </defs>
-      <rect x="0" y="0" width="880" height="260" rx="8" fill="#F4EDE1"/>
-      <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">FROM CHECKED RESEARCH AGENTS TO PLANET-SCALE SENSING AND PRECOMPUTED MAPS</text>
+      <rect x="0" y="0" width="880" height="260" rx="8" fill="#ece4d5"/>
+      <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5a5047">FROM CHECKED RESEARCH AGENTS TO PLANET-SCALE SENSING AND PRECOMPUTED MAPS</text>
 
       <!-- Card 1 -->
-      <rect x="28" y="52" width="194" height="176" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="42" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">VERIFIABLE RESEARCH</text>
-      <text x="42" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">AI Co-Scientist ranks</text>
-      <text x="42" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">ideas; ScientistOne/Two</text>
-      <text x="42" y="134" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">link claims to code.</text>
-      <text x="42" y="172" font-family="IBM Plex Sans Condensed, sans-serif" font-size="15" font-weight="600" fill="#3A2E26">Chain-of-Evidence</text>
-      <text x="42" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">GROUNDED SCIENCE</text>
+      <rect x="28" y="52" width="194" height="176" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="42" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2b2622">VERIFIABLE RESEARCH</text>
+      <text x="42" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">AI Co-Scientist ranks</text>
+      <text x="42" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">ideas; ScientistOne/Two</text>
+      <text x="42" y="134" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">link claims to code.</text>
+      <text x="42" y="172" font-family="IBM Plex Sans Condensed, sans-serif" font-size="15" font-weight="600" fill="#3a2e26">Chain-of-Evidence</text>
+      <text x="42" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">GROUNDED SCIENCE</text>
 
-      <line x1="222" y1="140" x2="244" y2="140" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-3)"/>
+      <line x1="222" y1="140" x2="244" y2="140" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-3)"/>
 
       <!-- Card 2 -->
-      <rect x="248" y="52" width="194" height="176" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6"/>
-      <text x="262" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9A4A22">DUODISCOVER</text>
-      <text x="262" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2B2622">Co-evolves rules and</text>
-      <text x="262" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2B2622">fast stand-in tests.</text>
-      <text x="262" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#9A4A22">2.69x kernels</text>
-      <text x="262" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3A2E26">-55.1% Borg TPU drops</text>
-      <text x="262" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#9A4A22">CO-EVOLVED PROXY</text>
+      <rect x="248" y="52" width="194" height="176" rx="6" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6"/>
+      <text x="262" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9a4a22">DUODISCOVER</text>
+      <text x="262" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2b2622">Co-evolves rules and</text>
+      <text x="262" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#2b2622">fast stand-in tests.</text>
+      <text x="262" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#9a4a22">2.69x kernels</text>
+      <text x="262" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3a2e26">-55.1% Borg TPU drops</text>
+      <text x="262" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">CO-EVOLVED PROXY</text>
 
-      <line x1="442" y1="140" x2="464" y2="140" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-3)"/>
+      <line x1="442" y1="140" x2="464" y2="140" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-3)"/>
 
       <!-- Card 3 -->
-      <rect x="468" y="52" width="194" height="176" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
-      <text x="482" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">WEATHERNEXT 3</text>
-      <text x="482" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Direct 60-min satellite</text>
-      <text x="482" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">images, no 6h solver.</text>
-      <text x="482" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#3A2E26">50% less error</text>
-      <text x="482" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">5x sharper weather grid</text>
-      <text x="482" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#8F7356">LOW-LAG SENSING</text>
+      <rect x="468" y="52" width="194" height="176" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.4"/>
+      <text x="482" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2b2622">WEATHERNEXT 3</text>
+      <text x="482" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">Direct 60-min satellite</text>
+      <text x="482" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5a5047">images, no 6h solver.</text>
+      <text x="482" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#3a2e26">50% less error</text>
+      <text x="482" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5a5047">5x sharper weather grid</text>
+      <text x="482" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#5a5047">LOW-LAG SENSING</text>
 
-      <line x1="662" y1="140" x2="684" y2="140" stroke="#3A2E26" stroke-width="1.6" marker-end="url(#ps-arr-3)"/>
+      <line x1="662" y1="140" x2="684" y2="140" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#ps-arr-3)"/>
 
       <!-- Card 4 -->
-      <rect x="688" y="52" width="164" height="176" rx="6" fill="#3A2E26" stroke="#2B2622" stroke-width="1.5"/>
-      <text x="702" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#E3B98F">BIOLOGY ATLAS</text>
-      <text x="702" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#E5DACB">Precomputed 1 PB</text>
-      <text x="702" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#E5DACB">protein &amp; DNA map.</text>
-      <text x="702" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#F3EDE2">9B variants</text>
-      <text x="702" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#E5DACB">9.99x cheaper lookup</text>
-      <text x="702" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#C99A5B">COMPUTE ONCE</text>
+      <rect x="688" y="52" width="164" height="176" rx="6" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5"/>
+      <text x="702" y="76" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#fbf7f0">BIOLOGY ATLAS</text>
+      <text x="702" y="98" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#ece4d5">Precomputed 1 PB</text>
+      <text x="702" y="116" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#ece4d5">protein &amp; DNA map.</text>
+      <text x="702" y="150" font-family="IBM Plex Sans Condensed, sans-serif" font-size="18" font-weight="600" fill="#fbf7f0">9B variants</text>
+      <text x="702" y="172" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#ece4d5">9.99x cheaper lookup</text>
+      <text x="702" y="208" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="600" fill="#ece4d5">COMPUTE ONCE</text>
     </svg>
   </div>
   <figcaption>The same first-principles rules — separate checkers, fast proxies, fresh inputs, and precomputed lookups — govern scientific discovery and planet-scale models.</figcaption>
@@ -628,7 +628,7 @@
     <a class="ck-btn" href="syllabus.html">Weekly Syllabus</a>
     <a class="ck-btn" href="index.html">Back to Home</a>
   </div>
-  <p style="margin-top:20px;font-size:.78rem;color:#6E5A4B;opacity:.85">Colophon: review_status: "draft_awaiting_meaning_review" · claims_allowed: false</p>
+  <p style="margin-top:20px;font-size:.78rem;color:var(--on-espresso-muted);opacity:.85">Colophon: review_status: "draft_awaiting_meaning_review" · claims_allowed: false</p>
 </footer>
 </div>
 <script src="../kit/course.js"></script>

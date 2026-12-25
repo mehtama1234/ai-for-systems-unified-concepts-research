@@ -5,62 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI for Systems — Software That Designs, Tests, and Tunes Real Computer Systems</title>
   <meta name="description" content="Presentation on AI systems that design, test, and verify computer chips, math code, cloud routing, company software, and power grids." />
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <style>
-    @font-face {
-      font-family: 'Fraunces';
-      font-style: normal;
-      font-weight: 100 900;
-      font-display: swap;
-      src: url('../kit/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'Fraunces';
-      font-style: italic;
-      font-weight: 100 900;
-      font-display: swap;
-      src: url('../kit/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'Source Serif 4';
-      font-style: normal;
-      font-weight: 200 900;
-      font-display: swap;
-      src: url('../kit/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'IBM Plex Sans Condensed';
-      font-style: normal;
-      font-weight: 500;
-      font-display: swap;
-      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2');
-    }
-    @font-face {
-      font-family: 'IBM Plex Sans Condensed';
-      font-style: normal;
-      font-weight: 600;
-      font-display: swap;
-      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2');
-    }
-
     :root {
-      --paper: #F4EDE1;
-      --sheet: #FBF7F0;
-      --sand: #ECE4D5;
-      --sand-deep: #E4D8C5;
-      --frame: #D9CDBA;
-      --frame-strong: #C9B9A3;
-      --caramel: #C99A5B;
-      --tan: #8F7356;
-      --mocha: #5A4638;
-      --espresso: #3A2E26;
-      --espresso-mid: #2B2622;
-      --espresso-deep: #1E1713;
-      --rust: #9A4A22;
-      --rust-soft: #F6E9E1;
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-serif: 'Source Serif 4', Georgia, serif;
-      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      --font-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
       --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     }
 
@@ -69,9 +17,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--paper);
-      color: var(--espresso-mid);
-      font-family: var(--font-sans);
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       min-height: 100%;
       overflow-x: hidden;
@@ -83,13 +31,13 @@
       top: 0; left: 0; right: 0;
       height: 52px;
       background: var(--espresso);
-      color: var(--sheet);
+      color: var(--on-espresso);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
       z-index: 100;
-      border-bottom: 2px solid var(--espresso-deep);
+      border-bottom: 2px solid var(--espresso-rule);
       gap: 10px;
       font-size: 13px;
     }
@@ -100,11 +48,11 @@
       min-width: 0;
     }
     .brand-pill {
-      font-family: var(--font-cond);
+      font-family: var(--font-label);
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--peach);
       font-size: 14px;
       padding-right: 10px;
       border-right: 1px solid rgba(251, 247, 240, 0.22);
@@ -118,15 +66,15 @@
       border-radius: 4px;
       white-space: nowrap;
     }
-    .nav-link:hover { background: rgba(251, 247, 240, 0.14); color: var(--sheet); }
+    .nav-link:hover { background: rgba(243, 237, 226, 0.14); color: var(--on-espresso); }
 
     .ctrl-btn, .slide-select {
-      background: rgba(251, 247, 240, 0.11);
-      color: var(--sheet);
+      background: rgba(243, 237, 226, 0.11);
+      color: var(--on-espresso);
       border: 1px solid rgba(251, 247, 240, 0.26);
       border-radius: 4px;
       padding: 5px 10px;
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
@@ -135,26 +83,26 @@
     }
     .ctrl-btn:hover, .slide-select:hover {
       background: rgba(251, 247, 240, 0.2);
-      border-color: var(--caramel);
+      border-color: var(--peach);
     }
     .ctrl-btn.active {
       background: var(--rust);
-      border-color: var(--caramel);
-      color: var(--sheet);
+      border-color: var(--peach);
+      color: var(--on-rust);
     }
     .ctrl-btn:disabled {
       opacity: 0.42;
       cursor: default;
     }
     .slide-select {
-      background: var(--espresso-deep);
+      background: var(--espresso);
       max-width: 260px;
       text-overflow: ellipsis;
     }
     .slide-counter {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--caramel);
+      color: var(--peach);
       white-space: nowrap;
     }
 
@@ -162,7 +110,7 @@
       position: fixed;
       top: 52px; left: 0; right: 0;
       height: 4px;
-      background: var(--frame);
+      background: var(--line);
       z-index: 99;
     }
     .progress-fill {
@@ -192,8 +140,8 @@
       display: none;
       width: 1280px;
       height: 720px;
-      background: var(--sheet);
-      border: 1.5px solid var(--frame);
+      background: var(--paper);
+      border: 1.5px solid var(--line);
       border-radius: 6px;
       box-shadow: 0 20px 54px rgba(58, 46, 38, 0.14), 0 2px 8px rgba(58, 46, 38, 0.08);
       padding: 26px 38px 22px 38px;
@@ -205,8 +153,8 @@
     .slide.active { display: flex; }
     .slide.dark {
       background: var(--espresso);
-      color: var(--sheet);
-      border-color: var(--espresso-deep);
+      color: var(--on-espresso);
+      border-color: var(--ink);
       box-shadow: 0 24px 60px rgba(30, 23, 19, 0.36);
     }
 
@@ -216,7 +164,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 18px;
-      border-bottom: 1.5px solid var(--frame);
+      border-bottom: 1.5px solid var(--line);
       padding-bottom: 10px;
       margin-bottom: 12px;
       flex-shrink: 0;
@@ -224,16 +172,16 @@
     .slide.dark .slide-head { border-bottom-color: rgba(201, 154, 91, 0.32); }
 
     .kicker {
-      font-family: var(--font-cond);
+      font-family: var(--font-label);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--tan);
+      color: var(--muted);
       margin-bottom: 3px;
     }
     .kicker.focal { color: var(--rust); }
-    .slide.dark .kicker { color: var(--caramel); }
+    .slide.dark .kicker { color: var(--peach); }
 
     .slide-title {
       font-family: var(--font-display);
@@ -241,10 +189,10 @@
       font-weight: 700;
       line-height: 1.14;
       margin: 0;
-      color: var(--espresso-deep);
+      color: var(--ink);
       letter-spacing: -0.01em;
     }
-    .slide.dark .slide-title { color: var(--sheet); }
+    .slide.dark .slide-title { color: var(--on-espresso); }
 
     .badge-row {
       display: flex;
@@ -260,25 +208,25 @@
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 4px;
-      border: 1px solid var(--frame-strong);
+      border: 1px solid var(--line-strong);
       background: var(--sand);
-      color: var(--espresso);
+      color: var(--ink);
       white-space: nowrap;
     }
     .ev-badge.focal {
-      background: var(--rust-soft);
+      background: var(--peach-soft);
       border-color: var(--rust);
       color: var(--rust);
     }
     .ev-badge.outlook {
       background: var(--espresso);
-      border-color: var(--espresso-deep);
-      color: var(--caramel);
+      border-color: var(--espresso-rule);
+      color: var(--peach);
     }
     .slide.dark .ev-badge {
       background: rgba(201, 154, 91, 0.15);
       border-color: rgba(201, 154, 91, 0.45);
-      color: var(--caramel);
+      color: var(--peach);
     }
 
     /* Slide Body */
@@ -310,10 +258,10 @@
 
     .lead-copy {
       margin: 0;
-      font-family: var(--font-serif);
+      font-family: var(--font-body);
       font-size: 15.5px;
       line-height: 1.44;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
     .slide.dark .lead-copy {
       color: rgba(251, 247, 240, 0.92);
@@ -327,7 +275,7 @@
     .kpi-box {
       background: rgba(251, 247, 240, 0.08);
       border: 1px solid rgba(201, 154, 91, 0.35);
-      border-top: 3px solid var(--caramel);
+      border-top: 3px solid var(--peach);
       border-radius: 6px;
       padding: 11px 13px;
     }
@@ -338,7 +286,7 @@
       font-family: var(--font-mono);
       font-size: 22px;
       font-weight: 700;
-      color: var(--caramel);
+      color: var(--peach);
       margin-bottom: 3px;
     }
     .kpi-desc {
@@ -348,19 +296,19 @@
     }
 
     .card {
-      background: var(--paper);
-      border: 1px solid var(--frame);
-      border-top: 3px solid var(--espresso);
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mark-1);
       border-radius: 6px;
       padding: 11px 14px;
     }
     .card.focal { border-top-color: var(--rust); }
-    .card.caramel { border-top-color: var(--caramel); }
+    .card.caramel { border-top-color: var(--peach); }
     .card-kicker {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      color: var(--tan);
+      color: var(--muted);
       margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -370,13 +318,13 @@
       font-family: var(--font-display);
       font-size: 16px;
       margin: 0 0 4px;
-      color: var(--espresso-deep);
+      color: var(--ink);
     }
     .card p {
       margin: 0;
       font-size: 13.5px;
       line-height: 1.42;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
 
     /* 6-Card Grid (Slide 4) */
@@ -386,8 +334,8 @@
       gap: 14px;
     }
     .arena-card {
-      background: var(--paper);
-      border: 1.5px solid var(--frame);
+      background: var(--page);
+      border: 1.5px solid var(--line);
       border-radius: 6px;
       padding: 13px 15px;
       display: flex;
@@ -396,7 +344,7 @@
       gap: 8px;
     }
     .arena-card.focal {
-      background: var(--rust-soft);
+      background: var(--peach-soft);
       border-color: var(--rust);
     }
     .arena-top {
@@ -409,21 +357,21 @@
       height: 38px;
       border-radius: 6px;
       background: var(--sand);
-      border: 1px solid var(--frame-strong);
+      border: 1px solid var(--line-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
     .arena-card.focal .arena-icon {
-      background: var(--sheet);
+      background: var(--paper);
       border-color: var(--rust);
     }
     .arena-num {
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--tan);
+      color: var(--muted);
       text-transform: uppercase;
     }
     .arena-card.focal .arena-num { color: var(--rust); }
@@ -432,13 +380,13 @@
       font-size: 15.5px;
       line-height: 1.2;
       margin: 2px 0 0;
-      color: var(--espresso-deep);
+      color: var(--ink);
     }
     .arena-card p {
       margin: 0;
       font-size: 13px;
       line-height: 1.4;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
     .mat-row {
       display: flex;
@@ -447,19 +395,19 @@
       gap: 8px;
       font-family: var(--font-mono);
       font-size: 10.5px;
-      color: var(--mocha);
+      color: var(--muted);
       margin-top: 2px;
     }
     .mat-track {
       flex: 1;
       height: 6px;
-      background: var(--sand-deep);
+      background: var(--sand);
       border-radius: 3px;
       overflow: hidden;
     }
     .mat-fill {
       height: 100%;
-      background: var(--espresso);
+      background: var(--mark-1);
       border-radius: 3px;
     }
     .arena-card.focal .mat-fill { background: var(--rust); }
@@ -471,8 +419,8 @@
       gap: 12px;
     }
     .sensor-card {
-      background: var(--paper);
-      border: 1px solid var(--frame);
+      background: var(--page);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 11px 12px;
       display: flex;
@@ -488,13 +436,13 @@
       font-family: var(--font-display);
       font-size: 14.5px;
       margin: 0;
-      color: var(--espresso-deep);
+      color: var(--ink);
     }
     .sensor-card p {
       margin: 0;
       font-size: 12.5px;
       line-height: 1.38;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
     .sensor-stat {
       font-family: var(--font-mono);
@@ -516,7 +464,7 @@
       padding-left: 15px;
       font-size: 14px;
       line-height: 1.42;
-      color: var(--espresso-mid);
+      color: var(--ink);
     }
     .bullets li::before {
       content: "";
@@ -526,22 +474,22 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--espresso);
+      background: var(--mark-1);
     }
     .bullets li.focal::before { background: var(--rust); }
-    .bullets strong { color: var(--espresso-deep); }
+    .bullets strong { color: var(--ink); }
 
     .plate-frame {
       margin: 0;
       background: var(--sand);
-      border: 1.5px solid var(--frame-strong);
+      border: 1.5px solid var(--line-strong);
       border-radius: 6px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
     .slide.dark .plate-frame {
-      background: var(--espresso-deep);
+      background: var(--espresso);
       border-color: rgba(201, 154, 91, 0.4);
     }
     .plate-frame img {
@@ -557,8 +505,8 @@
       padding: 6px 11px;
       font-size: 11.5px;
       line-height: 1.35;
-      color: var(--mocha);
-      border-top: 1px solid var(--frame);
+      color: var(--muted);
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -570,8 +518,8 @@
     }
 
     .svg-box {
-      background: var(--paper);
-      border: 1.5px solid var(--frame);
+      background: var(--page);
+      border: 1.5px solid var(--line);
       border-radius: 6px;
       padding: 8px 10px;
       display: flex;
@@ -595,7 +543,7 @@
     .takeaway-row {
       background: rgba(251, 247, 240, 0.08);
       border: 1px solid rgba(201, 154, 91, 0.34);
-      border-left: 4px solid var(--caramel);
+      border-left: 4px solid var(--peach);
       border-radius: 6px;
       padding: 10px 15px;
       display: flex;
@@ -623,7 +571,7 @@
       font-family: var(--font-display);
       font-size: 15.5px;
       margin: 0;
-      color: var(--caramel);
+      color: var(--peach);
     }
     .takeaway-text p {
       margin: 0;
@@ -638,11 +586,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      border-top: 1px solid var(--frame);
+      border-top: 1px solid var(--line);
       padding-top: 8px;
       margin-top: 8px;
       font-size: 11.5px;
-      color: var(--mocha);
+      color: var(--muted);
       flex-shrink: 0;
     }
     .slide.dark .slide-foot {
@@ -655,7 +603,7 @@
       text-align: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--tan);
+      color: var(--muted);
       padding: 6px 16px 16px;
       opacity: 0.78;
     }
@@ -664,9 +612,9 @@
     .notes-drawer {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: var(--espresso-deep);
-      color: var(--sheet);
-      border-top: 3px solid var(--caramel);
+      background: var(--espresso);
+      color: var(--on-espresso);
+      border-top: 3px solid var(--peach);
       padding: 14px 28px 18px;
       z-index: 120;
       display: none;
@@ -680,16 +628,16 @@
       margin-bottom: 6px;
     }
     .notes-label {
-      font-family: var(--font-cond);
+      font-family: var(--font-label);
       font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--peach);
       font-weight: 600;
     }
     .notes-text {
       margin: 0;
-      font-family: var(--font-serif);
+      font-family: var(--font-body);
       font-size: 15px;
       line-height: 1.5;
       color: rgba(251, 247, 240, 0.94);
@@ -713,13 +661,13 @@
       align-items: center;
       max-width: 1240px;
       margin: 0 auto 18px;
-      color: var(--sheet);
+      color: var(--on-espresso);
     }
     .overview-head h2 {
       font-family: var(--font-display);
       font-size: 22px;
       margin: 0;
-      color: var(--caramel);
+      color: var(--peach);
     }
     .overview-grid {
       display: grid;
@@ -729,16 +677,16 @@
       margin: 0 auto;
     }
     .ov-card {
-      background: var(--sheet);
-      color: var(--espresso-mid);
-      border: 2px solid var(--frame);
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--line);
       border-radius: 6px;
       padding: 14px;
       cursor: pointer;
       text-align: left;
       transition: transform 0.14s, border-color 0.14s;
     }
-    .ov-card:hover { transform: translateY(-2px); border-color: var(--caramel); }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--peach); }
     .ov-card.current { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
     .ov-num {
       font-family: var(--font-mono);
@@ -799,10 +747,51 @@
       .slide-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
     }
 
+
+    /* Dark-theme inline SVG remapping for light slides using official kit/tokens.css variables */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#2b2622" i] { fill: var(--ink); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#2b2622" i] { stroke: var(--ink); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#3a2e26" i] { fill: var(--mark-1); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#3a2e26" i] { stroke: var(--mark-1); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#9a4a22" i] { fill: var(--rust); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#9a4a22" i] { stroke: var(--rust); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#e3b98f" i] { fill: var(--peach-soft); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#e3b98f" i] { stroke: var(--peach); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#cdbfa9" i] { fill: var(--line-strong); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#cdbfa9" i] { stroke: var(--line-strong); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#fbf7f0" i] { fill: var(--paper); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#fbf7f0" i] { stroke: var(--paper); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#ece4d5" i] { fill: var(--sand); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#ece4d5" i] { stroke: var(--sand); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#5a5047" i] { fill: var(--muted); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#5a5047" i] { stroke: var(--muted); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [fill="#d9cdba" i] { fill: var(--line); }
+      :root:not([data-theme="light"]) .slide:not(.dark) svg [stroke="#d9cdba" i] { stroke: var(--line); }
+    }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#2b2622" i] { fill: var(--ink); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#2b2622" i] { stroke: var(--ink); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#3a2e26" i] { fill: var(--mark-1); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#3a2e26" i] { stroke: var(--mark-1); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#9a4a22" i] { fill: var(--rust); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#9a4a22" i] { stroke: var(--rust); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#e3b98f" i] { fill: var(--peach-soft); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#e3b98f" i] { stroke: var(--peach); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#cdbfa9" i] { fill: var(--line-strong); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#cdbfa9" i] { stroke: var(--line-strong); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#fbf7f0" i] { fill: var(--paper); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#fbf7f0" i] { stroke: var(--paper); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#ece4d5" i] { fill: var(--sand); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#ece4d5" i] { stroke: var(--sand); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#5a5047" i] { fill: var(--muted); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#5a5047" i] { stroke: var(--muted); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [fill="#d9cdba" i] { fill: var(--line); }
+    :root[data-theme="dark"] .slide:not(.dark) svg [stroke="#d9cdba" i] { stroke: var(--line); }
+
     /* Print / Save PDF */
     @media print {
       @page { size: 1280px 720px; margin: 0; }
-      body { background: #FBF7F0; }
+      body { background: var(--paper); }
       .deck-bar, .progress-track, .notes-drawer, .overview-modal { display: none !important; }
       .stage { padding: 0; display: block; min-height: auto; }
       .deck-viewport { width: 1280px !important; height: auto !important; transform: none !important; }
@@ -835,6 +824,7 @@
   <div class="deck-bar-right">
     <button type="button" class="ctrl-btn" id="btnOverview" title="Slide overview (O)">Overview (O)</button>
     <button type="button" class="ctrl-btn" id="btnNotes" title="Speaker notes (N)">Notes (N)</button>
+    <button type="button" class="ctrl-btn" id="btnTheme" title="Toggle light or dark theme (T)" aria-label="Toggle light or dark theme">Dark Theme</button>
     <button type="button" class="ctrl-btn" id="btnPrint" title="Print or save as PDF">Print / PDF</button>
   </div>
 </header>
@@ -864,8 +854,8 @@
             <p class="lead-copy">
               Writing code is now fast and cheap. Checking that code on real machines decides who wins.
             </p>
-            <div class="card" style="background:rgba(251,247,240,0.08);border-color:rgba(201,154,91,0.34);border-top-color:#9A4A22;">
-              <div class="card-kicker" style="color:#C99A5B;">How to Read Every Number</div>
+            <div class="card" style="background:rgba(243,237,226,0.08);border-color:var(--espresso-rule);border-top-color:var(--rust);">
+              <div class="card-kicker" style="color:var(--peach);">How to Read Every Number</div>
               <p style="color:rgba(251,247,240,0.92);">
                 <strong>[Measured]</strong> = real experiment. <strong>[Published Report]</strong> = company or market report. <strong>[Simulated]</strong> = local test lab. <strong>[3&ndash;5 Year Outlook]</strong> = future estimate.
               </p>
@@ -923,74 +913,74 @@
         <div class="svg-box">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 365" role="img" aria-label="Comparison between Single-Pass Guessing and Try-Test-Keep Loop">
             <!-- Left Panel: Single-Pass Guessing -->
-            <rect x="14" y="14" width="540" height="337" rx="8" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
-            <rect x="14" y="14" width="540" height="44" rx="8" fill="#ECE4D5" />
-            <text x="36" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#3A2E26">Single-Pass Guessing (Fails Silently)</text>
+            <rect x="14" y="14" width="540" height="337" rx="8" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+            <rect x="14" y="14" width="540" height="44" rx="8" fill="#ece4d5" />
+            <text x="36" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#3a2e26">Single-Pass Guessing (Fails Silently)</text>
 
             <!-- Left Flow Boxes -->
-            <rect x="44" y="88" width="140" height="74" rx="6" fill="#F4EDE1" stroke="#8F7356" stroke-width="1.5" />
-            <text x="114" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E1713">Task Prompt</text>
-            <text x="114" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">One short request</text>
+            <rect x="44" y="88" width="140" height="74" rx="6" fill="#ece4d5" stroke="#5a5047" stroke-width="1.5" />
+            <text x="114" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">Task Prompt</text>
+            <text x="114" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">One short request</text>
 
-            <line x1="184" y1="125" x2="216" y2="125" stroke="#5A4638" stroke-width="2" />
-            <polygon points="214,119 226,125 214,131" fill="#5A4638" />
+            <line x1="184" y1="125" x2="216" y2="125" stroke="#5a5047" stroke-width="2" />
+            <polygon points="214,119 226,125 214,131" fill="#5a5047" />
 
-            <rect x="228" y="88" width="140" height="74" rx="6" fill="#F4EDE1" stroke="#8F7356" stroke-width="1.5" />
-            <text x="298" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E1713">One AI Guess</text>
-            <text x="298" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">No machine check</text>
+            <rect x="228" y="88" width="140" height="74" rx="6" fill="#ece4d5" stroke="#5a5047" stroke-width="1.5" />
+            <text x="298" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">One AI Guess</text>
+            <text x="298" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">No machine check</text>
 
-            <line x1="368" y1="125" x2="400" y2="125" stroke="#9A4A22" stroke-width="2" />
-            <polygon points="398,119 410,125 398,131" fill="#9A4A22" />
+            <line x1="368" y1="125" x2="400" y2="125" stroke="#9a4a22" stroke-width="2" />
+            <polygon points="398,119 410,125 398,131" fill="#9a4a22" />
 
-            <rect x="412" y="88" width="118" height="74" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
-            <text x="471" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#9A4A22">Hidden Bug</text>
-            <text x="471" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Crashes live</text>
+            <rect x="412" y="88" width="118" height="74" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.8" />
+            <text x="471" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#9a4a22">Hidden Bug</text>
+            <text x="471" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Crashes live</text>
 
             <!-- Left Failure Callout -->
-            <rect x="44" y="200" width="486" height="122" rx="6" fill="#F4EDE1" stroke="#D9CDBA" stroke-width="1.2" />
-            <circle cx="78" cy="242" r="16" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6" />
-            <path d="M72 236 L84 248 M84 236 L72 248" stroke="#9A4A22" stroke-width="2.2" stroke-linecap="round" />
-            <text x="110" y="236" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E1713">Why Teams Reject Unchecked Drafts</text>
-            <text x="110" y="260" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">Code compiles on simple text examples yet breaks under real load.</text>
-            <text x="110" y="282" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">Engineers waste hours finding subtle timing and memory errors.</text>
-            <text x="110" y="304" font-family="ui-monospace, monospace" font-size="11.5" fill="#9A4A22">Result: high review cost and low trust.</text>
+            <rect x="44" y="200" width="486" height="122" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2" />
+            <circle cx="78" cy="242" r="16" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.6" />
+            <path d="M72 236 L84 248 M84 236 L72 248" stroke="#9a4a22" stroke-width="2.2" stroke-linecap="round" />
+            <text x="110" y="236" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">Why Teams Reject Unchecked Drafts</text>
+            <text x="110" y="260" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">Code compiles on simple text examples yet breaks under real load.</text>
+            <text x="110" y="282" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">Engineers waste hours finding subtle timing and memory errors.</text>
+            <text x="110" y="304" font-family="ui-monospace, monospace" font-size="11.5" fill="#9a4a22">Result: high review cost and low trust.</text>
 
             <!-- Right Panel: Try-Test-Keep Loop -->
-            <rect x="576" y="14" width="570" height="337" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
-            <rect x="576" y="14" width="570" height="44" rx="8" fill="#3A2E26" />
-            <text x="598" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#FBF7F0">Try-Test-Keep Loop (Checked by Real Hardware)</text>
+            <rect x="576" y="14" width="570" height="337" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+            <rect x="576" y="14" width="570" height="44" rx="8" fill="#3a2e26" />
+            <text x="598" y="42" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#fbf7f0">Try-Test-Keep Loop (Checked by Real Hardware)</text>
 
             <!-- Right Loop Nodes -->
-            <rect x="602" y="88" width="146" height="74" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.5" />
-            <text x="675" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E1713">1. Draft Options</text>
-            <text x="675" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Write many tries</text>
+            <rect x="602" y="88" width="146" height="74" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+            <text x="675" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">1. Draft Options</text>
+            <text x="675" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Write many tries</text>
 
-            <line x1="748" y1="125" x2="778" y2="125" stroke="#3A2E26" stroke-width="2" />
-            <polygon points="776,119 788,125 776,131" fill="#3A2E26" />
+            <line x1="748" y1="125" x2="778" y2="125" stroke="#3a2e26" stroke-width="2" />
+            <polygon points="776,119 788,125 776,131" fill="#3a2e26" />
 
-            <rect x="790" y="88" width="166" height="74" rx="6" fill="#E4D8C5" stroke="#3A2E26" stroke-width="1.8" />
-            <text x="873" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E1713">2. Real Machine Test</text>
-            <text x="873" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Compiler &amp; hardware</text>
+            <rect x="790" y="88" width="166" height="74" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.8" />
+            <text x="873" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">2. Real Machine Test</text>
+            <text x="873" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Compiler &amp; hardware</text>
 
-            <line x1="956" y1="125" x2="986" y2="125" stroke="#3A2E26" stroke-width="2" />
-            <polygon points="984,119 996,125 984,131" fill="#3A2E26" />
+            <line x1="956" y1="125" x2="986" y2="125" stroke="#3a2e26" stroke-width="2" />
+            <polygon points="984,119 996,125 984,131" fill="#3a2e26" />
 
-            <rect x="998" y="88" width="124" height="74" rx="6" fill="#3A2E26" stroke="#1E1713" stroke-width="1.5" />
-            <text x="1060" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FBF7F0">3. Keep Best</text>
-            <text x="1060" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#C99A5B">Verified pass</text>
+            <rect x="998" y="88" width="124" height="74" rx="6" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5" />
+            <text x="1060" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fbf7f0">3. Keep Best</text>
+            <text x="1060" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e3b98f">Verified pass</text>
 
             <!-- Feedback Return Arrow -->
-            <path d="M 873 162 L 873 192 L 675 192 L 675 170" fill="none" stroke="#9A4A22" stroke-width="2" stroke-dasharray="5,4" />
-            <polygon points="669,173 675,162 681,173" fill="#9A4A22" />
-            <text x="774" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9A4A22">Failed? Send exact error log back &amp; retry</text>
+            <path d="M 873 162 L 873 192 L 675 192 L 675 170" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5,4" />
+            <polygon points="669,173 675,162 681,173" fill="#9a4a22" />
+            <text x="774" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9a4a22">Failed? Send exact error log back &amp; retry</text>
 
             <!-- Right Success Callout -->
-            <rect x="602" y="214" width="520" height="108" rx="6" fill="#F4EDE1" stroke="#C9B9A3" stroke-width="1.4" />
-            <circle cx="636" cy="256" r="16" fill="#3A2E26" />
-            <path d="M629 256 L634 261 L644 250" fill="none" stroke="#C99A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="668" y="246" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1E1713">Why Checked Loops Ship Safely</text>
-            <text x="668" y="270" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">A separate non-AI program tests speed, memory, and edge cases.</text>
-            <text x="668" y="294" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">Only passing code reaches human review or live servers.</text>
+            <rect x="602" y="214" width="520" height="108" rx="6" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.4" />
+            <circle cx="636" cy="256" r="16" fill="#3a2e26" />
+            <path d="M629 256 L634 261 L644 250" fill="none" stroke="#e3b98f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="668" y="246" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2b2622">Why Checked Loops Ship Safely</text>
+            <text x="668" y="270" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">A separate non-AI program tests speed, memory, and edge cases.</text>
+            <text x="668" y="294" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">Only passing code reaches human review or live servers.</text>
           </svg>
         </div>
 
@@ -1016,7 +1006,7 @@
     <section class="slide" data-slide="3" data-title="Research Moved From Writing Snippets to Verifying Full Systems" data-notes="Between 2024 and 2026, research attention moved away from basic model serving toward chip-code co-design, self-testing system agents, and power-aware software. Harvard CS249r screened over 7,800 papers across 11 areas.">
       <div class="slide-head">
         <div>
-          <div class="kicker">2024 to 2026</div>
+          <div class="kicker">Recent Field Shift</div>
           <h2 class="slide-title">Research Moved From Writing Snippets to Verifying Full Systems</h2>
         </div>
       </div>
@@ -1025,21 +1015,21 @@
         <!-- Timeline SVG -->
         <div class="svg-box" style="padding:10px 14px;">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 118" role="img" aria-label="2024 to 2026 research shift timeline">
-            <line x1="90" y1="42" x2="1070" y2="42" stroke="#C9B9A3" stroke-width="3" />
-            <circle cx="140" cy="42" r="11" fill="#ECE4D5" stroke="#5A4638" stroke-width="2.5" />
-            <text x="140" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#5A4638">2024</text>
-            <text x="140" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1E1713">Basic Model Serving</text>
-            <text x="140" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">49% of papers; single-pass code help</text>
+            <line x1="90" y1="42" x2="1070" y2="42" stroke="#cdbfa9" stroke-width="3" />
+            <circle cx="140" cy="42" r="11" fill="#ece4d5" stroke="#5a5047" stroke-width="2.5" />
+            <text x="140" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#5a5047">2024</text>
+            <text x="140" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Basic Model Serving</text>
+            <text x="140" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">49% of papers; single-pass code help</text>
 
-            <circle cx="580" cy="42" r="11" fill="#C99A5B" stroke="#3A2E26" stroke-width="2.5" />
-            <text x="580" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3A2E26">2025</text>
-            <text x="580" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1E1713">Automated Test Loops</text>
-            <text x="580" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Search loops with real evaluators</text>
+            <circle cx="580" cy="42" r="11" fill="#e3b98f" stroke="#3a2e26" stroke-width="2.5" />
+            <text x="580" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3a2e26">2025</text>
+            <text x="580" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Automated Test Loops</text>
+            <text x="580" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Search loops with real evaluators</text>
 
-            <circle cx="1020" cy="42" r="12" fill="#9A4A22" stroke="#3A2E26" stroke-width="2.5" />
-            <text x="1020" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9A4A22">2026</text>
-            <text x="1020" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1E1713">Verified Chips, Code &amp; Power</text>
-            <text x="1020" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Chip-code co-design &amp; live cloud loops</text>
+            <circle cx="1020" cy="42" r="12" fill="#9a4a22" stroke="#3a2e26" stroke-width="2.5" />
+            <text x="1020" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9a4a22">2026</text>
+            <text x="1020" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Verified Chips, Code &amp; Power</text>
+            <text x="1020" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Chip-code co-design &amp; live cloud loops</text>
           </svg>
         </div>
 
@@ -1057,45 +1047,45 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 295" role="img" aria-label="2024 vs 2026 paper counts and share bar chart">
-              <text x="16" y="22" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#1E1713">Tracked Research Shifts (2024 vs. 2026) [Measured]</text>
+              <text x="16" y="22" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Tracked Research Shifts (2024 vs. 2026) [Measured]</text>
               <!-- Legend -->
-              <rect x="440" y="10" width="14" height="12" rx="2" fill="#C9B9A3" />
-              <text x="460" y="20" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">2024</text>
-              <rect x="515" y="10" width="14" height="12" rx="2" fill="#3A2E26" />
-              <text x="535" y="20" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E1713">2026</text>
+              <rect x="440" y="10" width="14" height="12" rx="2" fill="#cdbfa9" />
+              <text x="460" y="20" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">2024</text>
+              <rect x="515" y="10" width="14" height="12" rx="2" fill="#3a2e26" />
+              <text x="535" y="20" font-family="system-ui, sans-serif" font-size="11.5" fill="#2b2622">2026</text>
 
               <!-- Row 1: Chip-Code Co-Design (3 -> 29) -->
-              <text x="16" y="62" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Chip-Code Co-Design</text>
-              <rect x="210" y="45" width="32" height="14" rx="2" fill="#C9B9A3" />
-              <text x="248" y="56" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">3</text>
-              <rect x="210" y="62" width="310" height="16" rx="2" fill="#9A4A22" />
-              <text x="528" y="75" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">29 (9.7&times;)</text>
+              <text x="16" y="62" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Chip-Code Co-Design</text>
+              <rect x="210" y="45" width="32" height="14" rx="2" fill="#cdbfa9" />
+              <text x="248" y="56" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">3</text>
+              <rect x="210" y="62" width="310" height="16" rx="2" fill="#9a4a22" />
+              <text x="528" y="75" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">29 (9.7×)</text>
 
               <!-- Row 2: Self-Testing Agents (4 -> 22) -->
-              <text x="16" y="118" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Self-Testing Agents</text>
-              <rect x="210" y="101" width="42" height="14" rx="2" fill="#C9B9A3" />
-              <text x="258" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">4</text>
-              <rect x="210" y="118" width="235" height="16" rx="2" fill="#3A2E26" />
-              <text x="453" y="131" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3A2E26">22 (5.5&times;)</text>
+              <text x="16" y="118" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Self-Testing Agents</text>
+              <rect x="210" y="101" width="42" height="14" rx="2" fill="#cdbfa9" />
+              <text x="258" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">4</text>
+              <rect x="210" y="118" width="235" height="16" rx="2" fill="#3a2e26" />
+              <text x="453" y="131" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">22 (5.5×)</text>
 
               <!-- Row 3: Core System Tuning (5 -> 16) -->
-              <text x="16" y="174" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Core System Tuning</text>
-              <rect x="210" y="157" width="53" height="14" rx="2" fill="#C9B9A3" />
-              <text x="269" y="168" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">5</text>
-              <rect x="210" y="174" width="171" height="16" rx="2" fill="#3A2E26" />
-              <text x="389" y="187" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3A2E26">16 (3.2&times;)</text>
+              <text x="16" y="174" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Core System Tuning</text>
+              <rect x="210" y="157" width="53" height="14" rx="2" fill="#cdbfa9" />
+              <text x="269" y="168" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">5</text>
+              <rect x="210" y="174" width="171" height="16" rx="2" fill="#3a2e26" />
+              <text x="389" y="187" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">16 (3.2×)</text>
 
               <!-- Row 4: Power-Aware Systems Share (1.0% -> 3.3%) -->
-              <text x="16" y="230" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Power-Aware Share</text>
-              <rect x="210" y="213" width="38" height="14" rx="2" fill="#C9B9A3" />
-              <text x="254" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">1.0%</text>
-              <rect x="210" y="230" width="126" height="16" rx="2" fill="#5A4638" />
-              <text x="344" y="243" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3A2E26">3.3% (3.3&times;)</text>
+              <text x="16" y="230" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Power-Aware Share</text>
+              <rect x="210" y="213" width="38" height="14" rx="2" fill="#cdbfa9" />
+              <text x="254" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1.0%</text>
+              <rect x="210" y="230" width="126" height="16" rx="2" fill="#5a5047" />
+              <text x="344" y="243" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">3.3% (3.3×)</text>
 
               <!-- Row 5: Basic Model Serving Share (49% -> 33%) -->
-              <line x1="16" y1="258" x2="624" y2="258" stroke="#D9CDBA" stroke-width="1" />
-              <text x="16" y="280" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5A4638">Basic Model Serving</text>
-              <text x="210" y="280" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5A4638">49% (2024) &rarr; 33% (2026)  [Share Cooling]</text>
+              <line x1="16" y1="258" x2="624" y2="258" stroke="#d9cdba" stroke-width="1" />
+              <text x="16" y="280" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047">Basic Model Serving</text>
+              <text x="210" y="280" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5a5047">49% (2024) → 33% (2026)  [Share Cooling]</text>
             </svg>
           </div>
         </div>
@@ -1127,7 +1117,7 @@
             <div>
               <div class="arena-top">
                 <div class="arena-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="6" y="6" width="12" height="12" rx="2" />
                     <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
                   </svg>
@@ -1151,11 +1141,11 @@
             <div>
               <div class="arena-top">
                 <div class="arena-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16" />
-                    <circle cx="9" cy="6" r="2" fill="#F4EDE1" />
-                    <circle cx="15" cy="12" r="2" fill="#F4EDE1" />
-                    <circle cx="11" cy="18" r="2" fill="#F4EDE1" />
+                    <circle cx="9" cy="6" r="2" fill="#ece4d5" />
+                    <circle cx="15" cy="12" r="2" fill="#ece4d5" />
+                    <circle cx="11" cy="18" r="2" fill="#ece4d5" />
                   </svg>
                 </div>
                 <div>
@@ -1177,7 +1167,7 @@
             <div>
               <div class="arena-top">
                 <div class="arena-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="5" cy="12" r="2.5" />
                     <circle cx="19" cy="6" r="2.5" />
                     <circle cx="19" cy="18" r="2.5" />
@@ -1203,7 +1193,7 @@
             <div>
               <div class="arena-top">
                 <div class="arena-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13 5l-2 14" />
                   </svg>
                 </div>
@@ -1226,7 +1216,7 @@
             <div>
               <div class="arena-top">
                 <div class="arena-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
                   </svg>
                 </div>
@@ -1249,7 +1239,7 @@
             <div>
               <div class="arena-top">
                 <div class="arena-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A4A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
                     <path d="M8.5 12l2.5 2.5 4.5-5" />
                   </svg>
@@ -1264,7 +1254,7 @@
             <div class="mat-row">
               <span>Gap Size</span>
               <div class="mat-track"><div class="mat-fill" style="width:32%;"></div></div>
-              <span style="color:#9A4A22;font-weight:700;">Open</span>
+              <span style="color:var(--rust);font-weight:700;">Open</span>
             </div>
           </div>
         </div>
@@ -1305,48 +1295,48 @@
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Automotive chip tools growth and Synopsys vs ChipAgents scale comparison">
               <!-- Top Chart: Automotive Chip Tools Market -->
-              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Automotive AI Chip-Tool Market Growth [Published Report]</text>
-              <text x="20" y="46" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Projected 23.2% yearly growth rate</text>
+              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Automotive AI Chip-Tool Market Growth [Published Report]</text>
+              <text x="20" y="46" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Projected 23.2% yearly growth rate</text>
 
-              <line x1="60" y1="196" x2="580" y2="196" stroke="#C9B9A3" stroke-width="1.5" />
+              <line x1="60" y1="196" x2="580" y2="196" stroke="#cdbfa9" stroke-width="1.5" />
 
               <!-- Bar 1: $187.7M -->
-              <rect x="135" y="150" width="110" height="46" rx="4" fill="#C9B9A3" stroke="#8F7356" stroke-width="1.2" />
-              <text x="190" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3A2E26">$187.7M</text>
-              <text x="190" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#5A4638">Base Year</text>
+              <rect x="135" y="150" width="110" height="46" rx="4" fill="#cdbfa9" stroke="#5a5047" stroke-width="1.2" />
+              <text x="190" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3a2e26">$187.7M</text>
+              <text x="190" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#5a5047">Base Year</text>
 
               <!-- Growth Arrow -->
-              <path d="M268 158 Q330 112 378 92" fill="none" stroke="#9A4A22" stroke-width="2" stroke-dasharray="4,3" />
-              <polygon points="374,86 388,88 379,98" fill="#9A4A22" />
-              <text x="322" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">3.5&times; growth</text>
+              <path d="M268 158 Q330 112 378 92" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4,3" />
+              <polygon points="374,86 388,88 379,98" fill="#9a4a22" />
+              <text x="322" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">3.5× growth</text>
 
               <!-- Bar 2: $657M -->
-              <rect x="398" y="68" width="110" height="128" rx="4" fill="#3A2E26" />
-              <text x="453" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#1E1713">$657.0M</text>
-              <text x="453" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1E1713">Forecast Target</text>
+              <rect x="398" y="68" width="110" height="128" rx="4" fill="#3a2e26" />
+              <text x="453" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#2b2622">$657.0M</text>
+              <text x="453" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">Forecast Target</text>
 
               <!-- Divider -->
-              <line x1="20" y1="246" x2="600" y2="246" stroke="#D9CDBA" stroke-width="1.5" />
+              <line x1="20" y1="246" x2="600" y2="246" stroke="#d9cdba" stroke-width="1.5" />
 
               <!-- Bottom Chart: Incumbent vs Challenger Scale -->
-              <text x="20" y="274" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Scale Gap: Incumbent vs. Startup [Published Report]</text>
+              <text x="20" y="274" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Scale Gap: Incumbent vs. Startup [Published Report]</text>
 
               <!-- Synopsys + Ansys -->
-              <text x="20" y="308" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Synopsys Ansys Deal</text>
-              <rect x="195" y="294" width="385" height="20" rx="3" fill="#3A2E26" />
-              <text x="572" y="308" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#FBF7F0">$35.0B</text>
+              <text x="20" y="308" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Synopsys Ansys Deal</text>
+              <rect x="195" y="294" width="385" height="20" rx="3" fill="#3a2e26" />
+              <text x="572" y="308" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fbf7f0">$35.0B</text>
 
               <!-- Synopsys Annual Sales -->
-              <text x="20" y="346" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Synopsys Yearly Sales</text>
-              <rect x="195" y="332" width="108" height="20" rx="3" fill="#8F7356" />
-              <text x="312" y="346" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3A2E26">$9.77B</text>
+              <text x="20" y="346" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Synopsys Yearly Sales</text>
+              <rect x="195" y="332" width="108" height="20" rx="3" fill="#5a5047" />
+              <text x="312" y="346" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">$9.77B</text>
 
               <!-- ChipAgents Raised -->
-              <text x="20" y="384" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9A4A22">ChipAgents Funding</text>
-              <rect x="195" y="370" width="8" height="20" rx="2" fill="#9A4A22" />
-              <text x="212" y="384" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">$21M (focused bug-checking startup)</text>
+              <text x="20" y="384" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">ChipAgents Funding</text>
+              <rect x="195" y="370" width="8" height="20" rx="2" fill="#9a4a22" />
+              <text x="212" y="384" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">$21M (focused bug-checking startup)</text>
 
-              <text x="20" y="416" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Note: Bar lengths are proportional to dollar amounts ($35B full width).</text>
+              <text x="20" y="416" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Note: Bar lengths are proportional to dollar amounts ($35B full width).</text>
             </svg>
           </div>
         </div>
@@ -1386,47 +1376,47 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Two-stage split diagram: Prompt Reading on Chip A to Word Writing on Chip B">
-              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Two-Stage Split Serving Across Chip Brands</text>
-              <text x="20" y="48" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Match each step to the chip built for that exact workload</text>
+              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Two-Stage Split Serving Across Chip Brands</text>
+              <text x="20" y="48" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Match each step to the chip built for that exact workload</text>
 
               <!-- Stage 1 Box -->
-              <rect x="24" y="74" width="250" height="170" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.8" />
-              <rect x="24" y="74" width="250" height="36" rx="8" fill="#3A2E26" />
-              <text x="149" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FBF7F0">Stage 1: Prompt Reading</text>
-              <text x="149" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Chip Brand A (e.g. NVIDIA NVL72)</text>
-              <text x="149" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Processes long input text in parallel</text>
-              <rect x="52" y="182" width="194" height="42" rx="4" fill="#ECE4D5" stroke="#C9B9A3" />
-              <text x="149" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#3A2E26">Heavy Parallel Math</text>
+              <rect x="24" y="74" width="250" height="170" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
+              <rect x="24" y="74" width="250" height="36" rx="8" fill="#3a2e26" />
+              <text x="149" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fbf7f0">Stage 1: Prompt Reading</text>
+              <text x="149" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Chip Brand A (e.g. NVIDIA NVL72)</text>
+              <text x="149" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Processes long input text in parallel</text>
+              <rect x="52" y="182" width="194" height="42" rx="4" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="149" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#3a2e26">Heavy Parallel Math</text>
 
               <!-- Transfer Arrow -->
-              <line x1="274" y1="158" x2="334" y2="158" stroke="#9A4A22" stroke-width="2.5" />
-              <polygon points="332,151 346,158 332,165" fill="#9A4A22" />
-              <text x="310" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9A4A22">State</text>
+              <line x1="274" y1="158" x2="334" y2="158" stroke="#9a4a22" stroke-width="2.5" />
+              <polygon points="332,151 346,158 332,165" fill="#9a4a22" />
+              <text x="310" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">State</text>
 
               <!-- Stage 2 Box -->
-              <rect x="348" y="74" width="250" height="170" rx="8" fill="#FBF7F0" stroke="#9A4A22" stroke-width="1.8" />
-              <rect x="348" y="74" width="250" height="36" rx="8" fill="#9A4A22" />
-              <text x="473" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FBF7F0">Stage 2: Word Writing</text>
-              <text x="473" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Chip Brand B (e.g. Cerebras CS-3)</text>
-              <text x="473" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Streams answers at ultra-high speed</text>
-              <rect x="376" y="182" width="194" height="42" rx="4" fill="#F6E9E1" stroke="#9A4A22" />
-              <text x="473" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">1,600+ tokens/sec</text>
+              <rect x="348" y="74" width="250" height="170" rx="8" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.8" />
+              <rect x="348" y="74" width="250" height="36" rx="8" fill="#9a4a22" />
+              <text x="473" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fbf7f0">Stage 2: Word Writing</text>
+              <text x="473" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Chip Brand B (e.g. Cerebras CS-3)</text>
+              <text x="473" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Streams answers at ultra-high speed</text>
+              <rect x="376" y="182" width="194" height="42" rx="4" fill="#ece4d5" stroke="#9a4a22" />
+              <text x="473" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">1,600+ tokens/sec</text>
 
               <!-- Bottom Verification Strip -->
-              <rect x="24" y="274" width="574" height="132" rx="8" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
-              <text x="44" y="302" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#1E1713">Automatic Portability Check (AMD, Meta, Kernel Foundry)</text>
+              <rect x="24" y="274" width="574" height="132" rx="8" fill="#ece4d5" stroke="#cdbfa9" stroke-width="1.5" />
+              <text x="44" y="302" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Automatic Portability Check (AMD, Meta, Kernel Foundry)</text>
 
-              <rect x="44" y="320" width="166" height="66" rx="5" fill="#FBF7F0" stroke="#C9B9A3" />
-              <text x="127" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#3A2E26">60,000+</text>
-              <text x="127" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">KernelBench tries</text>
+              <rect x="44" y="320" width="166" height="66" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="127" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#3a2e26">60,000+</text>
+              <text x="127" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">KernelBench tries</text>
 
-              <rect x="228" y="320" width="166" height="66" rx="5" fill="#FBF7F0" stroke="#C9B9A3" />
-              <text x="311" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#9A4A22">99%</text>
-              <text x="311" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Exact match pass rate</text>
+              <rect x="228" y="320" width="166" height="66" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="311" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#9a4a22">99%</text>
+              <text x="311" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Exact match pass rate</text>
 
-              <rect x="412" y="320" width="166" height="66" rx="5" fill="#FBF7F0" stroke="#C9B9A3" />
-              <text x="495" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#3A2E26">+64.1%</text>
-              <text x="495" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Joint tuning gain [Lab 06]</text>
+              <rect x="412" y="320" width="166" height="66" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="495" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#3a2e26">+64.1%</text>
+              <text x="495" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Joint tuning gain [Lab 06]</text>
             </svg>
           </div>
         </div>
@@ -1466,37 +1456,37 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Savings bar chart for Google ECO, UC Berkeley ADRS, and Lab 01">
-              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Measured &amp; Lab Savings From Automated Routing</text>
+              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Measured &amp; Lab Savings From Automated Routing</text>
 
               <!-- Hero Stat Card inside SVG -->
-              <rect x="20" y="48" width="580" height="84" rx="6" fill="#3A2E26" />
-              <text x="42" y="84" font-family="ui-monospace, monospace" font-size="26" font-weight="700" fill="#C99A5B">500,000 Cores / Quarter</text>
-              <text x="42" y="112" font-family="system-ui, sans-serif" font-size="13" fill="#FBF7F0">Google ECO live fleet savings across 6,400+ checked code updates [Measured]</text>
+              <rect x="20" y="48" width="580" height="84" rx="6" fill="#3a2e26" />
+              <text x="42" y="84" font-family="ui-monospace, monospace" font-size="26" font-weight="700" fill="#e3b98f">500,000 Cores / Quarter</text>
+              <text x="42" y="112" font-family="system-ui, sans-serif" font-size="13" fill="#fbf7f0">Google ECO live fleet savings across 6,400+ checked code updates [Measured]</text>
 
               <!-- Bar Group: Percentage Reductions -->
-              <text x="20" y="168" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1E1713">Cost &amp; Load Reductions (Higher Bar = Bigger Saving)</text>
+              <text x="20" y="168" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#2b2622">Cost &amp; Load Reductions (Higher Bar = Bigger Saving)</text>
 
               <!-- Bar 1: ADRS Spot Cloud Bill (35% peak) -->
-              <text x="20" y="206" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#3A2E26">UC Berkeley ADRS Spare-Server Bill Cut [Measured]</text>
-              <rect x="20" y="216" width="560" height="22" rx="4" fill="#ECE4D5" />
-              <rect x="20" y="216" width="196" height="22" rx="4" fill="#8F7356" />
-              <text x="226" y="232" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3A2E26">16%&ndash;35% lower bill</text>
+              <text x="20" y="206" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#3a2e26">UC Berkeley ADRS Spare-Server Bill Cut [Measured]</text>
+              <rect x="20" y="216" width="560" height="22" rx="4" fill="#ece4d5" />
+              <rect x="20" y="216" width="196" height="22" rx="4" fill="#5a5047" />
+              <text x="226" y="232" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3a2e26">16%–35% lower bill</text>
 
               <!-- Bar 2: Lab 01 Spot Cost (44.7%) -->
-              <text x="20" y="268" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#3A2E26">Lab 01 Spare-Server Cost Cut [Simulated]</text>
-              <rect x="20" y="278" width="560" height="22" rx="4" fill="#ECE4D5" />
-              <rect x="20" y="278" width="250" height="22" rx="4" fill="#5A4638" />
-              <text x="280" y="294" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3A2E26">44.7% ($62.33 &rarr; $34.45)</text>
+              <text x="20" y="268" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#3a2e26">Lab 01 Spare-Server Cost Cut [Simulated]</text>
+              <rect x="20" y="278" width="560" height="22" rx="4" fill="#ece4d5" />
+              <rect x="20" y="278" width="250" height="22" rx="4" fill="#5a5047" />
+              <text x="280" y="294" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#3a2e26">44.7% ($62.33 → $34.45)</text>
 
               <!-- Bar 3: Lab 01 Peak Server Load (58.0%) -->
-              <text x="20" y="330" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#9A4A22">Lab 01 Peak Server Load Cut [Simulated]</text>
-              <rect x="20" y="340" width="560" height="22" rx="4" fill="#ECE4D5" />
-              <rect x="20" y="340" width="325" height="22" rx="4" fill="#9A4A22" />
-              <text x="355" y="356" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9A4A22">58.0% lower peak load</text>
+              <text x="20" y="330" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#9a4a22">Lab 01 Peak Server Load Cut [Simulated]</text>
+              <rect x="20" y="340" width="560" height="22" rx="4" fill="#ece4d5" />
+              <rect x="20" y="340" width="325" height="22" rx="4" fill="#9a4a22" />
+              <text x="355" y="356" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9a4a22">58.0% lower peak load</text>
 
               <!-- Bottom Callout -->
-              <rect x="20" y="382" width="580" height="34" rx="4" fill="#F4EDE1" stroke="#C9B9A3" />
-              <text x="310" y="403" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1E1713">Rebalancing speed rose 5&times;&ndash;13&times; in UC Berkeley ADRS with 0 missed deadlines in Lab 01.</text>
+              <rect x="20" y="382" width="580" height="34" rx="4" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="310" y="403" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2b2622">Rebalancing speed rose 5×–13× in UC Berkeley ADRS with 0 missed deadlines in Lab 01.</text>
             </svg>
           </div>
         </div>
@@ -1526,48 +1516,48 @@
         <div class="svg-box">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 225" role="img" aria-label="Before and after code migration flow from Old Framework to Live Production">
             <!-- Step 1 -->
-            <rect x="20" y="34" width="235" height="145" rx="8" fill="#FBF7F0" stroke="#8F7356" stroke-width="1.6" />
-            <rect x="20" y="34" width="235" height="34" rx="8" fill="#ECE4D5" />
-            <text x="137" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5A4638">STEP 1 &middot; BEFORE</text>
-            <text x="137" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Old Framework</text>
-            <text x="137" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5A4638">Aging TensorFlow code</text>
-            <text x="137" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5A4638">Slow manual updates</text>
+            <rect x="20" y="34" width="235" height="145" rx="8" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.6" />
+            <rect x="20" y="34" width="235" height="34" rx="8" fill="#ece4d5" />
+            <text x="137" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#5a5047">STEP 1 · BEFORE</text>
+            <text x="137" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Old Framework</text>
+            <text x="137" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Aging TensorFlow code</text>
+            <text x="137" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Slow manual updates</text>
 
-            <line x1="255" y1="106" x2="296" y2="106" stroke="#3A2E26" stroke-width="2.2" />
-            <polygon points="294,100 307,106 294,112" fill="#3A2E26" />
+            <line x1="255" y1="106" x2="296" y2="106" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="294,100 307,106 294,112" fill="#3a2e26" />
 
             <!-- Step 2 -->
-            <rect x="309" y="34" width="245" height="145" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.6" />
-            <rect x="309" y="34" width="245" height="34" rx="8" fill="#E4D8C5" />
-            <text x="431" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3A2E26">STEP 2 &middot; TRANSLATE</text>
-            <text x="431" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Automated Rewrite</text>
-            <text x="431" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5A4638">Guided by written rule lists</text>
-            <text x="431" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">6.4&times;&ndash;8&times; faster</text>
+            <rect x="309" y="34" width="245" height="145" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="309" y="34" width="245" height="34" rx="8" fill="#ece4d5" />
+            <text x="431" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">STEP 2 · TRANSLATE</text>
+            <text x="431" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Automated Rewrite</text>
+            <text x="431" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Guided by written rule lists</text>
+            <text x="431" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">6.4×–8× faster</text>
 
-            <line x1="554" y1="106" x2="595" y2="106" stroke="#9A4A22" stroke-width="2.2" />
-            <polygon points="593,100 606,106 593,112" fill="#9A4A22" />
+            <line x1="554" y1="106" x2="595" y2="106" stroke="#9a4a22" stroke-width="2.2" />
+            <polygon points="593,100 606,106 593,112" fill="#9a4a22" />
 
             <!-- Step 3 -->
-            <rect x="608" y="34" width="250" height="145" rx="8" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
-            <rect x="608" y="34" width="250" height="34" rx="8" fill="#9A4A22" />
-            <text x="733" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#FBF7F0">STEP 3 &middot; VERIFY</text>
-            <text x="733" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Equivalence Check</text>
-            <text x="733" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#3A2E26">Same inputs &rarr; same outputs</text>
-            <text x="733" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">&gt;92% review precision</text>
+            <rect x="608" y="34" width="250" height="145" rx="8" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+            <rect x="608" y="34" width="250" height="34" rx="8" fill="#9a4a22" />
+            <text x="733" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#fbf7f0">STEP 3 · VERIFY</text>
+            <text x="733" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Equivalence Check</text>
+            <text x="733" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#3a2e26">Same inputs → same outputs</text>
+            <text x="733" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">&gt;92% review precision</text>
 
-            <line x1="858" y1="106" x2="899" y2="106" stroke="#3A2E26" stroke-width="2.2" />
-            <polygon points="897,100 910,106 897,112" fill="#3A2E26" />
+            <line x1="858" y1="106" x2="899" y2="106" stroke="#3a2e26" stroke-width="2.2" />
+            <polygon points="897,100 910,106 897,112" fill="#3a2e26" />
 
             <!-- Step 4 -->
-            <rect x="912" y="34" width="228" height="145" rx="8" fill="#3A2E26" stroke="#1E1713" stroke-width="1.6" />
-            <rect x="912" y="34" width="228" height="34" rx="8" fill="#1E1713" />
-            <text x="1026" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C99A5B">STEP 4 &middot; AFTER</text>
-            <text x="1026" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#FBF7F0">Live Production</text>
-            <text x="1026" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#ECE4D5">Modern JAX software</text>
-            <text x="1026" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C99A5B">&gt;99.5% build pass rate</text>
+            <rect x="912" y="34" width="228" height="145" rx="8" fill="#3a2e26" stroke="#2b2622" stroke-width="1.6" />
+            <rect x="912" y="34" width="228" height="34" rx="8" fill="#2b2622" />
+            <text x="1026" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e3b98f">STEP 4 · AFTER</text>
+            <text x="1026" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#fbf7f0">Live Production</text>
+            <text x="1026" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#ece4d5">Modern JAX software</text>
+            <text x="1026" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#e3b98f">&gt;99.5% build pass rate</text>
 
             <!-- Caption line inside SVG -->
-            <text x="580" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5A4638">Pre-review filtering stops broken drafts from reaching busy engineers.</text>
+            <text x="580" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#5a5047">Pre-review filtering stops broken drafts from reaching busy engineers.</text>
           </svg>
         </div>
 
@@ -1616,7 +1606,7 @@
             <div class="three-col">
               <div class="sensor-card">
                 <div class="sensor-head">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
                   </svg>
                   <h3>WeatherNext 3</h3>
@@ -1627,7 +1617,7 @@
 
               <div class="sensor-card">
                 <div class="sensor-head">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A4A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
                   </svg>
                   <h3>Power Grid Dispatch</h3>
@@ -1638,7 +1628,7 @@
 
               <div class="sensor-card">
                 <div class="sensor-head">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 3c0 6 12 6 12 12M18 3c0 6-12 6-12 12M7 7h10M7 17h10" />
                   </svg>
                   <h3>AlphaGenome 2</h3>
@@ -1651,23 +1641,23 @@
             <!-- Compact Sensor-to-Decision Flow SVG -->
             <div class="svg-box" style="padding:8px 10px;">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 88" role="img" aria-label="Sensor to Forecast to Physical Decision flow">
-                <rect x="8" y="14" width="180" height="60" rx="6" fill="#FBF7F0" stroke="#8F7356" stroke-width="1.5" />
-                <text x="98" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">1. Live Sensors</text>
-                <text x="98" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Satellites, meters, DNA</text>
+                <rect x="8" y="14" width="180" height="60" rx="6" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.5" />
+                <text x="98" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">1. Live Sensors</text>
+                <text x="98" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Satellites, meters, DNA</text>
 
-                <line x1="188" y1="44" x2="226" y2="44" stroke="#3A2E26" stroke-width="2" />
-                <polygon points="224,38 236,44 224,50" fill="#3A2E26" />
+                <line x1="188" y1="44" x2="226" y2="44" stroke="#3a2e26" stroke-width="2" />
+                <polygon points="224,38 236,44 224,50" fill="#3a2e26" />
 
-                <rect x="238" y="14" width="184" height="60" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.5" />
-                <text x="330" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">2. Local Forecast</text>
-                <text x="330" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Hourly 5 km site models</text>
+                <rect x="238" y="14" width="184" height="60" rx="6" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+                <text x="330" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">2. Local Forecast</text>
+                <text x="330" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Hourly 5 km site models</text>
 
-                <line x1="422" y1="44" x2="460" y2="44" stroke="#9A4A22" stroke-width="2" />
-                <polygon points="458,38 470,44 458,50" fill="#9A4A22" />
+                <line x1="422" y1="44" x2="460" y2="44" stroke="#9a4a22" stroke-width="2" />
+                <polygon points="458,38 470,44 458,50" fill="#9a4a22" />
 
-                <rect x="472" y="14" width="180" height="60" rx="6" fill="#3A2E26" />
-                <text x="562" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FBF7F0">3. Real Savings</text>
-                <text x="562" y="60" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#C99A5B">18.6% less cooling cost</text>
+                <rect x="472" y="14" width="180" height="60" rx="6" fill="#3a2e26" />
+                <text x="562" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fbf7f0">3. Real Savings</text>
+                <text x="562" y="60" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#e3b98f">18.6% less cooling cost</text>
               </svg>
             </div>
           </div>
@@ -1718,62 +1708,62 @@
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Log-scale testing delay chart and L1 to L4 approval gates">
               <!-- Top: Log-Scale Testing Delay Chart -->
-              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Testing Delay (Logarithmic Scale)</text>
-              <text x="20" y="45" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Each step toward physical silicon multiplies waiting time</text>
+              <text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Testing Delay (Logarithmic Scale)</text>
+              <text x="20" y="45" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Each step toward physical silicon multiplies waiting time</text>
 
               <!-- Bar 1: Software Unit Test (ms) -->
-              <text x="20" y="80" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Software Unit Test</text>
-              <rect x="190" y="66" width="46" height="18" rx="3" fill="#C9B9A3" />
-              <text x="246" y="80" font-family="ui-monospace, monospace" font-size="12" fill="#5A4638">Milliseconds</text>
+              <text x="20" y="80" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Software Unit Test</text>
+              <rect x="190" y="66" width="46" height="18" rx="3" fill="#cdbfa9" />
+              <text x="246" y="80" font-family="ui-monospace, monospace" font-size="12" fill="#5a5047">Milliseconds</text>
 
               <!-- Bar 2: Math Code Benchmark (sec) -->
-              <text x="20" y="114" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Chip Math Run</text>
-              <rect x="190" y="100" width="130" height="18" rx="3" fill="#8F7356" />
-              <text x="330" y="114" font-family="ui-monospace, monospace" font-size="12" fill="#5A4638">Seconds</text>
+              <text x="20" y="114" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Chip Math Run</text>
+              <rect x="190" y="100" width="130" height="18" rx="3" fill="#5a5047" />
+              <text x="330" y="114" font-family="ui-monospace, monospace" font-size="12" fill="#5a5047">Seconds</text>
 
               <!-- Bar 3: Exact Circuit Simulator (hours) -->
-              <text x="20" y="148" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Exact Circuit Sim</text>
-              <rect x="190" y="134" width="265" height="18" rx="3" fill="#3A2E26" />
-              <text x="465" y="148" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3A2E26">Hours</text>
+              <text x="20" y="148" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Exact Circuit Sim</text>
+              <rect x="190" y="134" width="265" height="18" rx="3" fill="#3a2e26" />
+              <text x="465" y="148" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3a2e26">Hours</text>
 
               <!-- Bar 4: Real Silicon Tape-Out (months) -->
-              <text x="20" y="182" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9A4A22">Real Silicon Factory</text>
-              <rect x="190" y="168" width="355" height="18" rx="3" fill="#9A4A22" />
-              <text x="553" y="182" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9A4A22">Months</text>
+              <text x="20" y="182" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">Real Silicon Factory</text>
+              <rect x="190" y="168" width="355" height="18" rx="3" fill="#9a4a22" />
+              <text x="553" y="182" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">Months</text>
 
-              <line x1="20" y1="214" x2="600" y2="214" stroke="#D9CDBA" stroke-width="1.5" />
+              <line x1="20" y1="214" x2="600" y2="214" stroke="#d9cdba" stroke-width="1.5" />
 
               <!-- Bottom: L1-L4 Approval Gates -->
-              <text x="20" y="244" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Isolated L1&ndash;L4 Approval Gates</text>
-              <text x="20" y="264" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Every draft must pass four separate checks before running live</text>
+              <text x="20" y="244" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Isolated L1–L4 Approval Gates</text>
+              <text x="20" y="264" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Every draft must pass four separate checks before running live</text>
 
               <!-- L1 -->
-              <rect x="20" y="284" width="130" height="122" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
-              <text x="85" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#5A4638">L1</text>
-              <text x="85" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Syntax &amp; Build</text>
-              <text x="85" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Drops broken</text>
-              <text x="85" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">drafts fast</text>
+              <rect x="20" y="284" width="130" height="122" rx="6" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
+              <text x="85" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#5a5047">L1</text>
+              <text x="85" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Syntax &amp; Build</text>
+              <text x="85" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Drops broken</text>
+              <text x="85" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">drafts fast</text>
 
               <!-- L2 -->
-              <rect x="170" y="284" width="130" height="122" rx="6" fill="#ECE4D5" stroke="#8F7356" stroke-width="1.5" />
-              <text x="235" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#3A2E26">L2</text>
-              <text x="235" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Hidden Tests</text>
-              <text x="235" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Blocks 20/20</text>
-              <text x="235" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">test cheats</text>
+              <rect x="170" y="284" width="130" height="122" rx="6" fill="#ece4d5" stroke="#5a5047" stroke-width="1.5" />
+              <text x="235" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#3a2e26">L2</text>
+              <text x="235" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Hidden Tests</text>
+              <text x="235" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Blocks 20/20</text>
+              <text x="235" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">test cheats</text>
 
               <!-- L3 -->
-              <rect x="320" y="284" width="130" height="122" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6" />
-              <text x="385" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#9A4A22">L3</text>
-              <text x="385" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Exact Sign-Off</text>
-              <text x="385" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#3A2E26">Stops 75%</text>
-              <text x="385" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#3A2E26">false passes</text>
+              <rect x="320" y="284" width="130" height="122" rx="6" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.6" />
+              <text x="385" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">L3</text>
+              <text x="385" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Exact Sign-Off</text>
+              <text x="385" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#3a2e26">Stops 75%</text>
+              <text x="385" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#3a2e26">false passes</text>
 
               <!-- L4 -->
-              <rect x="470" y="284" width="130" height="122" rx="6" fill="#3A2E26" />
-              <text x="535" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#C99A5B">L4</text>
-              <text x="535" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FBF7F0">Live Guard</text>
-              <text x="535" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#ECE4D5">Rolls back in</text>
-              <text x="535" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#ECE4D5">under 2 sec</text>
+              <rect x="470" y="284" width="130" height="122" rx="6" fill="#3a2e26" />
+              <text x="535" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#e3b98f">L4</text>
+              <text x="535" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fbf7f0">Live Guard</text>
+              <text x="535" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#ece4d5">Rolls back in</text>
+              <text x="535" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#ece4d5">under 2 sec</text>
             </svg>
           </div>
         </div>
@@ -1814,55 +1804,55 @@
 
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-label="Comparison between Old Patent Vaults and Clean-Room Open-Rights Proof Layers">
-              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1E1713">Where Legal Rights Sit Today</text>
+              <text x="20" y="28" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#2b2622">Where Legal Rights Sit Today</text>
 
               <!-- Left Column: Old Patent Vaults -->
-              <rect x="20" y="48" width="278" height="362" rx="8" fill="#ECE4D5" stroke="#8F7356" stroke-width="1.6" />
-              <rect x="20" y="48" width="278" height="44" rx="8" fill="#5A4638" />
-              <text x="159" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#FBF7F0">Old Patent Vaults (Blocked)</text>
+              <rect x="20" y="48" width="278" height="362" rx="8" fill="#ece4d5" stroke="#5a5047" stroke-width="1.6" />
+              <rect x="20" y="48" width="278" height="44" rx="8" fill="#5a5047" />
+              <text x="159" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#fbf7f0">Old Patent Vaults (Blocked)</text>
 
               <!-- Lock Icon -->
-              <rect x="145" y="108" width="28" height="22" rx="3" fill="none" stroke="#5A4638" stroke-width="2" />
-              <path d="M151 108 V101 A8 8 0 0 1 167 101 V108" fill="none" stroke="#5A4638" stroke-width="2" />
+              <rect x="145" y="108" width="28" height="22" rx="3" fill="none" stroke="#5a5047" stroke-width="2" />
+              <path d="M151 108 V101 A8 8 0 0 1 167 101 V108" fill="none" stroke="#5a5047" stroke-width="2" />
 
-              <rect x="38" y="148" width="242" height="72" rx="5" fill="#FBF7F0" stroke="#C9B9A3" />
-              <text x="52" y="172" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Final Chip Sign-Off Tools</text>
-              <text x="52" y="194" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Decades of Synopsys &amp; Cadence</text>
-              <text x="52" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">physics and timing patents.</text>
+              <rect x="38" y="148" width="242" height="72" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="52" y="172" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Final Chip Sign-Off Tools</text>
+              <text x="52" y="194" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Decades of Synopsys &amp; Cadence</text>
+              <text x="52" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">physics and timing patents.</text>
 
-              <rect x="38" y="234" width="242" height="72" rx="5" fill="#FBF7F0" stroke="#C9B9A3" />
-              <text x="52" y="258" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Single-Brand Chip Code</text>
-              <text x="52" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Closed vendor libraries tied to</text>
-              <text x="52" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">one chip maker.</text>
+              <rect x="38" y="234" width="242" height="72" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="52" y="258" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Single-Brand Chip Code</text>
+              <text x="52" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Closed vendor libraries tied to</text>
+              <text x="52" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">one chip maker.</text>
 
-              <rect x="38" y="320" width="242" height="72" rx="5" fill="#FBF7F0" stroke="#C9B9A3" />
-              <text x="52" y="344" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Private Cloud Trace Data</text>
-              <text x="52" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Internal traffic logs kept inside</text>
-              <text x="52" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">large cloud providers.</text>
+              <rect x="38" y="320" width="242" height="72" rx="5" fill="#fbf7f0" stroke="#cdbfa9" />
+              <text x="52" y="344" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Private Cloud Trace Data</text>
+              <text x="52" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Internal traffic logs kept inside</text>
+              <text x="52" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">large cloud providers.</text>
 
               <!-- Right Column: Clean-Room Open Rights -->
-              <rect x="322" y="48" width="278" height="362" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
-              <rect x="322" y="48" width="278" height="44" rx="8" fill="#3A2E26" />
-              <text x="461" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#C99A5B">New Math Proofs (Open)</text>
+              <rect x="322" y="48" width="278" height="362" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2" />
+              <rect x="322" y="48" width="278" height="44" rx="8" fill="#3a2e26" />
+              <text x="461" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#e3b98f">New Math Proofs (Open)</text>
 
               <!-- Shield Check Icon -->
-              <path d="M461 98 L475 103 V114 C475 123 469 129 461 133 C453 129 447 123 447 114 V103 Z" fill="none" stroke="#9A4A22" stroke-width="2" />
-              <path d="M455 115 L459 119 L468 110" fill="none" stroke="#9A4A22" stroke-width="2" stroke-linecap="round" />
+              <path d="M461 98 L475 103 V114 C475 123 469 129 461 133 C453 129 447 123 447 114 V103 Z" fill="none" stroke="#9a4a22" stroke-width="2" />
+              <path d="M455 115 L459 119 L468 110" fill="none" stroke="#9a4a22" stroke-width="2" stroke-linecap="round" />
 
-              <rect x="340" y="148" width="242" height="72" rx="5" fill="#F4EDE1" stroke="#C9B9A3" />
-              <text x="354" y="172" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Clean-Room Verifiers</text>
-              <text x="354" y="194" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Brand-neutral checkers proving</text>
-              <text x="354" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">two programs give equal math.</text>
+              <rect x="340" y="148" width="242" height="72" rx="5" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="354" y="172" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Clean-Room Verifiers</text>
+              <text x="354" y="194" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Brand-neutral checkers proving</text>
+              <text x="354" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">two programs give equal math.</text>
 
-              <rect x="340" y="234" width="242" height="72" rx="5" fill="#F4EDE1" stroke="#C9B9A3" />
-              <text x="354" y="258" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E1713">Proof Certificates</text>
-              <text x="354" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Fast screeners paired with clear</text>
-              <text x="354" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">error bounds before sign-off.</text>
+              <rect x="340" y="234" width="242" height="72" rx="5" fill="#ece4d5" stroke="#cdbfa9" />
+              <text x="354" y="258" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2b2622">Proof Certificates</text>
+              <text x="354" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Fast screeners paired with clear</text>
+              <text x="354" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">error bounds before sign-off.</text>
 
-              <rect x="340" y="320" width="242" height="72" rx="5" fill="#F6E9E1" stroke="#9A4A22" />
-              <text x="354" y="344" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#9A4A22">Signed Records &amp; Guards</text>
-              <text x="354" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Audit logs plus sub-2s fallback</text>
-              <text x="354" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">(Lab 08: 0 dropped requests).</text>
+              <rect x="340" y="320" width="242" height="72" rx="5" fill="#ece4d5" stroke="#9a4a22" />
+              <text x="354" y="344" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#9a4a22">Signed Records &amp; Guards</text>
+              <text x="354" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Audit logs plus sub-2s fallback</text>
+              <text x="354" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">(Lab 08: 0 dropped requests).</text>
             </svg>
           </div>
         </div>
@@ -1904,60 +1894,60 @@
           <div class="svg-box">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 445" role="img" aria-label="2 by 2 quadrant chart plotting Crowded Assistants vs Open Infrastructure Opportunities">
               <!-- Plot Background -->
-              <rect x="82" y="34" width="570" height="352" rx="4" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
+              <rect x="82" y="34" width="570" height="352" rx="4" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.5" />
 
               <!-- Quadrant Shaded Fills -->
-              <rect x="82" y="210" width="285" height="176" fill="#ECE4D5" opacity="0.65" />
-              <rect x="367" y="34" width="285" height="176" fill="#F6E9E1" opacity="0.72" />
+              <rect x="82" y="210" width="285" height="176" fill="#ece4d5" opacity="0.65" />
+              <rect x="367" y="34" width="285" height="176" fill="#ece4d5" opacity="0.72" />
 
               <!-- Center Crosshair Axes -->
-              <line x1="367" y1="34" x2="367" y2="386" stroke="#8F7356" stroke-width="1.5" stroke-dasharray="5,4" />
-              <line x1="82" y1="210" x2="652" y2="210" stroke="#8F7356" stroke-width="1.5" stroke-dasharray="5,4" />
+              <line x1="367" y1="34" x2="367" y2="386" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="5,4" />
+              <line x1="82" y1="210" x2="652" y2="210" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="5,4" />
 
               <!-- Axis Labels -->
-              <text x="224" y="414" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5A4638">&larr; Easy to Check</text>
-              <text x="510" y="414" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9A4A22">Hard to Check &rarr;</text>
-              <text x="367" y="434" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">VERIFICATION DIFFICULTY</text>
+              <text x="224" y="414" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047">← Easy to Check</text>
+              <text x="510" y="414" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">Hard to Check →</text>
+              <text x="367" y="434" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">VERIFICATION DIFFICULTY</text>
 
-              <text x="28" y="122" text-anchor="middle" transform="rotate(-90 28 122)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E1713">Unbuilt Infrastructure</text>
-              <text x="28" y="298" text-anchor="middle" transform="rotate(-90 28 298)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5A4638">Crowded Assistants</text>
+              <text x="28" y="122" text-anchor="middle" transform="rotate(-90 28 122)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#2b2622">Unbuilt Infrastructure</text>
+              <text x="28" y="298" text-anchor="middle" transform="rotate(-90 28 298)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047">Crowded Assistants</text>
 
               <!-- Quadrant Corner Titles -->
-              <text x="96" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5A4638">GROWING SOFTWARE TOOLS</text>
-              <text x="380" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9A4A22">OPEN INFRASTRUCTURE</text>
-              <text x="96" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5A4638">CROWDED ZONE</text>
-              <text x="380" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5A4638">RISKY UNCHECKED DEMOS</text>
+              <text x="96" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">GROWING SOFTWARE TOOLS</text>
+              <text x="380" y="54" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">OPEN INFRASTRUCTURE</text>
+              <text x="96" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">CROWDED ZONE</text>
+              <text x="380" y="232" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">RISKY UNCHECKED DEMOS</text>
 
               <!-- Bottom-Left Crowded Dots -->
-              <circle cx="155" cy="278" r="7" fill="#8F7356" />
-              <text x="168" y="282" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Generic code assistants</text>
-              <circle cx="155" cy="316" r="7" fill="#8F7356" />
-              <text x="168" y="320" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Basic prompt wrappers</text>
-              <circle cx="155" cy="354" r="7" fill="#8F7356" />
-              <text x="168" y="358" font-family="system-ui, sans-serif" font-size="12" fill="#3A2E26">Unchecked model routers</text>
+              <circle cx="155" cy="278" r="7" fill="#5a5047" />
+              <text x="168" y="282" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Generic code assistants</text>
+              <circle cx="155" cy="316" r="7" fill="#5a5047" />
+              <text x="168" y="320" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Basic prompt wrappers</text>
+              <circle cx="155" cy="354" r="7" fill="#5a5047" />
+              <text x="168" y="358" font-family="system-ui, sans-serif" font-size="12" fill="#3a2e26">Unchecked model routers</text>
 
               <!-- Bottom-Right Risky Note -->
-              <circle cx="404" cy="296" r="7" fill="#C9B9A3" stroke="#5A4638" stroke-width="1.5" />
-              <text x="418" y="294" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Unchecked chip writers</text>
-              <text x="418" y="312" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">(75% false-pass risk)</text>
+              <circle cx="404" cy="296" r="7" fill="#cdbfa9" stroke="#5a5047" stroke-width="1.5" />
+              <text x="418" y="294" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Unchecked chip writers</text>
+              <text x="418" y="312" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">(75% false-pass risk)</text>
 
               <!-- Top-Left Growing Note -->
-              <circle cx="122" cy="112" r="8" fill="#3A2E26" />
-              <text x="136" y="110" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Checked code migration</text>
-              <text x="136" y="126" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A4638">Pre-review enterprise tools</text>
+              <circle cx="122" cy="112" r="8" fill="#3a2e26" />
+              <text x="136" y="110" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Checked code migration</text>
+              <text x="136" y="126" font-family="system-ui, sans-serif" font-size="11.5" fill="#5a5047">Pre-review enterprise tools</text>
 
               <!-- Top-Right Open Opportunities -->
-              <circle cx="394" cy="82" r="8" fill="#9A4A22" />
-              <text x="408" y="86" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Two-stage chip verifiers</text>
+              <circle cx="394" cy="82" r="8" fill="#9a4a22" />
+              <text x="408" y="86" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Two-stage chip verifiers</text>
 
-              <circle cx="394" cy="116" r="8" fill="#9A4A22" />
-              <text x="408" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Cross-brand math checkers</text>
+              <circle cx="394" cy="116" r="8" fill="#9a4a22" />
+              <text x="408" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Cross-brand math checkers</text>
 
-              <circle cx="394" cy="150" r="8" fill="#9A4A22" />
-              <text x="408" y="154" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Weather-grid cooling control</text>
+              <circle cx="394" cy="150" r="8" fill="#9a4a22" />
+              <text x="408" y="154" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Weather-grid cooling control</text>
 
-              <circle cx="394" cy="184" r="8" fill="#9A4A22" />
-              <text x="408" y="188" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E1713">Fast backup guards &amp; logs</text>
+              <circle cx="394" cy="184" r="8" fill="#9a4a22" />
+              <text x="408" y="188" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Fast backup guards &amp; logs</text>
             </svg>
           </div>
         </div>
@@ -1987,52 +1977,52 @@
         <div class="svg-box">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 330" role="img" aria-label="Three-horizon roadmap graph from 2027 to 2031">
             <!-- Rising Adoption Curve -->
-            <path d="M 90 250 C 320 240, 500 175, 620 140 C 780 95, 940 65, 1080 55" fill="none" stroke="#C9B9A3" stroke-width="3" stroke-dasharray="6,5" />
+            <path d="M 90 250 C 320 240, 500 175, 620 140 C 780 95, 940 65, 1080 55" fill="none" stroke="#cdbfa9" stroke-width="3" stroke-dasharray="6,5" />
 
             <!-- Horizontal Track -->
-            <line x1="60" y1="268" x2="1100" y2="268" stroke="#3A2E26" stroke-width="2.5" />
+            <line x1="60" y1="268" x2="1100" y2="268" stroke="#3a2e26" stroke-width="2.5" />
 
             <!-- Horizon 1: 2027 -->
-            <circle cx="205" cy="268" r="10" fill="#8F7356" stroke="#1E1713" stroke-width="2" />
-            <text x="205" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3A2E26">2027</text>
-            <text x="205" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Near Term</text>
+            <circle cx="205" cy="268" r="10" fill="#5a5047" stroke="#2b2622" stroke-width="2" />
+            <text x="205" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#3a2e26">2027</text>
+            <text x="205" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Near Term</text>
 
-            <rect x="42" y="88" width="326" height="156" rx="8" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.6" />
-            <rect x="42" y="88" width="326" height="36" rx="8" fill="#ECE4D5" />
-            <text x="60" y="111" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#1E1713">Code &amp; Portable Math</text>
-            <text x="60" y="148" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Pre-review code tools reach mid-size firms.</text>
-            <text x="60" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Checked math code runs across chip brands.</text>
-            <text x="60" y="200" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Target: above 90% human review precision.</text>
-            <text x="60" y="228" font-family="ui-monospace, monospace" font-size="11" fill="#8F7356">[3&ndash;5 Year Outlook]</text>
+            <rect x="42" y="88" width="326" height="156" rx="8" fill="#fbf7f0" stroke="#cdbfa9" stroke-width="1.6" />
+            <rect x="42" y="88" width="326" height="36" rx="8" fill="#ece4d5" />
+            <text x="60" y="111" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Code &amp; Portable Math</text>
+            <text x="60" y="148" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Pre-review code tools reach mid-size firms.</text>
+            <text x="60" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Checked math code runs across chip brands.</text>
+            <text x="60" y="200" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Target: above 90% human review precision.</text>
+            <text x="60" y="228" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">[3–5 Year Outlook]</text>
 
             <!-- Horizon 2: 2028-2029 -->
-            <circle cx="580" cy="268" r="10" fill="#3A2E26" stroke="#1E1713" stroke-width="2" />
-            <text x="580" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#1E1713">2028&ndash;2029</text>
-            <text x="580" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Mid Term</text>
+            <circle cx="580" cy="268" r="10" fill="#3a2e26" stroke="#2b2622" stroke-width="2" />
+            <text x="580" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#2b2622">2028–2029</text>
+            <text x="580" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Mid Term</text>
 
-            <rect x="417" y="54" width="326" height="190" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.8" />
-            <rect x="417" y="54" width="326" height="36" rx="8" fill="#3A2E26" />
-            <text x="435" y="77" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#FBF7F0">Two-Stage Chip &amp; Cooling</text>
-            <text x="435" y="114" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Fast screeners pair with exact sign-off.</text>
-            <text x="435" y="140" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Shorter custom chip design schedules.</text>
-            <text x="435" y="166" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Hourly 5 km weather guides cooling plants.</text>
-            <text x="435" y="192" font-family="system-ui, sans-serif" font-size="13" fill="#3A2E26">&bull; Target: 15%&ndash;20% lower cooling build cost.</text>
-            <text x="435" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">[3&ndash;5 Year Outlook]</text>
+            <rect x="417" y="54" width="326" height="190" rx="8" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8" />
+            <rect x="417" y="54" width="326" height="36" rx="8" fill="#3a2e26" />
+            <text x="435" y="77" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#fbf7f0">Two-Stage Chip &amp; Cooling</text>
+            <text x="435" y="114" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Fast screeners pair with exact sign-off.</text>
+            <text x="435" y="140" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Shorter custom chip design schedules.</text>
+            <text x="435" y="166" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Hourly 5 km weather guides cooling plants.</text>
+            <text x="435" y="192" font-family="system-ui, sans-serif" font-size="13" fill="#3a2e26">• Target: 15%–20% lower cooling build cost.</text>
+            <text x="435" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">[3–5 Year Outlook]</text>
 
             <!-- Horizon 3: 2030-2031 -->
-            <circle cx="955" cy="268" r="11" fill="#9A4A22" stroke="#1E1713" stroke-width="2" />
-            <text x="955" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#9A4A22">2030&ndash;2031</text>
-            <text x="955" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A4638">Long Term</text>
+            <circle cx="955" cy="268" r="11" fill="#9a4a22" stroke="#2b2622" stroke-width="2" />
+            <text x="955" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#9a4a22">2030–2031</text>
+            <text x="955" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5a5047">Long Term</text>
 
-            <rect x="792" y="20" width="326" height="224" rx="8" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
-            <rect x="792" y="20" width="326" height="36" rx="8" fill="#9A4A22" />
-            <text x="810" y="43" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#FBF7F0">Guarded Live Self-Updates</text>
-            <text x="810" y="82" font-family="system-ui, sans-serif" font-size="13" fill="#1E1713">&bull; Data centers tune routing rules live.</text>
-            <text x="810" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#1E1713">&bull; 1 GW grid demand-response runs daily.</text>
-            <text x="810" y="134" font-family="system-ui, sans-serif" font-size="13" fill="#1E1713">&bull; Hardware watchdogs roll back in &lt;2 sec.</text>
-            <text x="810" y="160" font-family="system-ui, sans-serif" font-size="13" fill="#1E1713">&bull; Every file carries a signed audit trail.</text>
-            <text x="810" y="200" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9A4A22">Paced by proof speed, not AI speed</text>
-            <text x="810" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5A4638">[3&ndash;5 Year Outlook]</text>
+            <rect x="792" y="20" width="326" height="224" rx="8" fill="#ece4d5" stroke="#9a4a22" stroke-width="2" />
+            <rect x="792" y="20" width="326" height="36" rx="8" fill="#9a4a22" />
+            <text x="810" y="43" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700" fill="#fbf7f0">Guarded Live Self-Updates</text>
+            <text x="810" y="82" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• Data centers tune routing rules live.</text>
+            <text x="810" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• 1 GW grid demand-response runs daily.</text>
+            <text x="810" y="134" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• Hardware watchdogs roll back in &lt;2 sec.</text>
+            <text x="810" y="160" font-family="system-ui, sans-serif" font-size="13" fill="#2b2622">• Every file carries a signed audit trail.</text>
+            <text x="810" y="200" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#9a4a22">Paced by proof speed, not AI speed</text>
+            <text x="810" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">[3–5 Year Outlook]</text>
           </svg>
         </div>
 
@@ -2072,7 +2062,7 @@
           <!-- Row 1 -->
           <div class="takeaway-row focal">
             <div class="takeaway-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
                 <path d="M8.5 12l2.5 2.5 4.5-5" />
               </svg>
@@ -2086,7 +2076,7 @@
           <!-- Row 2 -->
           <div class="takeaway-row">
             <div class="takeaway-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="3 4 21 4 14 12 14 20 10 18 10 12 3 4" />
               </svg>
             </div>
@@ -2099,7 +2089,7 @@
           <!-- Row 3 -->
           <div class="takeaway-row">
             <div class="takeaway-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <circle cx="12" cy="12" r="4" />
                 <line x1="12" y1="3" x2="12" y2="5" />
@@ -2114,7 +2104,7 @@
           <!-- Row 4 -->
           <div class="takeaway-row">
             <div class="takeaway-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="6" y="6" width="12" height="12" rx="2" />
                 <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
               </svg>
@@ -2128,7 +2118,7 @@
           <!-- Row 5 -->
           <div class="takeaway-row">
             <div class="takeaway-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="5" y="11" width="14" height="10" rx="2" />
                 <path d="M8 11V7a4 4 0 0 1 8 0v4" />
               </svg>
@@ -2271,6 +2261,29 @@
     btnOverview.addEventListener('click', () => toggleOverview());
     btnCloseOverview.addEventListener('click', () => toggleOverview(false));
     btnPrint.addEventListener('click', () => window.print());
+    const btnTheme = document.getElementById('btnTheme');
+    function currentTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function syncThemeBtn() {
+      if (!btnTheme) return;
+      const dark = currentTheme() === 'dark';
+      btnTheme.textContent = dark ? 'Light Theme' : 'Dark Theme';
+      btnTheme.setAttribute('aria-pressed', String(dark));
+    }
+    function toggleTheme() {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('course-kit-theme', next); } catch (e) {}
+      syncThemeBtn();
+    }
+    if (btnTheme) {
+      btnTheme.addEventListener('click', toggleTheme);
+      syncThemeBtn();
+    }
+
 
     document.addEventListener('keydown', (e) => {
       if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
@@ -2280,6 +2293,7 @@
       else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
       else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
       else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleOverview(); }
+      else if (e.key === 't' || e.key === 'T') { e.preventDefault(); toggleTheme(); }
       else if (e.key === 'Escape') { toggleOverview(false); toggleNotes(false); }
     });
 
