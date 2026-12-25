@@ -81,6 +81,32 @@ AHA = {
   "iso_caption": "Why real systems gains require isolated checks between code generation and deployment"
 }
 
+TOPIC_KICKERS = {
+  "01": "PHYSICAL BOTTLENECKS · FIRST PRINCIPLES",
+  "02": "EVOLUTIONARY SEARCH · FIRST PRINCIPLES",
+  "03": "FAST SCREENING & EXACT SIGN-OFF · FIRST PRINCIPLES",
+  "04": "ISOLATED VERIFICATION · FIRST PRINCIPLES",
+  "05": "HYBRID SAFETY CLAMPS · FIRST PRINCIPLES",
+  "06": "AUTOMATED CODE GATES · FIRST PRINCIPLES",
+  "07": "SOFTWARE–SILICON CO-DESIGN · FIRST PRINCIPLES",
+  "08": "LOCAL PHYSICAL SENSING · FIRST PRINCIPLES",
+  "09": "AUTOMATIC FALLBACK AUTHORITY · FIRST PRINCIPLES",
+  "10": "VERIFIED TEST HARNESSES · STRATEGIC OUTLOOK",
+}
+
+SHORT_KICKERS = {
+  "01": "PHYSICAL BOTTLENECKS",
+  "02": "EVOLUTIONARY SEARCH",
+  "03": "FAST SCREENING & EXACT SIGN-OFF",
+  "04": "ISOLATED VERIFICATION",
+  "05": "HYBRID SAFETY CLAMPS",
+  "06": "AUTOMATED CODE GATES",
+  "07": "SOFTWARE–SILICON CO-DESIGN",
+  "08": "LOCAL PHYSICAL SENSING",
+  "09": "AUTOMATIC FALLBACK AUTHORITY",
+  "10": "VERIFIED TEST HARNESSES",
+}
+
 def parse_canonical_md(path: Path):
     txt = path.read_text(encoding="utf-8")
     doc_title, doc_meta = "", ""
@@ -419,7 +445,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
 </head>
 <body>
 <div class="deck-bar">
-  <span id="counter">Slide 1 / {len(slides)}</span>
+  <span id="counter">AI for Systems · Overview</span>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
     <button onclick="go(-1)">Prev</button>
     <button onclick="go(1)">Next</button>
@@ -435,7 +461,8 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
   function show(i) {{
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-    document.getElementById('counter').textContent = 'Slide ' + (cur + 1) + ' / ' + slides.length;
+    const title = slides[cur].getAttribute('data-title') || 'Overview';
+    document.getElementById('counter').textContent = 'AI for Systems · ' + title;
   }}
   function go(d) {{ show(cur + d); }}
   document.addEventListener('keydown', e => {{

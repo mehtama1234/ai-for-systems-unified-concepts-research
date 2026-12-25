@@ -204,7 +204,8 @@
   function show(i) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-    document.getElementById('counter').textContent = 'Slide ' + (cur + 1) + ' / ' + slides.length;
+    const title = slides[cur].getAttribute('data-title') || 'Overview';
+    document.getElementById('counter').textContent = 'AI for Systems · ' + title;
   }
   function go(d) { show(cur + d); }
   document.addEventListener('keydown', e => {
