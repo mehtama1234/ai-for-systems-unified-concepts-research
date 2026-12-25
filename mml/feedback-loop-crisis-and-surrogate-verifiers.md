@@ -1,74 +1,29 @@
----
-review_status: "draft_awaiting_meaning_review"
-claims_allowed: false
----
+# Why does a fast AI helper still move slowly when every idea needs an hour-long test?
 
-# Why Fast AI Design Tools Still Stall Behind Slow Exact Checks
+> Why does speeding up an AI design writer barely help when each hardware test takes an hour? How does a two-step filter cut the wait?
 
-An AI helper can write a new software rule or chip circuit in two seconds. Checking whether that circuit truly works can take an hour or longer.
+## The Core Answer
 
-Making the AI writer faster barely changes how many checked designs a team finishes in a day.
+A computer program can write a design in seconds. The full check can take an hour. So the wait for the check sets the pace. A fast first screen drops weak ideas in seconds. Only designs that pass it reach the slow check. Keeping the final check required stops any screen mistake from shipping. If the fast screen guesses poorly, good ideas fail to pass early.
 
-## Why does exact checking take hours instead of seconds?
+## Five Steps Down to the Root Limit (Feedback Or Delay)
+1. **What changed:** Teams added a fast first step before the slow exact check. Before, every generated candidate went through the full check. Step one is a quick, approximate pre-screen. Step two is the slow exact hardware simulator or the sign-off toolchain. Sign-off is the final set of checks a chip design must pass before it is built.
+2. **Why it helps:** The pre-screen rejects the bottom 90 to 95 percent (Assumed) of candidates in seconds. So far fewer ideas use up hour-long exact runs. Many more candidates get evaluated per hour of real time. The exact final sign-off still runs on every design that moves forward.
+3. **Why that matters:** Physical simulation and chip timing sign-off take a fixed minimum time. That wait stalls any search that repeats many rounds. Cheap early filtering removes obvious losers before they join the slow line.
+4. **Concrete picture:** A chip design team uses an AI tool that proposes circuit changes in seconds. Each change must pass a timing sign-off run that takes about an hour. The team adds a fast model, trained on past sign-off results, that predicts each change's timing in seconds. Changes with poor predicted timing are dropped. Only the top few go to the real sign-off run. Each new sign-off result is added back to train the fast model.
+5. **What would disprove it:** Replace the trained pre-screen with a random filter. The random filter's ranking has no link to the exact simulator's ranking. Count true passing designs found per hour by each setup. If the random filter finds as many as the trained two-step setup, then the pre-screen's accuracy does not cause the speedup.
 
-A modern computer chip holds billions of tiny switches and wires. An exact checker must place every part and route every wire.
+## Where This Applies — and Where It Stops
+- **Familiar situation:** A processor research team tests new cache designs. A cycle-accurate simulator, which replays the processor one clock tick at a time, takes hours per design. The team first runs a short, simplified simulation that takes seconds. It ranks all candidate designs by this quick result. Only the top-ranked designs get the full simulator run. The team compares quick and full results to see where the quick ranking was wrong.
+- **Where this stops matching:** This example assumes the quick model stays accurate. An AI generator can produce unusual designs outside the range the quick model learned from. Then the quick model's estimates drift away from the truth. The example also does not show how often the quick model must be retrained.
+- **Boundary / counterexample:** The fast screen may be used in place of exact sign-off, not before it. Then wrong passes go straight into production hardware or software. The screen may also face designs unlike its training data. Then it misses many good designs.
+- **Transfer check:** A chip team replaces its two-week full power-and-heat sign-off with a one-second prediction model. It stops running the full sign-off before sending designs to the factory. *What failure appears even if the fast model is 95% (Assumed) accurate, and how should the two steps be connected?*
+  - *Strong answer:* Predicts that some overheating designs reach the factory through the 5% (Assumed) of cases the model gets wrong. Explains that the fast model must only pre-screen designs ahead of a required full sign-off.
+  - *Common misconception:* Believes that making the fast model 10x (Assumed) faster, or generating more candidates, fixes the risk of skipping the exact test.
 
-It must trace electrical signals one clock tick at a time. It also confirms that every signal arrives on time and that heat stays safe.
+## Technical Terms & Sources
+- **Technical terms:** **Feedback Loop Crisis** (the gap where fast AI idea writing stalls behind slow simulators, compilers, and chip sign-off), **Surrogate Model** (a fast approximate screen trained to predict the slow exact check's result in seconds), **Multi-Fidelity Verification** (a two-step process that combines a cheap early screen with a required slow exact check), **False-Accept Escape** (a broken design that reaches real use because the exact check was skipped)
+- **Source:** `research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md` (SHA-256: `265a8553cbddc636…`)
+- **Scope limits:** The source does not show that a fast pre-screen can confirm physical correctness on its own. It does not show that the pre-screen stays accurate without regular retraining on exact results.
 
-Skipping those physical checks hides fatal faults. Those faults only show up after the chip is built.
-
-A Harvard survey of more than 275 research papers (Measured) found this same wall across software, code builders, and chip circuits. Fast design writing collides with slow exact checking.
-
-## Why does a ten times faster AI writer produce zero extra checked designs?
-
-Count how many designs finish a full check inside a fixed 24-hour run. Suppose an AI takes 2 seconds to write a design (Assumed). Suppose the exact chip check takes 60 minutes, or 3,600 seconds (Assumed).
-
-In 24 hours, a one-by-one loop finishes at most 23 checked designs (Assumed).
-
-Now make the AI writer ten times faster, down to 0.2 seconds per design (Assumed). The number of checked designs in 24 hours stays stuck at 23.
-
-The slowest step controls the pace of the whole loop. When exact checking takes 1,800 times longer than writing (Assumed), the checker eats almost every second of real clock time.
-
-## Why does a fast rough screen multiply search speed safely?
-
-Teams break the wait by splitting checking into two steps.
-
-First, a fast rough screen scores every proposed design in about 1 second (Assumed). This screen is a small model trained on past exact test results. It drops the weakest 90 to 95 percent of ideas (Assumed) early.
-
-Second, only the top-scoring share enters the slow exact checker. Every design that moves forward still passes the full physical check.
-
-Plug in those same assumed times: 2 seconds to write, 1 second to screen, and 3,600 seconds for the exact check (Assumed). Let 5 percent of ideas pass the rough screen (Assumed).
-
-Average time per proposed design drops from 3,602 seconds to 183 seconds (Assumed). The team screens nearly 19.7 times more designs per hour (Assumed) while keeping full final safety.
-
-## Why must the fast rough screen never replace the final exact check?
-
-A fast rough screen always makes prediction mistakes. Those mistakes split into two opposite kinds.
-
-A missed winner happens when a strong design gets a low rough score and is dropped early. Tightening the cutoff screens more ideas per hour, but it drops more good designs.
-
-A bad pass happens when a broken design gets a high rough score. As long as the exact second check stays required, a bad pass only wastes one simulator slot. Zero broken designs reach real hardware.
-
-Suppose a team skips the final exact check and trusts a 95 percent accurate screen alone (Assumed). The remaining 5 percent of mistakes go straight to the factory. That ships chips with late signals, damaged data, or overheating circuits.
-
-## Why does the rough screen lose accuracy during long searches?
-
-A search loop keeps editing and combining designs round after round. Soon it invents circuit shapes that look nothing like the screen's past training examples.
-
-In that new territory, the rough screen's guesses drift away from the truth.
-
-Teams fix this by retraining the screen regularly. Every time the slow exact check finishes, its true score feeds back into the rough screen to keep it aligned.
-
-## Why might this explanation be wrong, and how can we test it?
-
-Replace the trained rough screen with a random filter whose scores have no link to the exact checker. Count how many true passing designs each setup finds per hour.
-
-If the random filter finds just as many checked good designs per hour as the trained two-step setup, then the rough screen's accuracy is not causing the speedup.
-
-## Pinned Sources
-
-- Primary survey: `research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md` (SHA-256: `265a8553cbddc636...`).
-- Harvard survey: `arXiv:2602.15241` (Feb 2026), reviewing over 275 papers across software and silicon.
-- UC Berkeley paper: `arXiv:2512.14806` (Dec 2025).
-- Partha Ranganathan commentary: `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`.
-- Limits of evidence: A fast screen can never confirm physical correctness on its own or stay accurate without steady retraining.
+*Draft under human review.*

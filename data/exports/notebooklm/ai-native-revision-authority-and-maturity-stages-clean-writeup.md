@@ -1,69 +1,25 @@
----
-review_status: "draft_awaiting_meaning_review"
-claims_allowed: false
----
+# AI-native revision authority and maturity stages: how much live control an automated system should get — Clean Companion Writeup
 
-# Why Giving AI Control of a Live Computer System Requires Four Permission Levels
+> **Domain:** `ai-for-systems-unified-concepts-research` · **Fundamental Limit:** `feedback_or_delay` · **Status:** `draft_awaiting_meaning_review`
 
-Putting AI inside a live computer system is not an all-or-nothing choice. It is not full human control versus full AI control.
+## 1. Plain-Language Takeaway
+**Puzzle:** How much live control should an automated system earn? What stops a sudden surge of traffic from turning a learned rule into an outage?
 
-Different parts of a computer system change at very different speeds. Mistakes in each part also cause very different amounts of harm.
+An automated system should gain control in clear stages. It should not jump straight to making live changes. A sudden surge of requests can break a rule the system learned. Then the damage grows with the time it takes to notice. A fast automatic monitor switches to a tested fallback rule before the waiting line grows out of control. This answer changes if the fallback shares the same broken memory or locks. Then switching rules does not bring service back.
 
-A bad overall design takes months of human work to undo. A bad live request-routing choice can flood every waiting line across servers in seconds.
+## 2. 5-Rung Why-Ladder
+1. **What changed:** Two frameworks replace all-or-nothing automation. Cheng Tan's L1-L4 Revision Authority (arXiv:2607.21659) sets four levels of what an AI may change. The levels are design, implementation, policy, and runtime. Runtime means live settings while the system serves users. Partha Ranganathan's 4-stage adoption ladder has the stages Replicate, Recombine, Reimagine, and Reinvent. Each level of control is paired with an independent checker. Each live level is also paired with an automatic switch to a fixed, predictable fallback rule.
+2. **Why it helps:** Each maturity stage limits what an AI controller may change. So the possible damage stays matched to how fast the change can be checked. At the L4 runtime level, a watchdog checks the system in under a second. A watchdog is an independent timer-based monitor. When it sees trouble, it switches to the fixed fallback rule. This limits how long the waiting line grows during traffic the learned rule never saw.
+3. **Why that matters:** During overload, the backlog of waiting requests grows in direct proportion to the delay before rollback. The time to clear that backlog grows the same way. Rollback delay includes the time to notice and the time to switch. A human paged by phone takes minutes. An automatic fallback takes under a second. Shrinking that delay keeps a short traffic surge from turning into a full outage.
+4. **Simple picture:** A web service uses a learned controller to set how many requests each server accepts. During normal traffic it keeps response times low. Then a sudden surge arrives, unlike anything in its training data. A watchdog watches the request queue length and response time every second. When either crosses a set threshold, the watchdog switches to a simple fixed limit that was tested in advance. It waits until the system is stable before handing control back.
+5. **What would disprove it:** Run an out-of-distribution traffic surge, meaning traffic outside what the learned rule was trained on. Compare an unguarded L4 runtime controller with human-only paging against an automatic watchdog-plus-fallback loop. Measure the peak queue backlog and how long the service-level agreement (SLA) is broken. An SLA is the promised response time. If the unguarded controller shows no larger backlog and no longer SLA breach, this explanation is wrong.
 
-Teams need a clear rule matching what an AI may change to how fast checks catch mistakes and undo them.
+## 3. Analogy & Where It Breaks
+- **Familiar example:** A site reliability team runs a learned autoscaler, a controller that adds or removes servers as traffic changes. Engineers watch dashboards of queue depth and tail latency, the slowest response times. A product launch sends traffic far above anything in the autoscaler's history. A watchdog sees queue depth cross its limit within seconds. It switches the cluster to a fixed rule that keeps a set number of servers running. Queues drain. Engineers then study the logs before turning the learned autoscaler back on.
+- **Where it breaks:** This example assumes the fallback rule runs on healthy machines. In real systems the fallback may share the same exhausted memory, stuck locks, or flood of retries. Then the switch does not help. The example also does not show silent data errors. Those errors do not make queues grow, so the watchdog never sees them.
 
-## Why must each level of AI permission match a different checking speed?
-
-Cheng Tan's Revision Authority framework (`arXiv:2607.21659`) splits AI permissions into four distinct levels, L1 through L4:
-
-- **L1 (Design):** Overall system structure and connections between parts. One change-and-check round takes weeks to months. Formal models and human design review check safety.
-- **L2 (Implementation):** Source code, small math programs, and settings files. One round takes minutes to hours. Code translators, automated tests, and speed meters check safety.
-- **L3 (Policy):** Rules for scheduling, fast-memory storage, and request routing. One round takes seconds to minutes. Teams replay recorded traffic, copy live traffic quietly, and test on tiny shares of users.
-- **L4 (Runtime):** Live changes to settings or active code paths. One round takes milliseconds to seconds. Continuous monitors, alarm timers, and instant switchback to a safe rule guard live traffic.
-
-Mixing levels causes outages. If an AI holds L4 live control while teams rely only on offline L2 tests, live traffic shifts go unguarded.
-
-## Why does a slow switchback turn a brief traffic spike into a long outage?
-
-Consider a live L4 controller serving incoming requests. On normal traffic, the AI rule cuts wait time below a cautious fixed rule.
-
-Then strange, unseen traffic arrives. The AI places resources poorly, so its completion rate drops below the arrival rate.
-
-Every second, the waiting line grows by arrivals minus completions. Two delays pass before a safe fixed rule takes over.
-
-Monitoring takes time to spot the overload. Switching takes time to activate the safe rule.
-
-Peak backlog equals the overload growth rate times that total feedback delay. Next, the safe rule clears the backlog using its spare capacity.
-
-Total outage time equals switch delay plus clearing time. Double the delay, and both peak backlog and outage time double.
-
-With an automatic sub-second alarm timer (about 1 to 2 time steps, assumed), the backlog stays small. Recovery is fast.
-
-With human-paged manual switchback, the backlog swells until memory runs out. Failures then spread across servers.
-
-## Why does advancing across adoption stages fail unless feedback delay shrinks first?
-
-Partha Ranganathan describes four stages for AI in computer systems: Replicate, Recombine, Reimagine, and Reinvent.
-
-Replicate automates routine code at L2. Recombine mixes known scheduling rules at L2 and L3.
-
-Reimagine tunes live rules at L3 and L4 behind automatic switchback. Reinvent redesigns hardware and software together around independent checkers.
-
-Jumping ahead to live control before shrinking feedback delay makes the control loop unstable under unseen traffic. Inspected Day 23 notes (`Screenshot_20261223_115455_LinkedIn.jpg`, `115501`) and `arXiv:2602.15241` add one strict rule.
-
-The program that proposes a live change must never check its own safety.
-
-## Why can even an automatic switchback fail under real faults?
-
-Three concrete failures break automatic switchback. First, the safe rule may share exhausted memory or a stuck resource lock with the failed AI rule.
-
-Second, turning the AI rule back on too quickly causes repeated overload swings. Stopping swings requires a waiting period and a clear margin between switch-off and switch-on.
-
-Third, alarm timers catch slow replies fast. Bugs that silently return wrong data at normal speed still slip past them.
-
-## What would prove this explanation wrong?
-
-Run an L4 AI controller with slow human-paged recovery against one with automatic sub-second switchback during sudden unseen traffic spikes.
-
-If slow manual recovery keeps peak backlogs and service outages as small as automatic switchback, feedback delay does not govern live safety.
+## 4. Active-Recall Transfer Check
+- **Scenario:** A payment service uses a learned rate limiter that saves server cost during normal weeks. One morning a partner's bug sends a flood of retried requests. The limiter keeps letting them through for ten minutes. It waits for an on-call engineer to approve an override. Memory runs out and the whole service goes down.
+- **Question:** *Which fundamental limit caused the outage, and what runtime monitor prevents it?*
+- **Strong answer:** Names feedback and rollback delay during a surge the limiter never saw. Proposes an automatic monitor on queue depth and memory use. The monitor switches at once to a fixed protective limit, with a cooldown before switching back.
+- **Common misconception:** Thinks human approval is always safer than an automatic fallback, even when the surge moves faster than any person can react.

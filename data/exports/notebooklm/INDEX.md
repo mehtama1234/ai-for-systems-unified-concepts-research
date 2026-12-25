@@ -1,6 +1,6 @@
 # ai-for-systems-unified-concepts-research — NotebookLM Source & First-Principles Companion Index
 
-Generated: `2026-12-23` | Drive subfolder: `Signal-Desk-NotebookLM/ai-for-systems-unified-concepts-research/`
+Generated: `2026-12-25` | Drive subfolder: `Signal-Desk-NotebookLM/ai-for-systems-unified-concepts-research/`
 
 | Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
 | --- | --- | --- | --- | --- |

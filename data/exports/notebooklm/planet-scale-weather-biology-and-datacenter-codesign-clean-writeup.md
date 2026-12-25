@@ -1,62 +1,25 @@
----
-review_status: "draft_awaiting_meaning_review"
-claims_allowed: false
----
+# Planet-scale weather, biology, and data-center co-design: fresh local data and precomputed tables — Clean Companion Writeup
 
-# Why Direct Satellite Feeds, Local Weather Grids, and Precomputed Gene Maps Overcome Sparse Measurements
+> **Domain:** `ai-for-systems-unified-concepts-research` · **Fundamental Limit:** `sample_support` · **Status:** `draft_awaiting_meaning_review`
 
-Three separate fields face the exact same physical limit. Those fields are weather forecasting, data-center cooling, and human gene mapping.
+## 1. Plain-Language Takeaway
+**Puzzle:** Why does reading fresh raw measurements every hour let builders cut wasted data-center cooling cost without risking heat outages?
 
-Each field studies a huge natural system with millions of moving parts. In all three, real measurements arrive late, cover too little ground, or cost too much to repeat.
+A weather forecast that waits six hours for blurry, widely spaced data misses fast local heat. Without fresh local data, builders must add a large safety margin. That margin covers rare, extreme heat waves. Sharp local forecasts shrink the doubt about how hot it will get. A table of answers worked out once also saves cost. People look up the answer instead of repeating costly runs. This answer changes if the climate shifts faster than past records show. Then tight margins leave the building under-protected.
 
-## Why does waiting six hours to start a weather forecast multiply storm errors?
+## 2. 5-Rung Why-Ladder
+1. **What changed:** WeatherNext 3 is a weather forecasting model. Older forecasts started from a supercomputer physics run every 6 hours (Measured). WeatherNext 3 instead reads raw satellite data directly every hour. Its satellite input system is called SatWeave. The source reports these figures (Measured): 5 geostationary satellites, 17 spectral channels, and a 60-minute combined image. Spectral channels are bands of light the satellites record. Resolution is 5x sharper (Measured), at ~5 km for temperature and humidity. These forecasts feed Prometheus, a plan for sizing data-center cooling over 15-year (Assumed) lifetimes. Separately, AlphaGenome Atlas worked out in advance a 1-petabyte (Measured) table of all 9 billion (Measured) human DNA variants. A variant is a one-letter change in DNA.
+2. **Why it helps:** Cutting the data delay from 6 hours to 1 hour removes five hours of error growth before the forecast starts. Weather errors grow fast, so this matters. A 5 km local grid narrows the likely range of extreme wet-bulb temperatures. Wet-bulb temperature combines heat and humidity, and it limits how well water-based cooling works. A narrower range lets engineers buy less extra cooling equipment. They still stay inside their heat-outage limits. The 9-billion-variant table turns repeated model runs into fast lookups.
+3. **Why that matters:** Delayed, coarse, or sparse measurements force builders to plan for the worst case and overbuild. They also leave rare DNA switches unmeasured. Dense, fresh measurements add data exactly where decisions about rare extremes are made. This is called better sample support.
+4. **Simple picture:** A data-center planning team must choose how much cooling equipment to install for a new site. The equipment must handle the hottest, most humid hours over the building's life. With only coarse forecasts, the team cannot tell how hot that exact site gets. So it adds a large safety margin and overbuilds. With hourly forecasts at ~5 km spacing, the team sees the site's own extreme hours. It sizes the cooling to those hours and still meets its outage limit.
+5. **What would disprove it:** Compare two sets of 15-year cooling designs. One set is sized from 5 km hourly forecasts driven by direct measurements. The other is sized from coarse 6-hour physics grids. If the first set has more heat outages than its target, this explanation is wrong. It is also wrong if the first set saves no equipment cost.
 
-Earth's atmosphere is chaotic. Tiny errors in starting air readings grow fast over time.
+## 3. Analogy & Where It Breaks
+- **Familiar example:** A genetics researcher wants to know how one DNA variant changes gene activity. Running AlphaGenome for that variant takes costly computing time. Instead, the researcher looks up the variant in the AlphaGenome Atlas. The atlas already holds predictions for all 9 billion single-letter variants. The lookup returns the stored prediction at once. The heavy computing was done once and is shared by every user.
+- **Where it breaks:** This example covers one variant at a time. Many traits depend on several DNA changes acting together. The atlas does not hold those combinations. The example also does not show the one-time computing and storage cost of building the table.
 
-They multiply by the same factor over every equal stretch of time. Standard supercomputer weather models run in **6-hour cycles** (measured, Day 21 post).
-
-Waiting six hours to fold new readings into a coarse grid lets starting errors grow before the forecast begins.
-
-SatWeave feeds raw images directly every **60 minutes** (measured, Day 21 post). It joins **5 fixed-orbit satellites** across **17 light bands**, plus ground readings (measured, Day 21 post).
-
-Cutting 5 hours of waiting stops 5 hours of error growth right away. Training on raw readings instead of smoothed grids also removes steady rounding errors.
-
-WeatherNext 3 delivers roughly **5x sharper** detail than WeatherNext 2 (measured, Day 21 post). Temperature and humidity run at roughly **5 km**, while wind and sunlight run at roughly **10 km** (measured, Day 21 post).
-
-Global rain forecast error fell by up to **50%** versus traditional and earlier AI models (measured, Day 21 post).
-
-## Why do coarse local weather records force engineers to overbuild data-center cooling?
-
-A data center releases steady computer heat over a 15-year life (assumed). Cooling systems lose strength when outdoor air is both hot and humid.
-
-Engineers choose a cooling rating high enough to handle rare heat waves. For example, outdoor heat may exceed that rating in at most one hour in a thousand (assumed).
-
-Sparse or coarse local weather records raise uncertainty around rare heat waves. To stay safe, engineers add a wide safety margin.
-
-Every extra degree of margin raises upfront building cost. Sharper 5 km local weather grids—used by Google's Prometheus system—shrink that uncertainty so engineers size cooling to true local risk.
-
-## Why does storing nine billion DNA answers once beat running a large model every time?
-
-Roughly **98%** of human DNA does not build proteins (measured, Day 22 post). Instead, it switches genes on and off across cell types.
-
-There are roughly **9 billion** possible single-letter DNA changes (measured, Day 22 post). AlphaGenome reads **1 million DNA letters** at single-letter detail to judge one change (measured, Day 22 post).
-
-Running a giant model fresh for every question wastes huge computing. Labs worldwide ask about the exact same fixed set of human DNA letters.
-
-AlphaGenome Atlas ran the model once across all **9 billion** changes and stored every answer in a **1-petabyte** lookup map (measured, Day 22 post).
-
-Together with AlphaFold 2 (**200+ million** protein shapes used by **3+ million** researchers across **190+ countries**) and AlphaGenome 2 (**107+ million** single-cell profiles across **68 tissues**), precomputing turns slow math into instant lookup (all measured, Day 22 post).
-
-## Why can sparse measurements still break these systems when the real world shifts?
-
-Sparse, late, or coarse data limits how well any model estimates rare extremes. Three concrete break points remain.
-
-Shifting climate can push future heat waves past past records. Satellite cameras can drift or miss polar regions.
-
-Finally, a single-letter DNA map misses multi-letter combinations and cannot guarantee accuracy outside its 68 training tissues.
-
-## What would prove this explanation wrong?
-
-Compare hourly raw-satellite forecasts against 6-hour smoothed-grid forecasts on local storm errors. Compare 5 km site records against coarse grids on 15-year cooling sizing.
-
-If hourly raw feeds and finer grids fail to lower rain error or cooling uncertainty, fresher local measurements are not the cause.
+## 4. Active-Recall Transfer Check
+- **Scenario:** A cloud company sets spare server capacity at many regional sites. It uses a coarse demand average across wide areas, updated twice a day. Small sites still run out of capacity during sudden local demand jumps. Quiet large sites pay for spare servers that sit idle.
+- **Question:** *Why does the coarse plan fail in both directions, and how does fresh local measurement change the spare capacity at each site?*
+- **Strong answer:** Explains that coarse spacing and slow updates widen the doubt about each site's extremes. That causes waste at quiet sites and shortages at sites with sharp local jumps. Proposes hourly per-site measurements to size each site's spare margin, while keeping the risk of running out below target.
+- **Common misconception:** Thinks adding a uniform 30% (Assumed) safety buffer everywhere fixes the blind spots of coarse data cheaply.
