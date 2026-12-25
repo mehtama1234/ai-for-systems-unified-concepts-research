@@ -9,7 +9,7 @@
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > This is a draft. No person has reviewed it yet.
 
-**Why does an end-to-end AI tuner that improves calm-load throughput violate latency limits 46 times during request bursts, and how does wrapping AI proposals in classical safety guards eliminate those breaks?**
+**Why does an all-in-one AI tuner that improves calm-load throughput violate latency limits 46 times during request bursts, and how does wrapping AI proposals in classical safety guards eliminate those breaks?**
 
 ## 1. The core problem: system know-how that nobody wrote down
 
@@ -23,7 +23,7 @@ Computer systems in real use must obey hard limits. These limits rarely appear c
 
 In `arXiv:2602.15241`, Tschand et al. find this obstacle again and again across software, chip layout and chip circuits. They call it the **tacit knowledge problem**. Tacit knowledge is know-how that people use but have not written down. Partha Ranganathan also points to it in his `#AI4Systems` Day 23 commentary (`Screenshot_20261223_115501_LinkedIn.jpg`).
 
-This know-how may be unwritten. It may apply only to one site. It may live inside engineering habits that are decades old. A **generative model** is a program that writes new things, such as code or settings. Suppose such a model learns only from public data and acts directly, with nothing checking it. That is called an **end-to-end** model. It lacks the information it needs to stay inside these hidden limits.
+This know-how may be unwritten. It may apply only to one site. It may live inside engineering habits that are decades old. A **generative model** is a program that writes new things, such as code or settings. Suppose such a model learns only from public data and acts directly, with nothing checking it. That is called an **all-in-one** model. It lacks the information it needs to stay inside these hidden limits.
 
 ### The formal setup
 
@@ -34,7 +34,7 @@ Some symbols make this exact.
 - $\mathcal{A}$ is the full set of actions the system could take, such as every possible setting.
 - $\mathcal{S}_{\text{safe}}$ is the true set of safe actions, set by both the public and the tacit rules. It sits inside $\mathcal{A}$, written $\mathcal{S}_{\text{safe}} \subset \mathcal{A}$.
 
-An end-to-end AI policy $\pi_{\text{AI}}$ learned only from $\mathcal{K}_{\text{public}}$. A **policy** is the rule that picks an action from the current situation. This policy searches over the whole, larger set $\mathcal{A}$, with no safety limits.
+An all-in-one AI policy $\pi_{\text{AI}}$ learned only from $\mathcal{K}_{\text{public}}$. A **policy** is the rule that picks an action from the current situation. This policy searches over the whole, larger set $\mathcal{A}$, with no safety limits.
 
 At each time step $t$ it sees the situation $x_t$ and picks an action $a_t = \pi_{\text{AI}}(x_t)$. When request load bursts or the workload shifts away from what it learned, those actions can leave $\mathcal{S}_{\text{safe}}$.
 
@@ -52,9 +52,9 @@ In words: the average wait depends on the spare capacity, the service rate minus
 
 **Utilization** is how busy the servers are, written $\rho_t = \lambda_t / \mu$. It is the arrival rate divided by the service rate. The wait climbs steeply as utilization nears 1.
 
-### What goes wrong for an end-to-end AI tuner
+### What goes wrong for an all-in-one AI tuner
 
-Under normal request loads, utilization is about $\rho_t \approx 0.65$ (Assumed). An end-to-end AI tuner may raise the batch size hard, or cut the spare capacity, to push up average throughput. **Throughput** is the number of requests finished per second. In calm periods this appears to be a gain.
+Under normal request loads, utilization is about $\rho_t \approx 0.65$ (Assumed). An all-in-one AI tuner may raise the batch size hard, or cut the spare capacity, to push up average throughput. **Throughput** is the number of requests finished per second. In calm periods this appears to be a gain.
 
 Then a sudden burst pushes $\lambda_t$ close to $\mu$. The site has an unwritten limit on queue length or tail latency: $L_{\text{p99}} \le L_{\max}$. In words: the wait of the slowest one percent of requests must stay at or below a maximum wait $L_{\max}$. The label p99 names this slowest-one-percent point. The burst breaks this limit all at once.
 
@@ -86,7 +86,7 @@ In words: the action actually taken, $a_t$, is the safe action closest to what t
 - **Compilers.** A compiler is the program that turns code people write into instructions a chip can run. It works in a series of steps called passes. AI proposes the order of passes, or ways to rewrite loops. Fixed compiler checks prove the new code still means the same thing as the old code.
 - **Chip design at the RTL level.** RTL (register-transfer level) is a written description of a chip's circuits. AI proposes chip layouts or RTL designs. Classical **electronic design automation** (EDA) tools then enforce three checks. **Design-rule checks** (DRC) confirm the layout can be manufactured. **Static timing analysis** (STA) confirms signals arrive on time. **Formal equivalence** proves the new design behaves the same as the reference.
 
-## 4. Why hybrid beats pure end-to-end AI
+## 4. Why hybrid beats pure all-in-one AI
 
 Two symbols set up the comparison.
 
@@ -96,7 +96,7 @@ Two symbols set up the comparison.
 Three designs compare as follows.
 
 - **Purely classical, cautious design.** It gets $I_{\text{viol}} = 0$, so zero safety breaks. It does this by leaving large fixed safety margins. It gives up throughput when demand is calm.
-- **Pure end-to-end AI tuner.** It gets more throughput when demand is calm. But it breaks limits often when request load bursts ($I_{\text{viol}} = 1$). The reason is that $\mathcal{K}_{\text{tacit}}$ is missing from what it learned.
+- **Pure all-in-one AI tuner.** It gets more throughput when demand is calm. But it breaks limits often when request load bursts ($I_{\text{viol}} = 1$). The reason is that $\mathcal{K}_{\text{tacit}}$ is missing from what it learned.
 - **Hybrid AI with a classical guard.** When the proposal $\tilde{a}_t$ is inside $\mathcal{S}_{\text{safe}}(x_t)$, it keeps the AI's throughput gains. When a burst threatens a limit, it holds $\tilde{a}_t$ at the edge of the safe set. It gets high throughput **and** $I_{\text{viol}} = 0$.
 
 ## 5. The basic limit: information
@@ -112,4 +112,4 @@ Classical guards fix this by writing the tacit limits down as explicit rules. Th
 - **What this analysis shows:** Wrapping AI tuning proposals in fixed classical safety rules removes unwritten latency and capacity breaks under bursty demand. It still keeps throughput gains over fixed, cautious designs.
 - **What it does not show:** A classical guard can enforce only the rules that engineers write into $\mathcal{S}_{\text{safe}}$.
 - **A further limit:** Failure modes that nobody wrote down stay unprotected.
-- **How to prove it wrong:** Train a pure end-to-end AI tuner with no explicit safety limits. Test it on bursty demand built to cause faults. If it has zero latency and capacity breaks, and matches the hybrid's throughput, then classical safety guards are not needed in that setting.
+- **How to prove it wrong:** Train a pure all-in-one AI tuner with no explicit safety limits. Test it on bursty demand built to cause faults. If it has zero latency and capacity breaks, and matches the hybrid's throughput, then classical safety guards are not needed in that setting.

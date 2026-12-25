@@ -136,7 +136,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           <div class="concept-card" data-limit="waiting_or_movement">
             <div class="c-head"><strong>Static-Analysis Decomposition Over Monolithic Prompts</strong><span class="limit-badge">waiting_or_movement</span></div>
             <p><strong>What happens:</strong> Project Tern uses static analysis to split a multi-file model migration into small compilable steps executed by scoped agents, example playbooks, and automated judges.</p>
-            <p><strong>Why it works:</strong> Single-shot prompts drift across mutable state, tensor layouts, and numerical precision when editing ten files at once.</p>
+            <p><strong>Why it works:</strong> Single-shot prompts drift across mutable state, array layouts, and numerical precision when editing ten files at once.</p>
             <p><strong>Why it breaks:</strong> Without automated numerical equivalence tests at every step, silent math drift compounds across layers.</p>
             <p class="disproof"><strong>How to prove it wrong:</strong> Compare 10-file clean commit rate and migration hours between monolithic prompting and decomposed playbooks.</p>
             <p class="proof"><strong>Verified evidence:</strong> Project Tern (arXiv:2603.27296, Day 4 — third &#x27;D&#x27;: Design): 6.4x to 8x faster than manual expert migration; Lab 05 lifted 10-file clean commit rate from 10.7% to 87.0%.</p>
@@ -276,7 +276,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           <div class="concept-grid">
           <div class="concept-card" data-limit="information">
             <div class="c-head"><strong>Zero-Pretraining Hardware Telemetry Grounding</strong><span class="limit-badge">information</span></div>
-            <p><strong>What happens:</strong> Next-generation Tensor Processing Unit (TPU) simulation sweeps contain zero bytes that ever appeared in public training text.</p>
+            <p><strong>What happens:</strong> Upcoming Array Processing Unit (TPU) simulation sweeps contain zero bytes that ever appeared in public training text.</p>
             <p><strong>Why it works:</strong> Binding every numeric answer to deterministic database queries prevents the copilot from inventing roadmap numbers.</p>
             <p><strong>Why it breaks:</strong> Free-form chat over raw simulation logs fabricates statistics that can derail billion-dollar chip choices.</p>
             <p class="disproof"><strong>How to prove it wrong:</strong> Ask fifty numeric trade-off questions over held-out sweeps and require exact match to SQL ground truth.</p>
@@ -381,7 +381,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
             <p><strong>Why it works:</strong> A fast proxy lets search test hundreds of ideas per day while exact validation verifies the winners.</p>
             <p><strong>Why it breaks:</strong> If the proxy ranks candidates in the wrong order, exact validation wastes hours on weak proposals.</p>
             <p class="disproof"><strong>How to prove it wrong:</strong> Measure rank correlation between proxy scores and exact benchmark scores on fifty unseen candidates.</p>
-            <p class="proof"><strong>Verified evidence:</strong> DuoDiscover (arXiv:2610.17184, Day 20 &amp; Vahab Mirrokni Dec 5): up to 2.69x DeepSeek-V4 TPU kernel speedup, 55.1% fewer Borg TPU interruptions, +5.0% DPC4 prefetcher gain.</p>
+            <p class="proof"><strong>Verified evidence:</strong> DuoDiscover (arXiv:2610.17184, Day 20 &amp; Vahab Mirrokni Dec 5): up to 2.69x DeepSeek-V4 TPU device routine speedup, 55.1% fewer Borg TPU interruptions, +5.0% DPC4 prefetcher gain.</p>
           </div>
           </div>
         </article>

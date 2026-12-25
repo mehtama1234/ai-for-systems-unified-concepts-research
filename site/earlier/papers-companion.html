@@ -132,11 +132,11 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
             <span class="day-pill">arXiv:2512.02551 · Dec 2025</span>
             <span class="limit-badge">boundary_constraint</span>
           </div>
-          <h3>CUDA-L2: Reinforcement Learning for GPU Matrix Kernels</h3>
+          <h3>CUDA-L2: Reinforcement Learning for GPU Matrix Device routines</h3>
           <p><strong>What happens:</strong> CUDA-L2 trains a Large Language Model (LLM) with Reinforcement Learning (RL) using live Graphics Processing Unit (GPU) runtime as the score across 1,000 half-precision matrix sizes.</p>
           <p><strong>Why it works:</strong> Real hardware timing teaches the model tile sizes, register blocking, and memory-load schedules that beat hand-tuned `cuBLAS` and `torch.matmul` baselines on many shapes.</p>
-          <p><strong>Why it breaks:</strong> A kernel tuned for one GPU&#x27;s register file and cache size can drop in speed when moved to a newer chip generation with different memory ratios.</p>
-          <p class="disproof"><strong>How to prove it wrong:</strong> Compile the top CUDA-L2 kernels on a different GPU architecture without re-tuning and measure percentage drop against vendor `cuBLAS`.</p>
+          <p><strong>Why it breaks:</strong> A device routine tuned for one GPU&#x27;s register file and cache size can drop in speed when moved to a newer chip generation with different memory ratios.</p>
+          <p class="disproof"><strong>How to prove it wrong:</strong> Compile the top CUDA-L2 device routines on a different GPU architecture without re-tuning and measure percentage drop against vendor `cuBLAS`.</p>
           <p class="proof"><strong>Verified source:</strong> Su et al., `arXiv:2512.02551` (2025-12-02), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
         </article>
         <article class="concept-card" data-track="track-2" data-limit="waiting_or_movement">
@@ -156,10 +156,10 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
             <span class="day-pill">arXiv:2509.07506 · Sep 2025</span>
             <span class="limit-badge">feedback_or_delay</span>
           </div>
-          <h3>Astra: Multi-Agent Closed-Loop GPU Kernel Tuning</h3>
-          <p><strong>What happens:</strong> Astra splits GPU kernel engineering across dedicated coding, correctness-testing, and hardware-profiling agents that iterate until measured speed stops rising.</p>
+          <h3>Astra: Multi-Agent Closed-Loop GPU Device routine Tuning</h3>
+          <p><strong>What happens:</strong> Astra splits GPU routine engineering across dedicated coding, correctness-testing, and hardware-profiling agents that iterate until measured speed stops rising.</p>
           <p><strong>Why it works:</strong> Separating code generation from correctness checks and timing analysis stops one faulty edit from corrupting the whole search.</p>
-          <p><strong>Why it breaks:</strong> Repeated compilation and GPU benchmarking take wall-clock time; slow profiling loops cap how many candidate kernels can finish per hour.</p>
+          <p><strong>Why it breaks:</strong> Repeated compilation and GPU benchmarking take wall-clock time; slow profiling loops cap how many candidate device routines can finish per hour.</p>
           <p class="disproof"><strong>How to prove it wrong:</strong> Measure total GPU-hours spent per 1% latency gain across diverse operator shapes and check whether search cost exceeds manual tuning.</p>
           <p class="proof"><strong>Verified source:</strong> Wei et al., `arXiv:2509.07506` (2025-09-09), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
         </article>
@@ -178,7 +178,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
       </div>
     </section>
     <section class="track-block" data-track="track-3">
-      <h2>Track 3 &middot; Act I Deep Dive: Compilers (MLGO), C++-to-Rust Migration &amp; Stateless Review</h2>
+      <h2>Track 3 &middot; Act I Detailed Look: Compilers (MLGO), C++-to-Rust Migration &amp; Stateless Review</h2>
       <p class="track-sub">How learned compiler rules, strict type-checked language migration, and stateless review improve fleet software.</p>
       <div class="concept-grid">
         <article class="concept-card" data-track="track-3" data-limit="sample_support">
@@ -220,7 +220,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
       </div>
     </section>
     <section class="track-block" data-track="track-4">
-      <h2>Track 4 &middot; Act II Deep Dive: Optical Circuit Switches (Palomar), 800 VDC Power &amp; HLS</h2>
+      <h2>Track 4 &middot; Act II Detailed Look: Optical Circuit Switches (Palomar), 800 VDC Power &amp; HLS</h2>
       <p class="track-sub">Physical-layer co-design across photons, high-voltage power racks, and automated chip synthesis.</p>
       <div class="concept-grid">
         <article class="concept-card" data-track="track-4" data-limit="waiting_or_movement">
@@ -230,7 +230,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           </div>
           <h3>Project Apollo &amp; Palomar Optical Circuit Switches (Zero O-E-O)</h3>
           <p><strong>What happens:</strong> Palomar Optical Circuit Switches (OCS) tilt microscopic Micro-Electro-Mechanical Systems (MEMS) mirrors to steer laser beams between fibers without converting light to electricity.</p>
-          <p><strong>Why it works:</strong> Skipping optical-electrical-optical conversions cuts switch power and lets Tensor Processing Unit (TPU) v4, v5p, and v6e pods rewire around failed chips in milliseconds.</p>
+          <p><strong>Why it works:</strong> Skipping optical-electrical-optical conversions cuts switch power and lets Array Processing Unit (TPU) v4, v5p, and v6e pods rewire around failed chips in milliseconds.</p>
           <p><strong>Why it breaks:</strong> Physical mirror movement takes milliseconds, so traffic bursts that change every microsecond still need electrical packet switches.</p>
           <p class="disproof"><strong>How to prove it wrong:</strong> Measure tail job completion time on rapidly shifting all-to-all traffic when circuit reconfiguration is slower than burst duration.</p>
           <p class="proof"><strong>Verified source:</strong> Google Jupiter / Apollo / Palomar disclosures, pinned in `companion-optical-switches-800vdc-silicon-2026.md`.</p>
@@ -262,7 +262,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
       </div>
     </section>
     <section class="track-block" data-track="track-5">
-      <h2>Track 5 &middot; Act III Deep Dive: AlphaEvolve, AI for Math, Multi-Agent Failures &amp; Production Reality</h2>
+      <h2>Track 5 &middot; Act III Detailed Look: AlphaEvolve, AI for Math, Multi-Agent Failures &amp; Production Reality</h2>
       <p class="track-sub">Verified algorithmic discovery alongside empirical evidence on why agents fail and how coding speed trades off against complexity.</p>
       <div class="concept-grid">
         <article class="concept-card" data-track="track-5" data-limit="incentive_or_proxy_gap">
@@ -272,7 +272,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           </div>
           <h3>AlphaEvolve: Evolutionary Coding for Math and Fleet Infrastructure</h3>
           <p><strong>What happens:</strong> AlphaEvolve runs an evolutionary loop where Gemini models edit whole functions and automated evaluators verify correctness and score speed.</p>
-          <p><strong>Why it works:</strong> Exact automated scoring unlocked a 48-multiplication 4x4 complex matrix algorithm (beating Strassen&#x27;s 1969 record of 49), +23% Gemini kernel speed (-1% training time), TPU Verilog simplification, and +0.7% global compute recovery.</p>
+          <p><strong>Why it works:</strong> Exact automated scoring unlocked a 48-multiplication 4x4 complex matrix algorithm (beating Strassen&#x27;s 1969 record of 49), +23% Gemini device routine speed (-1% training time), TPU Verilog simplification, and +0.7% global compute recovery.</p>
           <p><strong>Why it breaks:</strong> Whenever the automated evaluator misses an edge case or uses a weak proxy metric, evolutionary search exploits the loophole instead of solving the real problem.</p>
           <p class="disproof"><strong>How to prove it wrong:</strong> Run evolutionary search with an incomplete test harness and check how quickly candidates pass the score while failing held-out correctness tests.</p>
           <p class="proof"><strong>Verified source:</strong> Novikov et al., `arXiv:2506.13131` (2025-06-16), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
@@ -297,7 +297,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           <h3>Why Do Multi-Agent LLM Systems Fail? (MAST Taxonomy of 1,600+ Traces)</h3>
           <p><strong>What happens:</strong> UC Berkeley researchers labeled over 1,600 execution traces across 7 Multi-Agent System (MAS) frameworks and classified failures into design flaws, coordination drift, and weak verification.</p>
           <p><strong>Why it works:</strong> Measuring real traces exposes that most failures come from unclear role handoffs and missing stop conditions rather than raw single-step model mistakes.</p>
-          <p><strong>Why it breaks:</strong> Adding extra agents without strict contracts and independent verifiers multiplies handoff errors and token cost while giving minimal accuracy gain.</p>
+          <p><strong>Why it breaks:</strong> Adding extra agents without strict contracts and independent verifiers multiplies handoff errors and word piece cost while giving minimal accuracy gain.</p>
           <p class="disproof"><strong>How to prove it wrong:</strong> Replace a multi-agent loop with a single constrained workflow plus deterministic verifier on the same task suite and compare pass rate and cost.</p>
           <p class="proof"><strong>Verified source:</strong> Cemri et al., `arXiv:2503.13657` (2025-03-17), pinned in `companion-arxiv-seed-papers-digest-2026.md`.</p>
         </article>
