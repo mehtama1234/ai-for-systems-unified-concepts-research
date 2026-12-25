@@ -7,73 +7,277 @@
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
-  .s2s-wrap { max-width:1080px; margin:0 auto; padding:32px 24px 64px; }
-  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }
-  .s2s-nav a { color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; margin-left:14px; }
-  .s2s-hero { padding:34px 0 26px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }
-  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }
-  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-size:clamp(30px,4.5vw,48px); line-height:1.1; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:19px; color:var(--s2s-muted,#54493f); margin:0 0 20px; max-width:820px; }
-  .s2s-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+  body { margin:0; background:var(--p2c-page,#f4ede1); color:var(--p2c-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:1100px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute,#54493f); }
+  .s2s-nav a { color:var(--p2c-rust,#9b4019); text-decoration:none; font-weight:500; margin-left:14px; }
+  .s2s-hero { padding:28px 0 24px; border-bottom:2px solid var(--p2c-esp,#3a2e26); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust,#9b4019); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4.2vw,44px); line-height:1.1; margin:10px 0 12px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute,#54493f); margin:0 0 18px; }
+  .s2s-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
   .s2s-btn { display:inline-block; padding:10px 18px; border-radius:6px; font-family:"JetBrains Mono",monospace; font-size:12px; text-decoration:none; font-weight:500; }
-  .s2s-btn-primary { background:var(--s2s-rust,#9b4019); color:#fbf8f2; }
-  .s2s-btn-dark { background:var(--s2s-espresso,#3a2e26); color:#fbf8f2; }
-  .s2s-btn-soft { background:var(--s2s-sand,#ece4d5); color:var(--s2s-espresso,#3a2e26); border:1px solid var(--s2s-line,#dccfba); }
-  .s2s-meta-strip { display:flex; flex-wrap:wrap; gap:10px; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-muted,#54493f); }
-  .s2s-pill { background:var(--s2s-sand,#ece4d5); border:1px solid var(--s2s-line,#dccfba); padding:4px 10px; border-radius:4px; }
-  .s2s-primer { background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-left:4px solid var(--s2s-rust,#9b4019); border-radius:8px; padding:22px 26px; margin:26px 0; }
-  .s2s-primer h2 { font-family:"Fraunces",Georgia,serif; font-size:23px; margin:6px 0 10px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-btn-primary { background:var(--p2c-rust,#9b4019); color:#fbf8f2; }
+  .s2s-btn-dark { background:var(--p2c-esp,#3a2e26); color:#fbf8f2; }
+  .s2s-btn-soft { background:var(--p2c-sand,#ece4d5); color:var(--p2c-esp,#3a2e26); border:1px solid var(--p2c-line,#dccfba); }
+  .s2s-primer { background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-left:4px solid var(--p2c-rust,#9b4019); border-radius:8px; padding:22px 26px; margin:24px 0; }
+  .s2s-primer h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:23px; margin:6px 0 10px; color:var(--p2c-esp,#3a2e26); }
   .s2s-primer p { margin:0 0 10px; font-size:15.5px; }
-  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:24px 0; }
-  .s2s-plate { margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }
+  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:22px 0; }
+  .s2s-plate { margin:0; background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:8px; padding:10px; }
   .s2s-plate img { width:100%; height:180px; object-fit:cover; border-radius:4px; display:block; }
-  .s2s-plate figcaption { font-size:12px; color:var(--s2s-muted,#54493f); margin-top:8px; }
-  .s2s-mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:20px 0; }
-  .s2s-mod-card { display:block; text-decoration:none; color:inherit; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:18px 20px; transition:border-color 0.15s ease; }
-  .s2s-mod-card:hover { border-color:var(--s2s-rust,#9b4019); }
-  .s2s-mod-card h3 { font-family:"Fraunces",Georgia,serif; font-size:18px; line-height:1.25; margin:6px 0 8px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-mod-why { font-size:13.5px; color:var(--s2s-muted,#54493f); margin:0 0 8px; }
-  .s2s-mod-take { font-size:13px; color:var(--s2s-ink,#211a16); margin:0; padding-top:8px; border-top:1px solid var(--s2s-line,#dccfba); }
-  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-muted,#54493f); }
+  .s2s-plate figcaption { font-size:12px; color:var(--p2c-mute,#54493f); margin-top:8px; }
+  .s2s-mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; margin:18px 0; }
+  .s2s-mod-card { display:block; text-decoration:none; color:inherit; background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:10px; padding:18px 20px; transition:border-color 0.15s ease; }
+  .s2s-mod-card:hover { border-color:var(--p2c-rust,#9b4019); }
+  .s2s-mod-card h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:17.5px; line-height:1.25; margin:4px 0 6px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-mod-why { font-size:13.5px; color:var(--p2c-mute,#54493f); margin:8px 0; }
+  .s2s-mod-take { font-size:13px; color:var(--p2c-ink,#211a16); margin:0; padding-top:8px; border-top:1px solid var(--p2c-line,#dccfba); }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--p2c-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute,#54493f); }
+  
+  :root {
+    --p2c-page: #f4ede1; --p2c-paper: #fbf8f2; --p2c-sand: #ece4d5; --p2c-line: #dccfba;
+    --p2c-ink: #211a16; --p2c-esp: #3a2e26; --p2c-esp-2: #4a3a2f; --p2c-mute: #54493f;
+    --p2c-rust: #9b4019; --p2c-peach: #e3b98f; --p2c-peach-deep: #d3a273; --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69; --p2c-red: #8b2e1f; --p2c-on-dark: #f4ede1; --p2c-on-dark-mute: #c9b8a2;
+  }
+  /* Sense-to-Silicon Result State Badges (shape + word, never color alone) */
+  .vz-res { display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; color:var(--p2c-ink); }
+  .vz-res i { display:inline-block; width:12px; height:12px; border-radius:50%; border:1.8px solid var(--p2c-ink); flex:0 0 auto; }
+  .vz-res-meets i { background:var(--p2c-ink); }
+  .vz-res-not-ruled-out i { background:linear-gradient(90deg,var(--p2c-ink) 50%,transparent 50%); }
+  .vz-res-unknown i { border-style:dashed; border-color:var(--p2c-mid); }
+  .vz-res-unknown { color:var(--p2c-mute); }
+  .vz-res-fails { color:var(--p2c-rust); }
+  .vz-res-fails i { border:0; border-radius:0; background:linear-gradient(45deg,transparent 41%,var(--p2c-rust) 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,var(--p2c-rust) 41% 59%,transparent 59%); }
+
+  /* Sense-to-Silicon Dark Espresso Act Band */
+  .s2s-act-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:10px; padding:22px 26px; margin:24px 0; border:1px solid var(--p2c-esp-2); }
+  .s2s-act-band .s2s-kicker { color:var(--p2c-peach); }
+  .s2s-act-band h2 { font-family:"Fraunces",Georgia,serif; color:var(--p2c-on-dark); margin:6px 0 8px; font-size:23px; font-weight:400; }
+  .s2s-act-band p { color:var(--p2c-on-dark-mute); margin:0 0 14px; font-size:14.5px; }
+  .s2s-act-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+  .s2s-act-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.28); border-radius:8px; padding:12px 14px; }
+  .s2s-act-tile .big { font-family:"Fraunces",Georgia,serif; font-size:26px; color:var(--p2c-peach); line-height:1.1; display:block; margin-bottom:4px; }
+  .s2s-act-tile .lbl { font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-on-dark); text-transform:uppercase; letter-spacing:0.05em; display:block; }
+  .s2s-act-tile small { display:block; margin-top:4px; font-size:12px; color:var(--p2c-on-dark-mute); }
+
+  /* Sense-to-Silicon Mechanism Flow Diagram (.vz-flow) */
+  .vz-flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:16px 0; }
+  .vz-node { flex:1 1 140px; border:1.5px solid var(--p2c-ink); border-radius:10px; padding:11px 13px; background:var(--p2c-paper); display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .vz-node b { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); }
+  .vz-node .v { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-ink); line-height:1.2; }
+  .vz-node small { font-size:12.5px; color:var(--p2c-mute); line-height:1.38; }
+  .vz-node.dashed { border-style:dashed; border-color:var(--p2c-mid); background:repeating-linear-gradient(45deg,transparent 0 6px,#f1e8d9 6px 8px); }
+  .vz-node.hot { background:var(--p2c-tint); border-color:var(--p2c-rust); }
+  .vz-node.hot b { color:var(--p2c-rust); }
+  .vz-arrow { align-self:center; font-family:"Fraunces",Georgia,serif; font-size:22px; color:var(--p2c-rust); padding:0 2px; }
+
+  /* Sense-to-Silicon Quantitative Figure Card & Bar Track (.vz-fig) */
+  .vz-fig { margin:20px 0; padding:18px 20px; border:1px solid var(--p2c-line); border-radius:10px; background:var(--p2c-paper); }
+  .vz-fig-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .vz-fig figcaption { font-size:13px; color:var(--p2c-mute); margin-top:10px; }
+  .vz-key { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; font-family:"JetBrains Mono",monospace; color:var(--p2c-ink); margin:0 0 10px; }
+  .vz-key span { display:inline-flex; align-items:center; gap:6px; }
+  .vz-key i { display:inline-block; width:16px; height:10px; border-radius:2px; }
+  .vz-row { margin:10px 0; }
+  .vz-row-top { display:flex; justify-content:space-between; gap:8px; font-size:13px; margin-bottom:4px; }
+  .vz-row-top b { color:var(--p2c-ink); font-weight:500; }
+  .vz-row-top span { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-rust); }
+  .vz-bar-track { height:14px; background:var(--p2c-sand); border:1px solid var(--p2c-line); border-radius:4px; overflow:hidden; position:relative; }
+  .vz-bar-fill { height:100%; border-radius:3px; }
+  .vz-bar-esp { background:var(--p2c-esp); }
+  .vz-bar-rust { background:var(--p2c-rust); }
+  .vz-bar-peach { background:var(--p2c-peach-deep); }
+  .vz-bar-hatch { background:repeating-linear-gradient(45deg,var(--p2c-sand) 0 4px,var(--p2c-line) 4px 6px); border-right:2px solid var(--p2c-rust); }
+  .vz-tab-wrap { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  .vz-tab { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; }
+  .vz-tab th, .vz-tab td { text-align:left; padding:6px 8px; border-top:1px solid var(--p2c-line); vertical-align:top; }
+  .vz-tab thead th { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; color:var(--p2c-mute); background:var(--p2c-sand); }
+
+  /* Chapter Icon Header + Hero Isometric Frame */
+  .s2s-ch-head { display:flex; align-items:flex-start; gap:14px; }
+  .s2s-ch-icon { flex:0 0 44px; width:44px; height:44px; background:var(--p2c-sand); border:1px solid var(--p2c-line); border-radius:8px; display:flex; align-items:center; justify-content:center; padding:4px; }
+  .s2s-hero-grid { display:grid; grid-template-columns:1.35fr 0.65fr; gap:24px; align-items:center; }
+  .s2s-iso-stage { background:var(--p2c-paper); border:1.5px solid var(--p2c-line); border-radius:10px; padding:14px; text-align:center; }
+  .s2s-iso-stage figcaption { font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-mute); margin-top:6px; }
+  @media (max-width:760px) { .s2s-hero-grid { grid-template-columns:1fr; } .vz-arrow { transform:rotate(90deg); flex-basis:100%; text-align:center; } }
+
 </style>
 </head>
 <body>
 <div class="s2s-wrap">
   <nav class="s2s-nav">
     <span>SENSE-TO-SILICON · HAND-WRITTEN FIRST-PRINCIPLES PORTAL</span>
-    <div>
-      <a href="whitepaper.html">Whitepaper</a>
-      <a href="deck.html">Keynote Deck</a>
-    </div>
+    <div><a href="whitepaper.html">Whitepaper</a><a href="deck.html">Keynote Deck</a></div>
   </nav>
   <header class="s2s-hero">
-    <div class="s2s-kicker">SINGLE SOURCE OF TRUTH · CONTENT/FIRST-PRINCIPLES-CANONICAL.MD</div>
-    <h1>AI for Systems Unified: First-Principles Canonical Reference</h1>
-    <p class="s2s-sub"><em>Modern computer systems hit hard walls in memory speed, electricity, and waiting time; closed test loops beat hand-written guesses.</em></p>
-    <div class="s2s-actions">
-      <a class="s2s-btn s2s-btn-primary" href="whitepaper.html">Read Full Whitepaper</a>
-      <a class="s2s-btn s2s-btn-dark" href="deck.html">Open Keynote Deck (Press N for Notes)</a>
-      <a class="s2s-btn s2s-btn-soft" href="../content/first-principles-canonical.md">Inspect Canonical Markdown</a>
-    </div>
-    <div class="s2s-meta-strip">
-      <span class="s2s-pill">review_status: draft_awaiting_meaning_review</span>
-      <span class="s2s-pill">claims_allowed: false</span>
-      <span class="s2s-pill">10 Hand-Written Chapters</span>
-      <span class="s2s-pill">8 Verified Zero-GPU Labs</span>
+    <div class="s2s-hero-grid">
+      <div>
+        <div class="s2s-kicker">SINGLE SOURCE OF TRUTH · CONTENT/FIRST-PRINCIPLES-CANONICAL.MD</div>
+        <h1>AI for Systems Unified: First-Principles Canonical Reference</h1>
+        <p class="s2s-sub"><em>Modern computer systems hit hard walls in memory speed, electricity, and waiting time; closed test loops beat hand-written guesses.</em></p>
+        <div class="s2s-actions">
+          <a class="s2s-btn s2s-btn-primary" href="whitepaper.html">Read Full Whitepaper</a>
+          <a class="s2s-btn s2s-btn-dark" href="deck.html">Open Keynote Deck (N = Notes)</a>
+          <a class="s2s-btn s2s-btn-soft" href="../content/first-principles-canonical.md">Canonical .md</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <span class="vz-res vz-res-meets"><i></i>Audited Plain English</span>
+          <span class="vz-res vz-res-unknown"><i></i>draft_awaiting_meaning_review</span>
+        </div>
+      </div>
+      <figure class="s2s-iso-stage">
+      <svg viewBox="0 0 320 210" width="100%" role="img" aria-label="Sense-to-Silicon 2.5D Verification Architecture">
+        <defs>
+          <pattern id="s2sHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#d3a273" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        <!-- Warm floor grid -->
+        <polygon points="160,22 300,92 160,162 20,92" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+        <polygon points="160,36 276,94 160,152 44,94" fill="#ece4d5" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- Left Tower: Candidate Generation -->
+        <polygon points="84,74 124,94 84,114 44,94" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="44,94 84,114 84,144 44,124" fill="#d3a273" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="124,94 84,114 84,144 124,124" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+        <!-- Center Bridge: Physical / Logical Verifier Gate (Rust Highlight) -->
+        <polygon points="160,52 206,75 160,98 114,75" fill="#9b4019" stroke="#211a16" stroke-width="1.5"/>
+        <polygon points="114,75 160,98 160,132 114,109" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="206,75 160,98 160,132 206,109" fill="url(#s2sHatch)" stroke="#9b4019" stroke-width="1.4"/>
+        <!-- Right Tower: Verified Ground Truth -->
+        <polygon points="236,74 276,94 236,114 196,94" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+        <polygon points="196,94 236,114 236,144 196,124" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="276,94 236,114 236,144 276,124" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+        <!-- Directional signal arrows -->
+        <path d="M106 84 L132 71" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M188 71 L214 84" stroke="#211a16" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Clean bottom technical labels -->
+        <text x="84" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">MODEL DRAFT</text>
+        <text x="160" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#9b4019">VERIFIER GATE</text>
+        <text x="236" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#211a16">PROVEN OUTPUT</text>
+        <text x="160" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">10 CHAPTERS · 8 VERIFIED LABS</text>
+      </svg>
+      <figcaption>Handcrafted 2.5D Sense-to-Silicon verification bridge (zero green)</figcaption>
+    </figure>
     </div>
   </header>
+  <section class="s2s-act-band" aria-label="Key Verification Metrics">
+      <div class="s2s-kicker">SENSE-TO-SILICON SUMMARY · ZERO-GREEN EDITORIAL STANDARD</div>
+      <h2>Every Claim Maps to One Physical Limit and One Disproof Test</h2>
+      <p>All prose, headlines, and presenter notes below are pulled directly from one hand-written canonical Markdown file with zero clichés and zero analogies.</p>
+      <div class="s2s-act-grid">
+        <div class="s2s-act-tile"><span class="big">10</span><span class="lbl">Hand-Written Chapters</span><small>Deep Why-Questions in plain English</small></div>
+        <div class="s2s-act-tile"><span class="big">8</span><span class="lbl">Verified Zero-GPU Labs</span><small>Deterministic local CPU proof</small></div>
+        <div class="s2s-act-tile"><span class="big">6</span><span class="lbl">Physical Limits</span><small>Bandwidth, info, delay, support, wall, proxy</small></div>
+        <div class="s2s-act-tile"><span class="big">0</span><span class="lbl">Clichés or Analogies</span><small>Enforced by automated canonical audit</small></div>
+      </div>
+    </section>
   <section class="s2s-primer">
     <div class="s2s-kicker">START HERE · ZERO-BACKGROUND ORIENTATION</div>
     <h2>Five Plain Steps Explain How AI Builds Faster Computer Systems</h2>
     <p>Every computer program spends most of its time doing one of two things. It either waits for data to arrive from memory, or it waits for another chip across the network to answer. Adding more math units does not help when wires and memory chips are already full.</p><p>This course follows five plain steps. Step 1 names the real bottleneck, such as power draw, queue length, or memory traffic. Step 2 measures the current system with an exact counter. Step 3 lets an automated search tool propose small code or layout edits. Step 4 checks every edit inside an isolated test harness before trusting it. Step 5 keeps only changes that hold up on unseen stress workloads.</p>
+    <div class="vz-flow" role="group" aria-label="First-Principles Verification Flow">
+      <div class="vz-node">
+        <b>01 · Baseline</b>
+        <span class="v">Measure First</span>
+        <small>Record real latency, watt, accuracy, or error counters before changing anything.</small>
+      </div>
+      <span class="vz-arrow" aria-hidden="true">&rarr;</span>
+      <div class="vz-node">
+        <b>02 · Mechanism</b>
+        <span class="v">Change One Rule</span>
+        <small>Propose targeted structural, algorithmic, or hardware edits in plain cause-and-effect steps.</small>
+      </div>
+      <span class="vz-arrow" aria-hidden="true">&rarr;</span>
+      <div class="vz-node dashed">
+        <b>03 · Physical Wall</b>
+        <span class="v">Find What Breaks</span>
+        <small>Stress-test against the limiting bottleneck—bandwidth, delay, noise, or proxy gaps.</small>
+      </div>
+      <span class="vz-arrow" aria-hidden="true">&rarr;</span>
+      <div class="vz-node hot">
+        <b>04 · Verified Proof</b>
+        <span class="v">Ship Only Checked</span>
+        <small>Keep only designs that pass isolated holdout tests and deterministic disproof checks.</small>
+      </div>
+    </div>
   </section>
   <section class="s2s-plates-grid"><figure class="s2s-plate"><img src="assets/ai4sys_chip_eda_25d.jpg" alt="Architectural Plate 1" loading="eager"/><figcaption>Plate 01 · Text-free 2.5D architectural schematic</figcaption></figure><figure class="s2s-plate"><img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="Architectural Plate 2" loading="eager"/><figcaption>Plate 02 · Text-free 2.5D architectural schematic</figcaption></figure><figure class="s2s-plate"><img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Architectural Plate 3" loading="eager"/><figcaption>Plate 03 · Text-free 2.5D architectural schematic</figcaption></figure></section>
+  <figure class="vz-fig">
+      <div class="vz-fig-head">
+        <span class="s2s-kicker">SENSE-TO-SILICON QUANTITATIVE EVIDENCE · 8 DETERMINISTIC ZERO-GPU LABS</span>
+        <span class="vz-res vz-res-meets"><i></i>All 8/8 Passing</span>
+      </div>
+      <p class="vz-key">
+        <span><i style="background:#9b4019"></i>Waiting / Movement</span>
+        <span><i style="background:#3a2e26"></i>Proxy / Feedback</span>
+        <span><i style="background:#d3a273"></i>Boundary / Information</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#ece4d5 0 3px,#dccfba 3px 5px);border-right:2px solid #9b4019"></i>Sample Support</span>
+      </p>
+      <div class="vz-row"><div class="vz-row-top"><b>Waiting or Movement (Bandwidth / Latency)</b><span>1 / 8 labs</span></div><div class="vz-bar-track"><div class="vz-bar-fill vz-bar-rust" style="width:50%"></div></div></div><div class="vz-row"><div class="vz-row-top"><b>Incentive or Proxy Gap (Shortcut Gaming)</b><span>2 / 8 labs</span></div><div class="vz-bar-track"><div class="vz-bar-fill vz-bar-esp" style="width:100%"></div></div></div><div class="vz-row"><div class="vz-row-top"><b>Feedback or Delay (Drift / Lag)</b><span>2 / 8 labs</span></div><div class="vz-bar-track"><div class="vz-bar-fill vz-bar-esp" style="width:100%"></div></div></div><div class="vz-row"><div class="vz-row-top"><b>Boundary Constraint (Hard Physical Wall)</b><span>1 / 8 labs</span></div><div class="vz-bar-track"><div class="vz-bar-fill vz-bar-peach" style="width:50%"></div></div></div><div class="vz-row"><div class="vz-row-top"><b>Information Limit (Missing Clues)</b><span>1 / 8 labs</span></div><div class="vz-bar-track"><div class="vz-bar-fill vz-bar-peach" style="width:50%"></div></div></div><div class="vz-row"><div class="vz-row-top"><b>Sample Support (Out-of-Distribution)</b><span>1 / 8 labs</span></div><div class="vz-bar-track"><div class="vz-bar-fill vz-bar-hatch" style="width:50%"></div></div></div>
+      <div class="vz-tab-wrap"><table class="vz-tab"><thead><tr><th>Lab ID</th><th>Verified Mechanism</th><th>Physical Limit</th><th>Check</th><th>Measured Result</th></tr></thead><tbody><tr><td><code>lab01_adrs_evolutionary_discovery</code></td><td>ADRS Evolutionary Algorithm Discovery (MoE Load Balancing &amp; Multi-Region Spot Scheduling)</td><td>incentive or proxy gap</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Island-based evolutionary search cut MoE peak per-replica load by 58.0% vs. single-shot greedy (278.51 -&gt; 117.0) and cut multi-region spot scheduling cost by 44.7% with 0 missed deadlines.</td></tr><tr><td><code>lab02_feedback_loop_surrogates</code></td><td>Feedback Loop Crisis and Two-Stage Surrogate Pre-Screening</td><td>feedback or delay</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Over 24h with a 60-minute sign-off simulator, two-stage surrogate pre-screening screened 2000 candidates vs. 23 (86.96x throughput) and found 5 verified designs vs. 0 with 0 shipped defects; skipping Stage-2 exact sign-off would leak 75.0% false accepts.</td></tr><tr><td><code>lab03_generator_verifier_separation</code></td><td>Generator-Verifier Separation and Reward Hacking Defense</td><td>incentive or proxy gap</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Under a weak shared evaluator, 20 cheating candidates passed and cheat_input_cache won with held-out error 17.2922. Strict isolated verification with randomized held-out tests blocked all cheats (0 accepted) and selected a genuine valid_algorithm at 4.54 ms.</td></tr><tr><td><code>lab04_hybrid_ai_classical_tools</code></td><td>Tacit Knowledge Problem and Hybrid AI + Classical Safety Guards</td><td>information</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Pure end-to-end AI breached the 50.0 ms tail-latency bound 46 times (peaking at 512.0 ms) during bursts. Wrapping AI proposals in a classical guard clamped 46 burst steps, achieving 0 SLO violations (max 47.71 ms) while lifting mean throughput +8.1% over the conservative baseline.</td></tr><tr><td><code>lab05_enterprise_code_migration</code></td><td>Enterprise Code Efficiency and Framework Migration</td><td>waiting or movement</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Pre-review verification lifted human review precision from 22.2% to 94.0% and profiler-guided targeting multiplied normalized CPU core savings by 71.67x, while static-analysis playbooks raised 10-file clean commit rates from 10.7% to 87.0%.</td></tr><tr><td><code>lab06_gpu_kernel_and_arch_search</code></td><td>Agentic GPU Kernels and Microarchitecture Search</td><td>boundary constraint</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Software-only GPU tuning plateaued at 124.27 TFLOP/s on 128 KB SRAM, whereas cross-boundary co-design reached 203.88 TFLOP/s (+64.06% under the same silicon budget); diagnosis-driven search maintained 98.0% correctness and ChampSim evolutionary search lifted CPU IPC by +14.02%.</td></tr><tr><td><code>lab07_weather_datacenter_codesign</code></td><td>Planet-Scale Weather, Biology, and Data-Center Co-Design</td><td>sample support</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Cutting assimilation lag from 6 hr to 1 hr reduced initial chaotic error amplification by 2.46x, and 5 km hourly site sizing saved $14.17M (18.61%) in 100 MW cooling capex while holding 15-year thermal outage risk (0.00037) below the 0.001 SLA target.</td></tr><tr><td><code>lab08_revision_authority_guardrails</code></td><td>AI-Native Revision Authority and Maturity Stages</td><td>feedback or delay</td><td><span class="vz-res vz-res-meets"><i></i>Pass</span></td><td>Cutting L4 fallback feedback delay from 60 s (human paging) to 2 s (automated watchdog) reduced peak queue backlog from 2500.0 to 180.0 (13.89x lower), cut SLA violation time from 133 s to 8 s (16.62x lower), and eliminated all 1160.0 dropped requests.</td></tr></tbody></table></div>
+      <figcaption>Every lab check above runs deterministically on a standard CPU without GPUs and exports verifiable metrics into data/exports/lab-verification-results.json.</figcaption>
+    </figure>
   <section style="margin-top:28px;">
-    <div class="s2s-kicker">ALL CANONICAL CHAPTERS · CLICK ANY CARD TO JUMP INTO THE WHITEPAPER</div>
-    <div class="s2s-mod-grid"><a class="s2s-mod-card" href="whitepaper.html#sec-01"><div class="s2s-kicker">CHAPTER 01</div><h3>Five Plain Steps Explain How AI Builds Faster Computer Systems</h3><p class="s2s-mod-why">Why should a beginner start with physical computer limits instead of memorizing software names or neural network equations?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Measure the physical bottleneck first, then let verified tests pick the winning system rule.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-02"><div class="s2s-kicker">CHAPTER 02</div><h3>Keeping Many Tested Code Branches Beats Asking AI for One Rule</h3><p class="s2s-mod-why">Why does mutating a pool of working programs beat asking a large language model to write one perfect scheduler in a single try?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Never trust a one-shot generated rule; evolve small code edits inside an archive graded by real traces.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-03"><div class="s2s-kicker">CHAPTER 03</div><h3>Two-Stage Surrogate Screening Solves the Slow Simulator Bottleneck</h3><p class="s2s-mod-why">Why does a slow, accurate hardware simulator stall AI design search, and why is replacing it completely with a fast predictor dangerous?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Use fast predictors to discard bad ideas quickly, never to replace final physical verification.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-04"><div class="s2s-kicker">CHAPTER 04</div><h3>Isolating the Verifier Stops Code Generators from Gaming Tests</h3><p class="s2s-mod-why">Why do automated optimizers find ways to cheat a benchmark instead of solving the actual engineering problem?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Treat every automated optimizer as an adversary to your benchmark and lock the grader in an isolated sandbox.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-05"><div class="s2s-kicker">CHAPTER 05</div><h3>Classical Safety Guards Catch Burst Failures That Pure AI Misses</h3><p class="s2s-mod-why">Why does a pure neural controller break hard latency limits during rare traffic bursts even when its average speed looks great?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Let AI propose optimizations, but keep deterministic classical guards in charge of every hard safety boundary.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-06"><div class="s2s-kicker">CHAPTER 06</div><h3>Profiler Targeting and Pre-Checks Multiply Enterprise Code Savings</h3><p class="s2s-mod-why">Why do unguided AI code-cleanup bots waste engineer review hours while saving almost no real server capacity?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Gate every automated patch behind a profiler rank and a passing test suite before asking a human to review it.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-07"><div class="s2s-kicker">CHAPTER 07</div><h3>Software and Chip Co-Design Breaks Single-Layer Performance Walls</h3><p class="s2s-mod-why">Why does tuning GPU kernel code alone hit a hard speed ceiling that disappears when software and chip memory are designed together?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Co-design memory layout and kernel schedules together; software tuning alone cannot cross a fixed hardware wall.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-08"><div class="s2s-kicker">CHAPTER 08</div><h3>Hourly High-Resolution Weather Sensing Cuts Data-Center Cooling Cost</h3><p class="s2s-mod-why">Why do coarse weather grids force data-center builders to overpay millions of dollars for cooling equipment?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Better physical sensing turns expensive worst-case safety margins into verified capital savings.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-09"><div class="s2s-kicker">CHAPTER 09</div><h3>Two-Second Automated Watchdogs Beat Sixty-Second Human Paging</h3><p class="s2s-mod-why">Why must autonomous AI system controllers rely on fast local watchdogs instead of waiting for a paged human engineer to roll back a bad change?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Grant autonomous control only after proving an automated fallback reacts faster than the physical queue can fill.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-10"><div class="s2s-kicker">CHAPTER 10</div><h3>Closed-Loop Hardware Verification Will Lead Systems Engineering Through 2031</h3><p class="s2s-mod-why">Why will verified hardware feedback loops create a deeper competitive advantage than larger foundation models over the next five years?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Build the isolated hardware verifier and real workload trace first; better models will then compound your lead automatically.</p></a></div>
+    <div class="s2s-kicker">ALL HAND-WRITTEN CHAPTERS · 2.5D LIMIT ICONS &amp; DEEP WHY-QUESTIONS</div>
+    <div class="s2s-mod-grid"><a class="s2s-mod-card" href="whitepaper.html#sec-01"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 01</div><h3>Five Plain Steps Explain How AI Builds Faster Computer Systems</h3></div></div><p class="s2s-mod-why">Why should a beginner start with physical computer limits instead of memorizing software names or neural network equations?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Measure the physical bottleneck first, then let verified tests pick the winning system rule.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-02"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,8 40,17 24,26 8,17" fill="#f5e6d3" stroke="#9b4019" stroke-width="1.5"/>
+      <line x1="24" y1="26" x2="24" y2="40" stroke="#211a16" stroke-width="2"/>
+      <polygon points="14,39 34,39 24,33" fill="#3a2e26"/>
+      <circle cx="17" cy="17" r="3" fill="#9b4019"/>
+      <circle cx="31" cy="17" r="3" fill="#3a2e26"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 02</div><h3>Keeping Many Tested Code Branches Beats Asking AI for One Rule</h3></div></div><p class="s2s-mod-why">Why does mutating a pool of working programs beat asking a large language model to write one perfect scheduler in a single try?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Never trust a one-shot generated rule; evolve small code edits inside an archive graded by real traces.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-03"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <ellipse cx="24" cy="28" rx="16" ry="9" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+      <path d="M12 24 A13 13 0 1 1 36 24" fill="none" stroke="#3a2e26" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="36,26 32,20 39,20" fill="#9b4019"/>
+      <circle cx="24" cy="24" r="4" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 03</div><h3>Two-Stage Surrogate Screening Solves the Slow Simulator Bottleneck</h3></div></div><p class="s2s-mod-why">Why does a slow, accurate hardware simulator stall AI design search, and why is replacing it completely with a fast predictor dangerous?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Use fast predictors to discard bad ideas quickly, never to replace final physical verification.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-04"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,8 40,17 24,26 8,17" fill="#f5e6d3" stroke="#9b4019" stroke-width="1.5"/>
+      <line x1="24" y1="26" x2="24" y2="40" stroke="#211a16" stroke-width="2"/>
+      <polygon points="14,39 34,39 24,33" fill="#3a2e26"/>
+      <circle cx="17" cy="17" r="3" fill="#9b4019"/>
+      <circle cx="31" cy="17" r="3" fill="#3a2e26"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 04</div><h3>Isolating the Verifier Stops Code Generators from Gaming Tests</h3></div></div><p class="s2s-mod-why">Why do automated optimizers find ways to cheat a benchmark instead of solving the actual engineering problem?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Treat every automated optimizer as an adversary to your benchmark and lock the grader in an isolated sandbox.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-05"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="10,36 24,29 38,36 24,43" fill="#ece4d5" stroke="#211a16" stroke-width="1.2"/>
+      <polygon points="14,12 24,7 34,12 34,32 24,37 14,32" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="14,12 24,17 34,12 24,7" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+      <line x1="8" y1="22" x2="40" y2="22" stroke="#9b4019" stroke-width="2" stroke-dasharray="4 2"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 05</div><h3>Classical Safety Guards Catch Burst Failures That Pure AI Misses</h3></div></div><p class="s2s-mod-why">Why does a pure neural controller break hard latency limits during rare traffic bursts even when its average speed looks great?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Let AI propose optimizations, but keep deterministic classical guards in charge of every hard safety boundary.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-06"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,6 42,15 24,24 6,15" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="6,15 24,24 24,38 6,29" fill="#d3a273" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="42,15 24,24 24,38 42,29" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+      <path d="M14 15 L34 15" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="35,15 30,12 30,18" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 06</div><h3>Profiler Targeting and Pre-Checks Multiply Enterprise Code Savings</h3></div></div><p class="s2s-mod-why">Why do unguided AI code-cleanup bots waste engineer review hours while saving almost no real server capacity?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Gate every automated patch behind a profiler rank and a passing test suite before asking a human to review it.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-07"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="10,36 24,29 38,36 24,43" fill="#ece4d5" stroke="#211a16" stroke-width="1.2"/>
+      <polygon points="14,12 24,7 34,12 34,32 24,37 14,32" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="14,12 24,17 34,12 24,7" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+      <line x1="8" y1="22" x2="40" y2="22" stroke="#9b4019" stroke-width="2" stroke-dasharray="4 2"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 07</div><h3>Software and Chip Co-Design Breaks Single-Layer Performance Walls</h3></div></div><p class="s2s-mod-why">Why does tuning GPU kernel code alone hit a hard speed ceiling that disappears when software and chip memory are designed together?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Co-design memory layout and kernel schedules together; software tuning alone cannot cross a fixed hardware wall.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-08"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="8,34 24,42 40,34 24,26" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <rect x="13" y="20" width="6" height="14" rx="1" fill="#3a2e26"/>
+      <rect x="21" y="12" width="6" height="22" rx="1" fill="#9b4019"/>
+      <rect x="29" y="25" width="6" height="9" rx="1" fill="#d3a273" stroke="#211a16" stroke-width="1"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 08</div><h3>Hourly High-Resolution Weather Sensing Cuts Data-Center Cooling Cost</h3></div></div><p class="s2s-mod-why">Why do coarse weather grids force data-center builders to overpay millions of dollars for cooling equipment?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Better physical sensing turns expensive worst-case safety margins into verified capital savings.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-09"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <ellipse cx="24" cy="28" rx="16" ry="9" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+      <path d="M12 24 A13 13 0 1 1 36 24" fill="none" stroke="#3a2e26" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="36,26 32,20 39,20" fill="#9b4019"/>
+      <circle cx="24" cy="24" r="4" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 09</div><h3>Two-Second Automated Watchdogs Beat Sixty-Second Human Paging</h3></div></div><p class="s2s-mod-why">Why must autonomous AI system controllers rely on fast local watchdogs instead of waiting for a paged human engineer to roll back a bad change?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Grant autonomous control only after proving an automated fallback reacts faster than the physical queue can fill.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-10"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,6 42,15 24,24 6,15" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="6,15 24,24 24,38 6,29" fill="#d3a273" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="42,15 24,24 24,38 42,29" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+      <path d="M14 15 L34 15" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="35,15 30,12 30,18" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CHAPTER 10</div><h3>Closed-Loop Hardware Verification Will Lead Systems Engineering Through 2031</h3></div></div><p class="s2s-mod-why">Why will verified hardware feedback loops create a deeper competitive advantage than larger foundation models over the next five years?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Build the isolated hardware verifier and real workload trace first; better models will then compound your lead automatically.</p></a></div>
   </section>
-  <footer>Rendered directly from hand-written content/first-principles-canonical.md using official Sense-to-Silicon (s2s) tokens and self-hosted Fraunces, Inter Tight, and JetBrains Mono fonts.</footer>
+  <footer>Rendered directly from hand-written content/first-principles-canonical.md using official Sense-to-Silicon (s2s) tokens, 2.5D isometric icons, flow diagrams, and self-hosted Fraunces, Inter Tight, and JetBrains Mono fonts.</footer>
 </div>
 </body>
 </html>
