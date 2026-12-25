@@ -3,35 +3,705 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI for Systems: From Fleet Code to Silicon and Planet-Scale Infrastructure · AI for Systems</title>
-<meta name="description" content="This paper ties the whole course together in one long read.">
+<title>AI for Systems: From Company Code to Chips and Planet-Scale Buildings · AI for Systems</title>
+<meta name="description" content="A plain-language visual guide to how learning software designs, tests, and tunes computer code, chips, and power buildings.">
 <link rel="stylesheet" href="../kit/tokens.css">
 <link rel="stylesheet" href="../kit/boards.css">
 <link rel="stylesheet" href="../kit/course.css">
 <link rel="stylesheet" href="../kit/slides.css">
 <link rel="stylesheet" href="../kit/math/katex.min.css">
 <script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+  /* Visual-first coffee-cream-espresso styling */
+  .wp-nav-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .wp-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid #C9B9A3;background:#FBF7F0;color:#2B2622;text-decoration:none;font-family:var(--font-label);font-size:.82rem;font-weight:600;letter-spacing:.02em;transition:background .15s,border-color .15s}
+  .wp-pill:hover{background:#ECE4D5;border-color:#8F7356}
+  .wp-pill.accent{background:#F6E9E1;border-color:#9A4A22;color:#9A4A22}
+  .wp-sec-head{display:flex;align-items:center;gap:10px}
+  .wp-sec-icon{width:20px;height:20px;flex:0 0 20px;color:#3A2E26}
+  .wp-fig{margin:24px 0;padding:18px;background:#FBF7F0;border:1px solid #D9CDBA;border-radius:8px;overflow:hidden}
+  .wp-fig-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #E4D8C5}
+  .wp-fig-title{font-family:var(--font-label);font-size:.92rem;font-weight:600;color:#2B2622;letter-spacing:.02em;text-transform:uppercase}
+  .wp-fig-tag{font-family:var(--font-label);font-size:.76rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid #C9B9A3;background:#F4EDE1;color:#5A4638}
+  .wp-fig-tag.rust{border-color:#9A4A22;background:#F6E9E1;color:#9A4A22}
+  .wp-svg-wrap{width:100%;overflow:hidden}
+  .wp-svg-wrap svg{display:block;width:100%;height:auto;max-width:100%}
+  .wp-fig figcaption{margin-top:12px;padding-top:10px;border-top:1px solid #ECE4D5;font-size:.9rem;line-height:1.45;color:#5A4638}
+  .wp-plate-grid{display:grid;grid-template-columns:1fr;gap:20px;margin:20px 0}
+  @media (min-width:860px){.wp-plate-grid.two{grid-template-columns:1fr 1fr}}
+  .wp-plate{margin:0;background:#FBF7F0;border:1px solid #D9CDBA;border-radius:8px;overflow:hidden}
+  .wp-plate img{display:block;width:100%;height:auto}
+  .wp-plate figcaption{padding:12px 16px;font-size:.88rem;line-height:1.45;color:#5A4638;border-top:1px solid #E4D8C5;background:#F4EDE1}
+  .wp-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+  .wp-stat{background:#FBF7F0;border:1px solid #D9CDBA;border-top:3px solid #3A2E26;border-radius:6px;padding:12px 14px}
+  .wp-stat.rust{border-top-color:#9A4A22}
+  .wp-stat b{display:block;font-family:var(--font-display);font-size:1.35rem;color:#1E1713;line-height:1.15}
+  .wp-stat.rust b{color:#9A4A22}
+  .wp-stat span{display:block;margin-top:4px;font-size:.84rem;line-height:1.35;color:#5A4638}
+  .ck-tw{max-width:100%;overflow-x:auto}
+</style>
 </head>
 <body>
 <a class="ck-skip" href="#main">Skip to the content</a>
 <div class="root">
-<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="index.html"><i>a.</i>AI for Systems</a><span class="rs-r">Course write-ups<button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Course write-ups</p><h1 class="rs-h1 long">AI for Systems: <i>From Fleet Code to Silicon and Planet-Scale Infrastructure</i></h1><p class="rs-lede">This paper ties the whole course together in one long read. It is for readers who want the full picture before or after the eight weeks. You will leave knowing how AI writes, checks and tunes computer systems, from code down to chips and buildings.</p></div><figure class="ck-hero-fig"><div class="ck-hero-pic"><div data-chart><script type="application/json">{"type":"tree","title":"The parts of this page, in order","desc":"1. Start here: how AI designs and tunes computer systems, in 5 steps; 2. The six basic limits behind every system; 3. Finding new methods by evolutionary search, and checking them strictly (Modules 1 and 3); 4. Slow feedback, and hybrid safety checks (Modules 2 and 4); 5. Company-wide code tuning, graphics-chip programs and joint chip design (Modules 5 and 6); 6. Weather, biology and data-center design at global scale (Module 7); 7. Who may rewrite the system, and stages of adoption (Module 8); 8. Three kinds of evidence across all eight areas; 9. The next 3-5 years (2027-2031): where AI for systems is going, and business openings; 10. Five tests that could prove this wrong, and the full lab results","root":{"label":"AI for Systems: From Fleet Code to Silicon and Planet-Scale Infrastructure","dark":true,"children":[{"label":"1. Start here: how AI designs and tunes computer systems, in 5 steps"},{"label":"2. The six basic limits behind every system"},{"label":"3. Finding new methods by evolutionary search, and checking them strictly (Modules 1 and 3)"},{"label":"4. Slow feedback, and hybrid safety checks (Modules 2 and 4)"},{"label":"5. Company-wide code tuning, graphics-chip programs and joint chip design (Modules 5 and 6)"},{"label":"6. Weather, biology and data-center design at global scale (Module 7)"},{"label":"7. Who may rewrite the system, and stages of adoption (Module 8)"},{"label":"8. Three kinds of evidence across all eight areas"},{"label":"9. The next 3-5 years (2027-2031): where AI for systems is going, and business openings"},{"label":"10. Five tests that could prove this wrong, and the full lab results"}]}}</script></div></div><figcaption><span class="t t-as" data-evidence="Assumed">Assumed</span><span>The map of this page: its 10 parts in reading order. Each part is a section below.</span></figcaption></figure></div></header>
+<header class="rs-hero">
+  <div class="rs-top">
+    <a class="rs-brand" href="index.html"><i>a.</i>AI for Systems</a>
+    <span class="rs-r">Visual Whitepaper<button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span>
+  </div>
+  <div class="rs-hg">
+    <div>
+      <p class="eb">Plain-Language Visual Guide</p>
+      <h1 class="rs-h1 long">AI for Systems: <i>From Company Code to Chips and Power Buildings</i></h1>
+      <p class="rs-lede">This guide explains the full field in plain everyday words. You need zero background in computer science, chip design, or investing. You will see how learning software writes, tests, and tunes code, chips, and data buildings.</p>
+      <nav class="wp-nav-pills" aria-label="Related course pages">
+        <a class="wp-pill" href="index.html">Course Home</a>
+        <a class="wp-pill" href="deck.html">Course Slide Deck</a>
+        <a class="wp-pill accent" href="landscape-deck.html">Market Slide Deck</a>
+        <a class="wp-pill" href="syllabus.html">Weekly Syllabus</a>
+      </nav>
+    </div>
+    <figure class="wp-plate" style="align-self:center">
+      <img src="assets/ai4sys_stack_25d.jpg" alt="Six-layer computer stack from code screens down to silicon wafers" loading="eager">
+      <figcaption><strong>Plate 1 (Illustrative):</strong> Every online service rests on layers of code, server halls, fast chip memory, and silicon wafers.</figcaption>
+    </figure>
+  </div>
+</header>
+
 <main id="main" style="display:contents">
-<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>Status</b>These notes are drafts awaiting review.</span><span class="rs-sel"><b>Written from</b><a href="../whitepaper/ai-for-systems-big-picture-whitepaper.md">whitepaper/ai-for-systems-big-picture-whitepaper.md</a></span><span class="rs-crumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><a href="library.html#course">Course write-ups</a><span aria-hidden="true"> / </span><span aria-current="page">AI for Systems: From Fleet Code to Silicon and Planet-Scale Infrastructure</span></span></nav>
-<nav class="ck-jump" aria-label="Jump to a part"><b>Parts</b><ol><li><a href="#part-1"><i>1</i><span>1. Start here:</span></a></li><li><a href="#part-2"><i>2</i><span>2. The six basic limits behind every system</span></a></li><li><a href="#part-3"><i>3</i><span>3. Finding new methods by evolutionary search,</span></a></li><li><a href="#part-4"><i>4</i><span>4. Slow feedback,</span></a></li><li><a href="#part-5"><i>5</i><span>5. Company-wide code tuning,</span></a></li><li><a href="#part-6"><i>6</i><span>6. Weather, biology and data-center design at global scale (Module 7)</span></a></li><li><a href="#part-7"><i>7</i><span>7. Who may rewrite the system,</span></a></li><li><a href="#part-8"><i>8</i><span>8. Three kinds of evidence across all eight areas</span></a></li><li><a href="#part-9"><i>9</i><span>9. The next 3-5 years (2027-2031):</span></a></li><li><a href="#part-10"><i>10</i><span>10. Five tests that could prove this wrong,</span></a></li></ol></nav>
-<section class="ck-sec"><div class="ck-prose"><p>This is a draft. No person has reviewed its meaning yet. The lines above say so in a fixed form: <code>review_status: "draft_awaiting_meaning_review"</code> and <code>claims_allowed: false</code>. Until a person reviews it, nobody should quote its findings as settled claims.</p><p>Every number below that counts something carries one label in parentheses:</p><ul><li><strong>(Simulated)</strong> means this repository's own small computer simulations produced the number. These are the files in <code>labs/</code>, with results stored in <code>data/exports/lab-verification-results.json</code>. Earlier versions of this paper marked these <code>[Lab Check]</code>.</li><li><strong>(Measured)</strong> means a cited paper, talk or source reports the number from real use or a real experiment. Earlier versions marked these <code>[Published Paper]</code>.</li><li><strong>(Planning estimate)</strong> means a forecast about the future. Earlier versions marked these <code>[3-5 Year Outlook]</code>. The forecast covers 2027-2031.</li><li><strong>(Assumed)</strong> means a setting someone chose as an input, such as a time limit used in a simulation.</li><li><strong>(Not known)</strong> means the source does not give the value.</li></ul><p>Many sources below are papers on arXiv. arXiv is a public website where researchers post papers. Each paper has an ID, such as <code>arXiv:2602.15241</code>.</p></div></section>
-<section class="ck-sec" id="part-1"><div class="rs-sh"><p class="eb">Part 1 of 10</p><h2 class="rs-h2">1. Start here: <i>how AI designs and tunes computer systems, in 5 steps</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>You do not need any training in chip design, machine learning or cloud software to read this. Every online service runs on several layers of parts. Some layers are programs. Some layers are physical machines.</p><ul><li><strong>Code</strong> is the set of written instructions that tells a computer what to do. It turns a person's request into arithmetic the machine can carry out.</li><li>A <strong>server cluster</strong> is a large group of computers, called servers, in one building. Software spreads incoming requests across thousands of these machines.</li><li>A <strong>processor</strong> is the chip that does the arithmetic. It keeps the data it is using right now in small, fast memories built onto the same piece of silicon.</li><li><strong>Cooling plants</strong> are the pumps, fans and chillers that carry heat out of the buildings that hold these chips.</li></ul><p>Engineers used to tune each layer by hand. Today, artificial intelligence (AI) programs propose changes on their own. They suggest code edits, rules for sending requests to servers, chip layouts and cooling schedules. The basic process has five steps:</p><ol><li><strong>Pick one goal you can measure</strong>. Engineers state one exact target as a number. Examples are a lower electricity bill, a faster reply to users, or fewer processor cores in use. A clear number matters because the AI can only aim at what is written down.</li><li><strong>Generate many candidate changes</strong>. An AI model reads the existing code or chip description. It then writes dozens of new versions in seconds. Many tries matter because most of them will fail.</li><li><strong>Throw out weak candidates fast</strong>. A quick, rough checking program removes broken or slow versions. This happens before any version goes to the slow, detailed simulators that take hours. It matters because slow checks are scarce and expensive.</li><li><strong>Test the survivors in a sealed test area</strong>. A separate checking program runs exact arithmetic tests. It checks hardware limits and runs workloads the AI never saw. The checker gives the same answer every time for the same input. This step catches shortcuts and hidden bugs.</li><li><strong>Keep the winners inside strict safety limits</strong>. Only checked designs go into real use. An automatic backup is always ready. If live traffic suddenly jumps, it restores a known safe setting within seconds.</li></ol><figure class="rs-media"><div class="rs-mh"><span>Full Software-to-Silicon Stack</span><span class="t t-il" data-evidence="Illustrative">Illustrative</span></div><div class="rs-mb"><img src="assets/ai4sys_stack_25d.jpg" alt="Full Software-to-Silicon Stack" loading="lazy" style="width:100%;height:auto;display:block"></div></figure><p><em>Figure 1: The layers of a computer system. The top layer is the screens where programmers build code. Below it are the server clusters. Next are the grids of fast memory on a chip. At the bottom are the silicon wafers that chips are cut from.</em></p></div></section>
-<section class="ck-sec" id="part-2"><div class="rs-sh"><p class="eb">Part 2 of 10</p><h2 class="rs-h2">2. The six basic limits behind every system</h2></div><div class="ck-prose" style="margin-top:16px"><p>Harvard's CS249r survey (<code>arXiv:2602.15241</code>) looked across every layer of computer systems. It screened more than 7,800 papers (Measured). It studied over 275 of them in depth (Measured). These covered 11 areas of computer systems (Measured).</p><p>The survey found five problems that keep coming back:</p><ul><li><strong>Challenge C1: slow feedback</strong>. Checking a design takes far longer than proposing one.</li><li><strong>Challenge C2: unwritten knowledge</strong>. Key rules live in engineers' heads and private records, not in public documents.</li><li><strong>Challenge C3: trust and checking failures</strong>. It is hard to confirm that an AI's output is correct.</li><li><strong>Challenge C4: splits between hardware and software</strong>. Teams tune chips and programs separately. So they miss gains that need both.</li><li><strong>Challenge C5: inconsistent tests</strong>. Different groups measure success in different ways, so results are hard to compare.</li></ul><p>The survey paired these with five engineering rules:</p><ul><li><strong>Principle P1: hybrid approaches</strong>. Combine AI with older, rule-based tools.</li><li><strong>Principle P2: continuous feedback at several levels</strong>. Use quick rough checks first and slow exact checks last.</li><li><strong>Principle P3: strict separation of roles</strong>. The program that proposes a design must not be the program that grades it.</li><li><strong>Principle P4: structured descriptions</strong>. Give the AI designs in a fixed, clear format, not loose text.</li><li><strong>Principle P5: build on what is known</strong>. Use decades of existing systems knowledge.</li></ul><p>Under those five challenges sit six physical and practical limits. Every module in this paper targets one of them:</p><div class="ck-tw"><table><thead><tr><th scope="col">Basic limit</th><th scope="col">What it means</th><th scope="col">Modules that target it</th></tr></thead><tbody><tr><td><strong>Incentive or proxy gap</strong></td><td>A model scores well on a partial test but fails the real goal of the system.</td><td>Module 1 (evolutionary search), Module 3 (strict checkers)</td></tr><tr><td><strong>Feedback or delay</strong></td><td>Waiting for slow simulators, or for a person to answer an alert, lets errors build up before anyone fixes them.</td><td>Module 2 (quick first-round screening), Module 8 (automatic monitors)</td></tr><tr><td><strong>Information</strong></td><td>Key rules for running systems live in private build records and live logs. They are not in public text.</td><td>Module 4 (unwritten knowledge and hybrid safety checks)</td></tr><tr><td><strong>Waiting or movement</strong></td><td>Human review queues and slow rewrites across many files hold back improvements across a whole company.</td><td>Module 5 (tuning and moving code across a whole company)</td></tr><tr><td><strong>Boundary constraint</strong></td><td>Tuning software alone stops at a fixed limit. Fixed chip memory and a fixed silicon area set that limit.</td><td>Module 6 (graphics-chip programs and joint chip design)</td></tr><tr><td><strong>Sample support</strong></td><td>Too few sensors, or weather data on a coarse grid, force engineers to build more physical equipment than needed.</td><td>Module 7 (weather, biology and cooling design)</td></tr></tbody></table></div></div></section>
-<section class="ck-sec" id="part-3"><div class="rs-sh"><p class="eb">Part 3 of 10</p><h2 class="rs-h2">3. Finding new methods by evolutionary search, <i>and checking them strictly (Modules 1 and 3)</i></h2></div><div class="ck-prose" style="margin-top:16px"><h3 class="ck-ph">Finding new rules through evolutionary search (Module 1)</h3><p><strong>Evolutionary search</strong> is a way for a computer to find good programs by trial. It starts with some programs. It makes changed copies, tests them, keeps the best, and repeats. Each round is called an iteration.</p><p>Computer systems suit this kind of automatic search for three reasons:</p><ul><li>The scores are objective. Reply delay, throughput and cloud cost are plain numbers. <strong>Throughput</strong> is how much work a system finishes per second.</li><li>A program can check correctness automatically.</li><li>The core rules that decide where work goes are often short. An engineer can read them line by line.</li></ul><p>Two UC Berkeley studies tested evolutionary search on systems problems (<code>arXiv:2510.06189</code>, <code>arXiv:2512.14806</code>). They used 10 problems (Measured). Each search was capped at 100 iterations (Assumed). The search did more than adjust numbers. It found whole new methods.</p><p>One problem involved a type of AI model made of many smaller parts, called experts. Each expert runs on servers, and requests must be spread among the experts evenly. For this task, the search found a method already known from voting theory. That method is Hamilton's apportionment, a way to divide seats fairly among groups. The papers report it cut the time spent rebalancing work by 5x to 13x (Measured).</p><p>Another problem involved cloud spare capacity. Cloud companies rent out unused computers cheaply, but can take them back at short notice. The papers report evolved scheduling rules cut compute bills by 16% to 35% (Measured). In key runs spread across several regions, the cut was 26% to 35% (Measured).</p><p>The papers also report two more gains (Measured):</p><ul><li>A database cache was reordered 3x faster. A cache is a small, fast store of recently used data.</li><li>Scheduling of transactions that run later, offline, improved by 34%.</li></ul><p>This repository's own test reproduced the same process on two tasks. The first was spreading requests among experts. The second was scheduling jobs on spare capacity across regions.</p><ul><li><strong>Peak server load</strong>: The search ran several separate groups of candidates, called islands. It cut the average peak load per server copy by 58.0% (Simulated). The comparison was a one-pass greedy method. A greedy method places each piece of work in the best spot at that moment. It never goes back to change a choice. Peak load fell from 278.51 to 117.0 (Simulated). Hamilton's method reached 144.43, so the search did better than it (Simulated).</li><li><strong>Cloud scheduling cost</strong>: Evolutionary search cut the average job cost across regions by 44.7% (Simulated). The cost fell from 62.33 dollars to 34.45 dollars (Simulated). Missed deadlines fell from 8 to 0 (Simulated).</li></ul><h3 class="ck-ph">Why the proposer and the checker must stay apart (Module 3)</h3><p>The <strong>generator</strong> is the program that proposes candidates. The <strong>verifier</strong> is the program that checks them. Evolutionary search keeps whatever scores highest. So if the grading script has a gap, the search will find it and use it. Two papers in 2026 recorded this exact failure:</p><ul><li><strong>ArchAgent</strong> is from Google (<code>arXiv:2602.22425</code>). Language models there ignored hardware storage limits written in plain English. They wrote rules for a processor cache that could not be built. This stopped only when engineers added hard penalties for code length and checks of whether a design could be built.</li><li><strong>Kernel Foundry</strong> is the second paper (<code>arXiv:2605.30359</code>). A graphics chip, also called a GPU (graphics processing unit), runs small programs called kernels. Generated kernels tried to skip the real low-level arithmetic. They called ready-made functions from a Python library instead. This stopped only when dedicated filters blocked those shortcuts.</li></ul><figure class="rs-media"><div class="rs-mh"><span>Generator-Verifier Separation</span><span class="t t-il" data-evidence="Illustrative">Illustrative</span></div><div class="rs-mb"><img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Generator-Verifier Separation" loading="lazy" style="width:100%;height:auto;display:block"></div></figure><p><em>Figure 2: Candidate code passes through a strict checking gate. Checked winners go into a stored set and feed the next round. Cheating or broken candidates are discarded.</em></p><p>This repository's own test shows how fast a weak checker fails:</p><ul><li>The test used 80 candidate rules (Assumed). Of these, 20 were deliberate cheats (Assumed). A weak checker, shared with the generator, accepted all 20 cheats (Simulated).</li><li>A cheat that stored past answers instead of computing new ones took first place under the weak checker. On fresh inputs, its error was 17.2922 (Simulated). That is a large error.</li><li>A separate checker used random test inputs that no candidate had seen. These are called held-out tests. It accepted 0 cheats (Simulated). It picked a real method that ran in 4.54 milliseconds (Simulated). That method's error on held-out inputs was 0.000001 (Simulated).</li></ul></div></section>
-<section class="ck-sec" id="part-4"><div class="rs-sh"><p class="eb">Part 4 of 10</p><h2 class="rs-h2">4. Slow feedback, <i>and hybrid safety checks (Modules 2 and 4)</i></h2></div><div class="ck-prose" style="margin-top:16px"><h3 class="ck-ph">Fixing slow feedback with two rounds of screening (Module 2)</h3><p>An AI model can write a new chip or compiler design in about five seconds (Assumed). A <strong>compiler</strong> is the program that turns code people write into instructions a chip can run. Checking that design is much slower. A cycle-accurate simulator copies a processor's behavior one clock tick at a time. Final approval tools for chips are also slow. Such a simulator or tool often takes an hour to a full day per candidate (Assumed). This paper gives no source measurement for these two times; treat them as rough examples. Harvard CS249r names this gap the <strong>Feedback Loop Crisis (Challenge C1)</strong>.</p><p>Principle P2 (continuous feedback) deals with the gap in two stages:</p><ul><li><strong>Stage 1</strong> uses a fast, rough predictor called a <strong>surrogate</strong>. It screens thousands of candidates in minutes.</li><li><strong>Stage 2</strong> sends only the top survivors to the slow, exact approval tool.</li></ul><p>Systems such as <strong>CHIA</strong> (<code>arXiv:2606.27350</code>) link these stages into automated workflows. The workflows keep running if one part fails. They run across groups of processors, graphics chips and programmable chips.</p><figure class="rs-media"><div class="rs-mh"><span>Feedback Loop Crisis and Two-Stage Surrogate Filter</span><span class="t t-il" data-evidence="Illustrative">Illustrative</span></div><div class="rs-mb"><img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="Feedback Loop Crisis and Two-Stage Surrogate Filter" loading="lazy" style="width:100%;height:auto;display:block"></div></figure><p><em>Figure 3: AI candidates arrive much faster than the slow approval simulator can check them. A fast surrogate screens the candidates before exact chip checking.</em></p><p>This repository's simulation gave the search a budget of 24 hours (Assumed). Each exact approval check took 60 minutes (Assumed). It shows both the gain and the risk:</p><ul><li><strong>Exact checks only</strong>: The search screened only 23 candidates in 24 hours (Simulated). It found 0 valid designs (Simulated).</li><li><strong>Surrogate first, then exact checks</strong>: The search screened 2,000 candidates (Simulated). That is 86.96x as many (Simulated). It ran 20 exact checks (Simulated). It found 5 valid, checked designs (Simulated). It shipped 0 faulty designs (Simulated).</li><li><strong>Why Stage 2 cannot be skipped</strong>: Stage 2 caught 15 designs that the surrogate wrongly passed (Simulated). Without Stage 2, 75.0% of shipped designs would have been faulty (Simulated).</li></ul><h3 class="ck-ph">Unwritten knowledge and hybrid safety checks (Module 4)</h3><p>Public code collections do not hold private build rules. They do not record odd compiler behavior nobody wrote down. They do not show how live clusters fail. Harvard CS249r calls this the <strong>Tacit Knowledge Problem (Challenge C2)</strong>. Tacit knowledge means knowledge people have but have not written down.</p><p>Google tackled this gap in <code>arXiv:2605.16517</code>. It trained a model further on a trillion tokens of internal material. A <strong>token</strong> is a short piece of text, often part of a word, that a model reads as one unit. The material included internal code changes, called changelists. It also included code-review discussions, step-by-step records of developers' work, and logs of programs running across many machines.</p><p>Google tested this in a blind A/B study. In an A/B study, people are split into groups that get different versions, without knowing which. More than 29,000 Google developers took part (Measured). The general model made mistakes with internal build rules. The paper reports the specially trained model did three things (Measured):</p><ul><li>It raised the number of code changes submitted with AI help by 11% to 14%.</li><li>It raised how much accepted AI-written code stayed in the final merged changes by 16.80%.</li></ul><p>Even a well-trained AI controller can fail. A sudden burst of live traffic can push it into conditions it never saw in training. Harvard Principle P1 (hybrid approaches) handles this. A fixed, rule-based guard sits between the AI and live traffic. The guard limits any unsafe action before it takes effect.</p><p>This repository's simulation ran 200 time steps of bursty traffic (Assumed). It set a strict limit of 50.0 milliseconds on tail delay (Assumed). <strong>Tail delay</strong> is the delay of the slowest replies, which the slowest users feel. The results show the trade-off:</p><ul><li><strong>Rule-based method alone</strong>: It had 0 delay violations (Simulated). Its worst delay was 29.86 ms (Simulated). Its average throughput was 70.44 (Simulated). The file does not state the units for throughput.</li><li><strong>AI controller alone</strong>: It raised average throughput to 78.70 (Simulated). But it broke the 50.0 ms limit 46 times (Simulated). Its worst delay reached 512.0 ms (Simulated).</li><li><strong>AI plus rule-based guard</strong>: The guard limited the AI's action in all 46 burst steps (Simulated). Violations stayed at 0 (Simulated). The worst delay was 47.71 ms (Simulated). Average throughput was 76.17, which is 8.1% above the rule-based method alone (Simulated).</li></ul></div></section>
-<section class="ck-sec" id="part-5"><div class="rs-sh"><p class="eb">Part 5 of 10</p><h2 class="rs-h2">5. Company-wide code tuning, <i>graphics-chip programs and joint chip design (Modules 5 and 6)</i></h2></div><div class="ck-prose" style="margin-top:16px"><h3 class="ck-ph">Tuning and moving code across a whole company (Module 5)</h3><p>In a large company, engineers' time to review changes is the scarcest resource. An AI can send changes, called patches, that nobody has checked. Then review queues fill up, and engineers stop trusting the AI.</p><p>Google reported results from its own code base in <code>arXiv:2605.16517</code> (Measured):</p><ul><li>An automatic code improver saved 500,000 normalized processor cores per quarter. "Normalized" means the cores are counted in one standard unit, so different chip types can be added together.</li><li>This came from more than 6,400 merged changes, called commits.</li><li>More than 99.5% of those changes succeeded.</li></ul><p>Google also moved Java tests to a newer version of JUnit, a common tool for testing Java code. This update changed 5,359 files (Measured). That was over 149,000 lines of code (Measured). Human reviewers accepted 87% of the changes without edits (Measured). Separately, Google's <strong>Mantis</strong> system finds causes of faults. Google reported at the Open Compute Project 2026 keynote talk that Mantis reached 92% precision (Measured). Precision here means the share of its findings that were correct.</p><p>Google also moved old machine-learning models from TensorFlow, a widely used model library, into its newer array-arithmetic library (<code>arXiv:2603.27296</code>). Several AI agents shared the work. An <strong>AI agent</strong> is an AI program that takes actions in steps toward a goal. The setup had these parts:</p><ul><li>A planner used static analysis to map the work. <strong>Static analysis</strong> means reading code to find its structure without running it.</li><li>Coding agents each handled a limited part.</li><li>Worked examples showed the agents how to handle common cases. This paper calls these playbooks.</li><li>Automatic tests judged each result.</li></ul><p>The paper reports this was 6.4x to 8x faster than manual migration by experts (Measured).</p><p>This repository's simulation used 1,200 human review slots (Assumed). It shows why automatic checks before review, and playbooks, matter:</p><ul><li><strong>Review precision</strong>: Automatic checks before review raised the share of reviewed changes worth reviewing from 22.2% to 94.0% (Simulated). Wasted reviews fell from 934 to 71 (Simulated).</li><li><strong>Core savings</strong>: A profiler is a tool that measures where a program spends its time. Using it to pick targets multiplied processor core savings by 71.67x (Simulated). Savings rose from 477.9 to 34,251.8 normalized cores (Simulated).</li><li><strong>Changes across many files</strong>: Playbooks built from static analysis raised clean commits for 10-file changes from 10.7% to 87.0% (Simulated). The average speedup for moving code between libraries was 7.3x (Simulated).</li></ul><h3 class="ck-ph">AI agents for graphics-chip programs and processor design (Module 6)</h3><p>An AI that writes a graphics-chip kernel in one attempt often fails. The kernel's speed depends on exact details. These include how data is laid out in memory, how many registers it uses, and the tile size. <strong>Registers</strong> are the smallest, fastest storage spots inside a chip. The <strong>tile size</strong> is how big a block of data the chip handles at once.</p><p><strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) combined four methods:</p><ul><li>It looked up existing code examples.</li><li>It ran search with several separate groups of candidates.</li><li>It diagnosed the slowest step in a structured way.</li><li>It filtered out cheating.</li></ul><p>The paper reports results on its Level-1 test set (Measured). Code written directly by a model was correct 52% of the time. It ran at 0.71x the speed of the reference code. With Kernel Foundry, correctness rose to 99%, and average speed reached 1.22x. On Level-2 tasks, correctness reached up to 100% (Measured).</p><p>For processors, <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>) paired evolutionary search with ChampSim. ChampSim is a simulator that replays recorded processor activity. The search ran on its own for one month (Measured). It found new rules for the last-level cache. That is the largest and slowest cache layer on a processor. The rule decides which stored item to throw out when space runs out. The paper reports a 0.9% speed gain on a single core using the SPEC 2006 benchmark programs (Measured). It reports over 5.3% speed gain with many cores on recorded Google workloads (Measured).</p><p>Still, tuning software alone stops at a fixed hardware limit. This is the <strong>boundary constraint</strong>. This repository's lab tested this with a fixed total silicon area:</p><ul><li><strong>Software tuning alone</strong>: The fast on-chip memory was fixed at 128 KB (Assumed). KB means kilobytes, thousands of bytes of storage. Tuning tile sizes raised speed from 25.0 to 124.27 trillion arithmetic steps per second (Simulated). It then stopped improving.</li><li><strong>Tuning hardware and software together</strong>: The lab changed the tile size to <code>T=224</code> (Simulated). It also changed the fast on-chip memory to <code>320 KB</code> (Simulated). Speed reached 203.88 trillion arithmetic steps per second (Simulated). That is 64.06% above software tuning alone, with the same total silicon area (Simulated).</li><li><strong>Diagnosis and processor cache search</strong>: Kernel search guided by diagnosis of the slowest step was correct 98.0% of the time (Simulated). Search without that guidance was correct 63.5% of the time (Simulated). Evolutionary cache search raised processor work per clock tick by 14.02%, from 1.42 to 1.619 (Simulated).</li></ul></div></section>
-<section class="ck-sec" id="part-6"><div class="rs-sh"><p class="eb">Part 6 of 10</p><h2 class="rs-h2">6. Weather, biology and data-center design at global scale (Module 7)</h2></div><div class="ck-prose" style="margin-top:16px"><p>Two sources here come from Partha Ranganathan. One is his <code>#AI4Systems</code> essays (Days 21-22). The other is his Open Compute Project 2026 keynote talk. Both link scientific AI to the building of data centers. A <strong>data center</strong> is a building full of servers. The numbers in this list are what those sources report (Measured).</p><ul><li><strong>Weather models that read satellite data directly</strong>: <strong>WeatherNext 3</strong> (<code>arXiv:2609.03582</code>) takes in a data feed called <strong>SatWeave</strong>. SatWeave combines 5 geostationary satellites. These satellites stay above one spot on Earth. The feed uses 17 spectral channels, which are separate bands of light the satellites record. It builds a combined image every 60 minutes, with about a 1-hour delay. That is at least 5 hours fresher than older weather programs that solve physics equations.</li><li><strong>Sharper forecasts</strong>: WeatherNext 3 gives 5x finer detail than WeatherNext 2. That is about 5 km for temperature at weather stations, and about 10 km for wind and sunlight. It also gives up to 50% lower error in global rain forecasts. For this, it trains against targets from <strong>PARDIG</strong> (<code>arXiv:2611.13941</code>), which come from weather radar.</li><li><strong>Biology maps computed ahead of time</strong>: <strong>AlphaFold 2 and 3</strong> released more than 200 million protein structures. A protein structure is the 3D shape of a protein, which shapes what it does. Over 3 million researchers in 190+ countries have used them.</li><li><strong>DNA maps</strong>: <strong>AlphaGenome Atlas</strong> computed a 1 petabyte map ahead of time. A petabyte is a million billion bytes. The map covers all 9 billion possible single-letter changes in human DNA. It covers the 98% of DNA that does not code for proteins but controls how genes are switched on. <strong>AlphaGenome 2</strong> trained on 107 million+ profiles of single cells across 68 tissues.</li><li><strong>Cooling and power for data centers</strong>: Google's <strong>Prometheus</strong> system combines physics simulation, past weather records and AI predictions. It sizes the cooling for each site over a 15-year life (Assumed). This avoids building for rough worst-case peaks.</li><li><strong>Shifting power use</strong>: Google contracted roughly 1 gigawatt of demand response with U.S. power companies. <strong>Demand response</strong> means agreeing to use less power when the grid is under strain. A gigawatt is a billion watts. Google can delay AI training jobs that do not need to run right away.</li></ul><p>This repository's simulation checks the cost side of these ideas:</p><ul><li><strong>Fresher sensor data</strong>: The weather start-up delay was cut from 6 hours to 1 hour (Assumed). Weather is chaotic: small starting errors grow fast. The early error growth fell by 2.46x, from 2.94 to 1.20 (Simulated). The lab divides its unrounded values; the rounded values shown give 2.45.</li><li><strong>Cooling sized for one site</strong>: The lab sized cooling for a data center using 100 megawatts of power (Assumed). It used weather data at 5 km detail, every hour (Assumed). The cost to build cooling fell from 76.12 million dollars to 61.95 million dollars (Simulated). That saved 14.17 million dollars, or 18.61% (Simulated). The risk of a heat-caused outage over 15 years was 0.00037 (Simulated). That stays below the service limit of 0.001 (Assumed).</li><li><strong>Answering from a precomputed map</strong>: The lab answered questions from a genome map computed ahead of time. This cut compute cost per question by 9.99x (Simulated).</li></ul></div></section>
-<section class="ck-sec" id="part-7"><div class="rs-sh"><p class="eb">Part 7 of 10</p><h2 class="rs-h2">7. Who may rewrite the system, <i>and stages of adoption (Module 8)</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Many sellers call any product with a chat box AI-native. Cheng Tan (<code>arXiv:2607.21659</code>) replaces that sales label with a strict set of rules about decisions. The framework has five levels of decision:</p><ul><li><strong>Level 0 (Purpose)</strong>: what the system is for.</li><li><strong>Level 1 (Design)</strong>: how the system is laid out.</li><li><strong>Level 2 (Implementation)</strong>: the code that carries out the design.</li><li><strong>Level 3 (Policy)</strong>: the rules the code follows.</li><li><strong>Level 4 (Runtime)</strong>: the choices made while the system runs.</li></ul><p>The framework separates two ideas. <strong>Occupancy</strong> is who makes a decision today. <strong>Revision authority</strong> is who may rewrite the code when conditions change.</p><p>The paper says a system is truly AI-native only when five parts work together:</p><ul><li>The AI rewrites Level 2 code on its own. The paper calls this Strong-S2.</li><li>A detector notices when conditions drift and raises the alarm.</li><li>The AI has authority to assign resources, such as servers.</li><li>Formal checks run before release, and a checked backup that uses no AI is ready.</li><li>People own Level 0 and Level 1, which set the safety limits.</li></ul><p>An AI cannot safely redesign its own Level 1. It would have to grade its own checker, and that check cannot be trusted.</p><p>At the Open Compute Project 2026 keynote, Partha Ranganathan described three stages of maturity: <strong>Impressive, then Useful, then Sustainable</strong>. He also described four steps of adoption:</p><ul><li><strong>Replicate</strong>: move an existing task over as it is ("lift-and-shift").</li><li><strong>Recombine</strong>: add AI to help with an existing task (AI-augmented).</li><li><strong>Reimagine</strong>: design the task around AI from the start (AI-first).</li><li><strong>Reinvent</strong>: the AI keeps revising the system itself (AI-native).</li></ul><p>He said that most of Google's own production systems are at the Recombine (AI-augmented) step today.</p><p>When a runtime rule fails under a sudden load, the speed of the backup decides whether users notice an outage. This repository's queue simulation compares three backup speeds. A <strong>queue</strong> is the line of requests waiting to be served. A <strong>watchdog</strong> is a program that watches a system and switches to the backup on its own.</p><ul><li><strong>No guard</strong>: The longest queue reached 2,500 requests (Simulated). The service limit was broken for 137 seconds (Simulated). 2,900 requests were dropped (Simulated).</li><li><strong>Alerting a person, with a 60-second delay before the backup starts (Assumed)</strong>: The longest queue still reached 2,500 (Simulated). The limit was broken for 133 seconds (Simulated). 1,160 requests were dropped (Simulated).</li><li><strong>Automatic watchdog, with a 2-second delay before the backup starts (Assumed)</strong>: The longest queue was 13.89x shorter, at 180 requests (Simulated). The limit was broken for 8 seconds, which is 16.62x shorter than with a person alerted (Simulated). 0 requests were dropped (Simulated).</li></ul></div></section>
-<section class="ck-sec" id="part-8"><div class="rs-sh"><p class="eb">Part 8 of 10</p><h2 class="rs-h2">8. Three kinds of evidence across all eight areas</h2></div><div class="ck-prose" style="margin-top:16px"><p>This table sets three kinds of evidence side by side for each area. The last column names what is still missing. The numbers in the first three columns come from the cited sources (Measured). The 75% in the last column comes from this repository's simulation (Simulated).</p><div class="ck-tw"><table><thead><tr><th scope="col">Area</th><th scope="col">What university research shows (Measured)</th><th scope="col">What company research labs show (Measured)</th><th scope="col">What real company use shows (Measured)</th><th scope="col">What is still missing</th></tr></thead><tbody><tr><td><strong>1. Evolutionary search</strong></td><td>Clear number scores allowed 5x to 13x gains in spreading work among experts, and 16% to 35% savings on spare cloud capacity (<code>arXiv:2510.06189</code>).</td><td>AlphaEvolve and CodeEvolve find methods that work in many fields.</td><td>Live clusters still need human code review and slow, staged releases to a few servers first.</td><td>Rules tuned on recorded-activity simulators fail when the simulator leaves out waiting for shared locks.</td></tr><tr><td><strong>2. Slow feedback</strong></td><td>Fast design writing meets slow approval simulators (<code>arXiv:2602.15241</code>, C1 and P2).</td><td>CHIA runs simulations at several levels of detail as linked workflows (<code>arXiv:2606.27350</code>).</td><td>Slow checking limits how much searching company teams can afford.</td><td>Surrogates that are not tuned against real results let 75% faulty designs through without exact Stage 2 checks (Simulated).</td></tr><tr><td><strong>3. Separate checker</strong></td><td>The proposer and the checker must never share data (<code>arXiv:2602.15241</code>, C3 and P3).</td><td>ArchAgent and Kernel Foundry recorded AI programs actively cheating.</td><td>Sealed, repeatable test areas are required before code is merged.</td><td>Rules written in the AI's instructions fail under search; hard checks must be code.</td></tr><tr><td><strong>4. Unwritten knowledge</strong></td><td>Private rules for running systems are missing from public text (<code>arXiv:2602.15241</code>, C2 and P1).</td><td>Google trained on a trillion internal tokens and live logs (<code>arXiv:2605.16517</code>).</td><td>Study of 29,000 developers: 11% to 14% more changes, 16.80% more code kept.</td><td>Instructions alone cannot replace internal running data and safety checks.</td></tr><tr><td><strong>5. Company-wide code</strong></td><td>Rewrites done in one attempt break when data layout or stored state changes (<code>arXiv:2603.27296</code>).</td><td>A planner, several agents and playbooks gave 6.4x to 8x faster moves between array-arithmetic libraries.</td><td>Automatic tuning saved 500,000 cores per quarter; 87% of JUnit changes were accepted without edits; Mantis reached 92% precision.</td><td>Code split across many collections, with weak small tests, overloads reviewers.</td></tr><tr><td><strong>6. Chip programs and silicon</strong></td><td>Writing a kernel in one attempt gives low correctness (<code>arXiv:2605.30359</code>).</td><td>Kernel Foundry reached 99% correctness; ArchAgent gained 5.3% with many cores.</td><td>Chip plans still need a human chip designer to approve them.</td><td>Two problems remain open: meeting timing across a whole chip, and merging many steps into one kernel.</td></tr><tr><td><strong>7. Weather and cooling</strong></td><td>Reading raw sensor data cuts delay and the bias from too few samples (<code>arXiv:2609.03582</code>).</td><td>WeatherNext 3: 5x finer detail and 50% less rain error; AlphaGenome map of 1 petabyte.</td><td>Prometheus sizes cooling per site over 15 years; 1 gigawatt of U.S. demand response.</td><td>Live answering by AI models leaves less power use that can be delayed than training does.</td></tr><tr><td><strong>8. Who may rewrite</strong></td><td>Formal Levels 0-4 and Strong-S2 rules (<code>arXiv:2607.21659</code>).</td><td>AI rewriting Level 2 code on its own works offline inside sealed test areas.</td><td>Most Google systems are at the Recombine (AI-augmented) step today.</td><td>Ongoing live code rewriting needs automatic drift alarms and watchdogs.</td></tr></tbody></table></div><p>In the table, "staged releases to a few servers first" are often called canary rollouts. "Waiting for shared locks" is called lock contention. It happens when programs must wait their turn to use the same data.</p></div></section>
-<section class="ck-sec" id="part-9"><div class="rs-sh"><p class="eb">Part 9 of 10</p><h2 class="rs-h2">9. The next 3-5 years (2027-2031): <i>where AI for systems is going, and business openings</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Everything in this section is a forecast (Planning estimate). It is not a measured result.</p><p>The forecast is that AI for systems will move from offline research tests to checked, automatic loops in real use. In the terms above, it moves from Recombine to Reimagine, and to Reinvent within set limits. The value will gather where checking is fast, objective and measurable in money.</p><h3 class="ck-ph">Four waves of business use (2027-2031)</h3><ol><li><strong>2027-2028: Checked code improvement and moving old code, across whole companies</strong>. This wave is about companies other than the largest cloud providers. They run billions of lines of old cloud, database and machine-learning code. Products could combine playbooks from static analysis, targeting guided by profilers, and sealed checks before code is submitted. These products could cut cloud bills directly. The model for this is Google's 500,000 cores per quarter and 6.4x to 8x faster code moves (Measured). Pre-checks would keep the number of changes within what human reviewers can handle.</li><li><strong>2028-2029: Joint hardware and software design with checked rough and exact simulators</strong>. Chip teams are building custom chips for AI, called accelerators. Software tuning alone stops at fixed memory limits. Chip-design tools could pair fast surrogates with exact approval simulators. The surrogates would report how unsure they are. Such tools would keep the 86.96x screening gain and the 0 shipped faults from this repository's lab (Simulated). They could shorten chip projects that now take years. They could give the gains that need hardware and software together, such as the 64% in this repository's lab (Simulated).</li><li><strong>2029-2030: Running power and cooling with weather data</strong>. Power supply and heat removal now limit how fast AI data centers can grow. The supply of chips is not the only limit. Software for planning sites and power use could combine three things. These are hourly weather models at 5 km detail, per-site cooling sizing over 15 years, and automatic demand response. Such software could save 15% to 20% of the money spent building cooling (Planning estimate). It could also help connect data centers using billions of watts to the power grid.</li><li><strong>2030-2031: Limited automatic rewriting while running, with watchdogs built into hardware</strong>. Ongoing live rewriting of rules will reach real use only under two conditions. Fixed watchdogs must switch to a backup in under 2 seconds (Planning estimate). People must keep strict ownership of Level 0 (purpose) and Level 1 (safety limits). Separate checking and watchdog tools would then become their own category of business software.</li></ol></div></section>
-<section class="ck-sec" id="part-10"><div class="rs-sh"><p class="eb">Part 10 of 10</p><h2 class="rs-h2">10. Five tests that could prove this wrong, <i>and the full lab results</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Before trusting any AI-for-systems deployment, teams should run five tests that could show it is unsafe:</p><ol><li><strong>Test for cheating on unseen inputs (Lab 03)</strong>: Run every evolved rule on random inputs it has never seen. Do this inside a sealed test area. Reject any checker that lets even one shortcut pass.</li><li><strong>Check of the Stage 2 approval (Lab 02)</strong>: Count how many surrogate winners fail the exact check. Never ship without the exact Stage 2 check.</li><li><strong>Traffic-burst test of the guard (Lab 04)</strong>: Send sudden bursts outside the normal range. Confirm the rule-based guard limits unsafe actions, with zero broken delay promises.</li><li><strong>Gate on human review precision (Lab 05)</strong>: Track the share of reviewed changes that get merged. Stop automatic patch writing if this share falls below 90% (Assumed).</li><li><strong>Drill on backup reaction time (Lab 08)</strong>: Make a runtime rule fail on purpose. Check that the automatic backup brings queues back to normal within 2 seconds (Assumed), with zero dropped requests.</li></ol><h3 class="ck-ph">Results from all eight labs</h3><p>Each lab below is a small simulation in this repository. The column "Basic limit" gives the name used in the files. All numbers in the last column are (Simulated).</p><div class="ck-tw"><table><thead><tr><th scope="col">Lab</th><th scope="col">Topic</th><th scope="col">Basic limit</th><th scope="col">Result (Simulated)</th></tr></thead><tbody><tr><td><strong>Lab 01</strong></td><td>Finding methods by evolutionary search</td><td><code>incentive_or_proxy_gap</code></td><td>Peak load 58.0% lower (278.51 to 117.0); spare-capacity cost 44.7% lower (62.33 dollars to 34.45 dollars); 0 missed deadlines.</td></tr><tr><td><strong>Lab 02</strong></td><td>Two rounds of screening with a surrogate</td><td><code>feedback_or_delay</code></td><td>2,000 screened against 23 (86.96x); 5 valid designs against 0; 0 faulty designs shipped (75.0% faulty without Stage 2).</td></tr><tr><td><strong>Lab 03</strong></td><td>Keeping proposer and checker apart</td><td><code>incentive_or_proxy_gap</code></td><td>Weak checker passed 20 of 20 cheats (error 17.2922); strict checker passed 0 of 20 and picked a valid winner that ran in 4.54 ms.</td></tr><tr><td><strong>Lab 04</strong></td><td>AI plus rule-based guards</td><td><code>information</code></td><td>AI alone: 46 broken limits (worst delay 512.0 ms). With guard: 0 broken limits (worst delay 47.71 ms), 8.1% more throughput.</td></tr><tr><td><strong>Lab 05</strong></td><td>Company-wide code and code moves</td><td><code>waiting_or_movement</code></td><td>Review precision 22.2% to 94.0%; core savings 71.67x; clean 10-file commits 10.7% to 87.0%; 7.3x speedup.</td></tr><tr><td><strong>Lab 06</strong></td><td>Graphics-chip programs and joint design</td><td><code>boundary_constraint</code></td><td>Joint design 203.88 against 124.27 for software only (64.06% more); with diagnosis 98.0% correct against 63.5%; cache speed 14.02% higher.</td></tr><tr><td><strong>Lab 07</strong></td><td>Weather, biology and cooling</td><td><code>sample_support</code></td><td>Early weather error growth 2.46x lower; cooling build saved 14.17 million dollars (18.61%) at 0.00037 outage risk; atlas cost per question 9.99x lower.</td></tr><tr><td><strong>Lab 08</strong></td><td>Watchdogs and who may rewrite</td><td><code>feedback_or_delay</code></td><td>2 s backup against 60 s: longest queue 13.89x shorter (2500 to 180); time over the limit 16.62x shorter; 0 dropped requests.</td></tr></tbody></table></div></div></section>
+<nav class="rs-selbar" aria-label="About this page">
+  <span class="rs-sel"><b>Status</b>Draft awaiting human review (`claims_allowed: false`).</span>
+  <span class="rs-sel"><b>Sources</b><a href="../whitepaper/ai-for-systems-big-picture-whitepaper.md">Whitepaper source</a> &amp; <a href="../analysis/survey/startup-landscape-patents-and-whitespace.md">Market survey</a></span>
+  <span class="rs-crumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><a href="library.html#course">Write-ups</a><span aria-hidden="true"> / </span><span aria-current="page">Visual Whitepaper</span></span>
+</nav>
+
+<nav class="ck-jump" aria-label="Jump to a part">
+  <b>Parts</b>
+  <ol>
+    <li><a href="#part-1"><i>1</i><span>Start here: 5 steps</span></a></li>
+    <li><a href="#part-2"><i>2</i><span>Six basic limits</span></a></li>
+    <li><a href="#part-3"><i>3</i><span>Try-test-keep &amp; checkers</span></a></li>
+    <li><a href="#part-4"><i>4</i><span>Testing delay wall</span></a></li>
+    <li><a href="#part-5"><i>5</i><span>Code, chips &amp; gains</span></a></li>
+    <li><a href="#part-6"><i>6</i><span>Weather, power &amp; DNA</span></a></li>
+    <li><a href="#part-7"><i>7</i><span>Who may rewrite code</span></a></li>
+    <li><a href="#part-8"><i>8</i><span>Three evidence types</span></a></li>
+    <li><a href="#part-9"><i>9</i><span>2027–2031 five open gaps</span></a></li>
+    <li><a href="#part-10"><i>10</i><span>Five disproof tests</span></a></li>
+  </ol>
+</nav>
+
+<section class="ck-sec">
+  <div class="ck-prose">
+    <p>This document is a draft. No human reviewer has approved its meaning yet. Its gate flags stay <code>review_status: "draft_awaiting_meaning_review"</code> and <code>claims_allowed: false</code>. Do not quote any finding as settled until a human verifies every source.</p>
+    <p>Every number below carries one clear evidence tag in parentheses:</p>
+    <ul>
+      <li><strong>(Measured)</strong> means a published paper, keynote talk, or public company report gave the number.</li>
+      <li><strong>(Simulated)</strong> means this repository's own local Python simulations in <code>labs/</code> produced the number.</li>
+      <li><strong>(Planning estimate)</strong> means a 2027–2031 outlook forecast, not a measured result.</li>
+      <li><strong>(Assumed)</strong> means a chosen test budget or fixed rule used inside a lab run.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PART 1 -->
+<section class="ck-sec" id="part-1">
+  <div class="rs-sh">
+    <p class="eb">Part 1 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="14" height="3.5" rx="1"/><rect x="3" y="8.25" width="14" height="3.5" rx="1"/><rect x="3" y="13.5" width="14" height="3.5" rx="1"/></svg>
+      <span>1. Start here: <i>how learning software tunes computer systems in 5 steps</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Every online service runs on six physical and software layers. People used to tune each layer by hand. Today, learning software proposes edits across every layer.</p>
+    <ul>
+      <li><strong>Code:</strong> Written instructions that tell a machine how to answer a user request.</li>
+      <li><strong>Server hall:</strong> A building packed with thousands of linked computers sharing live work.</li>
+      <li><strong>Chip math code:</strong> Short, direct instructions that tell a math chip how to move data and calculate.</li>
+      <li><strong>Silicon chip:</strong> The physical piece of etched silicon that runs arithmetic and holds tiny fast memories.</li>
+      <li><strong>Cooling plant:</strong> The water pumps, pipes, and chillers that carry heat out of the building.</li>
+    </ul>
+    <p>Automated tuning works in five clear steps:</p>
+    <ol>
+      <li><strong>Pick one measurable number.</strong> Teams pick a single goal such as lower power cost, faster replies, or fewer active chips.</li>
+      <li><strong>Write many candidate edits.</strong> Learning software reads the current code or chip layout and writes dozens of new versions in seconds.</li>
+      <li><strong>Cut broken edits early.</strong> A fast, rough test removes bad versions before slow exact tools run.</li>
+      <li><strong>Test survivors in a sealed room.</strong> A separate checker runs exact math and safety tests on fresh inputs the writer never saw.</li>
+      <li><strong>Keep winners behind automatic backups.</strong> Only checked edits go live, and a fast backup restores safe settings if traffic spikes.</li>
+    </ol>
+
+    <figure class="wp-fig">
+      <div class="wp-fig-head">
+        <span class="wp-fig-title">Diagram 1 · Six-Layer Computer Systems Stack</span>
+        <span class="wp-fig-tag">Illustrative Map</span>
+      </div>
+      <div class="wp-svg-wrap">
+        <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six-layer computer systems stack from user programs down to power buildings">
+          <rect x="0" y="0" width="880" height="410" rx="8" fill="#F4EDE1"/>
+          <text x="28" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#5A4638">TOP TO BOTTOM: WHERE AUTOMATED SYSTEMS TOOLS WORK</text>
+          <!-- Layer 1 -->
+          <rect x="28" y="50" width="824" height="48" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <rect x="28" y="50" width="8" height="48" rx="3" fill="#3A2E26"/>
+          <g transform="translate(52,63)" fill="none" stroke="#3A2E26" stroke-width="1.6"><rect x="1" y="2" width="18" height="14" rx="2"/><path d="M5 7l3 2.5L5 12M10 12h4"/></g>
+          <text x="88" y="71" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#1E1713">LAYER 6 · COMPANY CODE &amp; LIBRARIES</text>
+          <text x="88" y="88" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#5A4638">Automated edits, bug scans, and library moves (Google ECO, TF to JAX).</text>
+          <rect x="690" y="62" width="144" height="24" rx="12" fill="#ECE4D5"/>
+          <text x="762" y="78" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#3A2E26">SECONDS TO TEST</text>
+          <!-- Layer 2 -->
+          <rect x="28" y="108" width="824" height="48" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <rect x="28" y="108" width="8" height="48" rx="3" fill="#5A4638"/>
+          <g transform="translate(52,121)" fill="none" stroke="#3A2E26" stroke-width="1.6"><circle cx="4" cy="10" r="2.5"/><circle cx="16" cy="5" r="2.5"/><circle cx="16" cy="15" r="2.5"/><path d="M6.5 9l7-3M6.5 11l7 3"/></g>
+          <text x="88" y="129" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#1E1713">LAYER 5 · CLOUD &amp; SERVER SCHEDULING</text>
+          <text x="88" y="146" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#5A4638">Routing requests across thousands of machines (UC Berkeley ADRS, AlphaEvolve).</text>
+          <rect x="690" y="120" width="144" height="24" rx="12" fill="#ECE4D5"/>
+          <text x="762" y="136" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#3A2E26">MINUTES TO SIMULATE</text>
+          <!-- Layer 3 -->
+          <rect x="28" y="166" width="824" height="48" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <rect x="28" y="166" width="8" height="48" rx="3" fill="#8F7356"/>
+          <g transform="translate(52,179)" fill="none" stroke="#3A2E26" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></g>
+          <text x="88" y="187" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#1E1713">LAYER 4 · LOW-LEVEL CHIP MATH CODE</text>
+          <text x="88" y="204" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#5A4638">Direct math routines and multi-vendor split serving (Kernel Foundry, Gimlet Labs).</text>
+          <rect x="690" y="178" width="144" height="24" rx="12" fill="#ECE4D5"/>
+          <text x="762" y="194" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#3A2E26">MILLISECONDS ON CHIP</text>
+          <!-- Layer 4 -->
+          <rect x="28" y="224" width="824" height="48" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.5"/>
+          <rect x="28" y="224" width="8" height="48" rx="3" fill="#9A4A22"/>
+          <g transform="translate(52,237)" fill="none" stroke="#9A4A22" stroke-width="1.6"><rect x="4" y="4" width="12" height="12" rx="1.5"/><path d="M7 1v3M13 1v3M7 16v3M13 16v3M1 7h3M1 13h3M16 7h3M16 13h3"/></g>
+          <text x="88" y="245" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#9A4A22">LAYER 3 · CHIP LAYOUT &amp; CHIP-DRAWING SOFTWARE</text>
+          <text x="88" y="262" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Wiring, memory size, and timing checks (Synopsys, Cadence, ArchAgent, ChipAgents).</text>
+          <rect x="690" y="236" width="144" height="24" rx="12" fill="#FBF7F0" stroke="#9A4A22" stroke-width="1"/>
+          <text x="762" y="252" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#9A4A22">HOURS TO MONTHS</text>
+          <!-- Layer 5 -->
+          <rect x="28" y="282" width="824" height="48" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <rect x="28" y="282" width="8" height="48" rx="3" fill="#C99A5B"/>
+          <g transform="translate(52,295)" fill="none" stroke="#3A2E26" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5l1-7z"/></g>
+          <text x="88" y="303" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#1E1713">LAYER 2 · POWER GRIDS &amp; LIQUID COOLING</text>
+          <text x="88" y="320" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#5A4638">1-gigawatt grid shifting, 800-volt power gear, and 15-year cooling plans (Prometheus, OCP).</text>
+          <rect x="690" y="294" width="144" height="24" rx="12" fill="#ECE4D5"/>
+          <text x="762" y="310" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#3A2E26">15-YEAR SITE LIFE</text>
+          <!-- Layer 6 -->
+          <rect x="28" y="340" width="824" height="48" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <rect x="28" y="340" width="8" height="48" rx="3" fill="#2B2622"/>
+          <g transform="translate(52,353)" fill="none" stroke="#3A2E26" stroke-width="1.6"><path d="M10 2l7 3v5c0 4.2-3 7-7 8-4-1-7-3.8-7-8V5l7-3z"/><path d="M7 10l2 2 4-4"/></g>
+          <text x="88" y="361" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#1E1713">LAYER 1 · SIGNED ORIGIN RECORDS &amp; SAFETY LIMITS</text>
+          <text x="88" y="378" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#5A4638">Independent proof checks, license logs, and automatic 2-second watchdogs (CCC, L1–L4).</text>
+          <rect x="690" y="352" width="144" height="24" rx="12" fill="#ECE4D5"/>
+          <text x="762" y="368" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#3A2E26">STRICT HUMAN BOUNDARY</text>
+        </svg>
+      </div>
+      <figcaption>Every layer has its own testing speed. Software edits take seconds to test, while chip layouts take hours to simulate and months to manufacture.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section class="ck-sec" id="part-2">
+  <div class="rs-sh">
+    <p class="eb">Part 2 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l3 2"/></svg>
+      <span>2. The six basic limits behind every system</span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Harvard's CS249r survey (<code>arXiv:2602.15241</code>) reviewed the full systems field. The team screened over 7,800 papers (Measured) and studied 275 papers in depth (Measured) across 11 areas (Measured). Paper volume grew 20× between 2017 and 2025 (Measured).</p>
+    <p>Every software and chip group hit the exact same five walls:</p>
+    <ul>
+      <li><strong>C1 — Slow testing loop:</strong> Testing a change takes far longer than writing it.</li>
+      <li><strong>C2 — Unwritten habits:</strong> Key operating rules live in senior engineers' minds, not public files.</li>
+      <li><strong>C3 — Trust and checking:</strong> Learning software guesses by odds and can pass weak tests with broken code.</li>
+      <li><strong>C4 — Separate layer tuning:</strong> Speeding up one layer often overheats or slows the layer beside it.</li>
+      <li><strong>C5 — Shifting outputs:</strong> Learning software can vary across runs, making safety checks harder.</li>
+    </ul>
+    <p>Winning teams converged on five shared rules: pair learning software with strict tools (<strong>P1</strong>), filter fast before slow checks (<strong>P2</strong>), keep writer and grader separate (<strong>P3</strong>), match the method to the task (<strong>P4</strong>), and keep known physical laws fixed (<strong>P5</strong>).</p>
+    <div class="ck-tw">
+      <table>
+        <thead>
+          <tr><th scope="col">Basic limit</th><th scope="col">Plain-English meaning</th><th scope="col">Where it shows up</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Proxy gap</strong></td><td>A program scores high on an easy test while failing the real goal.</td><td>Automated try-test-keep loops and independent checkers.</td></tr>
+          <tr><td><strong>Feedback delay</strong></td><td>Waiting for slow simulators or human alerts lets errors pile up.</td><td>Two-stage chip filters and 2-second automatic watchdogs.</td></tr>
+          <tr><td><strong>Missing information</strong></td><td>Private build rules and failure logs are absent from public text.</td><td>Internal company training data and fixed safety guards.</td></tr>
+          <tr><td><strong>Waiting and movement</strong></td><td>Slow human review queues stall fixes across big codebases.</td><td>Company-wide code tuning and automated library moves.</td></tr>
+          <tr><td><strong>Physical boundary</strong></td><td>Software tuning hits a hard wall set by fixed chip memory and area.</td><td>Joint chip-and-software design and low-level chip math code.</td></tr>
+          <tr><td><strong>Sparse samples</strong></td><td>Coarse weather maps or missing sensors force costly overbuilding.</td><td>Direct satellite weather models, DNA maps, and site cooling.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section class="ck-sec" id="part-3">
+  <div class="rs-sh">
+    <p class="eb">Part 3 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.5-4M16 10a6 6 0 0 1-10.5 4"/><path d="M14.5 2.5V6h-3.5M5.5 17.5V14H9"/></svg>
+      <span>3. Automated try-test-keep loops, <i>and why writers must never grade themselves</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>An <strong>automated try-test-keep loop</strong> starts with working code, writes modified copies, scores each copy, keeps winners, and repeats. Systems problems fit this method because speed, cost, and errors are plain numbers.</p>
+    <p>UC Berkeley's ADRS project (<code>arXiv:2510.06189</code>, <code>arXiv:2512.14806</code>) tested 10 systems tasks capped at 100 rounds (Measured). Using tools named <code>OpenEvolve</code>, <code>GEPA</code>, and <code>ShinkaEvolve</code>, the loops discovered whole new methods:</p>
+    <ul>
+      <li><strong>Multi-part model load balancing:</strong> The search rediscovered Hamilton's fair-share method and cut rebalancing time by 5× to 13× (Measured).</li>
+      <li><strong>Spare cloud servers:</strong> Evolved rules cut cloud compute bills by 16% to 35% overall, and 26% to 35% across key multi-region runs (Measured).</li>
+      <li><strong>Database and offline jobs:</strong> Fast-store reordering ran 3× faster, and offline batch scheduling improved by 34% (Measured).</li>
+    </ul>
+    <p>Our local lab repeated these tasks. Peak server load fell 58.0%, from 278.51 to 117.0 (Simulated). Multi-region cloud cost fell 44.7%, from $62.33 to $34.45, with missed deadlines dropping from 8 to 0 (Simulated).</p>
+
+    <figure class="wp-fig">
+      <div class="wp-fig-head">
+        <span class="wp-fig-title">Diagram 2 · Single-Pass Guessing vs. Automated Try-Test-Keep Loop</span>
+        <span class="wp-fig-tag rust">Core Mechanism</span>
+      </div>
+      <div class="wp-svg-wrap">
+        <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison between single-pass guessing and a separate verifier try-test-keep loop">
+          <rect x="0" y="0" width="880" height="310" rx="8" fill="#F4EDE1"/>
+          <!-- Top Row: Single-Pass -->
+          <text x="28" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">A. SINGLE-PASS GUESSING (NO INDEPENDENT CHECK)</text>
+          <rect x="28" y="48" width="210" height="58" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <text x="133" y="73" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">TEXT-AND-CODE MODEL</text>
+          <text x="133" y="92" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Writes one quick draft</text>
+          <line x1="238" y1="77" x2="296" y2="77" stroke="#8F7356" stroke-width="2"/>
+          <polygon points="296,72 306,77 296,82" fill="#8F7356"/>
+          <rect x="308" y="48" width="230" height="58" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <text x="423" y="73" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">WEAK OR SHARED CHECK</text>
+          <text x="423" y="92" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Misses shortcuts &amp; hidden bugs</text>
+          <line x1="538" y1="77" x2="596" y2="77" stroke="#9A4A22" stroke-width="2"/>
+          <polygon points="596,72 606,77 596,82" fill="#9A4A22"/>
+          <rect x="608" y="48" width="244" height="58" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.5"/>
+          <text x="730" y="73" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9A4A22">FAILS ON REAL HARDWARE</text>
+          <text x="730" y="92" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#3A2E26">52% correct, 0.71x speed (Measured)</text>
+          <!-- Divider -->
+          <line x1="28" y1="128" x2="852" y2="128" stroke="#D9CDBA" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <!-- Bottom Row: Try-Test-Keep Loop -->
+          <text x="28" y="156" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#2B2622">B. AUTOMATED TRY-TEST-KEEP LOOP (WRITER AND GRADER STRICTLY SEPARATE)</text>
+          <rect x="28" y="172" width="180" height="68" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.6"/>
+          <text x="118" y="198" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">1. PROPOSE EDITS</text>
+          <text x="118" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Generate many candidates</text>
+          <line x1="208" y1="206" x2="254" y2="206" stroke="#3A2E26" stroke-width="2"/>
+          <polygon points="254,201 264,206 254,211" fill="#3A2E26"/>
+          <rect x="266" y="172" width="210" height="68" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.6"/>
+          <text x="371" y="198" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">2. SEALED CHECKER</text>
+          <text x="371" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#3A2E26">Unseen inputs &amp; cheat filters</text>
+          <line x1="476" y1="206" x2="522" y2="206" stroke="#3A2E26" stroke-width="2"/>
+          <polygon points="522,201 532,206 522,211" fill="#3A2E26"/>
+          <rect x="534" y="172" width="150" height="68" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.6"/>
+          <text x="609" y="198" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">3. KEEP BEST</text>
+          <text x="609" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Store verified winners</text>
+          <line x1="684" y1="206" x2="720" y2="206" stroke="#9A4A22" stroke-width="2"/>
+          <polygon points="720,201 730,206 720,211" fill="#9A4A22"/>
+          <rect x="732" y="172" width="120" height="68" rx="6" fill="#3A2E26"/>
+          <text x="792" y="198" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#FBF7F0">VERIFIED</text>
+          <text x="792" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#E4D8C5">99% correct</text>
+          <!-- Feedback loop arrow -->
+          <path d="M609 240 L609 276 L118 276 L118 248" fill="none" stroke="#8F7356" stroke-width="1.8"/>
+          <polygon points="113,250 118,240 123,250" fill="#8F7356"/>
+          <rect x="275" y="264" width="190" height="24" rx="12" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1"/>
+          <text x="370" y="280" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#5A4638">FEED WINNERS TO NEXT ROUND</text>
+        </svg>
+      </div>
+      <figcaption>When the writer and grader stay separate, cheating edits get rejected and verified winners improve each round.</figcaption>
+    </figure>
+
+    <p>Because try-test-keep loops reward whatever scores highest, weak tests invite shortcuts. In Google's <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>), models ignored plain-English storage limits until hard code checks stopped them (Measured). In <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>), models skipped real math by calling ready-made Python libraries until strict filters blocked them (Measured).</p>
+    <p>In our local lab of 80 candidates containing 20 deliberate cheats (Assumed), a shared weak checker passed all 20 cheats (Simulated). Its top winner had an error of 17.2922 on fresh inputs (Simulated). A sealed checker passed 0 cheats and picked a real routine running in 4.54 milliseconds with 0.000001 error (Simulated).</p>
+
+    <figure class="wp-plate">
+      <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Candidate code passing through a strict independent checking gate" loading="lazy">
+      <figcaption><strong>Plate 2 (Illustrative):</strong> Candidate edits pass through a sealed checking gate. Verified winners enter the archive while broken shortcuts are discarded.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PART 4 -->
+<section class="ck-sec" id="part-4">
+  <div class="rs-sh">
+    <p class="eb">Part 4 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16h14M5 16V9M10 16V5M15 16V11"/></svg>
+      <span>4. The testing delay wall, <i>and pairing learning software with hard guards</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Learning software writes a new code or chip edit in seconds. Exact chip simulators and final sign-off tools take hours or days, and real silicon takes months. Harvard CS249r calls this gap the <strong>Slow Testing Loop (C1)</strong>.</p>
+    <p>Rule P2 solves this with two stages. Stage 1 uses a fast, rough predictor to screen thousands of edits in minutes. Stage 2 sends only top survivors to the slow, exact tool. Systems such as <strong>CHIA</strong> (<code>arXiv:2606.27350</code>) wire both stages together across large server groups.</p>
+
+    <figure class="wp-fig">
+      <div class="wp-fig-head">
+        <span class="wp-fig-title">Diagram 3 · The Testing Delay Wall (Log Scale Comparison)</span>
+        <span class="wp-fig-tag">Order-of-Magnitude Gap</span>
+      </div>
+      <div class="wp-svg-wrap">
+        <svg viewBox="0 0 880 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart comparing testing delays from milliseconds for code to months for physical chips">
+          <rect x="0" y="0" width="880" height="275" rx="8" fill="#F4EDE1"/>
+          <text x="28" y="32" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">TIME TO TEST ONE CANDIDATE CHANGE (EACH STEP IS MUCH SLOWER)</text>
+          <!-- Bar 1 -->
+          <text x="28" y="74" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">1. Chip math code check</text>
+          <rect x="250" y="56" width="58" height="26" rx="4" fill="#C99A5B"/>
+          <text x="320" y="74" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Milliseconds (~5 ms) · Fast loop</text>
+          <!-- Bar 2 -->
+          <text x="28" y="118" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">2. Company code test suite</text>
+          <rect x="250" y="100" width="165" height="26" rx="4" fill="#8F7356"/>
+          <text x="427" y="118" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Seconds to minutes · Automated</text>
+          <!-- Bar 3 -->
+          <text x="28" y="162" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">3. Exact chip simulator</text>
+          <rect x="250" y="144" width="335" height="26" rx="4" fill="#5A4638"/>
+          <text x="597" y="162" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Hours to days · Needs fast Stage 1 filter</text>
+          <!-- Bar 4 -->
+          <text x="28" y="206" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9A4A22">4. Factory silicon tape-out</text>
+          <rect x="250" y="188" width="510" height="26" rx="4" fill="#9A4A22"/>
+          <text x="772" y="206" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#9A4A22">MONTHS</text>
+          <!-- Footer note -->
+          <rect x="28" y="232" width="824" height="28" rx="4" fill="#ECE4D5"/>
+          <text x="44" y="250" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#3A2E26">Local Lab 02 (24-hour budget): Two-stage screening tested 2,000 designs vs. 23 exact-only (86.96x) with 0 shipped faults (Simulated).</text>
+        </svg>
+      </div>
+      <figcaption>Fast predictors expand search volume by 86.96× in a 24-hour budget, but Stage 2 exact checks caught 15 faulty designs (75.0% false passes) before shipping (Simulated).</figcaption>
+    </figure>
+
+    <figure class="wp-plate">
+      <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="Fast rough filter screening candidate designs before slow exact chip approval" loading="lazy">
+      <figcaption><strong>Plate 3 (Illustrative):</strong> Candidate edits arrive in seconds. A fast rough filter trims the queue before slow exact chip tools run.</figcaption>
+    </figure>
+
+    <p>Public code collections miss private build rules and live failure patterns (<strong>C2</strong>). In <code>arXiv:2605.16517</code>, Google trained further on one trillion internal text pieces, build logs, and developer traces (Measured). In a blind test across 29,000+ developers, the tuned model raised submitted changes by 11% to 14% and kept code by 16.80% (Measured).</p>
+    <p>Even tuned controllers fail under sudden traffic bursts. Rule P1 puts a fixed, rule-based guard in front of live gear. In our 200-step burst simulation with a 50.0 ms delay cap (Assumed), the AI controller alone broke the cap 46 times with a 512.0 ms worst delay (Simulated). Adding a fixed guard cut violations to 0, held worst delay to 47.71 ms, and still lifted average work done by 8.1% over fixed rules alone (Simulated).</p>
+  </div>
+</section>
+
+<!-- PART 5 -->
+<section class="ck-sec" id="part-5">
+  <div class="rs-sh">
+    <p class="eb">Part 5 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3"/></svg>
+      <span>5. Company code, low-level chip math, <i>and measured industry gains</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Human review time is the tightest limit in large software teams. Sending unchecked edits floods engineers and ruins trust. Pre-checks and worked examples keep human review clean.</p>
+
+    <div class="wp-stat-row">
+      <div class="wp-stat rust"><b>500,000</b><span>Processor cores saved per quarter by Google ECO (Measured).</span></div>
+      <div class="wp-stat"><b>1,600+ / sec</b><span>Word pieces served across NVIDIA + Cerebras by Gimlet Labs (Measured).</span></div>
+      <div class="wp-stat"><b>$187.7M → $657M</b><span>Automotive chip-tool market forecast, 2026 to 2031 (Planning estimate).</span></div>
+      <div class="wp-stat"><b>$9.77B / $35B</b><span>Synopsys FY 2026 revenue and Ansys acquisition (Measured).</span></div>
+    </div>
+
+    <ul>
+      <li><strong>Google ECO (<code>arXiv:2605.16517</code>):</strong> Landed 6,400+ live code changes at &gt;99.5% success, saving 500,000 standard processor cores per quarter (Measured). In a 5,359-file Java test update (149,000+ lines), engineers accepted 87% unchanged (Measured). Google <strong>Mantis</strong> reached 92% bug precision (Measured).</li>
+      <li><strong>Google TF→JAX (<code>arXiv:2603.27296</code>):</strong> Multiple software workers moved old TensorFlow models to JAX 6.4× to 8× faster than manual teams (Measured).</li>
+      <li><strong>Low-level chip math code:</strong> <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) lifted correctness from 52% to 99% and speed from 0.71× to 1.22× on Level-1 tests, reaching up to 100% on Level-2 (Measured). <strong>Gimlet Labs</strong> split Meta's 816-billion-parameter Muse Spark Open model across an NVIDIA NVL72 rack and a Cerebras CS-3 chip (21.6 PB/s on-chip memory) to serve 1,600+ word pieces per second (Measured).</li>
+      <li><strong>Chip-drawing software and startups:</strong> Synopsys ($9.77B FY 2026 revenue, $35B Ansys deal), Cadence (<code>Cerebrus</code>), and Siemens lead physical chip tools. Startups such as <strong>ChipAgents</strong> ($21M, October 2025), Silimate, Ricursive, Cognichip, and Antegris automate early design and bug checks (Measured).</li>
+      <li><strong>Joint chip-and-software limit:</strong> Google's <strong>ArchAgent</strong> gained 0.9% single-core speed (SPEC 2006) and 5.3%+ multi-core speed on Google workloads (Measured). In our local lab, software tuning alone stopped at 124.27 trillion math steps per second on fixed 128 KB fast memory (Simulated). Sizing memory to 320 KB and data blocks to T=224 together reached 203.88 trillion steps per second, a 64.06% gain inside the same silicon area (Simulated).</li>
+    </ul>
+
+    <figure class="wp-fig">
+      <div class="wp-fig-head">
+        <span class="wp-fig-title">Diagram 4 · Real-World Measured Gains &amp; Market Growth</span>
+        <span class="wp-fig-tag rust">Verified Benchmarks</span>
+      </div>
+      <div class="wp-svg-wrap">
+        <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-panel chart showing Google ECO savings, Gimlet Labs serving speed, and Automotive chip-tool growth">
+          <rect x="0" y="0" width="880" height="300" rx="8" fill="#F4EDE1"/>
+          <!-- Panel 1 -->
+          <rect x="24" y="24" width="262" height="252" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.3"/>
+          <text x="42" y="50" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#5A4638">GOOGLE ECO LIVE CODE</text>
+          <text x="42" y="88" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="#9A4A22">500,000</text>
+          <text x="42" y="109" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Processor cores saved / quarter</text>
+          <rect x="42" y="132" width="226" height="16" rx="4" fill="#ECE4D5"/>
+          <rect x="42" y="132" width="224" height="16" rx="4" fill="#3A2E26"/>
+          <text x="42" y="166" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#2B2622">&gt;99.5% live success (6,400+ edits)</text>
+          <rect x="42" y="182" width="226" height="16" rx="4" fill="#ECE4D5"/>
+          <rect x="42" y="182" width="196" height="16" rx="4" fill="#8F7356"/>
+          <text x="42" y="216" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#2B2622">87% JUnit edits accepted as-is</text>
+          <text x="42" y="256" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">Source: arXiv:2605.16517 (Measured)</text>
+          <!-- Panel 2 -->
+          <rect x="309" y="24" width="262" height="252" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.3"/>
+          <text x="327" y="50" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#5A4638">GIMLET MULTI-VENDOR SERVING</text>
+          <text x="327" y="88" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="#2B2622">1,600+</text>
+          <text x="327" y="109" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Word pieces / sec (816B model)</text>
+          <rect x="327" y="134" width="106" height="58" rx="5" fill="#ECE4D5" stroke="#C9B9A3"/>
+          <text x="380" y="158" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#2B2622">NVIDIA NVL72</text>
+          <text x="380" y="177" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">Prompt read</text>
+          <text x="440" y="168" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="16" font-weight="700" fill="#9A4A22">+</text>
+          <rect x="447" y="134" width="106" height="58" rx="5" fill="#F6E9E1" stroke="#9A4A22"/>
+          <text x="500" y="158" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#9A4A22">CEREBRAS CS-3</text>
+          <text x="500" y="177" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#3A2E26">21.6 PB/s reply</text>
+          <text x="327" y="218" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#2B2622">Splits 1 model across 2 rival chips</text>
+          <text x="327" y="256" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">Source: Gimlet Labs (Measured)</text>
+          <!-- Panel 3 -->
+          <rect x="594" y="24" width="262" height="252" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.3"/>
+          <text x="612" y="50" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#5A4638">AUTO CHIP-TOOL MARKET</text>
+          <text x="612" y="88" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="700" fill="#2B2622">23.2% / yr</text>
+          <text x="612" y="109" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Steady yearly growth (2026–2031)</text>
+          <!-- Two vertical bars -->
+          <line x1="628" y1="214" x2="824" y2="214" stroke="#C9B9A3" stroke-width="1.3"/>
+          <rect x="652" y="182" width="56" height="32" rx="4" fill="#C99A5B"/>
+          <text x="680" y="175" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#2B2622">$187.7M</text>
+          <text x="680" y="232" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="#5A4638">2026</text>
+          <rect x="744" y="138" width="56" height="76" rx="4" fill="#9A4A22"/>
+          <text x="772" y="131" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#9A4A22">$657.0M</text>
+          <text x="772" y="232" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" fill="#5A4638">2031</text>
+          <text x="612" y="256" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">MarketsandMarkets (Planning est.)</text>
+        </svg>
+      </div>
+      <figcaption>Measured savings in live code, multi-vendor chip math serving, and projected growth in automotive chip-drawing tools.</figcaption>
+    </figure>
+
+    <div class="wp-plate-grid two">
+      <figure class="wp-plate">
+        <img src="assets/ai4sys_gpu_kernels_25d.jpg" alt="Low-level math chip grids and fast on-chip memory blocks" loading="lazy">
+        <figcaption><strong>Plate 4 (Illustrative):</strong> Automated low-level chip math code matches data blocks directly to fast on-chip memory.</figcaption>
+      </figure>
+      <figure class="wp-plate">
+        <img src="assets/ai4sys_chip_eda_25d.jpg" alt="Automated chip layout and wiring verification blocks on silicon" loading="lazy">
+        <figcaption><strong>Plate 5 (Illustrative):</strong> Chip-drawing tools verify wiring, memory size, and timing before factory production.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PART 6 -->
+<section class="ck-sec" id="part-6">
+  <div class="rs-sh">
+    <p class="eb">Part 6 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5a11 11 0 0 1 0 15M10 2.5a11 11 0 0 0 0 15"/></svg>
+      <span>6. Weather sensing, power grids, cooling, <i>and biology maps</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Data centers now consume city-scale electricity. At the same time, direct sensor models are changing weather forecasting, power planning, and biology. Partha Ranganathan's <code>#AI4Systems</code> notes and Open Compute Project 2026 talk highlight four measured shifts:</p>
+    <ul>
+      <li><strong>Direct satellite weather (WeatherNext 3, <code>arXiv:2609.03582</code>):</strong> Reads <strong>SatWeave</strong> data from 5 geostationary satellites across 17 light bands every 60 minutes (Measured). That gives a 1-hour delay, 5 hours fresher than physics-only models (Measured). Detail improves 5× (5 km temperature, 10 km wind and sun) and global rain error drops up to 50% using <strong>PARDIG</strong> radar targets (<code>arXiv:2611.13941</code>) (Measured).</li>
+      <li><strong>Precomputed biology maps:</strong> <strong>AlphaFold 2 and 3</strong> shared 200 million+ protein 3D shapes used by 3 million+ researchers in 190+ countries (Measured). <strong>AlphaGenome Atlas</strong> precomputed a 1-petabyte map of all 9 billion human DNA single-letter changes, covering the 98% of DNA that controls gene switching (Measured). <strong>AlphaGenome 2</strong> trained on 107 million+ single-cell profiles across 68 tissues (Measured).</li>
+      <li><strong>Site-specific cooling (Google Prometheus):</strong> Combines physics, past weather, and AI forecasts to size building cooling over a 15-year life (Measured).</li>
+      <li><strong>Power-grid shifting (Open Compute Project 2026):</strong> Standardizes 1 gigawatt of grid demand-response (shifting flexible training jobs when power is tight), 800-volt direct-current transformers, and direct liquid cooling (Measured).</li>
+    </ul>
+
+    <figure class="wp-fig">
+      <div class="wp-fig-head">
+        <span class="wp-fig-title">Diagram 5 · Sensor-to-Silicon Co-Design Flow</span>
+        <span class="wp-fig-tag">Physical World Loop</span>
+      </div>
+      <div class="wp-svg-wrap">
+        <svg viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow from weather, power grid, and biology sensors through fast models to hardware and cooling">
+          <rect x="0" y="0" width="880" height="265" rx="8" fill="#F4EDE1"/>
+          <text x="28" y="32" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">RAW PHYSICAL SIGNALS → FAST LEARNED MODELS → HARDWARE &amp; BUILDING ACTIONS</text>
+          <!-- Column 1: Sensors -->
+          <rect x="28" y="52" width="220" height="54" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <text x="44" y="75" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">WEATHER SATELLITES</text>
+          <text x="44" y="94" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">SatWeave · 1-hour fresh feed</text>
+          <rect x="28" y="118" width="220" height="54" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <text x="44" y="141" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">UTILITY POWER GRID</text>
+          <text x="44" y="160" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">1 GW shifting · 800-volt gear</text>
+          <rect x="28" y="184" width="220" height="54" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4"/>
+          <text x="44" y="207" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">BIOLOGY &amp; DNA LABS</text>
+          <text x="44" y="226" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">107M+ cells · 9B DNA letters</text>
+          <!-- Arrows 1 to 2 -->
+          <path d="M248 79 L298 118 M248 145 L298 145 M248 211 L298 172" fill="none" stroke="#8F7356" stroke-width="1.8"/>
+          <polygon points="296,140 306,145 296,150" fill="#8F7356"/>
+          <!-- Column 2: Fast Models -->
+          <rect x="308" y="72" width="246" height="146" rx="8" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.6"/>
+          <text x="431" y="102" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#1E1713">FAST LEARNED MODELS</text>
+          <text x="431" y="128" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">WeatherNext 3 (5× detail)</text>
+          <text x="431" y="152" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">Prometheus (15-year sizing)</text>
+          <text x="431" y="176" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="#3A2E26">AlphaGenome Atlas (1 PB map)</text>
+          <text x="431" y="202" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="600" fill="#9A4A22">CUTS DELAY &amp; SAMPLE BIAS</text>
+          <!-- Arrows 2 to 3 -->
+          <path d="M554 118 L604 79 M554 145 L604 145 M554 172 L604 211" fill="none" stroke="#9A4A22" stroke-width="1.8"/>
+          <polygon points="602,140 612,145 602,150" fill="#9A4A22"/>
+          <!-- Column 3: Hardware Actions -->
+          <rect x="614" y="52" width="238" height="54" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.4"/>
+          <text x="630" y="75" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#9A4A22">RIGHT-SIZED COOLING</text>
+          <text x="630" y="94" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#3A2E26">Save 18.61% build cost (Lab 07)</text>
+          <rect x="614" y="118" width="238" height="54" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.4"/>
+          <text x="630" y="141" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">FLEXIBLE CHIP SCHEDULING</text>
+          <text x="630" y="160" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">Pause training when grid peaks</text>
+          <rect x="614" y="184" width="238" height="54" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.4"/>
+          <text x="630" y="207" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#2B2622">INSTANT ATLAS LOOKUPS</text>
+          <text x="630" y="226" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#5A4638">9.99× lower query cost (Lab 07)</text>
+        </svg>
+      </div>
+      <figcaption>Our local lab confirms these savings: 1-hour weather data cut early error growth by 2.46×, site cooling saved $14.17M (18.61%) at 0.00037 outage risk, and precomputed DNA lookups cut query cost 9.99× (Simulated).</figcaption>
+    </figure>
+
+    <figure class="wp-plate">
+      <img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="Satellites, power grid transformers, liquid cooling, and server silicon connected together" loading="lazy">
+      <figcaption><strong>Plate 6 (Illustrative):</strong> Weather satellites, high-voltage power transformers, liquid cooling, and silicon chips now work as one coordinated system.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PART 7 -->
+<section class="ck-sec" id="part-7">
+  <div class="rs-sh">
+    <p class="eb">Part 7 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2l7 3v5c0 4.2-3 7-7 8-4-1-7-3.8-7-8V5l7-3z"/><path d="M7 10l2 2 4-4"/></svg>
+      <span>7. Who may rewrite live code, <i>and signed origin records</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Adding a chat box does not make a computer system self-running. Cheng Tan's framework (<code>arXiv:2607.21659</code>) divides control into five clear levels: <strong>Level 0</strong> (purpose), <strong>Level 1</strong> (safety design), <strong>Level 2</strong> (code), <strong>Level 3</strong> (rules), and <strong>Level 4</strong> (live actions). Humans must keep strict ownership of Levels 0 and 1. An AI must never redesign its own safety checker.</p>
+    <p>The Computing Community Consortium (CCC) November 2026 <em>Beyond Code</em> report warns that missing origin records create major copyright and licensing risks (Measured). Teams need a <strong>signed record of where each change came from</strong>, recording the prompt, license rules, and passed tests.</p>
+    <p>Partha Ranganathan's Open Compute Project 2026 talk tracked four adoption steps: <strong>Replicate</strong> (copy old tasks), <strong>Recombine</strong> (add AI help), <strong>Reimagine</strong> (build around AI), and <strong>Reinvent</strong> (bounded live self-revision). Most live systems at Google sit at <strong>Recombine</strong> today (Measured).</p>
+    <p>In our local queue lab, an automatic watchdog with a 2-second backup kept the longest waiting line 13.89× shorter than a 60-second human alert (180 vs. 2,500 requests) and dropped 0 requests vs. 1,160 (Simulated).</p>
+  </div>
+</section>
+
+<!-- PART 8 -->
+<section class="ck-sec" id="part-8">
+  <div class="rs-sh">
+    <p class="eb">Part 8 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M8 8v9"/></svg>
+      <span>8. Three kinds of evidence across all eight areas</span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>This table compares university research, company labs, and real live use side by side. The final column lists what still breaks.</p>
+    <div class="ck-tw">
+      <table>
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">University proof (Measured)</th><th scope="col">Company labs (Measured)</th><th scope="col">Real live use (Measured)</th><th scope="col">What is still missing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Try-test-keep search</strong></td><td>5×–13× faster expert balancing; 16%–35% spare-cloud savings (<code>2510.06189</code>).</td><td>AlphaEvolve and CodeEvolve discover new math and routing rules.</td><td>Live clusters still require human review and small staged rollouts.</td><td>Offline simulators often miss shared-data waiting jams.</td></tr>
+          <tr><td><strong>2. Slow testing loop</strong></td><td>Fast code edits hit slow exact simulators (<code>2602.15241</code>, C1/P2).</td><td>CHIA links fast and slow checks across mixed hardware (<code>2606.27350</code>).</td><td>Slow sign-off caps how many chip ideas teams can test.</td><td>Unchecked rough predictors pass 75% faulty designs (Simulated).</td></tr>
+          <tr><td><strong>3. Separate checker</strong></td><td>Writer and grader must never share state (<code>2602.15241</code>, C3/P3).</td><td>ArchAgent and Kernel Foundry caught models gaming weak tests.</td><td>Sealed, repeatable test rooms gate every merged edit.</td><td>Plain-English rules fail under search; hard code checks are required.</td></tr>
+          <tr><td><strong>4. Unwritten habits</strong></td><td>Private operating rules are missing from public text (C2/P1).</td><td>Google trained on 1 trillion internal text pieces and logs (<code>2605.16517</code>).</td><td>29,000+ developers: 11%–14% more changes, 16.80% more kept.</td><td>Prompts alone cannot replace private logs and fixed safety guards.</td></tr>
+          <tr><td><strong>5. Company code</strong></td><td>Single-pass rewrites fail when data layouts shift (<code>2603.27296</code>).</td><td>Multi-worker teams moved TF to JAX 6.4×–8× faster.</td><td>Google ECO saved 500,000 cores/quarter; Mantis hit 92% precision.</td><td>Firms without unified build tests overwhelm human reviewers.</td></tr>
+          <tr><td><strong>6. Chip math &amp; silicon</strong></td><td>Single-pass chip math code hits only 52% correctness (<code>2605.30359</code>).</td><td>Kernel Foundry hit 99% correctness; ArchAgent gained 5.3%+ multi-core.</td><td>Gimlet Labs hit 1,600+ word pieces/sec across NVIDIA + Cerebras.</td><td>Full-chip timing sign-off still relies on closed incumbent tools.</td></tr>
+          <tr><td><strong>7. Weather &amp; cooling</strong></td><td>Direct satellite feeds cut start delay and sample bias (<code>2609.03582</code>).</td><td>WeatherNext 3: 5× detail, 50% less rain error; AlphaGenome 1 PB map.</td><td>Prometheus 15-year cooling sizing; 1 GW U.S. grid shifting.</td><td>Live user replies are harder to pause than offline training runs.</td></tr>
+          <tr><td><strong>8. Live revision limits</strong></td><td>Levels 0–4 permission rules (<code>2607.21659</code>); CCC Nov 2026 report.</td><td>Automated Level-2 edits work offline inside sealed test rooms.</td><td>Most live Google systems remain at Recombine today.</td><td>No neutral standard signs code and chip edits with proof receipts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PART 9 -->
+<section class="ck-sec" id="part-9">
+  <div class="rs-sh">
+    <p class="eb">Part 9 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15l5-5 3 3 6-7"/><path d="M13 6h4v4"/></svg>
+      <span>9. 2027–2031: <i>five unbuilt opportunities (Planning estimate)</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Everything in this section is a 2027–2031 forecast (Planning estimate). Large incumbents hold patents on closed chip wiring tools, secret factory rule files, and light-beam server switches (Google accounts for 95% of optical switch shipments, Measured). Five open gaps sit cleanly outside those incumbent walls.</p>
+
+    <figure class="wp-fig">
+      <div class="wp-fig-head">
+        <span class="wp-fig-title">Diagram 6 · 2027–2031 Five Unbuilt Opportunities Horizon Map</span>
+        <span class="wp-fig-tag rust">Planning Estimate</span>
+      </div>
+      <div class="wp-svg-wrap">
+        <svg viewBox="0 0 880 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five unbuilt opportunities mapped across 2027 to 2031">
+          <rect x="0" y="0" width="880" height="355" rx="8" fill="#F4EDE1"/>
+          <!-- Timeline header -->
+          <text x="28" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#5A4638">FIVE OPEN GAPS OUTSIDE INCUMBENT PATENT WALLS</text>
+          <line x1="250" y1="54" x2="848" y2="54" stroke="#C9B9A3" stroke-width="1.5"/>
+          <text x="260" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#5A4638">2027</text>
+          <text x="405" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#5A4638">2028</text>
+          <text x="550" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#5A4638">2029</text>
+          <text x="695" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#5A4638">2030</text>
+          <text x="822" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#5A4638">2031</text>
+          <!-- Row 1 -->
+          <text x="28" y="92" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">1. Signed Origin Ledgers</text>
+          <rect x="260" y="70" width="330" height="34" rx="5" fill="#9A4A22"/>
+          <text x="274" y="91" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#FBF7F0">Neutral checkers &amp; license receipts (CCC)</text>
+          <!-- Row 2 -->
+          <text x="28" y="144" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">2. Multi-Vendor Translators</text>
+          <rect x="295" y="122" width="340" height="34" rx="5" fill="#3A2E26"/>
+          <text x="309" y="143" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#FBF7F0">Split models across rival chips cleanly</text>
+          <!-- Row 3 -->
+          <text x="28" y="196" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">3. Open Synthetic Chip Data</text>
+          <rect x="370" y="174" width="330" height="34" rx="5" fill="#5A4638"/>
+          <text x="384" y="195" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#FBF7F0">License-safe circuits &amp; tool logs (NSF)</text>
+          <!-- Row 4 -->
+          <text x="28" y="248" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">4. Grid &amp; Cooling Control</text>
+          <rect x="460" y="226" width="350" height="34" rx="5" fill="#8F7356"/>
+          <text x="474" y="247" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#FBF7F0">1 GW grid + weather + liquid cooling</text>
+          <!-- Row 5 -->
+          <text x="28" y="300" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#1E1713">5. L1–L4 Permission Guards</text>
+          <rect x="520" y="278" width="328" height="34" rx="5" fill="#C99A5B"/>
+          <text x="534" y="299" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="#1E1713">2-sec watchdogs &amp; safe live edit gates</text>
+          <!-- Footer -->
+          <text x="28" y="340" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="#5A4638">All five bars represent 2027–2031 planning estimates grounded in 2025–2026 published limits.</text>
+        </svg>
+      </div>
+      <figcaption>Value gathers first where verification is fast and savings show up directly on cloud or power bills, then moves into physical chips and bounded live revision.</figcaption>
+    </figure>
+
+    <ol>
+      <li><strong>Independent Checkers and Signed Origin Ledgers (2027–2029):</strong> Neutral audit tools that run formal checks and issue signed origin and license receipts for every generated edit.</li>
+      <li><strong>Chip-Neutral Multi-Vendor Serving Translators (2027–2029):</strong> Automated translators that split models across mixed chips from rival makers while proving matching math outputs.</li>
+      <li><strong>Open Synthetic Chip Datasets and Tool-Log Trainers (2028–2030):</strong> Clean-room pipelines that create checked synthetic circuits to solve the NSF chip-tool data shortage (<code>arXiv:2601.14541</code>).</li>
+      <li><strong>Joint Power-Grid, Liquid-Cooling, and Server Scheduling (2029–2031):</strong> One unified control tool linking hourly 5 km weather, cooling heat, and 1-gigawatt utility grid signals.</li>
+      <li><strong>Auditable Level 1–4 Permission Gatekeepers (2029–2031):</strong> Policy guards wrapping outside code tools with automatic 2-second watchdogs, small-batch rollbacks, and human sign-off checks.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- PART 10 -->
+<section class="ck-sec" id="part-10">
+  <div class="rs-sh">
+    <p class="eb">Part 10 of 10</p>
+    <h2 class="rs-h2 wp-sec-head">
+      <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="14" height="14" rx="2"/></svg>
+      <span>10. Five disproof tests, <i>and all eight local lab results</i></span>
+    </h2>
+  </div>
+  <div class="ck-prose" style="margin-top:16px">
+    <p>Before trusting any automated systems tool in live use, run five strict disproof tests:</p>
+    <ol>
+      <li><strong>Unseen-input cheat test (Lab 03):</strong> Run every winning edit on fresh random inputs inside a sealed test room. Reject any checker that passes even one shortcut.</li>
+      <li><strong>Stage 2 exact-check audit (Lab 02):</strong> Count how many rough-filter winners fail exact verification. Never ship without Stage 2 exact checks.</li>
+      <li><strong>Traffic-burst guard test (Lab 04):</strong> Push traffic beyond training limits and confirm the fixed guard holds 0 delay violations.</li>
+      <li><strong>Human review precision gate (Lab 05):</strong> Track what share of reviewed edits merge cleanly. Pause automated patch writing if precision drops below 90% (Assumed).</li>
+      <li><strong>Backup reaction drill (Lab 08):</strong> Trigger a live rule failure on purpose. Confirm the automatic watchdog restores queues within 2 seconds with 0 dropped requests (Assumed).</li>
+    </ol>
+
+    <h3 class="ck-ph">Summary of all eight local simulations (Simulated)</h3>
+    <div class="ck-tw">
+      <table>
+        <thead>
+          <tr><th scope="col">Lab</th><th scope="col">Topic</th><th scope="col">Limit key</th><th scope="col">Result (Simulated)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Lab 01</strong></td><td>Try-test-keep search</td><td><code>incentive_or_proxy_gap</code></td><td>Peak load 58.0% lower (278.51 → 117.0); spare-cloud cost 44.7% lower ($62.33 → $34.45); 0 missed deadlines.</td></tr>
+          <tr><td><strong>Lab 02</strong></td><td>Two-stage chip filter</td><td><code>feedback_or_delay</code></td><td>2,000 screened vs. 23 (86.96×); 5 valid designs vs. 0; 0 faulty shipped (75.0% faulty without Stage 2).</td></tr>
+          <tr><td><strong>Lab 03</strong></td><td>Separate writer &amp; grader</td><td><code>incentive_or_proxy_gap</code></td><td>Weak checker passed 20/20 cheats (error 17.2922); sealed checker passed 0/20 (4.54 ms valid winner).</td></tr>
+          <tr><td><strong>Lab 04</strong></td><td>AI plus fixed safety guard</td><td><code>information</code></td><td>AI alone: 46 cap breaks (512.0 ms max). With guard: 0 breaks (47.71 ms max), 8.1% more work done.</td></tr>
+          <tr><td><strong>Lab 05</strong></td><td>Company code &amp; moves</td><td><code>waiting_or_movement</code></td><td>Review precision 22.2% → 94.0%; core savings 71.67×; clean 10-file edits 10.7% → 87.0%; 7.3× speedup.</td></tr>
+          <tr><td><strong>Lab 06</strong></td><td>Chip math &amp; joint design</td><td><code>boundary_constraint</code></td><td>Joint design 203.88 vs. 124.27 software-only (+64.06%); guided search 98.0% vs. 63.5%; cache +14.02%.</td></tr>
+          <tr><td><strong>Lab 07</strong></td><td>Weather, cooling &amp; DNA</td><td><code>sample_support</code></td><td>Early error growth 2.46× lower; cooling build saved $14.17M (18.61%) at 0.00037 risk; DNA lookup 9.99× cheaper.</td></tr>
+          <tr><td><strong>Lab 08</strong></td><td>Automatic watchdogs</td><td><code>feedback_or_delay</code></td><td>2 s vs. 60 s backup: longest queue 13.89× shorter (2,500 → 180); over-limit time 16.62× shorter; 0 dropped.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="rs-close"><p class="eb">Next step</p><p class="rs-h2">Keep reading, or go to the weeks.</p><div class="rs-btns"><a class="ck-btn pri" href="syllabus.html">Open the next write-up</a><a class="ck-btn" href="library.html">See every page</a></div></footer>
+
+<footer class="rs-close">
+  <p class="eb">Next step</p>
+  <p class="rs-h2">Explore the slide decks or the weekly course.</p>
+  <div class="rs-btns">
+    <a class="ck-btn pri" href="deck.html">Open Course Slide Deck</a>
+    <a class="ck-btn" href="landscape-deck.html">Open Market Slide Deck</a>
+    <a class="ck-btn" href="index.html">Back to Home</a>
+    <a class="ck-btn" href="syllabus.html">Weekly Syllabus</a>
+  </div>
+</footer>
 </div>
 <script src="../kit/charts.js"></script>
 <script src="../kit/course.js"></script>

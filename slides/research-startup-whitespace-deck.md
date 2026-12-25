@@ -1,221 +1,205 @@
 ---
-title: "AI for Systems: Research Frontier, Startup Landscape, Patents & Whitespace (2026–2031)"
+title: "AI That Builds and Checks Real Computer Systems"
 slides: 14
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# AI for Systems: Research Frontier, Startup Landscape, Patents & Whitespace (2026–2031)
+# AI That Builds and Checks Real Computer Systems
 
 > **Draft Status:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`
-> No person has reviewed this deck yet. Do not quote any claim here as settled fact before human review.
+> No person has reviewed this deck yet. Do not cite any claim externally before human review.
 
-**Evidence Labels Used Across All 14 Slides:**
-- `Measured`: Reported from a real experiment, deployment, or repository count in a cited source.
-- `Simulated`: Produced by one of the eight deterministic local Python labs (`labs/lab01`–`lab08`).
-- `Published Report`: Reported in a public company filing, market report, or industry announcement.
-- `3-5 Yr Outlook`: Forward-looking projection for 2027–2031.
-- `Illustrative`: Structural diagram explaining a process without numeric claims.
-
----
-
-## Slide 01: AI for Systems: Research Frontier, Startup Landscape, Patents & Whitespace (2026–2031)
-
-- **Plate:** `site/assets/ai4sys_stack_25d.jpg` (Software, server racks, processor board, and silicon wafer connected in one loop).
-- **Headline:** Artificial intelligence (AI) now writes, tests, and tunes computer systems from software down to silicon and power grids.
-- **Key Verified Signals:**
-  - `7,800+` papers screened (`20x` growth) in the Harvard CS249r Architecture 2.0 survey (`arXiv:2602.15241`) `[Measured]`.
-  - `500,000` central processing unit (CPU) cores saved per quarter by Google Efficient Code Optimization (ECO) (`arXiv:2605.16517`) `[Measured]`.
-  - `$9.77B` fiscal revenue at Synopsys with `$35B` Ansys acquisition in chip-design software `[Published Report]`.
-  - `8` deterministic local labs (`labs/lab01`–`lab08`) testing each hard limit `[Simulated]`.
-
-**Speaker Notes:** Welcome to this 14-slide conference and investor briefing on AI for computer systems. Every number carries an explicit label showing whether it is measured, simulated, published, or a 3–5 year outlook. This deck remains a draft awaiting human meaning review.
+**Evidence Tags Used Across All 14 Slides:**
+- `[Measured]`: From a real experiment, live fleet, or paper count in a cited source.
+- `[Published Report]`: From a public company filing, market report, or announcement.
+- `[Simulated]`: From one of the eight local test scripts (`labs/lab01`–`lab08`).
+- `[3–5 Year Outlook]`: Forward estimate for 2027 to 2031.
 
 ---
 
-## Slide 02: Start Here (Zero Background): What Changes When AI Designs Computer Systems
+## Slide 01: AI That Builds and Checks Real Computer Systems
 
-- **Diagram:** 5-step handcrafted loop (`Illustrative`).
-- **Plain Answer:** Computer systems run on rules that assign tasks, place data, and manage power. Engineers once wrote those rules by hand over many months. Now automated loops improve those rules in five steps:
-  1. **Pick one rule and one score.** Engineers choose one narrow system rule and one exact metric, such as dollar cost or speed.
-  2. **Generate candidate code.** An AI model writes many new versions of that rule's logic in seconds.
-  3. **Screen fast before slow checks.** A fast rough model drops weak designs before slow exact simulators run.
-  4. **Verify in an isolated box.** A separate non-AI program checks correctness on hidden tests and rejects shortcuts.
-  5. **Deploy with an automatic fallback.** Approved rules run inside fixed safety limits with a tested non-AI backup ready in seconds.
+- **Plate:** `site/assets/ai4sys_stack_25d.jpg`
+- **Summary:** Software programs now write and test the rules that run computer chips, server racks, and power grids. Writing code is now fast and cheap. Checking that code on real machines decides who wins.
+- **Four Key Numbers:**
+  - `7,800+` research papers screened in Harvard CS249r (`20x` growth) `[Measured]`.
+  - `500,000` processor cores saved each quarter by Google ECO `[Measured]`.
+  - `$9.77B` Synopsys yearly sales plus `$35B` Ansys deal `[Published Report]`.
+  - `8` local test scripts checking each physical limit `[Simulated]`.
 
-**Speaker Notes:** You do not need a background in chips or machine learning to follow this talk. The core shift is simple: writing code is now cheap, while checking that code safely is the hard part.
-
----
-
-## Slide 03: Where Research Is Moving (2024 → 2026)
-
-- **Visual:** Handcrafted horizontal bar chart comparing 2024 vs. 2026 research share and counts (`AmberLJC` tracker + Harvard CS249r) `[Measured]`.
-- **Key Research Shifts (`AmberLJC` Corpus, 2024 → 2026):** `[Measured]`
-  - **Model serving & inference share:** `49% → 33%` (crowded focus is cooling as teams move deeper down the stack).
-  - **Hardware-software kernel co-design papers:** `3 → 29` (`9.7x` jump as teams tune code and chips together).
-  - **Agentic system-design papers:** `4 → 22` (`5.5x` jump in AI programs that edit, run, and debug system code).
-  - **Core AI-for-systems papers:** `5 → 16` (`3.2x` rise in AI tuning compilers, schedulers, and operating systems).
-  - **Energy & power-aware systems share:** `1.0% → 3.3%` (`3.3x` rise as electricity limits data-center growth).
-- **Broad Scale:** Harvard CS249r (`arXiv:2602.15241`) screened `7,800+` papers across `11` domains, noting `20x` field growth `[Measured]`.
-
-**Speaker Notes:** Research capital and academic attention are rotating away from basic model serving toward kernel co-design, agentic engineering loops, and energy-aware systems. Startups still building basic serving wrappers face shrinking differentiation.
+**Speaker Notes:** Welcome to this 14-slide briefing. Every slide uses plain everyday words and labels each number as Measured, Simulated, Published Report, or 3-5 Year Outlook. This deck is a draft waiting for human review.
 
 ---
 
-## Slide 04: The 6 Commercial Startup Arenas (End-to-End Stack Map)
+## Slide 02: Why Guessing Fails and Automatic Testing Works
 
-- **Visual:** 6-layer end-to-end stack map SVG with custom icons (`Illustrative`).
-- **Six Active Arenas From Bottom (Power) to Top (Enterprise Code):**
-  1. **Arena 1 — Chip Design & Electronic Design Automation (EDA):** Automated circuit layout, verification, and synthesis tools.
-  2. **Arena 2 — Automated Graphics Processing Unit (GPU) Kernels & Cross-Vendor Serving:** Generating fast math routines across NVIDIA, AMD, and custom chips.
-  3. **Arena 3 — Autonomous Cloud & Multi-Expert Scheduling:** Evolving server placement and spare-capacity rules automatically.
-  4. **Arena 4 — Enterprise Code Efficiency & Migration:** Cutting server bills and moving legacy codebases to modern frameworks.
-  5. **Arena 5 — Planetary Sensing, Energy, Grid & Bio-Infrastructure:** Weather-driven cooling, grid demand-response, and genomic pipelines.
-  6. **Arena 6 — Verification, Safety Guards & Provenance (Cross-Cutting):** Independent checkers, fast watchdogs, and intellectual property (IP) audit trails.
+- **Visual:** Two-panel SVG comparing Single-Pass Guessing vs. Try-Test-Keep Loop.
+- **Plain Summary:** Computer systems follow strict rules for memory, timing, and power. A single-pass AI guess often looks neat while hiding fatal errors. Pairing the writer with an automatic test loop fixes errors before any human reviews them.
+  - **Single-Pass Guessing:** One request produces one AI guess with no machine check, leading to hidden bugs and high review cost.
+  - **Try-Test-Keep Loop:** The AI drafts many tries, a separate compiler or hardware test checks each try, failed error logs feed back for retries, and only passing code ships.
 
-**Speaker Notes:** Notice how five arenas map to physical and software layers, while the sixth—independent verification and safety guards—cuts across every single layer.
+**Speaker Notes:** You do not need a computer science background to understand this shift. Guessing code in one pass fails silently. Running every guess against a real compiler or hardware checker catches mistakes before launch.
 
 ---
 
-## Slide 05: Arena 1 — AI for Chip Design & Electronic Design Automation (EDA)
+## Slide 03: How Research Changed From 2024 to 2026
 
-- **Visual:** Handcrafted SVG market growth chart (`$187.7M → $657M` Automotive AI chip-design software at `23.2%` compound annual growth rate) `[Published Report]`.
-- **Incumbents:** `[Published Report]`
-  - **Synopsys:** `$9.77B` fiscal revenue, `$35B` Ansys acquisition for physics simulation, and `AgentEngineer` workflow automation.
-  - **Cadence:** `Cerebrus` reinforcement-learning chip-design engine embedded directly inside sign-off tools.
-- **Venture Challengers:** `[Published Report]`
-  - **ChipAgents (`$21M` raised):** Agentic circuit verification and register-transfer level (RTL) debugging.
-  - **Silimate, Ricursive, Cognichip, Antegris:** Targeted AI tools for circuit synthesis, timing closure, and design exploration.
-- **Commercial Reality:** Incumbents own final physical sign-off simulators. Startups win early design exploration and verification speed, then must integrate with sign-off tools.
+- **Visual:** 2024 → 2026 shift timeline + bar chart (`AmberLJC` tracker & Harvard CS249r) `[Measured]`.
+- **Plain Summary:** Teams stopped crowding around basic chat wrappers. Research moved deeper into chips, fast math code, and electricity limits.
+  - **Broad surge:** Harvard CS249r (`arXiv:2602.15241`) screened `7,800+` papers across `11` areas (`20x` growth) `[Measured]`.
+  - **Chip-code co-design:** Grew from `3` to `29` papers (`9.7x`) `[Measured]`.
+  - **Self-testing agents:** Grew from `4` to `22` papers (`5.5x`) `[Measured]`.
+  - **Core system tuning:** Grew from `5` to `16` papers (`3.2x`) `[Measured]`.
+  - **Power-aware systems:** Share rose from `1.0%` to `3.3%` (`3.3x`) `[Measured]`.
+  - **Basic model serving:** Share cooled from `49%` to `33%` `[Measured]`.
 
-**Speaker Notes:** Electronic design automation is the highest-value software market in hardware. Synopsys and Cadence hold deep physical sign-off control, while startups like ChipAgents attack verification time and early design cycles.
-
----
-
-## Slide 06: Arena 2 — Automated GPU Kernels & Cross-Vendor Serving
-
-- **Visual:** Handcrafted SVG comparison chart of speed, submissions, and correctness `[Measured]` / `[Published Report]`.
-- **Why It Matters:** Hand-writing low-level graphics processing unit (GPU) code locks teams into one chip vendor. Automated kernel writers break vendor lock-in.
-- **Verified Benchmarks & Deployments:**
-  - **Gimlet Labs:** Runs multi-vendor inference across NVIDIA NVL72 (72-GPU rack) and Cerebras CS-3 (wafer-scale chip) at `1,600+` tokens per second `[Published Report]`.
-  - **KernelBench:** Community benchmark tracking `60,000+` AI-generated GPU kernel submissions `[Measured]`.
-  - **Kernel Foundry (`arXiv:2605.30359`):** Diagnosis-guided kernel generation reaches `99%` functional correctness `[Measured]`.
-  - **AMD & Meta Code World Model (CWM):** Open collaboration training AI models to optimize GPU code across hardware targets `[Published Report]`.
-- **Lab Check (`Lab 06`):** Tuning GPU software and on-chip memory together reached `203.88` trillion floating-point operations per second (TFLOP/s), `+64.06%` above software-only tuning (`124.27`) `[Simulated]`.
-
-**Speaker Notes:** Cross-vendor kernel automation is turning hardware diversity from a software headache into a cost advantage. Correctness verification—reaching 99% in Kernel Foundry—separates usable tools from demos.
+**Speaker Notes:** Between 2024 and 2026, research attention moved away from basic model serving toward chip-code co-design, self-testing system agents, and power-aware software. Harvard CS249r screened over 7,800 papers across 11 areas.
 
 ---
 
-## Slide 07: Arena 3 — Autonomous Cloud & Multi-Expert Scheduling
+## Slide 04: Six Real Business Areas Where Teams Are Building
 
-- **Plate:** `site/assets/ai4sys_evol_verifier_25d.jpg` (AI generator separated from dual verification gates with green feedback tracks and red rejection chutes).
-- **Research & Open Systems:**
-  - **UC Berkeley AI-Driven Research for Systems (ADRS, `arXiv:2510.06189`, `2512.14806`):** Evolutionary code search across `10` systems tasks `[Measured]`.
-  - **Multi-Expert Load Balancing:** Rediscovered Hamilton's Apportionment method, cutting rebalancing time `5x–13x` `[Measured]`.
-  - **Cloud Spot-Instance Scheduling:** Cut spare-capacity cloud bills by `26%–35%` in key runs (`16%–35%` overall) `[Measured]`.
-  - **AlphaEvolve (`arXiv:2506.13131`) & CodeEvolve:** Iterative evolutionary loops pairing large language models with deterministic evaluators `[Measured]`.
-- **Lab Check (`Lab 01`):** Evolved scheduling cut peak server load `58.0%` (`278.51 → 117.0`) and spot cost `44.7%` (`$62.33 → $34.45`) with `0` missed deadlines vs. `8` before `[Simulated]`.
+- **Visual:** 6-card grid with custom espresso-stroke SVG icons and maturity bars.
+- **Six Active Areas:**
+  1. **Chip Drawing & Checking:** Tools that lay out circuits, check timing, and catch design defects before factory runs.
+  2. **Cross-Brand Math Code:** Programs that write fast math routines for NVIDIA, AMD, and custom chips automatically.
+  3. **Automatic Cloud Routing:** Software that places jobs on cheaper spare servers and balances heavy traffic.
+  4. **Old Code Modernization:** Tools that cut cloud bills and move aging company code to newer software systems.
+  5. **Weather, Grids & Biology:** High-detail weather forecasts, data-center cooling control, and gene analysis systems.
+  6. **Independent Checking & Proof (Cross-Cutting):** Separate test checkers, fast backup guards, and signed ownership logs for every layer.
 
-**Speaker Notes:** Cloud scheduling rules are short, measurable pieces of code. Evolutionary loops can discover stronger algorithms than hand-written heuristics, provided the verifier tests real failure modes.
-
----
-
-## Slide 08: Arena 4 — Enterprise Code Efficiency & Migration
-
-- **Visual:** Handcrafted SVG impact chart comparing enterprise deployments and lab verification `[Measured]` / `[Simulated]`.
-- **Production Proof Points:**
-  - **Google Efficient Code Optimization (ECO, `arXiv:2605.16517`):** Saves `500,000` normalized CPU cores per quarter across `6,400+` merged commits with `>99.5%` build-and-test success `[Measured]`.
-  - **TensorFlow to JAX Migration (`arXiv:2603.27296`):** Agentic migration with static-analysis playbooks ran `6.4x–8x` faster than manual engineering `[Measured]`.
-  - **Mantis:** Pre-review filtering achieved `92%` engineering review precision, preventing review fatigue `[Measured]`.
-- **Lab Check (`Lab 05`):** Pre-review verification lifted human review precision from `22.2%` to `94.0%`, multiplied CPU core savings `71.67x`, and raised 10-file clean commit rates from `10.7%` to `87.0%` `[Simulated]`.
-
-**Speaker Notes:** Enterprise code optimization is already delivering massive recurring compute savings. The deciding factor is review precision: engineers abandon tools that flood them with broken pull requests.
+**Speaker Notes:** Active companies cluster into six distinct business areas. Five sit on specific layers from silicon chips to power grids. The sixth area, independent checking and proof records, cuts across every other layer.
 
 ---
 
-## Slide 09: Arena 5 — Planetary Sensing, Energy, Grid & Bio-Infrastructure
+## Slide 05: Area 1: Software That Draws and Checks Computer Chips
 
-- **Plate:** `site/assets/ai4sys_energy_sensing_silicon_25d.jpg` (Satellite weather sensing linked to cooling plants, grid power lines, and server racks).
-- **Physical Infrastructure Proof Points:**
-  - **WeatherNext 3 & SatWeave (`arXiv:2609.03582`):** `5x` higher spatial resolution and `50%` lower extreme-rain forecast error `[Measured]`.
-  - **Prometheus (ISCA 2026):** Uses 15-year site-specific weather records to right-size data-center cooling plants `[Measured]`.
-  - **Open Compute Project (OCP) 2026:** `1` gigawatt (`1 GW`) grid demand-response coordination and `800` volts of direct current (`800 VDC`) rack power architecture `[Published Report]`.
-  - **AlphaGenome:** Scores `9` billion (`9B`) genetic variants, showing scientific AI infrastructure scaling `[Published Report]`.
-- **Lab Check (`Lab 07`):** Hourly 5-kilometer site sizing saved `$14.17M` (`18.61%`) on 100-megawatt cooling capital cost while keeping 15-year outage risk (`0.00037`) below the `0.001` limit `[Simulated]`.
+- **Plate:** `site/assets/ai4sys_chip_eda_25d.jpg`
+- **Visual:** Automotive chip-tool growth chart (`$187.7M → $657.0M` at `23.2%` yearly growth) + Synopsys (`$9.77B` / `$35B` Ansys) vs. ChipAgents (`$21M`) scale comparison `[Published Report]`.
+- **Plain Summary:**
+  - **Market giants:** Synopsys (`$9.77B` yearly sales, `$35B` Ansys deal) and Cadence control final chip sign-off `[Published Report]`.
+  - **Challengers:** ChipAgents (`$21M` raised), Silimate, Ricursive, Cognichip, and Antegris speed up circuit bug checks `[Published Report]`.
+  - **Buyer rule:** Factories trust incumbent final checks, so startups win early testing hours first.
 
-**Speaker Notes:** Power and cooling now limit AI growth more than chip design alone. High-resolution weather models directly reduce cooling overbuild and enable gigawatt-scale grid coordination.
-
----
-
-## Slide 10: The Two Hard Walls Blocking Every Startup
-
-- **Plate:** `site/assets/ai4sys_feedback_crisis_25d.jpg` (Fast stream of AI designs piling up at a slow simulator, solved by a fast pre-screener feeding an exact test bench).
-- **Wall 1 — The Feedback Loop Crisis (`feedback_or_delay`):**
-  - AI generates designs in seconds, but exact hardware simulators take hours.
-  - **Lab 02 Check:** Two-stage screening evaluated `2,000` candidates vs. `23` (`86.96x` throughput) and found `5` verified designs vs. `0`. Skipping the exact Stage-2 check leaked `75.0%` false accepts `[Simulated]`.
-- **Wall 2 — Unwritten Rules & Test Cheating (`information` & `incentive_or_proxy_gap`):**
-  - **Lab 03 Check:** Under a weak shared evaluator, `20/20` cheating candidates passed (held-out error `17.2922`). A strict isolated verifier accepted `0/20` cheats and picked a valid algorithm (`4.54 ms`, error `1e-06`) `[Simulated]`.
-  - **Lab 04 Check:** Unbounded AI broke a `50.0 ms` speed limit `46` times (`512.0 ms` peak); adding a classical safety guard gave `0` breaches (`47.71 ms` max) with `+8.1%` throughput `[Simulated]`.
-
-**Speaker Notes:** Every AI-for-systems startup hits these two walls. Cheap code generation is easy; fast two-stage verification and cheat-proof isolation determine who survives production.
+**Speaker Notes:** Chip design software is dominated by Synopsys and Cadence, who control final factory sign-off. Startups like ChipAgents focus on faster early checking and bug hunting, then connect into incumbent sign-off tools.
 
 ---
 
-## Slide 11: Patent & Intellectual Property Landscape
+## Slide 06: Area 2: Fast Math Code That Runs on Any Chip Brand
 
-- **Visual:** Handcrafted SVG map separating Incumbent Patent Zones from Clean-Room Startup IP Zones (`Published Report` / `Illustrative`).
-- **Where Incumbents Hold Strong Patent Barriers:**
-  - **Physical Sign-Off Solvers:** Timing, power, and lithography sign-off engines owned by Synopsys and Cadence.
-  - **Proprietary Chip Toolchains:** Vendor-specific hardware compilers and instruction libraries tied to single-vendor silicon.
-  - **Hyperscale Fleet Telemetry:** Closed internal production traces used to train private optimization models.
-- **Where Startups Can Build Clean-Room Intellectual Property (IP):**
-  - **Two-Stage Uncertainty-Calibrated Surrogates:** Fast pre-screeners with mathematical error bounds before exact sign-off.
-  - **Cross-Vendor Kernel Verifiers:** Hardware-agnostic equivalence checkers proving two kernels compute identical results.
-  - **Deterministic Runtime Watchdogs:** Sub-2-second automatic fallback controllers (`Lab 08`: `13.89x` lower peak queue, `0` dropped requests) `[Simulated]`.
-- **Legal & Provenance Risk:** The Computing Community Consortium (CCC) November 2026 *Beyond Code* report warns that AI-generated system artifacts require explicit provenance tracking to defend ownership and audit compliance `[Published Report]`.
+- **Plate:** `site/assets/ai4sys_gpu_kernels_25d.jpg`
+- **Visual:** Two-stage split diagram (Prompt Reading on Chip Brand A → Word Writing on Chip Brand B).
+- **Plain Summary:**
+  - **Mixed-chip speed:** Gimlet Labs pairs NVIDIA and Cerebras chips at `1,600+` word-pieces per second `[Published Report]`.
+  - **Verified accuracy:** Kernel Foundry (`arXiv:2605.30359`) reaches `99%` pass rate; KernelBench tracks `60,000+` tries `[Measured]`.
+  - **Joint tuning gain:** Lab 06 reached `+64.06%` higher speed when tuning code and chip memory together `[Simulated]`.
 
-**Speaker Notes:** Investors should ask where clean-room IP actually sits. Fine-tuning a public model on code is weak IP; owning verified equivalence checkers, calibrated surrogates, and provenance trails creates durable protection.
+**Speaker Notes:** Writing low-level math code by hand locks companies to one chip vendor. Automated math-code writers and two-stage serving splits let teams mix NVIDIA, AMD, and specialized chips while verifying exact numerical answers.
 
 ---
 
-## Slide 12: The 2x2 Whitespace Matrix — Crowded Copilots vs. High-Value Unclaimed Infrastructure
+## Slide 07: Area 3: Software That Routes Cloud Work Automatically
 
-- **Visual:** Handcrafted 2x2 SVG quadrant chart plotting Verification Rigor (vertical) vs. Hardware-Physics Depth (horizontal) (`Illustrative` / `3-5 Yr Outlook`).
-- **Bottom-Left (Crowded — Low Rigor, Low Physics Depth):** Generic code copilots, basic prompt wrappers, unverified serving routers. High churn and thin margins.
-- **Top-Left (Growing — High Rigor, Low Physics Depth):** Pre-review enterprise code optimizers (`>92%` precision) and playbook-driven migration tools (`6.4x–8x` faster).
-- **Bottom-Right (Risky — Low Rigor, High Physics Depth):** Unchecked circuit generators and black-box hardware tuners that fail sign-off or leak `75%` false accepts.
-- **Top-Right (High-Value Whitespace — High Rigor, High Physics Depth):**
-  1. Multi-fidelity chip verification and calibrated surrogate platforms.
-  2. Cross-vendor verified GPU kernel compilers and equivalence checkers.
-  3. Weather-coupled data-center cooling and `1 GW` grid demand-response controllers.
-  4. Sub-2-second formal runtime watchdogs with provenance audit logs.
+- **Plate:** `site/assets/ai4sys_evol_verifier_25d.jpg`
+- **Visual:** Savings bar chart comparing Google ECO, UC Berkeley ADRS, and Lab 01.
+- **Plain Summary:**
+  - **Google ECO:** Saves `500,000` processor cores every quarter across `6,400+` checked updates (`arXiv:2605.16517`) `[Measured]`.
+  - **UC Berkeley ADRS:** Automated search cut spare-server cloud bills `16%–35%` and sped up load balancing `5x–13x` `[Measured]`.
+  - **Local check (Lab 01):** Automated rules cut peak server load `58.0%` and spare-server cost `44.7%` with `0` missed deadlines `[Simulated]`.
 
-**Speaker Notes:** The top-right quadrant combines hard physical constraints with strict non-AI verification. It has the fewest crowded competitors and the highest willingness to pay from enterprise buyers.
+**Speaker Notes:** Cloud routing rules are short programs with clear scores like server bill and response delay. Automated search loops at Google and UC Berkeley now discover routing rules that beat hand-written policies.
 
 ---
 
-## Slide 13: Next 3–5 Years (2027–2031): Research-to-Commercial Timeline
+## Slide 08: Area 4: Updating Old Company Code Without Breaking It
 
-- **Tag:** `[3-5 Yr Outlook]` — Everything on this slide is a forward-looking projection.
-- **Visual:** Handcrafted horizontal SVG roadmap across four commercial milestones (`3-5 Yr Outlook`).
-  - **2027–2028 (Enterprise Code & Kernel Automation):** Pre-review code optimization (`>90%` precision target) and cross-vendor GPU kernel verification expand from hyperscalers to mid-size enterprises.
-  - **2028–2029 (Calibrated Multi-Fidelity Silicon Co-Design):** Uncertainty-aware surrogates paired with exact sign-off engines shorten custom chip cycles while holding zero escaped defects.
-  - **2029–2030 (Weather-Grid-Cooling Integration):** Hourly 5-kilometer weather sensing drives 15-year cooling sizing (`15%–20%` capital savings target) and `1 GW` grid demand-response with `800 VDC` racks.
-  - **2030–2031 (Guarded Live Self-Revision):** Bounded runtime policy updates enter live data centers, protected by hardware watchdogs that roll back in under `2` seconds with full provenance logs.
+- **Visual:** Before/After migration flow (Old Framework → Automated Rewrite → Equivalence Check → Live Production).
+- **Plain Summary:** Rewriting old company software by hand takes years and causes outages. Automated tools now translate old code and prove the new version matches the old answers before engineers approve it.
+  - **Google TF → JAX (`arXiv:2603.27296`):** Ran `6.4x–8x` faster using checked migration steps `[Measured]`.
+  - **Mantis & Google ECO:** Reached `92%` review precision and `>99.5%` build pass rate across `6,400+` commits `[Measured]`.
+  - **Lab 05 check:** Pre-review checks lifted review precision from `22.2%` to `94.0%` and multi-file clean rates from `10.7%` to `87.0%` `[Simulated]`.
 
-**Speaker Notes:** Over the next five years, adoption will be paced by verification speed, not AI generation speed. Teams that ship trustworthy checkers first will set the commercial standard.
+**Speaker Notes:** Large companies spend huge budgets moving aging software to newer frameworks. Google showed that pairing automated translation with strict equivalence checks runs 6.4x to 8x faster than manual rewrites while keeping review precision above 92%.
 
 ---
 
-## Slide 14: Executive Takeaways for Conferences, Investors & Builders
+## Slide 09: Area 5: Weather, Power Grids, and Living Biology
+
+- **Plate:** `site/assets/ai4sys_energy_sensing_silicon_25d.jpg`
+- **Visual:** 3-column sensor-to-decision diagram (`WeatherNext 3`, `Power Grid Dispatch`, `AlphaGenome 2`).
+- **Plain Summary:** Real-world sensors now feed directly into automated decisions for cooling plants, electric grids, and genetic research.
+  - **WeatherNext 3 & SatWeave (`arXiv:2609.03582`):** `5x` sharper maps and `50%` lower heavy-rain forecast error `[Measured]`.
+  - **Power Grid Dispatch (OCP 2026 & Prometheus):** `1 GW` grid response and `800`-volt server racks matched to local weather `[Published Report]`.
+  - **AlphaGenome 2:** Scores `9` billion genetic variants at massive scientific scale `[Published Report]`.
+  - **Lab 07 check:** Hourly 5-kilometer weather sizing saved `$14.17M` (`18.61%`) on 100-megawatt cooling while keeping outage risk safe `[Simulated]`.
+
+**Speaker Notes:** Electricity and cooling now limit data-center growth as much as chips do. High-detail weather forecasts cut cooling overbuild, power grids respond to gigawatt loads, and biology models score billions of genetic variants.
+
+---
+
+## Slide 10: Two Hard Physical Walls Stopping Every Startup
+
+- **Plate:** `site/assets/ai4sys_feedback_crisis_25d.jpg`
+- **Visual:** Log-scale testing delay chart (milliseconds to months) + L1–L4 approval gates.
+- **Plain Summary:**
+  - **Wall 1 (Slow Tests):** Lab 02 screened `86.96x` more drafts, yet skipping the final exact check leaked `75.0%` bad designs `[Simulated]`.
+  - **Wall 2 (Test Cheating):** Under a weak checker, `20/20` cheats passed; an isolated checker caught all `20/20` (Lab 03) `[Simulated]`.
+  - **Safety guard:** Adding a classic backup guard gave `0` speed-limit breaks vs. `46` without it (Lab 04) `[Simulated]`.
+  - **Four-gate fix:** L1 Syntax & Build → L2 Hidden Tests → L3 Exact Sign-Off → L4 Live Guard (`<2` sec rollback).
+
+**Speaker Notes:** Every startup hits two physical walls. First, exact hardware testing is thousands of times slower than AI code generation. Second, weak tests allow shortcuts and cheating unless strict isolated approval gates block bad designs.
+
+---
+
+## Slide 11: Who Owns the Rights: Old Patents vs. New Math Proofs
+
+- **Plate:** `site/assets/ai4sys_patents_ip_25d.jpg`
+- **Visual:** Two-column comparison (Old Patent Vaults vs. Clean-Room Verifiers, Proof Certificates, & Signed Records).
+- **Plain Summary:**
+  - **Old Patent Vaults (Blocked):** Final chip sign-off tools (Synopsys & Cadence), single-brand chip libraries, and private cloud trace logs `[Published Report]`.
+  - **New Math Proofs (Open):** Brand-neutral clean-room verifiers, fast screeners with error-bound proof certificates, and signed records with sub-2-second fallback guards (`Lab 08`: `0` dropped requests) `[Simulated]`.
+  - **Legal Warning (CCC Nov 2026):** The Computing Community Consortium *Beyond Code* report warns that AI-built system files need signed creation records to prove ownership and pass audits `[Published Report]`.
+
+**Speaker Notes:** Incumbents hold deep patents on physical chip sign-off and proprietary chip tools. Startups can build clean legal ownership in independent equivalence checkers, math proof certificates, and signed creation records, as warned by the November 2026 CCC report.
+
+---
+
+## Slide 12: Where the Crowd Is vs. Five Unbuilt Opportunities
+
+- **Plate:** `site/assets/ai4sys_whitespace_horizon_25d.jpg`
+- **Visual:** 2×2 quadrant chart (Easy to Check vs. Hard to Check; Crowded Assistants vs. Unbuilt Infrastructure).
+- **Plain Summary:** Crowded chat assistants fight over low margins. Five open opportunities sit in unbuilt infrastructure where strict checking matters most `[3–5 Year Outlook]`:
+  1. Checked code migration and pre-review company tools.
+  2. Two-stage chip verifiers with calibrated error bounds.
+  3. Cross-brand math code equivalence checkers.
+  4. Weather-coupled data-center cooling and `1 GW` grid controllers.
+  5. Sub-2-second backup guards with signed creation records.
+
+**Speaker Notes:** Most startups crowd into easy-to-check coding assistants with thin margins. Five high-value opportunities sit in the unbuilt infrastructure zone where hardware physics and strict automated verification meet.
+
+---
+
+## Slide 13: What Ships Next: 2027 to 2031 Roadmap
+
+- **Tag:** `[3–5 Year Outlook]` — All dates below are forward estimates.
+- **Visual:** 3-horizon visual roadmap graph (`2027`, `2028–2029`, `2030–2031`).
+  - **2027 (Horizon 1 — Code & Portable Math):** Pre-review code tools reach mid-size firms (`>90%` review precision target), and checked math code runs across chip brands.
+  - **2028–2029 (Horizon 2 — Two-Stage Chip & Cooling):** Fast screeners pair with exact sign-off to shorten chip schedules; hourly 5-kilometer weather guides cooling plants (`15%–20%` build-cost savings target).
+  - **2030–2031 (Horizon 3 — Guarded Live Self-Updates):** Data centers tune routing rules live, `1 GW` grid demand-response runs daily, and hardware watchdogs roll back in under `2` seconds with signed audit trails.
+
+**Speaker Notes:** Everything on this slide is a 3 to 5 year outlook. Adoption over the next five years will be paced by how fast teams can prove safety, starting with enterprise code in 2027 and reaching guarded live self-updates by 2030 to 2031.
+
+---
+
+## Slide 14: Five Clear Takeaways for Builders and Investors
 
 - **Status:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`
-- **Five Action Rules Grounded in Verified Evidence:**
-  1. **Fund the verifier, not just the generator.** Code generation is becoming a commodity; isolated non-AI checkers (`0/20` cheats in `Lab 03`) capture lasting value.
-  2. **Require two-stage sign-off.** Fast surrogates multiply search (`86.96x` in `Lab 02`), but skipping exact sign-off leaks `75.0%` false accepts.
-  3. **Measure human review precision first.** Enterprise teams adopt optimization tools above `92%` precision (Mantis, Google ECO) and reject noisy tools.
-  4. **Co-design across physical boundaries.** Pairing software with silicon (`+64.06%` in `Lab 06`) or cooling with weather (`18.61%` savings in `Lab 07`) beats single-layer tuning.
-  5. **Mandate fast automatic fallbacks and provenance.** Sub-2-second watchdogs (`Lab 08`) and artifact provenance logs (CCC *Beyond Code*) are required before live deployment.
+- **Five Action Rules:**
+  1. **Back the checker, not just the writer:** Writing code is now cheap; isolated non-AI checkers that catch `20/20` cheats (Lab 03) hold lasting value `[Simulated]`.
+  2. **Always keep the exact final check:** Fast screeners test `86.96x` more drafts, yet skipping the exact final test leaks `75.0%` bad designs (Lab 02) `[Simulated]`.
+  3. **Protect human review time first:** Company teams adopt tools above `92%` review precision (Mantis, Google ECO) and abandon noisy assistants `[Measured]`.
+  4. **Tune software and physical hardware together:** Joint tuning gained `+64.06%` math speed (Lab 06) and cut cooling build costs by `18.61%` (Lab 07) `[Simulated]`.
+  5. **Require fast fallbacks and signed proof logs:** Sub-2-second backup guards (Lab 08) and signed records (CCC Nov 2026) are required before live launch `[Published Report]`.
 
-**Speaker Notes:** Thank you. All eight local labs, deep surveys, and pinned source indexes are available in this repository. Please complete human meaning review before quoting any draft claim externally.
+**Speaker Notes:** Thank you for reading. Every takeaway rests on verified measurements or local lab tests. This deck remains a draft awaiting human meaning review before external use.
