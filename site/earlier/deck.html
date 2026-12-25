@@ -79,7 +79,7 @@
       transition: background 0.15s, color 0.15s;
       white-space: nowrap;
     }
-    .nav-link:hover { background: rgba(251, 248, 242, 0.12); color: #fff; }
+    .nav-link:hover { background: rgba(251, 248, 242, 0.12); color: #fbf8f2; }
 
     .ctrl-btn, .slide-select {
       background: rgba(251, 248, 242, 0.1);
@@ -95,7 +95,7 @@
       white-space: nowrap;
     }
     .ctrl-btn:hover, .slide-select:hover { background: rgba(251, 248, 242, 0.2); border-color: var(--crema); }
-    .ctrl-btn.active { background: var(--rust); border-color: var(--crema); color: #fff; }
+    .ctrl-btn.active { background: var(--rust); border-color: var(--crema); color: #fbf8f2; }
     .slide-select { background: var(--espresso-deep); max-width: 260px; }
 
     .progress-track {
@@ -376,7 +376,7 @@
     }
     .closing-btn {
       background: var(--rust);
-      color: #fff;
+      color: #fbf8f2;
       text-decoration: none;
       font-family: var(--font-cond);
       font-size: 15px;
@@ -468,7 +468,7 @@
 
     @media print {
       .deck-bar, .progress-track, .speaker-notes-panel { display: none !important; }
-      body, html { background: #fff; }
+      body, html { background: #fbf8f2; }
       .stage { padding: 0; display: block; }
       .deck-viewport { transform: none !important; width: auto; height: auto; }
       .slide {
@@ -482,10 +482,22 @@
       }
     }
   
-    body.projector-mode { --paper:#ffffff; --sheet:#ffffff; --sand:#f4f4f4; --ink:#000000; --espresso:#111111; --muted:#2d2d2d; }
+    body.projector-mode { --paper:#fbf8f2; --sheet:#fbf8f2; --sand:#f4f4f4; --ink:#000000; --espresso:#111111; --muted:#2d2d2d; }
     body.projector-mode .slide { border:2px solid #111; box-shadow:none; }
     .timer-pill { font-family:Consolas,monospace; font-size:0.8rem; background:#29201a; color:#e3b98f; border:1px solid #6b5748; border-radius:6px; padding:4px 9px; cursor:pointer; }
     </style>
+<style id="s2s-house-kit">
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
+body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif}
+code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
 </head>
 <body>
   <header class="deck-bar">
