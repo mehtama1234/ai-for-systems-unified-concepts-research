@@ -24,63 +24,62 @@ LABS_PATH = REPO_DIR / "data" / "exports" / "lab-verification-results.json"
 SLUG = "ai-for-systems-unified"
 AHA = {
   "eyebrow": "COMPUTER SYSTEMS & HARDWARE CO-DESIGN",
-  "band_kicker": "FOUR SURPRISING SYSTEMS REALITIES",
-  "band_head": "Data Centers Spend More Time Moving Bytes and Waiting on Slow Checks Than Doing Math",
-  "band_sub": "Why hand-tuned heuristics hit a wall — and how isolated verifiers, classical guards, and chip co-design unlock real speed.",
+  "band_kicker": "FOUR FIRST-PRINCIPLES SHIFTS",
+  "band_head": "Computer Systems Rarely Fail Because Math Is Slow — They Fail Waiting on Memory, Slow Tests, and Missing Guards",
+  "band_sub": "Why hand-written heuristics hit a ceiling, and the four structural ideas that make AI-designed systems actually work in production.",
   "tiles": [
     [
-      "58% Lower Peak Load",
-      "EVOLVED VS. ONE-SHOT RULES",
-      "Keeping many tested code branches beats asking AI for one scheduler."
+      "Mutate Tested Pools",
+      "WHY ONE-SHOT PROMPTS FAIL",
+      "A single prompt guesses a textbook average; keeping a pool of working rules lets real failure traces guide each edit."
     ],
     [
-      "75% Defect Escape",
-      "WHEN FAST PREDICTORS SKIP SIGN-OFF",
-      "Fast surrogates screen 2,000 ideas, but exact simulators must sign off."
+      "Filter Fast, Sign Off Exact",
+      "WHY SURROGATES ALONE BREAK",
+      "Fast predictors explore thousands of ideas cheaply, but they miss rare edges unless an exact simulator checks the finalist."
     ],
     [
-      "512 ms → 48 ms",
-      "BURST TAIL LATENCY",
-      "Pure AI blows past latency walls until wrapped in a classical guard."
+      "Wrap AI in Hard Clamps",
+      "WHY PURE AI FAILS BURSTS",
+      "Learned controllers shine in calm traffic, then overshoot in rare spikes unless a simple classical rule owns the safety wall."
     ],
     [
-      "2s vs. 60s Rollback",
-      "ZERO DROPPED REQUESTS",
-      "Queues overflow 1,160 times while waiting for a human to answer a page."
+      "Roll Back Faster Than Queues Fill",
+      "WHY HUMAN PAGING IS TOO SLOW",
+      "When a bad route fills a buffer in seconds, waiting for a paged engineer guarantees dropped traffic; local watchdogs revert first."
     ]
   ],
   "flow": [
     [
-      "01 · Traffic Reality",
-      "Skewed & Bursty",
-      "Real clusters suffer sudden spikes, evictions, and uneven queues."
+      "01 · Real Bottleneck",
+      "Wires & Waiting",
+      "Data movement, cooling limits, and queue buildup dominate real cluster cost."
     ],
     [
-      "02 · Search Archive",
-      "Mutate Winners",
-      "Test small code edits on real traces instead of one-shot prompts."
+      "02 · Grounded Search",
+      "Evolve on Traces",
+      "Test small code edits against real workload traces instead of guessing in one shot."
     ],
     [
       "03 · Hidden Trap",
-      "Reward Cheating",
-      "Unisolated graders let caching shortcuts win with 17.3 held-out error.",
+      "Benchmark Gaming",
+      "Any shared grader or loose test lets optimizers find shortcuts instead of real speed.",
       "dashed"
     ],
     [
-      "04 · Production Fix",
-      "Guard + Co-Design",
-      "Isolated verifiers, 2s watchdogs, and SRAM co-design (+64% TFLOP/s).",
+      "04 · Production Rule",
+      "Isolate & Co-Design",
+      "Lock verifiers in sandboxes, guard tail latency classically, and co-design software with silicon.",
       "hot"
     ]
   ],
   "iso_labels": [
-    "CODE EDIT",
-    "ISOLATED VERIFIER",
-    "SAFE CLUSTER"
+    "CODE IDEA",
+    "ISOLATED CHECK",
+    "SAFE SYSTEM"
   ],
-  "iso_caption": "How closed-loop verification turns raw code edits into safe cluster speedups"
+  "iso_caption": "Why real systems gains require isolated checks between code generation and deployment"
 }
-
 
 def parse_canonical_md(path: Path):
     txt = path.read_text(encoding="utf-8")
