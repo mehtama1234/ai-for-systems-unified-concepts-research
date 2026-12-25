@@ -9,7 +9,7 @@ claims_allowed: false
 **Evidence Tags:**
 - `[Measured]`: From a real experiment, live fleet, or published study in a cited source.
 - `[Published Report]`: From a public company filing, market report, or announcement.
-- `[Simulated]`: From one of the local verification scripts (`labs/lab01`–`lab08`).
+- `[Simulated]`: From the repository's deterministic local physics and control verification simulations.
 - `[3–5 Year Outlook]`: Forward estimate for 2027 to 2031.
 
 ---

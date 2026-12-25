@@ -69,6 +69,32 @@ AHA = {
   "iso_caption": "Why real systems gains require isolated checks between code generation and deployment"
 }
 
+TOPIC_KICKERS = {
+  "01": "PHYSICAL BOTTLENECKS · FIRST PRINCIPLES",
+  "02": "EVOLUTIONARY SEARCH · FIRST PRINCIPLES",
+  "03": "FAST SCREENING & EXACT SIGN-OFF · FIRST PRINCIPLES",
+  "04": "ISOLATED VERIFICATION · FIRST PRINCIPLES",
+  "05": "HYBRID SAFETY CLAMPS · FIRST PRINCIPLES",
+  "06": "AUTOMATED CODE GATES · FIRST PRINCIPLES",
+  "07": "SOFTWARE–SILICON CO-DESIGN · FIRST PRINCIPLES",
+  "08": "LOCAL PHYSICAL SENSING · FIRST PRINCIPLES",
+  "09": "AUTOMATIC FALLBACK AUTHORITY · FIRST PRINCIPLES",
+  "10": "VERIFIED TEST HARNESSES · STRATEGIC OUTLOOK",
+}
+
+SHORT_KICKERS = {
+  "01": "PHYSICAL BOTTLENECKS",
+  "02": "EVOLUTIONARY SEARCH",
+  "03": "FAST SCREENING & EXACT SIGN-OFF",
+  "04": "ISOLATED VERIFICATION",
+  "05": "HYBRID SAFETY CLAMPS",
+  "06": "AUTOMATED CODE GATES",
+  "07": "SOFTWARE–SILICON CO-DESIGN",
+  "08": "LOCAL PHYSICAL SENSING",
+  "09": "AUTOMATIC FALLBACK AUTHORITY",
+  "10": "VERIFIED TEST HARNESSES",
+}
+
 def parse_canonical_md(path: Path):
     txt = path.read_text(encoding="utf-8")
     doc_title, doc_meta = "", ""
@@ -169,7 +195,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
         prose = "".join(f"<p class='s2s-prose'>{html.escape(p)}</p>" for p in s["paragraphs"])
         sec_blocks.append(
             f'<article class="s2s-chapter" id="sec-{s["num"]}">'
-            f'<div class="s2s-kicker">CHAPTER {s["num"]} · HAND-WRITTEN FIRST PRINCIPLES</div>'
+            f'<div class="s2s-kicker">{html.escape(TOPIC_KICKERS.get(s["num"], "FIRST PRINCIPLES"))}</div>'
             f'<h2>{html.escape(s["head"])}</h2>'
             f'<p class="s2s-sub"><em>{html.escape(s["sub"])}</em></p>'
             f'<div class="s2s-why-box"><span class="s2s-why-label">DEEP WHY-QUESTION</span><p>{html.escape(f.get("Why-Question", ""))}</p></div>'
@@ -265,7 +291,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
         note = f.get("Speaker note", "")
         slides.append(
             f'<section class="slide" data-title="{html.escape(s["head"])}">'
-            f'<div class="slide-kicker">MODULE {s["num"]} OF {len(sections):02d} · DEEP FIRST PRINCIPLES</div>'
+            f'<div class="slide-kicker">{html.escape(TOPIC_KICKERS.get(s["num"], "FIRST PRINCIPLES"))}</div>'
             f'<h2>{html.escape(s["head"])}</h2>'
             f'<p class="slide-sub"><em>{html.escape(s["sub"])}</em></p>'
             f'<div class="why-strip"><span class="why-tag">WHY-QUESTION</span> {html.escape(f.get("Why-Question", ""))}</div>'
@@ -326,7 +352,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
 </head>
 <body>
 <div class="deck-bar">
-  <span id="counter">Slide 1 / {len(slides)}</span>
+  <span id="counter">AI for Systems · Overview</span>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
     <button onclick="go(-1)">Prev</button>
     <button onclick="go(1)">Next</button>
@@ -342,7 +368,8 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
   function show(i) {{
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-    document.getElementById('counter').textContent = 'Slide ' + (cur + 1) + ' / ' + slides.length;
+    const title = slides[cur].getAttribute('data-title') || 'Overview';
+    document.getElementById('counter').textContent = 'AI for Systems · ' + title;
   }}
   function go(d) {{ show(cur + d); }}
   document.addEventListener('keydown', e => {{
@@ -395,7 +422,7 @@ def render_derived_markdown(doc_title, doc_meta, sections):
         "",
         "---",
         "",
-        f"## Slide 01 · {doc_title}",
+        f"## {doc_title}",
         "",
         f"*{sections[0]['sub'] if sections else ''}*",
         "",
@@ -407,7 +434,7 @@ def render_derived_markdown(doc_title, doc_meta, sections):
         sl_lines.extend([
             "---",
             "",
-            f"## Slide {idx:02d} · {s['head']}",
+            f"## {s['head']}",
             "",
             f"*{s['sub']}*",
             "",
@@ -444,14 +471,14 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
         f = s["fields"]
         chapter_cards.append(
             f'<a class="s2s-mod-card" href="whitepaper.html#sec-{s["num"]}">'
-            f'<div class="s2s-kicker">CHAPTER {s["num"]}</div>'
+            f'<div class="s2s-kicker">{html.escape(SHORT_KICKERS.get(s["num"], "FIRST PRINCIPLES"))}</div>'
             f'<h3>{html.escape(s["head"])}</h3>'
             f'<p class="s2s-mod-why">{html.escape(f.get("Why-Question", ""))}</p>'
             f'<p class="s2s-mod-take"><strong>Takeaway:</strong> {html.escape(f.get("Takeaway", ""))}</p>'
             f'</a>'
         )
 
-    lab_note = f"{len(labs)} Verified Zero-GPU Labs" if labs else "40 Audited Startups ($23.14B)"
+    lab_note = f"{len(labs)} Verified Zero-GPU Checks" if labs else "40 Audited Startups ($23.14B)"
     out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -513,7 +540,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
     <div class="s2s-meta-strip">
       <span class="s2s-pill">review_status: draft_awaiting_meaning_review</span>
       <span class="s2s-pill">claims_allowed: false</span>
-      <span class="s2s-pill">{len(sections)} Hand-Written Chapters</span>
+      <span class="s2s-pill">{len(sections)} First-Principles Topics</span>
       <span class="s2s-pill">{lab_note}</span>
     </div>
   </header>
@@ -524,7 +551,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
   </section>
   {plates_block}
   <section style="margin-top:28px;">
-    <div class="s2s-kicker">ALL CANONICAL CHAPTERS · CLICK ANY CARD TO JUMP INTO THE WHITEPAPER</div>
+    <div class="s2s-kicker">CORE FIRST-PRINCIPLES TOPICS · CLICK ANY CARD TO JUMP INTO THE WHITEPAPER</div>
     <div class="s2s-mod-grid">{"".join(chapter_cards)}</div>
   </section>
   <footer>Rendered directly from hand-written content/first-principles-canonical.md using official Sense-to-Silicon (s2s) tokens and self-hosted Fraunces, Inter Tight, and JetBrains Mono fonts.</footer>
