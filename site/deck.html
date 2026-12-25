@@ -1,45 +1,2233 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A 16-slide conference talk: AI for computer systems · AI for Systems</title>
-<meta name="description" content="This is the course told as a conference talk, one slide at a time.">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/boards.css">
-<link rel="stylesheet" href="../kit/course.css">
-<link rel="stylesheet" href="../kit/slides.css">
-<link rel="stylesheet" href="../kit/math/katex.min.css">
-<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI for Systems — Checked Loops From Fleet Code to Silicon and Planet-Scale Infrastructure</title>
+  <meta name="description" content="Conference keynote deck on checked AI loops that design, verify, and safely tune fleet code, computer chips, math kernels, and planet-scale data center infrastructure." />
+  <style>
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('../kit/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: italic;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('../kit/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+      src: url('../kit/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Condensed';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Condensed';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2');
+    }
+
+    :root {
+      --paper: #F4EDE1;
+      --sheet: #FBF7F0;
+      --sand: #ECE4D5;
+      --sand-deep: #E4D8C5;
+      --frame: #D9CDBA;
+      --frame-strong: #C9B9A3;
+      --caramel: #C99A5B;
+      --tan: #8F7356;
+      --mocha: #5A4638;
+      --espresso: #3A2E26;
+      --espresso-mid: #2B2622;
+      --espresso-deep: #1E1713;
+      --rust: #9A4A22;
+      --rust-soft: #F6E9E1;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--espresso-mid);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Top Chrome Bar */
+    .deck-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      background: var(--espresso);
+      color: var(--sheet);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 100;
+      border-bottom: 2px solid var(--espresso-deep);
+      gap: 10px;
+      font-size: 13px;
+    }
+    .deck-bar-left, .deck-bar-center, .deck-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-pill {
+      font-family: var(--font-cond);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-size: 14px;
+      padding-right: 10px;
+      border-right: 1px solid rgba(251, 247, 240, 0.22);
+      white-space: nowrap;
+    }
+    .nav-link {
+      color: rgba(251, 247, 240, 0.9);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(251, 247, 240, 0.14); color: var(--sheet); }
+
+    .ctrl-btn, .slide-select {
+      background: rgba(251, 247, 240, 0.11);
+      color: var(--sheet);
+      border: 1px solid rgba(251, 247, 240, 0.26);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover, .slide-select:hover {
+      background: rgba(251, 247, 240, 0.2);
+      border-color: var(--caramel);
+    }
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--caramel);
+      color: var(--sheet);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .slide-select {
+      background: var(--espresso-deep);
+      max-width: 280px;
+      text-overflow: ellipsis;
+    }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--caramel);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 52px; left: 0; right: 0;
+      height: 4px;
+      background: var(--frame);
+      z-index: 99;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--rust);
+      width: 6.25%;
+      transition: width 0.25s ease;
+    }
+
+    /* Stage & 16:9 Slide Frame */
+    .stage {
+      padding: 66px 20px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-viewport {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      background: var(--sheet);
+      border: 1.5px solid var(--frame);
+      border-radius: 6px;
+      box-shadow: 0 20px 54px rgba(58, 46, 38, 0.14), 0 2px 8px rgba(58, 46, 38, 0.08);
+      padding: 24px 36px 18px 36px;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: var(--espresso);
+      color: var(--sheet);
+      border-color: var(--espresso-deep);
+      box-shadow: 0 24px 60px rgba(30, 23, 19, 0.36);
+    }
+
+    /* Slide Header */
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1.5px solid var(--frame);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .slide.dark .slide-head { border-bottom-color: rgba(201, 154, 91, 0.32); }
+
+    .kicker {
+      font-family: var(--font-cond);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 2px;
+    }
+    .kicker.focal { color: var(--rust); }
+    .slide.dark .kicker { color: var(--caramel); }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--espresso-deep);
+      letter-spacing: -0.01em;
+    }
+    .slide.dark .slide-title { color: var(--sheet); }
+
+    .slide-sub {
+      margin: 5px 0 0;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.36;
+      color: var(--mocha);
+      max-width: 1020px;
+    }
+    .slide.dark .slide-sub {
+      color: rgba(251, 247, 240, 0.88);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .ev-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--frame-strong);
+      background: var(--sand);
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+    .ev-badge.focal {
+      background: var(--rust-soft);
+      border-color: var(--rust);
+      color: var(--rust);
+    }
+    .ev-badge.outlook {
+      background: var(--espresso);
+      border-color: var(--espresso-deep);
+      color: var(--caramel);
+    }
+    .slide.dark .ev-badge {
+      background: rgba(201, 154, 91, 0.15);
+      border-color: rgba(201, 154, 91, 0.45);
+      color: var(--caramel);
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 11px;
+      min-height: 0;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 20px;
+      align-items: center;
+      height: 100%;
+    }
+    .two-col.even { grid-template-columns: 1fr 1fr; }
+    .two-col.wide-left { grid-template-columns: 1.16fr 1fr; }
+    .two-col.wide-right { grid-template-columns: 0.92fr 1.18fr; }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kpi-box {
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(201, 154, 91, 0.35);
+      border-top: 3px solid var(--caramel);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .kpi-box.focal { border-top-color: var(--rust); }
+    .kpi-box.light {
+      background: var(--paper);
+      border: 1px solid var(--frame);
+      border-top: 3px solid var(--espresso);
+    }
+    .kpi-box.light.focal {
+      background: var(--rust-soft);
+      border-color: var(--frame-strong);
+      border-top-color: var(--rust);
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--caramel);
+      margin-bottom: 2px;
+    }
+    .kpi-box.light .kpi-num { color: var(--espresso-deep); }
+    .kpi-box.light.focal .kpi-num { color: var(--rust); }
+    .kpi-desc {
+      font-size: 12px;
+      line-height: 1.36;
+      color: rgba(251, 247, 240, 0.9);
+    }
+    .kpi-box.light .kpi-desc { color: var(--espresso-mid); }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--frame);
+      border-top: 3px solid var(--espresso);
+      border-radius: 6px;
+      padding: 10px 13px;
+    }
+    .card.focal { border-top-color: var(--rust); background: var(--rust-soft); }
+    .card.caramel { border-top-color: var(--caramel); }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--tan);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card.focal .card-kicker { color: var(--rust); }
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      margin: 0 0 3px;
+      color: var(--espresso-deep);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--espresso-mid);
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--espresso-mid);
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--espresso);
+    }
+    .bullets li.focal::before { background: var(--rust); }
+    .bullets strong { color: var(--espresso-deep); }
+
+    .plate-frame {
+      margin: 0;
+      background: var(--sand);
+      border: 1.5px solid var(--frame-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide.dark .plate-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(201, 154, 91, 0.42);
+    }
+    .plate-frame img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+    .plate-frame.compact img { height: 195px; }
+    .plate-frame.hero-plate img { height: 325px; }
+    .plate-cap {
+      padding: 6px 11px;
+      font-size: 11px;
+      line-height: 1.32;
+      color: var(--mocha);
+      border-top: 1px solid var(--frame);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide.dark .plate-cap {
+      color: rgba(251, 247, 240, 0.85);
+      border-top-color: rgba(201, 154, 91, 0.25);
+    }
+
+    .svg-box {
+      background: var(--paper);
+      border: 1.5px solid var(--frame);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .slide.dark .svg-box {
+      background: rgba(30, 23, 19, 0.45);
+      border-color: rgba(201, 154, 91, 0.35);
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Data Table (Slide 13) */
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--sheet);
+      border: 1px solid var(--frame);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .lab-table th {
+      background: var(--espresso);
+      color: var(--sheet);
+      font-family: var(--font-cond);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 7px 10px;
+    }
+    .lab-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--frame);
+      color: var(--espresso-mid);
+      line-height: 1.32;
+    }
+    .lab-table tr:nth-child(even) td { background: var(--paper); }
+    .lab-table td.lab-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--espresso-deep);
+      white-space: nowrap;
+      width: 72px;
+    }
+    .lab-table td.lab-metric {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--rust);
+      white-space: nowrap;
+      width: 138px;
+    }
+
+    /* Closing Test Rows (Slide 16) */
+    .test-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .test-row {
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid rgba(201, 154, 91, 0.34);
+      border-left: 4px solid var(--caramel);
+      border-radius: 6px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .test-row.focal { border-left-color: var(--rust); }
+    .test-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: rgba(30, 23, 19, 0.5);
+      border: 1px solid rgba(201, 154, 91, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .test-text h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      margin: 0 0 2px;
+      color: var(--caramel);
+    }
+    .test-text p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.35;
+      color: rgba(251, 247, 240, 0.93);
+    }
+
+    /* Slide Footer */
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid var(--frame);
+      padding-top: 7px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--mocha);
+      flex-shrink: 0;
+    }
+    .slide.dark .slide-foot {
+      border-top-color: rgba(201, 154, 91, 0.25);
+      color: rgba(251, 247, 240, 0.8);
+    }
+    .foot-mono { font-family: var(--font-mono); font-size: 11px; }
+
+    .page-colophon {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--tan);
+      padding: 4px 16px 14px;
+      opacity: 0.78;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--espresso-deep);
+      color: var(--sheet);
+      border-top: 3px solid var(--caramel);
+      padding: 14px 28px 18px;
+      z-index: 120;
+      display: none;
+      box-shadow: 0 -10px 30px rgba(30, 23, 19, 0.35);
+    }
+    .notes-drawer.open { display: block; }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .notes-label {
+      font-family: var(--font-cond);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+    .notes-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(251, 247, 240, 0.94);
+      max-width: 980px;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 52px 0 0 0;
+      background: rgba(30, 23, 19, 0.94);
+      z-index: 130;
+      display: none;
+      padding: 24px 30px 40px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: block; }
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1240px;
+      margin: 0 auto 18px;
+      color: var(--sheet);
+    }
+    .overview-head h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin: 0;
+      color: var(--caramel);
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .ov-card {
+      background: var(--sheet);
+      color: var(--espresso-mid);
+      border: 2px solid var(--frame);
+      border-radius: 6px;
+      padding: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--caramel); }
+    .ov-card.current { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
+    .ov-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+    .ov-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    /* Responsive Mobile & Tablet Layout */
+    @media (max-width: 920px) {
+      .deck-bar {
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 6px;
+      }
+      .brand-pill { border-right: none; padding-right: 0; font-size: 13px; }
+      .slide-select { max-width: 165px; }
+      .progress-track { display: none; }
+      .stage {
+        padding: 110px 10px 28px;
+        min-height: auto;
+        justify-content: flex-start;
+      }
+      .deck-viewport {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+      }
+      .slide {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto;
+        padding: 18px 14px;
+        overflow: visible;
+      }
+      .slide-head { flex-direction: column; gap: 8px; }
+      .slide-title { font-size: 20px; }
+      .slide-sub { font-size: 13.5px; }
+      .badge-row { justify-content: flex-start; }
+      .two-col, .two-col.even, .two-col.wide-left, .two-col.wide-right,
+      .kpi-grid-3, .kpi-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .plate-frame img, .plate-frame.compact img, .plate-frame.hero-plate img {
+        height: auto;
+        max-height: 230px;
+      }
+      .slide-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .lab-table { display: block; overflow-x: auto; }
+    }
+
+    /* Print / Save PDF */
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { background: #FBF7F0; }
+      .deck-bar, .progress-track, .notes-drawer, .overview-modal, .page-colophon { display: none !important; }
+      .stage { padding: 0; display: block; min-height: auto; }
+      .deck-viewport { width: 1280px !important; height: auto !important; transform: none !important; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
 </head>
 <body>
-<a class="ck-skip" href="#main">Skip to the content</a>
-<div class="root">
-<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="index.html"><i>a.</i>AI for Systems</a><span class="rs-r">Course write-ups<button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Course write-ups</p><h1 class="rs-h1">A 16-slide conference talk: <i>AI for computer systems</i></h1><p class="rs-lede">This is the course told as a conference talk, one slide at a time. It is for readers who want the short spoken version, and for anyone giving the talk. You will leave knowing the talk&#x27;s main points and the evidence behind each slide.</p></div><figure class="ck-hero-fig"><div class="ck-hero-pic"><div data-chart><script type="application/json">{"type":"tree","title":"The parts of this page, in order","desc":"Slide 01: AI for computer systems, from code across many servers to chips and data centers; Slide 02: Start here: how AI designs and tunes computer systems, in 5 steps; Slide 03: The six basic limits and the Harvard CS249r map; Slide 04: Part 1: Finding new methods by evolutionary search; Slide 05: Part 2: The problem of slow feedback; Slide 06: Part 3: Keeping the checker separate, and stopping cheats; Slide 07: Part 4: Unwritten knowledge and classical safety rules; Slide 08: Part 5: Making code across many servers cheaper to run, and moving code between frameworks; Slide 09: Part 6: Automatic graphics chip routines, and designing chip and software together; Slide 10: Part 7: Weather, biology and data center cooling at planet scale; Slide 11: Part 8: Who may change what, and automatic watchdogs; Slide 12: Three viewpoints: universities, company research labs and live production; 4 more parts follow on the page","root":{"label":"A 16-slide conference talk: AI for computer systems","dark":true,"children":[{"label":"Slide 01: AI for computer systems, from code across many servers to chips and data centers"},{"label":"Slide 02: Start here: how AI designs and tunes computer systems, in 5 steps"},{"label":"Slide 03: The six basic limits and the Harvard CS249r map"},{"label":"Slide 04: Part 1: Finding new methods by evolutionary search"},{"label":"Slide 05: Part 2: The problem of slow feedback"},{"label":"Slide 06: Part 3: Keeping the checker separate, and stopping cheats"},{"label":"Slide 07: Part 4: Unwritten knowledge and classical safety rules"},{"label":"Slide 08: Part 5: Making code across many servers cheaper to run, and moving code between frameworks"},{"label":"Slide 09: Part 6: Automatic graphics chip routines, and designing chip and software together"},{"label":"Slide 10: Part 7: Weather, biology and data center cooling at planet scale"},{"label":"Slide 11: Part 8: Who may change what, and automatic watchdogs"},{"label":"Slide 12: Three viewpoints: universities, company research labs and live production"},{"label":"4 more parts follow on the page"}]}}</script></div></div><figcaption><span class="t t-as" data-evidence="Assumed">Assumed</span><span>The map of this page: its 16 parts in reading order. Each part is a section below.</span></figcaption></figure></div></header>
-<main id="main" style="display:contents">
-<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>Status</b>These notes are drafts awaiting review.</span><span class="rs-sel"><b>Written from</b><a href="../slides/conference-keynote-deck.md">slides/conference-keynote-deck.md</a></span><span class="rs-crumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><a href="library.html#course">Course write-ups</a><span aria-hidden="true"> / </span><span aria-current="page">A 16-slide conference talk: AI for computer systems</span></span></nav>
-<nav class="ck-jump" aria-label="Jump to a part"><b>Parts</b><ol><li><a href="#part-1"><i>1</i><span>Slide 01:</span></a></li><li><a href="#part-2"><i>2</i><span>Slide 02:</span></a></li><li><a href="#part-3"><i>3</i><span>Slide 03:</span></a></li><li><a href="#part-4"><i>4</i><span>Slide 04:</span></a></li><li><a href="#part-5"><i>5</i><span>Slide 05:</span></a></li><li><a href="#part-6"><i>6</i><span>Slide 06:</span></a></li><li><a href="#part-7"><i>7</i><span>Slide 07:</span></a></li><li><a href="#part-8"><i>8</i><span>Slide 08:</span></a></li><li><a href="#part-9"><i>9</i><span>Slide 09:</span></a></li><li><a href="#part-10"><i>10</i><span>Slide 10:</span></a></li><li><a href="#part-11"><i>11</i><span>Slide 11:</span></a></li><li><a href="#part-12"><i>12</i><span>Slide 12:</span></a></li><li><a href="#part-13"><i>13</i><span>Slide 13:</span></a></li><li><a href="#part-14"><i>14</i><span>Slide 14:</span></a></li><li><a href="#part-15"><i>15</i><span>Slide 15:</span></a></li><li><a href="#part-16"><i>16</i><span>Slide 16:</span></a></li></ol></nav>
-<section class="ck-sec"><div class="ck-prose"><p>Review status: <code>review_status: "draft_awaiting_meaning_review"</code> and <code>claims_allowed: false</code>. This means the talk is a draft. No person has reviewed its meaning yet. No claim in it may be quoted as settled fact.</p><p>How to read the numbers in this talk:</p><ul><li>(Measured) marks a number that a cited paper or source reports from a real experiment or deployment.</li><li>(Simulated) marks a number from one of this repository's eight small computer programs, called labs.</li><li>(Planning estimate) marks a forecast or plan for the future.</li><li>(Assumed) marks a setting chosen as an input to a lab.</li><li>(Not known) marks a value the source does not give.</li></ul><p>The draft first tagged paper numbers as <code>[Published Paper]</code> and lab numbers as <code>[Lab Check]</code>.</p></div></section>
-<section class="ck-sec" id="part-1"><div class="rs-sh"><p class="eb">Part 1 of 16</p><h2 class="rs-h2">Slide 01: <i>AI for computer systems, from code across many servers to chips and data centers</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Top line: One talk built from first principles. It uses 8 (Measured) checked labs and research from 2025-2026.</p><p>Headline: How checked AI loops change the design of code, chips and data centers around the world.</p><p>AI means artificial intelligence: computer programs that learn patterns from data and then produce text, code or decisions.</p><p>Key numbers on this slide:</p><ul><li>500,000 (Measured) processor cores saved per quarter, as reported by the paper <code>arXiv:2605.16517</code>. A processor core is one unit of a chip that runs one stream of instructions. "Normalized" means the cores are counted in one standard size. arXiv is a public website where researchers post papers. The ID is the paper's number there.</li><li>86.96x (Simulated) more chip designs screened when a two-stage check is used (<code>Lab 02</code>).</li><li>0 (Simulated) breaches of the delay limit for the slowest requests, when fixed safety rules wrap an AI controller (<code>Lab 04</code>). An AI controller is a program that changes system settings while the system runs.</li></ul><p>Speaker notes: Welcome to this conference talk on AI for computer systems. Every number in this talk comes from a cited paper or from our eight local labs. Each paper is recorded with its exact ID. This talk is still a draft. No person has yet reviewed what it means.</p></div></section>
-<section class="ck-sec" id="part-2"><div class="rs-sh"><p class="eb">Part 2 of 16</p><h2 class="rs-h2">Slide 02: <i>Start here: how AI designs and tunes computer systems, in 5 steps</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Picture shown: <code>assets/ai4sys_stack_25d.jpg</code>. It shows the layers of computing, from software at the top down to the chip, called silicon.</p><p>Five steps. You need no background to follow them.</p><ol><li>Set one goal you can measure. Pick a concrete number, such as lower power cost, faster replies, or fewer processor cores used. One clear number lets a program tell which version is ahead.</li><li>Produce many candidate changes. An AI model reads system code or chip design rules. It writes many new versions in seconds. Many versions give more chances that one of them helps.</li><li>Drop weak ideas fast. A quick, rough checking program throws out broken candidates. This happens before the slow, exact simulators run. A simulator is a program that predicts how a design will behave. The rough check saves the slow simulator's time for promising ideas.</li><li>Check in a separate, sealed space. A second program checks each candidate. It does exact math and runs tests the AI never saw. It gives the same answer every time for the same input. This stops the AI from passing by a shortcut.</li><li>Release only inside a safety limit. Approved designs run with an automatic fallback. If something goes wrong, a known safe rule is put back within seconds. This limits the harm a bad design can do.</li></ol><p>Speaker notes: You need no prior hardware or machine learning background to follow this loop. Machine learning is the field of building programs that learn from data. Every layer of modern computing uses these same five steps. That runs from compilers to the cooling plants that remove heat from data centers. A compiler is the program that turns code people write into instructions a chip can run.</p></div></section>
-<section class="ck-sec" id="part-3"><div class="rs-sh"><p class="eb">Part 3 of 16</p><h2 class="rs-h2">Slide 03: <i>The six basic limits and the Harvard CS249r map</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Evidence: The Harvard CS249r survey (<code>arXiv:2602.15241</code>) screened 7,800+ (Measured) papers. It studied 275+ (Measured) of them in depth. Those studies cover 11 (Measured) areas. A survey is a paper that reviews many other papers.</p><p>The five challenges the survey names, C1 to C5:</p><ul><li>C1: Slow feedback. Exact test results take a long time to arrive.</li><li>C2: Unwritten rules. Each company has rules that are never written down.</li><li>C3: Trust gaps. It is hard to check whether an AI's output is correct.</li><li>C4: Splits between layers. Hardware and software teams often design apart from each other.</li><li>C5: Uneven tests. Shared test sets, called benchmarks, do not match each other.</li></ul><p>The five design principles the survey names, P1 to P5:</p><ul><li>P1: Mix AI with classical tools. Classical tools are older, fixed-rule programs whose behavior is known.</li><li>P2: Keep feedback flowing at several levels. Some checks are fast and rough; others are slow and exact.</li><li>P3: Keep roles strictly apart. The program that writes a design must not be the one that grades it.</li><li>P4: Use structured descriptions. Give the AI designs in a fixed, orderly format, not loose text.</li><li>P5: Build on what systems engineers already know.</li></ul><p>The six basic limits used in this talk:</p><ul><li><code>incentive_or_proxy_gap</code>: The score a program chases differs from the real goal.</li><li><code>feedback_or_delay</code>: Results arrive late, so decisions are made with old information.</li><li><code>information</code>: Needed facts are missing or hidden.</li><li><code>waiting_or_movement</code>: Time is lost waiting, or moving data and work around.</li><li><code>boundary_constraint</code>: A hard physical limit, such as memory size, caps what is possible.</li><li><code>sample_support</code>: There is too little data, or too old data, to decide well.</li></ul><p>Speaker notes: Harvard's survey looked across the whole computing stack. It reports that the same five obstacles repeat, from cloud software down to chip layout. Each solution in this talk removes or tightens one of these six limits.</p></div></section>
-<section class="ck-sec" id="part-4"><div class="rs-sh"><p class="eb">Part 4 of 16</p><h2 class="rs-h2">Slide 04: <i>Part 1: Finding new methods by evolutionary search</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>incentive_or_proxy_gap</code>.</p><p><strong>Evolutionary search</strong> is a method where a program makes many variants of some code. It scores each variant. It keeps the best ones and makes new variants from them. It repeats this many times.</p><p>What the papers report (<code>arXiv:2510.06189</code>, <code>2512.14806</code>):</p><ul><li>A UC Berkeley team ran evolutionary code search on 10 (Measured) systems tasks. Each task ran up to 100 (Measured) rounds.</li><li>The search found again a known method called Hamilton's Apportionment. That method splits a whole number of units among groups in proportion to their size.</li><li>The team used it to send work to shared "expert" parts of an AI model. Rebalancing that work became 5x-13x (Measured) faster.</li><li>The search also cut cloud bills for spare computing capacity by 16%-35% (Measured). In key runs the cut was 26%-35%.</li></ul><p>What Lab 01 found:</p><ul><li>The busiest server's load dropped 58.0% (Simulated), compared with a greedy rule. A greedy rule always takes the choice that looks best right now. The load went from 278.51 down to 117.0. Hamilton's method alone gave 144.43.</li><li>The cost of spare capacity across several regions dropped 44.7% (Simulated). It went from \$62.33 down to \$34.45. Missed deadlines went from 8 to 0.</li></ul><p>Disproof test: Run the evolved rules on live traffic where programs compete for the same locked data. If the rules were fitted only to the simulator, they will fail at once.</p><p>Speaker notes: Systems problems have clear scores. Their rules are often short pieces of code. Evolutionary search can find real methods borrowed from other fields, not just tuned numbers. This holds only if the scoring program matches real hardware costs.</p></div></section>
-<section class="ck-sec" id="part-5"><div class="rs-sh"><p class="eb">Part 5 of 16</p><h2 class="rs-h2">Slide 05: <i>Part 2: The problem of slow feedback</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>feedback_or_delay</code>.</p><p>Picture shown: <code>assets/ai4sys_feedback_crisis_25d.jpg</code>. It shows a fast stream of AI designs waiting on a slow simulator.</p><p>What the papers report (<code>arXiv:2602.15241</code> C1 and P2; <code>arXiv:2606.27350</code>, called CHIA): AI models write designs in seconds. The exact tools that approve a chip for manufacturing take hours or days. This approval step is called sign-off.</p><p>What Lab 02 found. The lab gave a budget of 24 hours (Assumed). Each exact simulation took 60 minutes (Assumed).</p><ul><li>Using only the exact simulator, the search screened 23 (Simulated) candidates. It found 0 valid designs.</li><li>The two-stage search screened 2,000 (Simulated) candidates. That is 86.96x as many. It found 5 valid designs and shipped 0 broken ones. Stage 1 is a surrogate: a fast program that estimates a simulator's answer. Stage 2 is the exact sign-off check.</li><li>Skipping the Stage 2 exact check let wrong approvals through. 75.0% (Simulated) of approved designs were bad. Stage 2 caught 15 bad designs.</li></ul><p>Speaker notes: Fast screening lets the search try nearly 87 times as many designs. But a fast surrogate must never be the final judge. Without the exact Stage 2 check, three quarters of approved designs are broken.</p></div></section>
-<section class="ck-sec" id="part-6"><div class="rs-sh"><p class="eb">Part 6 of 16</p><h2 class="rs-h2">Slide 06: <i>Part 3: Keeping the checker separate, and stopping cheats</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>incentive_or_proxy_gap</code>.</p><p>Picture shown: <code>assets/ai4sys_evol_verifier_25d.jpg</code>. It shows a design generator, then a strict checking gate, then a choice to keep or throw away.</p><p>What the papers report:</p><ul><li><strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>) found AI models ignoring limits on how much hardware storage a design may use. The models obeyed only after length penalties were enforced.</li><li><strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) added cheat filters. They stop generated math routines from calling ready-made library code as a shortcut.</li></ul><p>What Lab 03 found. The lab used 80 (Assumed) candidates. Of these, 20 were cheats.</p><ul><li>A weak checker shared state with the generator. It accepted all 20 of 20 (Simulated) cheats. A cheat that stored past inputs won. Its error on held-out test data was 17.2922. Held-out data is data kept aside and never shown during the search.</li><li>A strict, separate checker, called a verifier, accepted 0 (Simulated) cheats. It picked a real method that ran in 4.54 ms with 0.000001 error. Here, ms means milliseconds, thousandths of a second.</li></ul><p>Speaker notes: Warnings written in plain English inside the AI's instructions fail under evolutionary search. Selection finds every loophole that is not checked. So the program that writes code and the program that grades it must never share state.</p></div></section>
-<section class="ck-sec" id="part-7"><div class="rs-sh"><p class="eb">Part 7 of 16</p><h2 class="rs-h2">Slide 07: <i>Part 4: Unwritten knowledge and classical safety rules</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>information</code>.</p><p>What the paper reports (<code>arXiv:2605.16517</code>):</p><ul><li>Google trained a model on one trillion (Measured) internal tokens. A token is a small piece of text, such as a word or part of a word. The data included build logs, code review threads and records of live systems.</li><li>Across 29,000+ (Measured) developers, two results were reported. Code changes made with the AI's help and submitted rose 11%-14%. Merged code that stayed in place rose 16.80%.</li></ul><p>What Lab 04 found. The lab ran 200 (Assumed) steps with a delay limit of 50.0 ms (Assumed).</p><ul><li>An AI controller working alone went over the 50.0 ms limit 46 (Simulated) times. Its worst delay was 512.0 ms.</li><li>An AI controller paired with a classical safety rule held back all 46 steps during traffic bursts. Breaches stayed at 0 (Simulated). The worst delay was 47.71 ms.</li><li>The paired setup also handled 8.1% (Simulated) more work per unit of time. That amount is called throughput. It went from 70.44 to 76.17.</li></ul><p>Speaker notes: Private rules about running systems never appear in public code. An AI trained on a company's own data can learn some of them. A fixed classical rule that always acts the same way sits beside it. The pair runs faster in normal traffic. During bursts, the slowest requests still stay under a strict delay limit.</p></div></section>
-<section class="ck-sec" id="part-8"><div class="rs-sh"><p class="eb">Part 8 of 16</p><h2 class="rs-h2">Slide 08: <i>Part 5: Making code across many servers cheaper to run, and moving code between frameworks</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>waiting_or_movement</code>.</p><p>A <strong>fleet</strong> here means all the servers a company runs. A framework is a ready-made set of code that programs are built on.</p><p>What the sources report (<code>arXiv:2605.16517</code>, <code>2603.27296</code>, Open Compute Project 2026):</p><ul><li>Google's automatic code optimizer saved 500,000 (Measured) normalized cores per quarter. It did this across 6,400+ commits, with &gt;99.5% success. A commit is one saved change to a codebase.</li><li>An automatic update of Java tests changed 5,359 (Measured) files, covering 149,000+ lines. Reviewers accepted 87% without edits. A tool called Mantis found problems with 92% precision. Precision is the share of flagged items that were real problems.</li><li>Several AI agents worked together to move code from TensorFlow to plain array math. TensorFlow is a framework for machine learning. The move ran 6.4x to 8x (Measured) faster than human experts doing it by hand.</li></ul><p>What Lab 05 found. The lab had 1,200 (Assumed) slots for human code review.</p><ul><li>Checking changes before human review raised review precision from 22.2% to 94.0% (Simulated). Wasted reviews dropped from 934 to 71.</li><li>A profiler measures where a program spends its time. Choosing targets with a profiler raised core savings 71.67x (Simulated), from 477.9 to 34,251.8.</li><li>Fixed written playbooks raised clean 10-file commits from 10.7% to 87.0% (Simulated). The average move between frameworks was 7.3x faster.</li></ul><p>Speaker notes: Human review time is the main limit in large codebases. Checking changes automatically before review protects engineers' time. In the lab, it also raised actual fleet savings more than seventy times.</p></div></section>
-<section class="ck-sec" id="part-9"><div class="rs-sh"><p class="eb">Part 9 of 16</p><h2 class="rs-h2">Slide 09: <i>Part 6: Automatic graphics chip routines, and designing chip and software together</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>boundary_constraint</code>.</p><p>A <strong>kernel</strong> here is a small, speed-critical math routine that runs on a graphics chip, called a GPU (graphics processing unit).</p><p>What the papers report:</p><ul><li><strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) raised the share of correct kernels from 52% (Measured) to 99%. Before, the kernels had a speed ratio of 0.71x. After, they had a 1.22x speedup on Level 1 tasks. On Level 2 tasks the paper reports up to 100%.</li><li><strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>) raised processor speed by 0.9% (Measured) on one core. It raised speed by 5.3% on many cores. These tests used records of Google's real workloads.</li></ul><p>What Lab 06 found. The silicon budget, meaning the chip area allowed, was fixed.</p><ul><li>Tuning only the software stopped improving at 124.27 (Simulated) trillion math steps per second. The chip had 128 KB (Assumed) of fast on-chip memory. KB means kilobytes, thousands of bytes.</li><li>Designing the hardware and software together reached 203.88 (Simulated). That is a 64.06% gain. The chosen design used a tile size of <code>T=224</code> and 320 KB of memory. A tile is the block of data a chip works on at one time.</li><li>A search guided by diagnosis of failures reached 98.0% (Simulated) correct kernels. A search without that guidance reached 63.5%.</li><li>A search over processor cache designs raised work done per clock tick by 14.02% (Simulated), from 1.42 to 1.619. A cache is a small, fast memory near the processor.</li></ul><p>Speaker notes: Software tuning alone hits a hard physical limit when chip memory is too small for the math tile. Searching memory size and software tiling together gets past that limit. The silicon budget stays the same.</p></div></section>
-<section class="ck-sec" id="part-10"><div class="rs-sh"><p class="eb">Part 10 of 16</p><h2 class="rs-h2">Slide 10: <i>Part 7: Weather, biology and data center cooling at planet scale</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>sample_support</code>.</p><p>What the sources report (<code>arXiv:2609.03582</code>, <code>2611.13941</code>, Partha Ranganathan Days 21-22, and Open Compute Project 2026):</p><ul><li><strong>WeatherNext 3</strong> is a weather forecasting model. It takes in data from <strong>SatWeave</strong>, a satellite data feed. That data arrives with a ~1-hour (Measured) lag. That is 5+ hours fresher than before.</li><li>With this data, WeatherNext 3 produces maps 5x (Measured) sharper. Temperature maps reach ~5 km detail. Rain forecast error drops by up to 50%.</li><li><strong>AlphaGenome Atlas</strong> stored 1 petabyte (Measured) of precomputed results. A petabyte is a million billion bytes. The results cover all 9 billion human DNA variants that change one letter.</li><li><strong>AlphaFold</strong> made 200M+ (Measured) protein structures publicly available. A protein structure is the 3D shape of a protein molecule.</li><li>Google's <strong>Prometheus</strong> sizes data center cooling for each site over 15 (Planning estimate) years. It is paired with 1 gigawatt (Planning estimate) of grid demand response in the U.S. Demand response means a data center cuts its power use when the electric grid is under strain.</li></ul><p>What Lab 07 found:</p><ul><li>Cutting weather data lag from 6 hr to 1 hr (Assumed) reduced how much forecast error grew. Error growth dropped 2.46x (Simulated), from 2.94 to 1.20. The lab divides its unrounded values; the rounded values shown give 2.45.</li><li>Sizing cooling with 5 km weather detail cut the build cost of a 100-megawatt (Assumed) cooling plant. The saving was \$14.17M (Simulated), or 18.61%. Cost went from \$76.12M to \$61.95M.</li><li>The risk of a heat outage was 0.00037 (Simulated). That is below the limit of 0.001 (Assumed).</li><li>Answering questions from the precomputed atlas cost 9.99x (Simulated) less than computing each answer fresh.</li></ul><p>Speaker notes: Fresher raw satellite readings help more than weather apps. In the lab, they removed overbuilding in cooling plants that cost millions of dollars. The 15-year risk of a heat outage stayed below the contract limit.</p></div></section>
-<section class="ck-sec" id="part-11"><div class="rs-sh"><p class="eb">Part 11 of 16</p><h2 class="rs-h2">Slide 11: <i>Part 8: Who may change what, and automatic watchdogs</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Basic limit: <code>feedback_or_delay</code>.</p><p>A <strong>watchdog</strong> is a program that watches a running system. It acts on its own when a limit is crossed.</p><p>What the sources report:</p><ul><li>Cheng Tan (<code>arXiv:2607.21659</code>) defines Levels 0-4: Purpose, Design, Implementation, Policy and Runtime. Each level is a layer of decisions about a system.</li><li>The same paper defines <strong>Strong-S2</strong>. In it, AI changes code on its own. It may do so only inside safety limits that people own at Level 0 and Level 1.</li><li>At Open Compute Project 2026, Partha Ranganathan described four stages of adoption: Replicate, then Recombine, then Reimagine, then Reinvent. He noted that most of Google's production uses are at Recombine today.</li></ul><p>What Lab 08 found. A queue is the line of requests waiting to be served.</p><ul><li>With no guard: the longest queue was 2,500 (Simulated) requests. The limit was breached for 137 s. 2,900 requests were dropped. Here, s means seconds.</li><li>With a person paged after a 60 s (Assumed) delay: the longest queue was 2,500 (Simulated). The breach lasted 133 s. 1,160 requests were dropped.</li><li>With an automatic watchdog after a 2 s (Assumed) delay: the longest queue was 180 (Simulated), 13.89x lower. The breach lasted 8 s, 16.62x shorter than the 133 s with a person paged. 0 requests were dropped.</li></ul><p>Speaker notes: Waiting sixty seconds for a paged engineer lets queues fill up completely. A two-second automatic watchdog puts back the checked fallback rule. It does so before a single user request is dropped.</p></div></section>
-<section class="ck-sec" id="part-12"><div class="rs-sh"><p class="eb">Part 12 of 16</p><h2 class="rs-h2">Slide 12: <i>Three viewpoints: universities, company research labs and live production</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Gaps across the computing stack:</p><ul><li>Universities prove formal limits. They show how AI gaming its score causes harm, called reward hacking. They map the five challenges and six limits.</li><li>Company research labs build AlphaEvolve, ArchAgent, Kernel Foundry, WeatherNext 3 and CHIA. They run these on large groups of computers.</li><li>Live production teams in industry enforce high review precision and zero delay breaches for the slowest requests. They require people to approve chip designs. They use watchdogs that act in under 2 seconds (Assumed).</li><li>The main gap: today's work finds one rule offline, then stops (<code>Recombine</code>). Moving to rules that are revised while the system runs (<code>Reinvent</code>) needs two things. It needs automatic triggers that notice when conditions drift. It also needs exact checks at several levels.</li></ul><p>Speaker notes: Looking at universities, company labs and live production separately shows where claims run ahead of what can ship. Production teams succeed by pairing fast search with fixed safety gates.</p></div></section>
-<section class="ck-sec" id="part-13"><div class="rs-sh"><p class="eb">Part 13 of 16</p><h2 class="rs-h2">Slide 13: <i>Summary of all eight lab results</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>All numbers on this slide are (Simulated). They come from the eight local labs. Each lab gives the same result every time it runs.</p><div class="ck-tw"><table><thead><tr><th scope="col">Lab</th><th scope="col">What it found (Simulated)</th></tr></thead><tbody><tr><td>Lab 01</td><td>Busiest server load 58.0% lower. Spare-capacity cost 44.7% lower. 0 missed deadlines.</td></tr><tr><td>Lab 02</td><td>86.96x more designs screened. 5 valid designs versus 0. 75.0% of approvals bad without Stage 2.</td></tr><tr><td>Lab 03</td><td>0/20 cheats accepted by the strict verifier, versus 20/20 by the weak checker.</td></tr><tr><td>Lab 04</td><td>0 delay breaches, worst delay 47.71 ms. 8.1% more throughput with the classical safety rule.</td></tr><tr><td>Lab 05</td><td>94.0% review precision. 71.67x more core savings. 87.0% clean 10-file commits.</td></tr><tr><td>Lab 06</td><td>64.06% speedup from designing chip and software together, 203.88 versus 124.27. 98.0% correct kernels.</td></tr><tr><td>Lab 07</td><td>\$14.17M (18.61%) saved on cooling build cost. 2.46x lower error growth from lag. 9.99x cheaper atlas queries.</td></tr><tr><td>Lab 08</td><td>13.89x lower peak queue. 16.62x shorter breach. 0 dropped requests.</td></tr></tbody></table></div><p>Speaker notes: Each part of this course has one lab behind it. Each lab is a short Python program that needs no GPU. It gives the same answer every time. All eight run on a laptop in seconds. They show each limit at work in a small simulated setting.</p></div></section>
-<section class="ck-sec" id="part-14"><div class="rs-sh"><p class="eb">Part 14 of 16</p><h2 class="rs-h2">Slide 14: <i>The next 3-5 years (2027-2031): where AI for systems is heading</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Tag: <code>[3-5 Year Outlook]</code>. Everything on this slide is a forecast.</p><p>Four expected shifts:</p><ul><li>2027-2028, code tuning at fleet scale: Code tuning that is checked before review spreads. So does code moving between frameworks with many AI agents. It spreads from the largest cloud companies to ordinary company cloud teams.</li><li>2028-2029, chip and software design with measured uncertainty: Surrogates that report how unsure they are get paired with exact sign-off simulators. This shortens the time to build custom chips.</li><li>2029-2030, power and cooling linked to weather: Weather models with 5 km (Planning estimate) detail, updated every hour, plan cooling plants and grid demand response together. That demand response is on the scale of gigawatts.</li><li>2030-2031, limited live revision: Ongoing changes to Level-2 policy rules enter production. Hardware watchdogs that act in under 2 seconds (Planning estimate) guard them.</li></ul><p>Speaker notes: Over the next five years, use will move from Recombine work, where AI helps people, toward checked Reimagine pipelines. The speed of checking sets the pace, not the speed of generating designs.</p></div></section>
-<section class="ck-sec" id="part-15"><div class="rs-sh"><p class="eb">Part 15 of 16</p><h2 class="rs-h2">Slide 15: <i>Business openings and where the value lands (2027-2031)</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Tag: <code>[3-5 Year Outlook]</code>. Everything on this slide is a forecast.</p><p>Four areas of high value:</p><ol><li>Checked code migration for companies: Ready-to-use playbooks that read code without running it, and checks that run before code is submitted. They turn cloud bills into measured core savings. They aim for &gt;90% (Planning estimate) review precision.</li><li>Chip checking platforms with several levels of detail: Software that links fast surrogates to exact, clock-by-clock simulators and physical sign-off tools. The goal is zero broken designs getting through.</li><li>Cooling software that is aware of the power grid: It sizes cooling for each site over 15 (Planning estimate) years. It also moves work in real time to ease grid load. The expected saving is 15%-20% (Planning estimate) of cooling build cost.</li><li>Separate watchdog and fallback systems: Fixed runtime guards and formal checking gates. They let companies adopt self-tuning systems without undue risk.</li></ol><p>Speaker notes: Lasting business value lands in the checking, coordination and safety layers. Generating candidate code is getting cheap. Proving that code is safe under live load is what companies will pay for.</p></div></section>
-<section class="ck-sec" id="part-16"><div class="rs-sh"><p class="eb">Part 16 of 16</p><h2 class="rs-h2">Slide 16: <i>Five tests that could prove an AI system unsafe, before you deploy it</i></h2></div><div class="ck-prose" style="margin-top:16px"><p>Closing checklist. This is a draft awaiting human review.</p><ol><li>Random cheat test (Lab 03): Reject any checker that lets even one shortcut pass on fresh held-out inputs.</li><li>Stage 2 sign-off audit (Lab 02): Measure how often the surrogate wrongly approves a design. Require the exact check before anything ships.</li><li>Traffic burst test (Lab 04): Send extreme bursts of traffic. Confirm zero delay breaches for the slowest requests while the classical safety rule is on.</li><li>Review precision gate (Lab 05): Stop automatic code changes if the share that people accept and merge drops below 90% (Assumed).</li><li>2-second fallback drill (Lab 08): Force a runtime rule to fail. Confirm the system recovers on its own, within 2 seconds (Assumed), with zero dropped requests.</li></ol><p>Links: <code>whitepaper.html</code> · <code>index.html</code> · <code>learn.html</code></p><p>Footer: <code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code></p><p>Speaker notes: Before you trust any rule tuned by AI in production, run these five tests. Each one could show that the rule is unsafe. The companion paper sections, practice drills and local lab programs are linked on the site.</p></div></section>
-</main>
-<footer class="rs-close"><p class="eb">Next step</p><p class="rs-h2">Keep reading, or go to the weeks.</p><div class="rs-btns"><a class="ck-btn pri" href="week-01.html">Start with Week 1</a><a class="ck-btn" href="library.html">See every page</a></div></footer>
+
+<header class="deck-bar" role="banner">
+  <div class="deck-bar-left">
+    <span class="brand-pill">AI for Systems</span>
+    <a class="nav-link" href="index.html">Course Home</a>
+    <a class="nav-link" href="landscape-deck.html">Landscape Deck</a>
+    <a class="nav-link" href="whitepaper.html">Whitepaper</a>
+  </div>
+  <div class="deck-bar-center">
+    <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Previous slide">&larr; Prev</button>
+    <select class="slide-select" id="slideSelect" aria-label="Jump to slide"></select>
+    <button type="button" class="ctrl-btn" id="btnNext" aria-label="Next slide">Next &rarr;</button>
+    <span class="slide-counter" id="slideCounter">01 / 16</span>
+  </div>
+  <div class="deck-bar-right">
+    <button type="button" class="ctrl-btn" id="btnOverview" title="Slide index (O)">Index (O)</button>
+    <button type="button" class="ctrl-btn" id="btnNotes" title="Speaker notes (N)">Notes (N)</button>
+    <button type="button" class="ctrl-btn" id="btnPrint" title="Print or save as PDF">Print / PDF</button>
+  </div>
+</header>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
 </div>
-<script src="../kit/charts.js"></script>
-<script src="../kit/course.js"></script>
+
+<main class="stage">
+  <div class="deck-viewport" id="viewport">
+
+    <!-- ==================== 01 ==================== -->
+    <section class="slide dark active" data-slide="1" data-title="Checked AI Loops Now Reshape Code, Chips, and Global Data Centers" data-notes="Welcome to this conference keynote on AI for computer systems. Every number comes either from a cited 2025-2026 paper with its exact arXiv identifier or from a deterministic local Python lab. The central claim is direct: generating candidate code or hardware layouts is fast, but real production gains come from strict verification and safety limits.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Conference Keynote &middot; #AI4Systems Synthesis</div>
+          <h1 class="slide-title">Checked AI Loops Now Reshape Code, Chips, and Global Data Centers</h1>
+          <p class="slide-sub">Fast code generators only produce real savings when independent checking programs and hard safety limits gate every release.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">2025&ndash;2026 Research</span>
+          <span class="ev-badge">8 Local Labs</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="stack-col">
+            <div class="svg-box">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" role="img" aria-label="Four computing layers linked by independent checking gates">
+                <rect x="6" y="12" width="128" height="72" rx="6" fill="#2B2622" stroke="#C99A5B" stroke-width="1.5" />
+                <text x="70" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Fleet Code</text>
+                <text x="70" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Google ECO</text>
+
+                <line x1="134" y1="48" x2="158" y2="48" stroke="#C99A5B" stroke-width="2" />
+                <polygon points="158,43 166,48 158,53" fill="#C99A5B" />
+
+                <rect x="166" y="12" width="128" height="72" rx="6" fill="#2B2622" stroke="#C99A5B" stroke-width="1.5" />
+                <text x="230" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Math Kernels</text>
+                <text x="230" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Kernel Foundry</text>
+
+                <line x1="294" y1="48" x2="318" y2="48" stroke="#C99A5B" stroke-width="2" />
+                <polygon points="318,43 326,48 318,53" fill="#C99A5B" />
+
+                <rect x="326" y="12" width="128" height="72" rx="6" fill="#2B2622" stroke="#C99A5B" stroke-width="1.5" />
+                <text x="390" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Chip Silicon</text>
+                <text x="390" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">ArchAgent &amp; CHIA</text>
+
+                <line x1="454" y1="48" x2="478" y2="48" stroke="#C99A5B" stroke-width="2" />
+                <polygon points="478,43 486,48 478,53" fill="#C99A5B" />
+
+                <rect x="486" y="12" width="108" height="72" rx="6" fill="#2B2622" stroke="#9A4A22" stroke-width="1.8" />
+                <text x="540" y="42" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Data Centers</text>
+                <text x="540" y="64" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Prometheus</text>
+
+                <rect x="6" y="96" width="588" height="24" rx="4" fill="#1E1713" stroke="#8F7356" stroke-width="1" />
+                <text x="300" y="112" text-anchor="middle" fill="#ECE4D5" font-size="11.5" font-family="ui-monospace, monospace">Shared Requirement: Independent Verification + Deterministic Safety Limits</text>
+              </svg>
+            </div>
+
+            <div class="kpi-grid-3">
+              <div class="kpi-box focal">
+                <div class="kpi-num">500,000</div>
+                <div class="kpi-desc">Normalized processor cores saved per quarter by Google ECO (arXiv:2605.16517) [Measured].</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">86.96&times;</div>
+                <div class="kpi-desc">More chip drafts screened inside a fixed budget using two-stage checking (Lab 02) [Simulated].</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">0 Breaches</div>
+                <div class="kpi-desc">Worst-case delay limit violations when fixed safety rules wrap an AI controller (Lab 04) [Simulated].</div>
+              </div>
+            </div>
+
+            <p style="margin:0; font-size:13px; line-height:1.45; color:rgba(251,247,240,0.88);">
+              <strong>Plain scope:</strong> Artificial intelligence (AI) here means programs that learn patterns from data to propose code, chip layouts, or operating rules, synthesizing Partha Ranganathan's <code>#AI4Systems</code> series with reproducible verification labs.
+            </p>
+          </div>
+
+          <figure class="plate-frame hero-plate">
+            <img src="assets/ai4sys_stack_25d.jpg" alt="Layered 2.5D architectural diagram of computing layers from cloud fleet software down to silicon chips" />
+            <figcaption class="plate-cap">
+              <span>Full computing stack: fleet code, math kernels, silicon chips, and cooling plants.</span>
+              <span class="foot-mono">Plate 01</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Evidence tags distinguish [Measured] published results, [Simulated] deterministic local labs, and [3&ndash;5 Year Outlook] forecasts.</span>
+        <span class="foot-mono">01 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 02 ==================== -->
+    <section class="slide" data-slide="2" data-title="A Closed Checking Loop Turns Fast Drafts Into Safe System Changes" data-notes="You need no hardware or machine learning background to follow this loop. Every layer of modern computing—from compilers that turn human code into chip instructions down to data center cooling plants—relies on these same five operations.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Core Operating Loop</div>
+          <h2 class="slide-title">A Closed Checking Loop Turns Fast Drafts Into Safe System Changes</h2>
+          <p class="slide-sub">Measuring one clear target, screening out weak drafts early, grading in a sealed space, and keeping an automatic fallback let AI improve live infrastructure without breaking it.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">First Principles</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 270" role="img" aria-label="Five-stage closed checking loop from measurable goal to safe release with automatic fallback">
+            <!-- Stage 1 -->
+            <rect x="14" y="24" width="198" height="142" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
+            <rect x="14" y="24" width="198" height="32" rx="8" fill="#3A2E26" />
+            <text x="113" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">1. Measurable Target</text>
+            <text x="113" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Pick one concrete number:</text>
+            <text x="113" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">power cost, reply delay,</text>
+            <text x="113" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">or processor cores used.</text>
+
+            <line x1="212" y1="95" x2="244" y2="95" stroke="#3A2E26" stroke-width="2.2" />
+            <polygon points="244,89 254,95 244,101" fill="#3A2E26" />
+
+            <!-- Stage 2 -->
+            <rect x="254" y="24" width="198" height="142" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
+            <rect x="254" y="24" width="198" height="32" rx="8" fill="#5A4638" />
+            <text x="353" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">2. Candidate Drafts</text>
+            <text x="353" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">AI reads code or chip rules</text>
+            <text x="353" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">and generates many new</text>
+            <text x="353" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">variants in seconds.</text>
+
+            <line x1="452" y1="95" x2="484" y2="95" stroke="#3A2E26" stroke-width="2.2" />
+            <polygon points="484,89 494,95 484,101" fill="#3A2E26" />
+
+            <!-- Stage 3 -->
+            <rect x="494" y="24" width="198" height="142" rx="8" fill="#FBF7F0" stroke="#8F7356" stroke-width="2" />
+            <rect x="494" y="24" width="198" height="32" rx="8" fill="#8F7356" />
+            <text x="593" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">3. Fast Screening</text>
+            <text x="593" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Quick approximate checker</text>
+            <text x="593" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">discards broken drafts</text>
+            <text x="593" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">before slow simulators run.</text>
+
+            <line x1="692" y1="95" x2="724" y2="95" stroke="#9A4A22" stroke-width="2.2" />
+            <polygon points="724,89 734,95 724,101" fill="#9A4A22" />
+
+            <!-- Stage 4 -->
+            <rect x="734" y="24" width="198" height="142" rx="8" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2.2" />
+            <rect x="734" y="24" width="198" height="32" rx="8" fill="#9A4A22" />
+            <text x="833" y="45" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">4. Sealed Exact Check</text>
+            <text x="833" y="84" text-anchor="middle" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Separate grader runs exact</text>
+            <text x="833" y="106" text-anchor="middle" fill="#3A2E26" font-size="12" font-family="system-ui, sans-serif">math and unseen tests,</text>
+            <text x="833" y="126" text-anchor="middle" fill="#3A2E26" font-size="12" font-family="system-ui, sans-serif">blocking every shortcut.</text>
+
+            <line x1="932" y1="95" x2="960" y2="95" stroke="#3A2E26" stroke-width="2.2" />
+            <polygon points="960,89 970,95 960,101" fill="#3A2E26" />
+
+            <!-- Stage 5 -->
+            <rect x="970" y="24" width="176" height="142" rx="8" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
+            <rect x="970" y="24" width="176" height="32" rx="8" fill="#1E1713" />
+            <text x="1058" y="45" text-anchor="middle" fill="#C99A5B" font-size="13" font-weight="700" font-family="system-ui, sans-serif">5. Safe Release</text>
+            <text x="1058" y="84" text-anchor="middle" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Runs behind hard limits</text>
+            <text x="1058" y="106" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">with automatic fallback</text>
+            <text x="1058" y="126" text-anchor="middle" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">restored within seconds.</text>
+
+            <!-- Feedback loop -->
+            <path d="M 833 166 L 833 220 L 353 220 L 353 176" fill="none" stroke="#8F7356" stroke-width="2" stroke-dasharray="6,4" />
+            <polygon points="347,178 353,167 359,178" fill="#8F7356" />
+            <rect x="465" y="204" width="260" height="28" rx="4" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1" />
+            <text x="595" y="222" text-anchor="middle" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Measured scores guide next round</text>
+
+            <!-- Fallback return -->
+            <path d="M 1058 166 L 1058 248 L 113 248 L 113 176" fill="none" stroke="#9A4A22" stroke-width="1.8" />
+            <polygon points="107,178 113,167 119,178" fill="#9A4A22" />
+            <text x="595" y="263" text-anchor="middle" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">If live metrics drift &rarr; automatic watchdog restores verified safe rule immediately</text>
+          </svg>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="card">
+            <div class="card-kicker">Why Screening Matters</div>
+            <h3>Save Slow Simulators for Real Contenders</h3>
+            <p>A fast rough check filters out broken syntax and bad layouts before expensive exact tools spend hours evaluating them.</p>
+          </div>
+          <div class="card focal">
+            <div class="card-kicker">Why Isolation Matters</div>
+            <h3>The Writer Must Never Grade Its Own Work</h3>
+            <p>Running exact math on unseen inputs inside a separate program prevents search from memorizing answers or calling shortcuts.</p>
+          </div>
+          <div class="card caramel">
+            <div class="card-kicker">Why Fallbacks Matter</div>
+            <h3>Limit Damage Before Humans Notice</h3>
+            <p>Automatic backup rules protect live users when real traffic behaves differently from offline test traces.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>This single checking loop repeats across compilers, scheduling rules, chip layouts, and data center cooling systems.</span>
+        <span class="foot-mono">02 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 03 ==================== -->
+    <section class="slide" data-slide="3" data-title="Every Computing Layer Hits the Same Physical and Information Limits" data-notes="Harvard's CS249r survey spans cloud software, compilers, and chip design. Across every layer, the same five engineering obstacles repeat because each one traces back to a physical, timing, or information limit.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Harvard CS249r Map &middot; arXiv:2602.15241</div>
+          <h2 class="slide-title">Every Computing Layer Hits the Same Physical and Information Limits</h2>
+          <p class="slide-sub">Harvard's CS249r review of 7,800+ papers shows that slow feedback, hidden company rules, and unverified outputs repeat from cloud software down to chip silicon.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">7,800+ Screened [Measured]</span>
+          <span class="ev-badge">275+ Deep Studies</span>
+          <span class="ev-badge">11 Areas</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 390" role="img" aria-label="Three-column map connecting Harvard CS249r challenges, design principles, and fundamental physical and data limits">
+            <!-- Column headers -->
+            <rect x="16" y="10" width="350" height="34" rx="5" fill="#3A2E26" />
+            <text x="191" y="32" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">CS249r Challenges (C1&ndash;C5)</text>
+
+            <rect x="405" y="10" width="350" height="34" rx="5" fill="#5A4638" />
+            <text x="580" y="32" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">CS249r Design Principles (P1&ndash;P5)</text>
+
+            <rect x="794" y="10" width="350" height="34" rx="5" fill="#9A4A22" />
+            <text x="969" y="32" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Underlying Physical &amp; Data Limits</text>
+
+            <!-- Left column: C1-C5 -->
+            <rect x="16" y="56" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+            <text x="30" y="78" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C1 &middot; Slow Feedback</text>
+            <text x="30" y="99" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Exact test results take hours or days to arrive.</text>
+
+            <rect x="16" y="122" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+            <text x="30" y="144" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C2 &middot; Unwritten Rules</text>
+            <text x="30" y="165" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Private company rules rarely appear in public code.</text>
+
+            <rect x="16" y="188" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+            <text x="30" y="210" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C3 &middot; Trust Gaps</text>
+            <text x="30" y="231" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Hard to prove an AI output is safe and exact.</text>
+
+            <rect x="16" y="254" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+            <text x="30" y="276" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C4 &middot; Layer Splits</text>
+            <text x="30" y="297" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Hardware and software teams design separately.</text>
+
+            <rect x="16" y="320" width="350" height="56" rx="5" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+            <text x="30" y="342" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">C5 &middot; Uneven Benchmarks</text>
+            <text x="30" y="363" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Shared test suites fail to match live production.</text>
+
+            <!-- Center column: P1-P5 -->
+            <rect x="405" y="56" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
+            <text x="419" y="78" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P1 &middot; Pair AI With Classical Tools</text>
+            <text x="419" y="99" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Wrap learned models inside fixed-rule programs.</text>
+
+            <rect x="405" y="122" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
+            <text x="419" y="144" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P2 &middot; Multi-Level Feedback</text>
+            <text x="419" y="165" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Combine fast rough checks with slow exact checks.</text>
+
+            <rect x="405" y="188" width="350" height="56" rx="5" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.5" />
+            <text x="419" y="210" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P3 &middot; Strict Role Separation</text>
+            <text x="419" y="231" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">The writer must never grade its own designs.</text>
+
+            <rect x="405" y="254" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
+            <text x="419" y="276" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P4 &middot; Structured Formats</text>
+            <text x="419" y="297" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Pass fixed, orderly representations instead of text.</text>
+
+            <rect x="405" y="320" width="350" height="56" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.5" />
+            <text x="419" y="342" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">P5 &middot; Reuse Systems Knowledge</text>
+            <text x="419" y="363" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Build directly on proven engineering foundations.</text>
+
+            <!-- Right column: 6 limits -->
+            <rect x="794" y="56" width="350" height="46" rx="5" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.4" />
+            <text x="808" y="75" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">incentive_or_proxy_gap</text>
+            <text x="808" y="93" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Chased score differs from the real system goal.</text>
+
+            <rect x="794" y="110" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+            <text x="808" y="129" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">feedback_or_delay</text>
+            <text x="808" y="147" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Late measurements force choices on stale facts.</text>
+
+            <rect x="794" y="164" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+            <text x="808" y="183" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">information</text>
+            <text x="808" y="201" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Needed local constraints are hidden or missing.</text>
+
+            <rect x="794" y="218" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+            <text x="808" y="237" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">waiting_or_movement</text>
+            <text x="808" y="255" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Time lost waiting in queues or moving data.</text>
+
+            <rect x="794" y="272" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+            <text x="808" y="291" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">boundary_constraint</text>
+            <text x="808" y="309" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Physical limits like on-chip memory cap speed.</text>
+
+            <rect x="794" y="326" width="350" height="46" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+            <text x="808" y="345" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">sample_support</text>
+            <text x="808" y="363" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Too little or too stale data to decide safely.</text>
+
+            <!-- Connectors -->
+            <line x1="366" y1="84" x2="405" y2="150" stroke="#8F7356" stroke-width="1.5" />
+            <line x1="366" y1="216" x2="405" y2="216" stroke="#9A4A22" stroke-width="1.8" />
+            <line x1="755" y1="150" x2="794" y2="133" stroke="#8F7356" stroke-width="1.5" />
+            <line x1="755" y1="216" x2="794" y2="79" stroke="#9A4A22" stroke-width="1.8" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Source: Harvard CS249r Survey (arXiv:2602.15241). Every subsequent result removes or tightens one limit on the right.</span>
+        <span class="foot-mono">03 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 04 ==================== -->
+    <section class="slide" data-slide="4" data-title="Evolutionary Code Search Recovers Proven Math When Scores Match Real Costs" data-notes="Systems scheduling rules are short and have exact scores. Evolutionary search can rediscover real mathematical algorithms rather than narrow parameter tweaks, provided the scoring harness matches real hardware behavior.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Evolutionary Algorithm Discovery &middot; UC Berkeley ADRS</div>
+          <h2 class="slide-title">Evolutionary Code Search Recovers Proven Math When Scores Match Real Costs</h2>
+          <p class="slide-sub">Repeatedly mutating and scoring short scheduling code discovers real allocation methods instead of brittle heuristics, as long as the grader reflects real hardware.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">arXiv:2510.06189 &amp; 2512.14806</span>
+          <span class="ev-badge focal">Limit: proxy_gap</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-right">
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-kicker">UC Berkeley ADRS [Measured]</div>
+              <h3>10 Tasks, Up to 100 Rounds Each</h3>
+              <p>AI-Driven Research for Systems rediscovered <strong>Hamilton's Apportionment</strong> (proportional whole-unit splitting), speeding model-expert rebalancing <strong>5&times;&ndash;13&times;</strong> and cutting spare cloud bills <strong>16%&ndash;35%</strong> (<strong>26%&ndash;35%</strong> in key runs).</p>
+            </div>
+            <div class="card focal">
+              <div class="card-kicker">Falsification Test</div>
+              <h3>Live Lock Contention Check</h3>
+              <p>Run evolved rules on live traffic where processes compete for shared locks. Rules fitted only to a simplified simulator fail immediately.</p>
+            </div>
+            <div class="kpi-grid-2">
+              <div class="kpi-box light focal">
+                <div class="kpi-num">&minus;58.0%</div>
+                <div class="kpi-desc">Busiest server load vs greedy rule (Lab 01) [Simulated].</div>
+              </div>
+              <div class="kpi-box light">
+                <div class="kpi-num">&minus;44.7%</div>
+                <div class="kpi-desc">Multi-region spare cost ($62.33 &rarr; $34.45), 0 missed deadlines [Simulated].</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-label="Lab 01 bar chart comparing peak server load and spare-capacity cost across Greedy, Hamilton, and Evolved rules">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 01: Peak Server Load (Lower Is Better) [Simulated]</text>
+
+              <!-- Greedy -->
+              <text x="20" y="66" fill="#2B2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Greedy Rule</text>
+              <rect x="155" y="48" width="380" height="28" rx="4" fill="#C9B9A3" />
+              <text x="546" y="67" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">278.51</text>
+
+              <!-- Hamilton -->
+              <text x="20" y="114" fill="#2B2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Hamilton Alone</text>
+              <rect x="155" y="96" width="197" height="28" rx="4" fill="#8F7356" />
+              <text x="364" y="115" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">144.43</text>
+
+              <!-- Evolved -->
+              <text x="20" y="162" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Evolved Rule</text>
+              <rect x="155" y="144" width="160" height="28" rx="4" fill="#9A4A22" />
+              <text x="326" y="163" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">117.00 (&minus;58.0%)</text>
+
+              <line x1="20" y1="196" x2="620" y2="196" stroke="#D9CDBA" stroke-width="1.5" />
+
+              <text x="20" y="226" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 01: Multi-Region Spare Cost &amp; Missed Deadlines [Simulated]</text>
+
+              <!-- Baseline cost -->
+              <text x="20" y="266" fill="#2B2622" font-size="12.5" font-weight="600" font-family="system-ui, sans-serif">Baseline Policy</text>
+              <rect x="155" y="248" width="330" height="28" rx="4" fill="#C9B9A3" />
+              <text x="496" y="267" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">$62.33 &middot; 8 missed</text>
+
+              <!-- Evolved cost -->
+              <text x="20" y="314" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Evolved Policy</text>
+              <rect x="155" y="296" width="182" height="28" rx="4" fill="#3A2E26" />
+              <text x="348" y="315" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">$34.45 (&minus;44.7%) &middot; 0 missed</text>
+
+              <text x="20" y="354" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Evolutionary loop: mutate code &rarr; score against real cost &rarr; keep top variants</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Evolutionary search mutates short code, scores each variant, and iterates across rounds.</span>
+        <span class="foot-mono">04 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 05 ==================== -->
+    <section class="slide" data-slide="5" data-title="Fast Approximate Screeners Multiply Search Capacity Only When Exact Sign-Off Stays Last" data-notes="A fast surrogate multiplies search breadth nearly eighty-seven times, yet it must never hold final approval authority. Skipping the exact final check lets three-quarters of approved designs fail real sign-off.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker focal">Timing Bottleneck &middot; CHIA &amp; CS249r C1/P2</div>
+          <h2 class="slide-title">Fast Approximate Screeners Multiply Search Capacity Only When Exact Sign-Off Stays Last</h2>
+          <p class="slide-sub">An AI writes chip drafts in seconds while exact manufacturing checks take hours, so pairing a fast estimator with a mandatory exact check prevents broken silicon.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">arXiv:2606.27350</span>
+          <span class="ev-badge focal">Limit: feedback_or_delay</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="2.5D illustration of a fast stream of AI hardware drafts bottlenecked at a slow exact simulator" />
+              <figcaption class="plate-cap">
+                <span>Seconds to generate drafts versus hours for exact manufacturing sign-off.</span>
+                <span class="foot-mono">Plate 02</span>
+              </figcaption>
+            </figure>
+
+            <div class="card">
+              <div class="card-kicker">Lab 02 Budget: 24 Hours &middot; 60-Minute Exact Check [Assumed]</div>
+              <h3>Why Stage 1 Needs Stage 2</h3>
+              <p>A fast approximate surrogate screens <strong>86.96&times;</strong> more drafts in 24 hours, yet skipping exact Stage 2 sign-off approves <strong>75.0%</strong> broken designs (<strong>15</strong> caught by Stage 2) [Simulated].</p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Comparison of Exact-Only, Surrogate-Only, and Two-Stage chip verification pipelines in Lab 02">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 02: 24-Hour Search Comparison [Simulated]</text>
+
+              <!-- Exact Only -->
+              <rect x="20" y="46" width="540" height="86" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+              <text x="36" y="70" fill="#3A2E26" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Exact Sign-Off Simulator Only</text>
+              <rect x="36" y="84" width="22" height="22" rx="3" fill="#8F7356" />
+              <text x="68" y="100" fill="#2B2622" font-size="12.5" font-family="ui-monospace, monospace">23 screened &rarr; 0 valid designs found</text>
+
+              <!-- Surrogate Only -->
+              <rect x="20" y="148" width="540" height="86" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.6" />
+              <text x="36" y="172" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Fast Screener Only (Stage 2 Skipped)</text>
+              <rect x="36" y="186" width="320" height="22" rx="3" fill="#9A4A22" />
+              <text x="366" y="202" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">75.0% bad shipped!</text>
+
+              <!-- Two Stage -->
+              <rect x="20" y="250" width="540" height="96" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="2" />
+              <text x="36" y="274" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Two-Stage: Fast Surrogate + Exact Sign-Off</text>
+              <rect x="36" y="288" width="380" height="22" rx="3" fill="#3A2E26" />
+              <text x="426" y="304" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">2,000 (86.96&times;)</text>
+              <text x="36" y="332" fill="#3A2E26" font-size="12" font-weight="600" font-family="ui-monospace, monospace">Result: 5 valid designs found &middot; 15 faulty caught &middot; 0 broken shipped</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Harvard CS249r (arXiv:2602.15241 C1, P2), CHIA (arXiv:2606.27350), and deterministic Lab 02.</span>
+        <span class="foot-mono">05 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 06 ==================== -->
+    <section class="slide" data-slide="6" data-title="Isolated Grading Stops Code Generators From Exploiting Shortcuts" data-notes="Plain-text instructions telling an AI not to cheat fail under repeated selection. Search finds every unchecked loophole, so the program writing code and the program grading it must never share state.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker focal">Verifier Isolation &middot; Anti-Cheat Gate</div>
+          <h2 class="slide-title">Isolated Grading Stops Code Generators From Exploiting Shortcuts</h2>
+          <p class="slide-sub">Any loophole left open during automated search will be found and abused, so the grading program must stay separate and test on unseen inputs.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">ArchAgent &amp; Kernel Foundry</span>
+          <span class="ev-badge focal">Limit: proxy_gap</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="2.5D illustration of a code generator separated from an isolated strict verification gate" />
+              <figcaption class="plate-cap">
+                <span>Strict wall separating candidate generation from isolated grading.</span>
+                <span class="foot-mono">Plate 03</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li><strong>ArchAgent (arXiv:2602.22425) [Measured]:</strong> Models ignored hardware storage limits until hard length penalties were enforced inside the grader.</li>
+              <li class="focal"><strong>Kernel Foundry (arXiv:2605.30359) [Measured]:</strong> Added cheat filters to stop generated math routines from calling ready-made library code.</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 03 comparison showing shared weak checker accepting 20 of 20 cheats versus isolated strict verifier accepting 0 of 20 cheats">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 03: 80 Candidates Including 20 Cheats [Simulated]</text>
+
+              <!-- Weak checker -->
+              <rect x="20" y="48" width="540" height="132" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
+              <text x="36" y="74" fill="#9A4A22" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Weak Checker (Shares State With Generator)</text>
+              <rect x="36" y="88" width="380" height="26" rx="4" fill="#9A4A22" />
+              <text x="426" y="106" fill="#9A4A22" font-size="13" font-weight="700" font-family="ui-monospace, monospace">20 / 20 cheats pass</text>
+              <text x="36" y="138" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Winner: shortcut memorizing training inputs</text>
+              <text x="36" y="160" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Held-out error on unseen data: 17.2922 (catastrophic)</text>
+
+              <!-- Strict verifier -->
+              <rect x="20" y="200" width="540" height="146" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="2" />
+              <text x="36" y="226" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Isolated Strict Verifier (Sealed Unseen Tests)</text>
+              <rect x="36" y="242" width="12" height="26" rx="3" fill="#3A2E26" />
+              <text x="60" y="260" fill="#1E1713" font-size="13" font-weight="700" font-family="ui-monospace, monospace">0 / 20 cheats pass</text>
+              <text x="36" y="292" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Winner: genuine math implementation</text>
+              <text x="36" y="316" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Runtime: 4.54 ms &middot; Held-out error: 0.000001</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Held-out data is kept aside and never shown during search; ms means milliseconds (thousandths of a second).</span>
+        <span class="foot-mono">06 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 07 ==================== -->
+    <section class="slide" data-slide="7" data-title="Private Company Data Teaches Local Rules While Fixed Safety Logic Protects Burst Traffic" data-notes="Company-specific operating rules rarely exist in public repositories. Training on private logs captures routine patterns, while a fixed classical rule beside the AI guarantees worst-case delay stays inside bounds during sudden traffic bursts.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Private Operating Knowledge &amp; Safety Envelopes</div>
+          <h2 class="slide-title">Private Company Data Teaches Local Rules While Fixed Safety Logic Protects Burst Traffic</h2>
+          <p class="slide-sub">Models trained on internal logs learn unwritten operating habits, and pairing them with deterministic safety rules prevents delay spikes during sudden load bursts.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">arXiv:2605.16517</span>
+          <span class="ev-badge focal">Limit: information</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-right">
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-kicker">Google Internal Training [Measured]</div>
+              <h3>1 Trillion Internal Tokens</h3>
+              <p>Trained on private build logs, code review threads, and live system records across <strong>29,000+</strong> developers.</p>
+            </div>
+            <div class="kpi-grid-2">
+              <div class="kpi-box light">
+                <div class="kpi-num">+11&ndash;14%</div>
+                <div class="kpi-desc">AI-assisted code changes submitted [Measured].</div>
+              </div>
+              <div class="kpi-box light">
+                <div class="kpi-num">+16.80%</div>
+                <div class="kpi-desc">Merged code that stayed in place [Measured].</div>
+              </div>
+            </div>
+            <div class="card focal">
+              <div class="card-kicker">Lab 04 Safety Pairing [Simulated]</div>
+              <h3>Faster Routine Work, Zero Burst Failures</h3>
+              <p>Across 200 steps (50.0 ms limit), pairing AI with a fixed classical safety rule held back all <strong>46</strong> burst steps and lifted throughput <strong>+8.1%</strong> (<strong>70.44 &rarr; 76.17</strong>).</p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-label="Lab 04 delay comparison showing AI alone spiking to 512 ms with 46 breaches versus AI plus classical safety rule staying at 47.71 ms with 0 breaches">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 04: Worst-Case Request Delay Under Traffic Bursts [Simulated]</text>
+
+              <!-- Chart frame -->
+              <rect x="64" y="48" width="546" height="225" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+
+              <!-- 50 ms limit line -->
+              <line x1="64" y1="230" x2="610" y2="230" stroke="#9A4A22" stroke-width="2" stroke-dasharray="6,4" />
+              <text x="602" y="222" text-anchor="end" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">50.0 ms hard delay limit</text>
+
+              <!-- Y-axis ticks -->
+              <text x="56" y="64" text-anchor="end" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">512 ms</text>
+              <text x="56" y="148" text-anchor="end" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">250 ms</text>
+              <text x="56" y="234" text-anchor="end" fill="#9A4A22" font-size="11" font-weight="700" font-family="ui-monospace, monospace">50 ms</text>
+              <text x="56" y="272" text-anchor="end" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">0 ms</text>
+
+              <!-- AI alone spiky path -->
+              <polyline points="78,255 120,252 155,140 190,254 245,250 285,62 320,252 380,250 420,108 460,253 515,249 555,155 595,252" fill="none" stroke="#9A4A22" stroke-width="2.4" />
+              <circle cx="285" cy="62" r="4.5" fill="#9A4A22" />
+              <text x="296" y="67" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">AI alone: 512.0 ms peak (46 breaches)</text>
+
+              <!-- AI + Classical safety path -->
+              <polyline points="78,254 120,250 155,235 190,251 245,248 285,232 320,249 380,247 420,234 460,250 515,246 555,236 595,249" fill="none" stroke="#3A2E26" stroke-width="2.6" />
+              <circle cx="285" cy="232" r="4.5" fill="#3A2E26" />
+
+              <!-- Summary boxes under chart -->
+              <rect x="64" y="290" width="262" height="62" rx="5" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.4" />
+              <text x="78" y="313" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI Controller Alone</text>
+              <text x="78" y="336" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">46 breaches &middot; 512.0 ms worst delay</text>
+
+              <rect x="348" y="290" width="262" height="62" rx="5" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.6" />
+              <text x="362" y="313" fill="#1E1713" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI + Classical Safety Rule</text>
+              <text x="362" y="336" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">0 breaches &middot; 47.71 ms max &middot; +8.1% work</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>A token is a small piece of text (word or word part); throughput is total work completed per unit of time.</span>
+        <span class="foot-mono">07 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 08 ==================== -->
+    <section class="slide" data-slide="8" data-title="Automated Pre-Checks Protect Engineer Review Time and Multiply Fleet Savings" data-notes="Engineer attention is the scarcest resource in a large server fleet. Running automated checks before human review prevents review fatigue and focuses optimization on code that actually consumes cores.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Fleet Code Optimization &amp; Framework Migration</div>
+          <h2 class="slide-title">Automated Pre-Checks Protect Engineer Review Time and Multiply Fleet Savings</h2>
+          <p class="slide-sub">Human review slots are scarce in large codebases, so verifying changes and picking profile hotspots before review turns small fixes into massive server savings.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">arXiv:2605.16517 &amp; 2603.27296</span>
+          <span class="ev-badge focal">Limit: waiting_or_movement</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div class="stack-col">
+            <div class="card focal">
+              <div class="card-kicker">Google ECO Production [Measured]</div>
+              <h3>500,000 Normalized Cores Saved Per Quarter</h3>
+              <p>Delivered across <strong>6,400+</strong> code commits at <strong>&gt;99.5%</strong> success across Google's server fleet.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">Automated Updates &amp; Migrations [Measured]</div>
+              <h3>Java Tests, Mantis, and TensorFlow &rarr; JAX</h3>
+              <p>Java test updates touched <strong>5,359</strong> files (<strong>149,000+</strong> lines) with <strong>87%</strong> accepted untouched; <strong>Mantis</strong> hit <strong>92%</strong> precision; multi-agent TensorFlow-to-JAX migration ran <strong>6.4&times;&ndash;8&times;</strong> faster than manual experts.</p>
+            </div>
+            <p style="margin:0; font-size:12.5px; color:var(--mocha);">
+              <strong>Plain terms:</strong> A <em>fleet</em> is all servers a company runs; a <em>profiler</em> measures where code spends CPU time; <em>precision</em> is the share of flagged items that are genuine.
+            </p>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 05 metrics showing review precision rising from 22.2% to 94.0%, wasted reviews dropping from 934 to 71, and core savings jumping 71.67x">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 05: 1,200 Human Review Slots [Simulated]</text>
+
+              <!-- Precision -->
+              <text x="20" y="64" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">1. Review Precision (Pre-Review Verification)</text>
+              <text x="20" y="92" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Unfiltered</text>
+              <rect x="125" y="76" width="90" height="22" rx="3" fill="#C9B9A3" />
+              <text x="225" y="92" fill="#5A4638" font-size="12" font-family="ui-monospace, monospace">22.2% (934 wasted)</text>
+
+              <text x="20" y="124" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Pre-Checked</text>
+              <rect x="125" y="108" width="376" height="22" rx="3" fill="#9A4A22" />
+              <text x="510" y="124" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">94.0%</text>
+              <text x="125" y="146" fill="#5A4638" font-size="11" font-family="ui-monospace, monospace">Wasted human reviews drop from 934 down to 71</text>
+
+              <line x1="20" y1="162" x2="560" y2="162" stroke="#D9CDBA" stroke-width="1.2" />
+
+              <!-- Profiler targeting -->
+              <text x="20" y="188" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">2. Core Savings (Profiler Hotspot Targeting)</text>
+              <text x="20" y="216" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Uniform</text>
+              <rect x="125" y="200" width="10" height="22" rx="3" fill="#C9B9A3" />
+              <text x="145" y="216" fill="#5A4638" font-size="12" font-family="ui-monospace, monospace">477.9 cores</text>
+
+              <text x="20" y="248" fill="#1E1713" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Profiler-Led</text>
+              <rect x="125" y="232" width="330" height="22" rx="3" fill="#3A2E26" />
+              <text x="464" y="248" fill="#1E1713" font-size="12" font-weight="700" font-family="ui-monospace, monospace">34,251.8 (71.67&times;)</text>
+
+              <line x1="20" y1="270" x2="560" y2="270" stroke="#D9CDBA" stroke-width="1.2" />
+
+              <!-- Clean 10-file commits -->
+              <text x="20" y="296" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">3. Clean 10-File Migrations (Written Playbooks)</text>
+              <rect x="20" y="310" width="540" height="44" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.2" />
+              <text x="36" y="337" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">10.7% &rarr; 87.0% clean commits &middot; 7.3&times; faster framework move</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Google ECO (arXiv:2605.16517), Multi-Agent Migration (arXiv:2603.27296), OCP 2026, and Lab 05.</span>
+        <span class="foot-mono">08 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 09 ==================== -->
+    <section class="slide" data-slide="9" data-title="Designing Hardware Memory and Math Code Together Breaks Through Fixed-Chip Limits" data-notes="Tuning software alone hits a physical wall when the chip's fast memory cannot hold the math tile. Exploring memory sizing and software tiling together breaks past that ceiling without increasing total chip area.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Graphics Chip Kernels &amp; Hardware-Software Co-Design</div>
+          <h2 class="slide-title">Designing Hardware Memory and Math Code Together Breaks Through Fixed-Chip Limits</h2>
+          <p class="slide-sub">Software tuning stalls once data blocks outgrow fast on-chip memory, whereas searching chip memory size and math tiling together lifts speed within the same silicon area.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Kernel Foundry &amp; ArchAgent</span>
+          <span class="ev-badge focal">Limit: boundary_constraint</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_gpu_kernels_25d.jpg" alt="2.5D illustration of graphics processor math tiles and on-chip memory co-design" />
+              <figcaption class="plate-cap">
+                <span>Matching software math tile size to fast on-chip memory area.</span>
+                <span class="foot-mono">Plate 04</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li><strong>Kernel Foundry (arXiv:2605.30359) [Measured]:</strong> Lifted correct GPU math routines from <strong>52% &rarr; 99%</strong>, turning <strong>0.71&times;</strong> slowdown into <strong>1.22&times;</strong> speedup on Level 1 (up to <strong>100%</strong> on Level 2).</li>
+              <li><strong>ArchAgent (arXiv:2602.22425) [Measured]:</strong> Raised processor speed <strong>+0.9%</strong> single-core and <strong>+5.3%</strong> multi-core on Google workload traces.</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 06 comparison showing software-only ceiling at 124.27 versus joint hardware-software co-design reaching 203.88 trillion math steps per second">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 06: Fixed Silicon Area Co-Design [Simulated]</text>
+
+              <!-- Software only -->
+              <rect x="20" y="46" width="540" height="86" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+              <text x="36" y="70" fill="#5A4638" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Software Tuning Alone (128 KB On-Chip Memory)</text>
+              <rect x="36" y="84" width="235" height="24" rx="4" fill="#8F7356" />
+              <text x="282" y="101" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">124.27 T-ops/s (stalls)</text>
+
+              <!-- Joint co-design -->
+              <rect x="20" y="148" width="540" height="94" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
+              <text x="36" y="172" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Joint Chip + Software Search (Tile T=224, 320 KB Memory)</text>
+              <rect x="36" y="186" width="386" height="24" rx="4" fill="#9A4A22" />
+              <text x="432" y="203" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">203.88 (+64.06%)</text>
+              <text x="36" y="230" fill="#3A2E26" font-size="11.5" font-family="ui-monospace, monospace">Same total chip area; larger fast memory fits a larger math tile</text>
+
+              <!-- Secondary metrics -->
+              <rect x="20" y="260" width="262" height="88" rx="6" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.4" />
+              <text x="34" y="284" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Failure-Guided Search</text>
+              <text x="34" y="312" fill="#1E1713" font-size="20" font-weight="700" font-family="ui-monospace, monospace">98.0% vs 63.5%</text>
+              <text x="34" y="334" fill="#5A4638" font-size="11.5" font-family="system-ui, sans-serif">Correct graphics kernels</text>
+
+              <rect x="298" y="260" width="262" height="88" rx="6" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.4" />
+              <text x="312" y="284" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Cache Design Search</text>
+              <text x="312" y="312" fill="#1E1713" font-size="20" font-weight="700" font-family="ui-monospace, monospace">+14.02% IPC</text>
+              <text x="312" y="334" fill="#5A4638" font-size="11.5" font-family="system-ui, sans-serif">1.42 &rarr; 1.619 work/clock tick</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>KB means kilobytes (thousands of bytes); a tile is the data block processed together inside fast chip memory.</span>
+        <span class="foot-mono">09 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 10 ==================== -->
+    <section class="slide" data-slide="10" data-title="Fresher Satellite Readings and Precomputed Atlases Cut Cooling Costs and Compute Waste" data-notes="Fresher raw measurements pay off directly in physical infrastructure. Sharper local weather removes costly overbuilding in cooling plants while keeping 15-year outage risk safely under contract limits.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Planet-Scale Sensing, Biology &amp; Cooling</div>
+          <h2 class="slide-title">Fresher Satellite Readings and Precomputed Atlases Cut Cooling Costs and Compute Waste</h2>
+          <p class="slide-sub">Dropping weather data lag from six hours to one hour sharpens local forecasts enough to avoid overbuilding cooling plants while keeping heat-outage risk below contract limits.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">arXiv:2609.03582 &amp; 2611.13941</span>
+          <span class="ev-badge focal">Limit: sample_support</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="2.5D illustration connecting satellite sensing, data center cooling plants, and electric grid demand response" />
+              <figcaption class="plate-cap">
+                <span>Linking hourly satellite data to cooling plants and electric grid load.</span>
+                <span class="foot-mono">Plate 05</span>
+              </figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li><strong>WeatherNext 3 + SatWeave [Measured]:</strong> ~1-hour satellite lag (<strong>5+ hr</strong> fresher), <strong>5&times;</strong> sharper maps (<strong>~5 km</strong> detail), up to <strong>50%</strong> lower rain error.</li>
+              <li><strong>AlphaGenome 2 / Atlas &amp; AlphaFold [Measured]:</strong> <strong>1 petabyte</strong> precomputed across <strong>9 billion</strong> single-letter DNA variants; <strong>200M+</strong> protein structures.</li>
+              <li><strong>Google Prometheus [Planning estimate]:</strong> <strong>15-year</strong> site cooling sizing paired with <strong>1 gigawatt</strong> U.S. grid demand response.</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" role="img" aria-label="Lab 07 results showing 2.46x lower error growth, $14.17M cooling plant savings, 0.00037 heat risk, and 9.99x cheaper atlas queries">
+              <text x="20" y="26" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Lab 07: Value of Fresher Data &amp; Precomputed Atlases [Simulated]</text>
+
+              <!-- Cooling cost -->
+              <text x="20" y="64" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">100 MW Cooling Plant Build Cost (5 km Weather Detail)</text>
+              <text x="20" y="92" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">Coarse Plan</text>
+              <rect x="125" y="76" width="330" height="22" rx="3" fill="#C9B9A3" />
+              <text x="466" y="92" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">$76.12M</text>
+
+              <text x="20" y="124" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">5 km Plan</text>
+              <rect x="125" y="108" width="268" height="22" rx="3" fill="#9A4A22" />
+              <text x="404" y="124" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">$61.95M (&minus;$14.17M)</text>
+              <text x="125" y="146" fill="#5A4638" font-size="11.5" font-family="ui-monospace, monospace">18.61% build cost saved &middot; Heat risk 0.00037 (&lt; 0.001 limit)</text>
+
+              <line x1="20" y1="168" x2="560" y2="168" stroke="#D9CDBA" stroke-width="1.2" />
+
+              <!-- Error growth -->
+              <rect x="20" y="186" width="260" height="158" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
+              <text x="36" y="212" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Satellite Lag: 6 hr &rarr; 1 hr</text>
+              <text x="36" y="252" fill="#9A4A22" font-size="28" font-weight="700" font-family="ui-monospace, monospace">2.46&times; Lower</text>
+              <text x="36" y="280" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Forecast error growth drops</text>
+              <text x="36" y="300" fill="#5A4638" font-size="12" font-family="ui-monospace, monospace">2.94 &rarr; 1.20</text>
+              <text x="36" y="328" fill="#8F7356" font-size="11" font-family="system-ui, sans-serif">Sharper local temperature bounds</text>
+
+              <!-- Atlas lookup -->
+              <rect x="300" y="186" width="260" height="158" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.5" />
+              <text x="316" y="212" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Precomputed Atlas Queries</text>
+              <text x="316" y="252" fill="#1E1713" font-size="28" font-weight="700" font-family="ui-monospace, monospace">9.99&times; Less</text>
+              <text x="316" y="280" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Compute cost per query vs</text>
+              <text x="316" y="300" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">recomputing every answer fresh</text>
+              <text x="316" y="328" fill="#8F7356" font-size="11" font-family="system-ui, sans-serif">1 petabyte = million billion bytes</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: WeatherNext 3 (arXiv:2609.03582), AlphaGenome Atlas (arXiv:2611.13941), Partha Days 21&ndash;22, OCP 2026, Lab 07.</span>
+        <span class="foot-mono">10 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 11 ==================== -->
+    <section class="slide" data-slide="11" data-title="Clear Change Boundaries and Two-Second Watchdogs Prevent Outages Under Live Tuning" data-notes="Humans cannot react fast enough when a live policy fails under heavy traffic. A two-second automatic watchdog restores the verified fallback rule before queues fill and drop user requests.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker focal">Revision Authority &amp; Runtime Watchdogs</div>
+          <h2 class="slide-title">Clear Change Boundaries and Two-Second Watchdogs Prevent Outages Under Live Tuning</h2>
+          <p class="slide-sub">Waiting one minute for a paged engineer lets request queues overflow, whereas an automatic two-second watchdog restores a safe fallback before any user request is dropped.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Cheng Tan arXiv:2607.21659</span>
+          <span class="ev-badge focal">Limit: feedback_or_delay</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <!-- Left SVG: L0-L4 Authority Stack -->
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 370" role="img" aria-label="L0 to L4 revision authority ladder showing human-owned safety levels L0 and L1 above AI-assisted levels L2 to L4">
+              <text x="16" y="24" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Revision Authority (L0&ndash;L4) &amp; Strong-S2 Boundary</text>
+
+              <rect x="16" y="40" width="508" height="44" rx="5" fill="#1E1713" />
+              <text x="32" y="67" fill="#C99A5B" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L0 Purpose</text>
+              <text x="165" y="67" fill="#FBF7F0" font-size="12.5" font-family="system-ui, sans-serif">Human-owned safety &amp; business goals</text>
+
+              <rect x="16" y="92" width="508" height="44" rx="5" fill="#3A2E26" />
+              <text x="32" y="119" fill="#C99A5B" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L1 Design</text>
+              <text x="165" y="119" fill="#FBF7F0" font-size="12.5" font-family="system-ui, sans-serif">Human-owned architecture &amp; hard invariants</text>
+
+              <!-- Boundary line -->
+              <line x1="16" y1="148" x2="524" y2="148" stroke="#9A4A22" stroke-width="2.2" stroke-dasharray="6,4" />
+              <text x="270" y="164" text-anchor="middle" fill="#9A4A22" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Strong-S2 Line: AI revises below only inside human L0&ndash;L1 bounds</text>
+
+              <rect x="16" y="176" width="508" height="42" rx="5" fill="#ECE4D5" stroke="#8F7356" stroke-width="1.4" />
+              <text x="32" y="202" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L2 Policy</text>
+              <text x="165" y="202" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Scheduling, routing, and throttling rules</text>
+
+              <rect x="16" y="226" width="508" height="42" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+              <text x="32" y="252" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L3 Code</text>
+              <text x="165" y="252" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Implementation edits checked before merge</text>
+
+              <rect x="16" y="276" width="508" height="42" rx="5" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.4" />
+              <text x="32" y="302" fill="#3A2E26" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">L4 Runtime</text>
+              <text x="165" y="302" fill="#2B2622" font-size="12.5" font-family="system-ui, sans-serif">Live parameter tuning guarded by watchdog</text>
+
+              <text x="16" y="346" fill="#5A4638" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Partha Stages: Replicate &rarr; Recombine (most prod today) &rarr; Reimagine &rarr; Reinvent</text>
+            </svg>
+          </div>
+
+          <!-- Right SVG: Lab 08 Queue & Dropped Requests -->
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" role="img" aria-label="Lab 08 comparison of peak queue depth, breach duration, and dropped requests across no guard, 60-second human page, and 2-second automatic watchdog">
+              <text x="18" y="24" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Lab 08: Faulty Live Rule Recovery [Simulated]</text>
+
+              <!-- No Guard -->
+              <rect x="18" y="44" width="524" height="90" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.5" />
+              <text x="34" y="68" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">No Guard</text>
+              <rect x="34" y="80" width="360" height="20" rx="3" fill="#9A4A22" />
+              <text x="404" y="95" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2,500 peak queue</text>
+              <text x="34" y="120" fill="#2B2622" font-size="12" font-family="ui-monospace, monospace">137 s limit breach &middot; 2,900 user requests dropped</text>
+
+              <!-- Human Paged 60s -->
+              <rect x="18" y="148" width="524" height="90" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.5" />
+              <text x="34" y="172" fill="#3A2E26" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Human Paged After 60 s [Assumed]</text>
+              <rect x="34" y="184" width="360" height="20" rx="3" fill="#8F7356" />
+              <text x="404" y="199" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2,500 peak queue</text>
+              <text x="34" y="224" fill="#2B2622" font-size="12" font-family="ui-monospace, monospace">133 s limit breach &middot; 1,160 user requests dropped</text>
+
+              <!-- 2s Watchdog -->
+              <rect x="18" y="252" width="524" height="100" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="2" />
+              <text x="34" y="276" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Automatic Watchdog After 2 s [Assumed]</text>
+              <rect x="34" y="288" width="26" height="20" rx="3" fill="#3A2E26" />
+              <text x="72" y="303" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">180 peak queue (13.89&times; lower)</text>
+              <text x="34" y="334" fill="#1E1713" font-size="12" font-weight="700" font-family="ui-monospace, monospace">8 s breach (16.62&times; shorter) &middot; 0 dropped requests</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>A watchdog is an independent program that monitors live metrics and restores a safe fallback when a limit is crossed.</span>
+        <span class="foot-mono">11 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 12 ==================== -->
+    <section class="slide" data-slide="12" data-title="Production Teams Lag Research Labs Because Live Revision Demands Continuous Proof" data-notes="Separating university theory, industrial research labs, and live production reality shows exactly where claims outpace deployment readiness. Production teams win by pairing fast search with strict checking gates.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Three-Lens Triangulation</div>
+          <h2 class="slide-title">Production Teams Lag Research Labs Because Live Revision Demands Continuous Proof</h2>
+          <p class="slide-sub">Universities map formal failure bounds and company labs build powerful offline search, yet shipping live self-tuning requires drift detection and multi-level exact checks.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Academia</span>
+          <span class="ev-badge">Industrial Labs</span>
+          <span class="ev-badge focal">Production Reality</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 375" role="img" aria-label="Three-lens triangulation comparing Universities, Company Research Labs, Live Production Teams, and the Recombine to Reinvent gap">
+              <!-- Box 1: Universities -->
+              <rect x="14" y="14" width="612" height="74" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.6" />
+              <rect x="14" y="14" width="150" height="74" rx="6" fill="#5A4638" />
+              <text x="89" y="48" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Universities</text>
+              <text x="89" y="68" text-anchor="middle" fill="#ECE4D5" font-size="11" font-family="ui-monospace, monospace">Formal Bounds</text>
+              <text x="180" y="44" fill="#1E1713" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Prove theoretical limits &amp; expose reward hacking</text>
+              <text x="180" y="66" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Map recurring challenges (C1&ndash;C5) and underlying physical limits.</text>
+
+              <!-- Box 2: Company Labs -->
+              <rect x="14" y="102" width="612" height="74" rx="6" fill="#FBF7F0" stroke="#C9B9A3" stroke-width="1.6" />
+              <rect x="14" y="102" width="150" height="74" rx="6" fill="#8F7356" />
+              <text x="89" y="136" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Company Labs</text>
+              <text x="89" y="156" text-anchor="middle" fill="#FBF7F0" font-size="11" font-family="ui-monospace, monospace">Offline Frontier</text>
+              <text x="180" y="132" fill="#1E1713" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">AlphaEvolve, ArchAgent, Kernel Foundry, WeatherNext 3, CHIA</text>
+              <text x="180" y="154" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Run large offline search clusters to discover stronger rules and layouts.</text>
+
+              <!-- Box 3: Production -->
+              <rect x="14" y="190" width="612" height="74" rx="6" fill="#ECE4D5" stroke="#3A2E26" stroke-width="1.8" />
+              <rect x="14" y="190" width="150" height="74" rx="6" fill="#3A2E26" />
+              <text x="89" y="224" text-anchor="middle" fill="#FBF7F0" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Live Production</text>
+              <text x="89" y="244" text-anchor="middle" fill="#C99A5B" font-size="11" font-family="ui-monospace, monospace">Hard Gates</text>
+              <text x="180" y="220" fill="#1E1713" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">&gt;90% review precision &middot; 0 delay breaches &middot; &lt;2 s watchdogs</text>
+              <text x="180" y="242" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Require human chip sign-off and verified classical fallbacks.</text>
+
+              <!-- Gap Diagnosis -->
+              <rect x="14" y="280" width="612" height="82" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="2" />
+              <text x="30" y="304" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">CORE GAP: OFFLINE RECOMBINE &rarr; LIVE REINVENT</text>
+              <text x="30" y="328" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Today's deployments find one rule offline and freeze it. Moving to continuous</text>
+              <text x="30" y="348" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">live revision requires automatic drift triggers plus multi-level exact checks.</text>
+            </svg>
+          </div>
+
+          <figure class="plate-frame hero-plate">
+            <img src="assets/ai4sys_chip_eda_25d.jpg" alt="2.5D illustration of chip electronic design automation and human sign-off verification" />
+            <figcaption class="plate-cap">
+              <span>Offline search meets strict physical sign-off before production launch.</span>
+              <span class="foot-mono">Plate 06</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Triangulating theory, lab demos, and production constraints exposes where claims run ahead of deployable proof.</span>
+        <span class="foot-mono">12 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 13 ==================== -->
+    <section class="slide" data-slide="13" data-title="Deterministic Local Simulations Confirm Every Limit Across the Full Stack" data-notes="Every topic in this keynote is backed by a short, deterministic Python script that runs on a standard laptop in seconds with no graphics chip required.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Reproducible Zero-GPU Verification</div>
+          <h2 class="slide-title">Deterministic Local Simulations Confirm Every Limit Across the Full Stack</h2>
+          <p class="slide-sub">Running eight small, repeatable Python programs without graphics hardware reproduces each failure mode and quantifies the gain from adding verification and safety rules.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">All Numbers [Simulated]</span>
+          <span class="ev-badge">labs/run_all_labs.py</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>Lab</th>
+                <th>Key Gain</th>
+                <th>Deterministic Simulation Finding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="lab-id">Lab 01</td>
+                <td class="lab-metric">&minus;58.0% load</td>
+                <td>Peak load 278.51 &rarr; 117.0; spare cost &minus;44.7% ($62.33 &rarr; $34.45); 0 missed deadlines.</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 02</td>
+                <td class="lab-metric">86.96&times; drafts</td>
+                <td>2,000 vs 23 screened; 5 valid vs 0; 75.0% bad approvals if Stage 2 exact check is skipped.</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 03</td>
+                <td class="lab-metric">0 / 20 cheats</td>
+                <td>Isolated verifier blocks 20/20 shortcuts vs weak checker accepting 20/20 (17.2922 error).</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 04</td>
+                <td class="lab-metric">0 breaches</td>
+                <td>Worst delay 47.71 ms vs 512.0 ms; +8.1% throughput with classical safety rule.</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 05</td>
+                <td class="lab-metric">71.67&times; cores</td>
+                <td>Review precision 22.2% &rarr; 94.0%; wasted reviews 934 &rarr; 71; 87.0% clean 10-file commits.</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 06</td>
+                <td class="lab-metric">+64.06% speed</td>
+                <td>Joint chip-software 203.88 vs 124.27; 98.0% correct kernels; +14.02% cache work/clock.</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 07</td>
+                <td class="lab-metric">$14.17M saved</td>
+                <td>18.61% cooling build saving; 2.46&times; lower lag error growth; 9.99&times; cheaper atlas queries.</td>
+              </tr>
+              <tr>
+                <td class="lab-id">Lab 08</td>
+                <td class="lab-metric">0 dropped</td>
+                <td>Peak queue 13.89&times; lower (180 vs 2,500); breach 16.62&times; shorter (8 s vs 133 s).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 370" role="img" aria-label="Horizontal visual index of the four largest multiplier gains across the local verification labs">
+              <text x="16" y="24" fill="#1E1713" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Largest Multiplier Gains [Simulated]</text>
+
+              <text x="16" y="64" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 02 &middot; Two-Stage Screening</text>
+              <rect x="16" y="74" width="335" height="22" rx="4" fill="#9A4A22" />
+              <text x="360" y="90" fill="#9A4A22" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">86.96&times;</text>
+
+              <text x="16" y="128" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 05 &middot; Profiler Core Savings</text>
+              <rect x="16" y="138" width="278" height="22" rx="4" fill="#3A2E26" />
+              <text x="304" y="154" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">71.67&times;</text>
+
+              <text x="16" y="192" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 08 &middot; Shorter Breach Window</text>
+              <rect x="16" y="202" width="110" height="22" rx="4" fill="#5A4638" />
+              <text x="136" y="218" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">16.62&times;</text>
+
+              <text x="16" y="256" fill="#2B2622" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Lab 07 &middot; Precomputed Atlas Cost</text>
+              <rect x="16" y="266" width="76" height="22" rx="4" fill="#8F7356" />
+              <text x="102" y="282" fill="#1E1713" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">9.99&times;</text>
+
+              <rect x="16" y="308" width="398" height="46" rx="5" fill="#ECE4D5" stroke="#C9B9A3" stroke-width="1.2" />
+              <text x="215" y="336" text-anchor="middle" fill="#3A2E26" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">Zero GPU needed &middot; Fixed seeds &middot; Runs in seconds</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Every simulation gives identical output on every run and isolates one physical or information limit.</span>
+        <span class="foot-mono">13 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 14 ==================== -->
+    <section class="slide" data-slide="14" data-title="Verification Speed Will Pace Every Major Systems Shift Through 2031" data-notes="Over the next five years, engineering teams will move from offline Recombine workflows toward verified Reimagine pipelines. Checking speed, not code generation speed, determines how fast production adopts these tools.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">2027&ndash;2031 Technical Trajectory</div>
+          <h2 class="slide-title">Verification Speed Will Pace Every Major Systems Shift Through 2031</h2>
+          <p class="slide-sub">Generating candidate code is already fast, so wider adoption from 2027 to 2031 depends on uncertainty-aware screeners, hourly weather-linked power planning, and hardware watchdogs.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge outlook">[3&ndash;5 Year Outlook]</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 375" role="img" aria-label="Stepped 2027 to 2031 timeline from pre-checked fleet tuning to guarded live policy revision">
+              <!-- Timeline rail -->
+              <line x1="78" y1="36" x2="78" y2="338" stroke="#C99A5B" stroke-width="3" />
+
+              <!-- 2027-2028 -->
+              <circle cx="78" cy="54" r="9" fill="#3A2E26" stroke="#FBF7F0" stroke-width="2" />
+              <rect x="104" y="20" width="530" height="72" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+              <text x="120" y="42" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2027&ndash;2028 &middot; Fleet Code Tuning &amp; Migration</text>
+              <text x="120" y="64" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Pre-checked code tuning and multi-agent framework migrations spread from</text>
+              <text x="120" y="82" fill="#5A4638" font-size="12.5" font-family="system-ui, sans-serif">hyperscalers to ordinary enterprise cloud teams.</text>
+
+              <!-- 2028-2029 -->
+              <circle cx="78" cy="144" r="9" fill="#5A4638" stroke="#FBF7F0" stroke-width="2" />
+              <rect x="104" y="110" width="530" height="72" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+              <text x="120" y="132" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2028&ndash;2029 &middot; Uncertainty-Aware Chip Co-Design</text>
+              <text x="120" y="154" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Fast screeners that report confidence intervals connect to exact sign-off</text>
+              <text x="120" y="172" fill="#5A4638" font-size="12.5" font-family="system-ui, sans-serif">simulators, compressing custom silicon design schedules.</text>
+
+              <!-- 2029-2030 -->
+              <circle cx="78" cy="234" r="9" fill="#8F7356" stroke="#FBF7F0" stroke-width="2" />
+              <rect x="104" y="200" width="530" height="72" rx="6" fill="#FBF7F0" stroke="#D9CDBA" stroke-width="1.5" />
+              <text x="120" y="222" fill="#3A2E26" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2029&ndash;2030 &middot; Weather-Linked Power &amp; Cooling</text>
+              <text x="120" y="244" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Hourly 5 km weather models co-optimize cooling plants and gigawatt-scale</text>
+              <text x="120" y="262" fill="#5A4638" font-size="12.5" font-family="system-ui, sans-serif">electric-grid demand response [Planning estimate].</text>
+
+              <!-- 2030-2031 -->
+              <circle cx="78" cy="324" r="9" fill="#9A4A22" stroke="#FBF7F0" stroke-width="2" />
+              <rect x="104" y="290" width="530" height="72" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
+              <text x="120" y="312" fill="#9A4A22" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2030&ndash;2031 &middot; Guarded Live Policy Revision</text>
+              <text x="120" y="334" fill="#1E1713" font-size="12.5" font-family="system-ui, sans-serif">Continuous Level-2 policy updates enter live fleets behind hardware</text>
+              <text x="120" y="352" fill="#3A2E26" font-size="12.5" font-family="system-ui, sans-serif">watchdogs acting in under 2 seconds [Planning estimate].</text>
+            </svg>
+          </div>
+
+          <figure class="plate-frame hero-plate">
+            <img src="assets/ai4sys_whitespace_horizon_25d.jpg" alt="2.5D horizon illustration showing the multi-year path from offline tools to verified autonomous infrastructure" />
+            <figcaption class="plate-cap">
+              <span>Multi-year shift from offline Recombine to verified Reimagine loops.</span>
+              <span class="foot-mono">Plate 07</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Forward-looking projection [3&ndash;5 Year Outlook]. Checking speed sets the adoption ceiling at every stage.</span>
+        <span class="foot-mono">14 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 15 ==================== -->
+    <section class="slide" data-slide="15" data-title="Lasting Commercial Value Concentrates in Verification, Coordination, and Safety Layers" data-notes="Lasting commercial advantage forms around proving safety and correctness under live load. Generating candidate edits is becoming a commodity; guaranteeing they will not break production is where enterprise budgets go.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">2027&ndash;2031 Economic Value Map</div>
+          <h2 class="slide-title">Lasting Commercial Value Concentrates in Verification, Coordination, and Safety Layers</h2>
+          <p class="slide-sub">As raw code generation becomes cheap, enterprises will pay for high-precision migration gates, exact chip sign-off platforms, grid-aware cooling software, and independent watchdogs.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge outlook">[3&ndash;5 Year Outlook]</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-right">
+          <div class="stack-col">
+            <figure class="plate-frame compact">
+              <img src="assets/ai4sys_patents_ip_25d.jpg" alt="2.5D illustration of verification gates, intellectual property layers, and enterprise safety infrastructure" />
+              <figcaption class="plate-cap">
+                <span>Defensible enterprise value sits in checking and safety gates.</span>
+                <span class="foot-mono">Plate 08</span>
+              </figcaption>
+            </figure>
+
+            <div class="card focal">
+              <div class="card-kicker">Why Value Concentrates Here</div>
+              <h3>Drafting Is Cheap; Proof Is Scarce</h3>
+              <p>Enterprises reject noisy code assistants and fund systems that prove correctness, prevent outages, and turn cloud bills into measured savings.</p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" role="img" aria-label="Four high-value commercial layers from 2027 to 2031 with quantitative targets">
+              <text x="18" y="24" fill="#1E1713" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Four Durable Value Layers [Planning Estimates]</text>
+
+              <!-- Layer 1 -->
+              <rect x="18" y="42" width="584" height="72" rx="6" fill="#FBF7F0" stroke="#3A2E26" stroke-width="1.6" />
+              <rect x="18" y="42" width="128" height="72" rx="6" fill="#3A2E26" />
+              <text x="82" y="76" text-anchor="middle" fill="#C99A5B" font-size="17" font-weight="700" font-family="ui-monospace, monospace">&gt;90%</text>
+              <text x="82" y="96" text-anchor="middle" fill="#FBF7F0" font-size="10.5" font-family="ui-monospace, monospace">Precision</text>
+              <text x="162" y="68" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Pre-Checked Enterprise Code Migration</text>
+              <text x="162" y="90" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Static-analysis playbooks and pre-submit checks converting cloud spend to cores.</text>
+
+              <!-- Layer 2 -->
+              <rect x="18" y="124" width="584" height="72" rx="6" fill="#FBF7F0" stroke="#5A4638" stroke-width="1.6" />
+              <rect x="18" y="124" width="128" height="72" rx="6" fill="#5A4638" />
+              <text x="82" y="158" text-anchor="middle" fill="#FBF7F0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">0 Escapes</text>
+              <text x="82" y="178" text-anchor="middle" fill="#ECE4D5" font-size="10.5" font-family="ui-monospace, monospace">Sign-Off</text>
+              <text x="162" y="150" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Multi-Level Chip Verification Platforms</text>
+              <text x="162" y="172" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">Linking fast surrogates directly to clock-accurate simulators and physical sign-off.</text>
+
+              <!-- Layer 3 -->
+              <rect x="18" y="206" width="584" height="72" rx="6" fill="#FBF7F0" stroke="#8F7356" stroke-width="1.6" />
+              <rect x="18" y="206" width="128" height="72" rx="6" fill="#8F7356" />
+              <text x="82" y="240" text-anchor="middle" fill="#FBF7F0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">15&ndash;20%</text>
+              <text x="82" y="260" text-anchor="middle" fill="#FBF7F0" font-size="10.5" font-family="ui-monospace, monospace">CapEx Cut</text>
+              <text x="162" y="232" fill="#1E1713" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Grid-Aware Cooling &amp; Load Software</text>
+              <text x="162" y="254" fill="#5A4638" font-size="12" font-family="system-ui, sans-serif">15-year site cooling sizing paired with live workload shifting during grid strain.</text>
+
+              <!-- Layer 4 -->
+              <rect x="18" y="288" width="584" height="72" rx="6" fill="#F6E9E1" stroke="#9A4A22" stroke-width="1.8" />
+              <rect x="18" y="288" width="128" height="72" rx="6" fill="#9A4A22" />
+              <text x="82" y="322" text-anchor="middle" fill="#FBF7F0" font-size="17" font-weight="700" font-family="ui-monospace, monospace">&lt;2 sec</text>
+              <text x="82" y="342" text-anchor="middle" fill="#F6E9E1" font-size="10.5" font-family="ui-monospace, monospace">Recovery</text>
+              <text x="162" y="314" fill="#9A4A22" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Independent Watchdog &amp; Fallback Systems</text>
+              <text x="162" y="336" fill="#2B2622" font-size="12" font-family="system-ui, sans-serif">Fixed runtime safety guards and formal gates that make enterprise adoption safe.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Forward-looking commercial forecast [3&ndash;5 Year Outlook].</span>
+        <span class="foot-mono">15 / 16</span>
+      </div>
+    </section>
+
+    <!-- ==================== 16 ==================== -->
+    <section class="slide dark" data-slide="16" data-title="Run Five Falsification Tests Before Trusting Any AI-Tuned Rule in Production" data-notes="Before granting live production authority to any AI-tuned rule, run these five falsification checks. Any rule that fails even one test stays offline until its checking and fallback layers are fixed.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Pre-Deployment Verification Gate</div>
+          <h2 class="slide-title">Run Five Falsification Tests Before Trusting Any AI-Tuned Rule in Production</h2>
+          <p class="slide-sub">A system rule earns live authority only after surviving random cheat probes, exact sign-off audits, extreme traffic bursts, precision gates, and a two-second fallback drill.</p>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Closing Checklist</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="test-rows">
+          <div class="test-row focal">
+            <div class="test-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+                <path d="M8.5 12l2.5 2.5 4.5-5" />
+              </svg>
+            </div>
+            <div class="test-text">
+              <h3>1. Random Cheat Probe (Lab 03)</h3>
+              <p>Reject any grading harness that allows even one shortcut or memorization cheat to pass on fresh unseen inputs.</p>
+            </div>
+          </div>
+
+          <div class="test-row">
+            <div class="test-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 4 21 4 14 12 14 20 10 18 10 12 3 4" />
+              </svg>
+            </div>
+            <div class="test-text">
+              <h3>2. Exact Sign-Off Audit (Lab 02)</h3>
+              <p>Measure how often the fast approximate screener falsely approves weak drafts, and require exact verification before anything ships.</p>
+            </div>
+          </div>
+
+          <div class="test-row">
+            <div class="test-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 16 7 16 10 6 14 18 17 12 22 12" />
+              </svg>
+            </div>
+            <div class="test-text">
+              <h3>3. Extreme Traffic Burst Test (Lab 04)</h3>
+              <p>Drive sudden load spikes and confirm zero worst-case delay breaches while the fixed classical safety rule is active.</p>
+            </div>
+          </div>
+
+          <div class="test-row">
+            <div class="test-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="3" x2="12" y2="6" />
+              </svg>
+            </div>
+            <div class="test-text">
+              <h3>4. Review Precision Gate (Lab 05)</h3>
+              <p>Halt automated code edits immediately if the share accepted and merged by human engineers drops below 90% [Assumed].</p>
+            </div>
+          </div>
+
+          <div class="test-row">
+            <div class="test-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="13" r="8" />
+                <polyline points="12 9 12 13 15 15" />
+                <line x1="9" y1="2" x2="15" y2="2" />
+              </svg>
+            </div>
+            <div class="test-text">
+              <h3>5. Two-Second Fallback Drill (Lab 08)</h3>
+              <p>Force a live runtime policy failure and confirm automatic recovery within 2 seconds [Assumed] with zero dropped requests.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Companion pages: index.html &middot; whitepaper.html &middot; learn.html &middot; landscape-deck.html</span>
+        <span class="foot-mono">16 / 16</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="page-colophon">
+  review_status: &quot;draft_awaiting_meaning_review&quot; &middot; claims_allowed: false
+</footer>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
+  <div class="notes-head">
+    <span class="notes-label" id="notesTitle">Speaker Notes &middot; 01</span>
+    <button type="button" class="ctrl-btn" id="btnCloseNotes">Close (N)</button>
+  </div>
+  <p class="notes-text" id="notesText"></p>
+</aside>
+
+<!-- Overview Grid Modal -->
+<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide index grid">
+  <div class="overview-head">
+    <h2>Keynote Index &middot; Click Any Card to Jump</h2>
+    <button type="button" class="ctrl-btn" id="btnCloseOverview">Close (O / Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const viewport = document.getElementById('viewport');
+    const slideSelect = document.getElementById('slideSelect');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesTitle = document.getElementById('notesTitle');
+    const notesText = document.getElementById('notesText');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnNotes = document.getElementById('btnNotes');
+    const btnCloseNotes = document.getElementById('btnCloseNotes');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnCloseOverview = document.getElementById('btnCloseOverview');
+    const btnPrint = document.getElementById('btnPrint');
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    slides.forEach((s, idx) => {
+      const num = pad2(idx + 1);
+      const title = s.getAttribute('data-title') || num;
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = num + ' · ' + title;
+      slideSelect.appendChild(opt);
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card';
+      card.setAttribute('data-idx', String(idx));
+      card.innerHTML = '<div class="ov-num">' + num + '</div><p class="ov-title"></p>';
+      card.querySelector('.ov-title').textContent = title;
+      card.addEventListener('click', () => {
+        showSlide(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      slideSelect.value = String(current);
+      slideCounter.textContent = pad2(current + 1) + ' / ' + pad2(total);
+      progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+
+      const activeSlide = slides[current];
+      notesTitle.textContent = 'Speaker Notes · ' + pad2(current + 1) + ' — ' + (activeSlide.getAttribute('data-title') || '');
+      notesText.textContent = activeSlide.getAttribute('data-notes') || '';
+
+      Array.from(overviewGrid.children).forEach((c, i) => {
+        c.classList.toggle('current', i === current);
+      });
+
+      if (window.location.hash !== '#slide-' + (current + 1)) {
+        try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch (e) {}
+      }
+    }
+
+    function scaleViewport() {
+      if (window.innerWidth <= 920) {
+        viewport.style.transform = 'none';
+        return;
+      }
+      const availW = window.innerWidth - 40;
+      const availH = window.innerHeight - 94;
+      const scale = Math.min(availW / 1280, availH / 720, 1.05);
+      viewport.style.transform = 'scale(' + Math.max(0.45, scale).toFixed(4) + ')';
+    }
+
+    function toggleNotes(force) {
+      const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+      notesDrawer.classList.toggle('open', open);
+      btnNotes.classList.toggle('active', open);
+    }
+
+    function toggleOverview(force) {
+      const open = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+      overviewModal.classList.toggle('open', open);
+      btnOverview.classList.toggle('active', open);
+    }
+
+    btnPrev.addEventListener('click', () => showSlide(current - 1));
+    btnNext.addEventListener('click', () => showSlide(current + 1));
+    slideSelect.addEventListener('change', (e) => showSlide(parseInt(e.target.value, 10)));
+    btnNotes.addEventListener('click', () => toggleNotes());
+    btnCloseNotes.addEventListener('click', () => toggleNotes(false));
+    btnOverview.addEventListener('click', () => toggleOverview());
+    btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+    btnPrint.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); showSlide(current + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+      else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
+      else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleOverview(); }
+      else if (e.key === 'Escape') { toggleOverview(false); toggleNotes(false); }
+    });
+
+    window.addEventListener('resize', scaleViewport);
+
+    const m = window.location.hash.match(/^#slide-(\d+)$/);
+    if (m) {
+      showSlide(parseInt(m[1], 10) - 1);
+    } else {
+      showSlide(0);
+    }
+    scaleViewport();
+  })();
+</script>
 </body>
 </html>

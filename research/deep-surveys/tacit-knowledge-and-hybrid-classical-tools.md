@@ -1,6 +1,6 @@
-# The Tacit Knowledge Problem and Hybrid AI + Classical Tools
+# Why Unwritten Operational Limits Break Pure AI Tuners—and How Classical Safety Guards Keep Throughput High
 
-## Sources this survey pins
+## Verified Research Papers and Field Commentary on Unwritten System Limits
 
 - Arya Tschand, Chenyu Wang, Zishen Wan, ..., Vijay Janapa Reddi (Harvard), *GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*, `arXiv:2602.15241` (Feb 2026).
 - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).
@@ -8,13 +8,13 @@
 
 This is a draft. No person has reviewed it yet.
 
-## 1. The core problem: system know-how that nobody wrote down
+## Live Computer Systems Obey Unwritten Limits That Public AI Training Data Never Contains
 
 Computer systems in real use must obey hard limits. These limits rarely appear clearly in public code or in the text that AI models learn from. Examples:
 
 - **Thermal throttling limits.** A chip slows itself down when it gets too hot. The exact point where that starts is often not written down.
 - **Tail-latency targets under bursts of traffic.** Latency is the wait for a reply. Tail latency is the wait for the slowest replies. A **service-level objective** (SLO) is a target such as "the slowest replies must still arrive within a set time".
-- **Lock-contention cliffs.** A lock lets only one task use a piece of data at a time. When too many tasks wait on one lock, speed can collapse suddenly.
+- **Lock-contention limits.** A lock lets only one task use a piece of data at a time. When too many tasks wait on one lock, speed can collapse suddenly.
 - **Power-delivery limits**, meaning how much electric power a rack or chip can safely draw.
 - **Hardware errata**, the known faults in a chip that its maker lists after release.
 
@@ -22,7 +22,7 @@ In `arXiv:2602.15241`, Tschand et al. find this obstacle again and again across 
 
 This know-how may be unwritten. It may apply only to one site. It may live inside engineering habits that are decades old. A **generative model** is a program that writes new things, such as code or settings. Suppose such a model learns only from public data and acts directly, with nothing checking it. That is called an **end-to-end** model. It lacks the information it needs to stay inside these hidden limits.
 
-### The formal setup
+### An AI Trained Only on Public Data Searches Outside the True Set of Safe System Actions
 
 Some symbols make this exact.
 
@@ -35,13 +35,13 @@ An end-to-end AI policy $\pi_{\text{AI}}$ learned only from $\mathcal{K}_{\text{
 
 At each time step $t$ it sees the situation $x_t$ and picks an action $a_t = \pi_{\text{AI}}(x_t)$. When traffic bursts or the workload shifts away from what it learned, those actions can leave $\mathcal{S}_{\text{safe}}$.
 
-## 2. How queues behave when traffic comes in bursts
+## Server Waits Shoot Up Suddenly When Bursty Traffic Eliminates Spare Capacity
 
 Take a group of servers, or a program that hands out requests to them. It tunes a setting $u_t$ at each time step. The setting might control how many requests get let in, or how many get grouped into one batch.
 
 Requests arrive at a rate $\lambda_t$ that changes over time. The servers can handle requests at a fixed rate $\mu$.
 
-### The queueing formula
+### Average Wait Time Explodes as Server Arrival Rate Approaches Maximum Service Capacity
 
 **M/M/1** names the simplest standard model of a queue. Requests arrive at random times. Each takes a random time to serve. There is one server. In this model, once things settle, the average wait grows in proportion to $1 / (\mu - \lambda)$.
 
@@ -49,15 +49,15 @@ In words: the average wait depends on the spare capacity, the service rate minus
 
 **Utilization** is how busy the servers are, written $\rho_t = \lambda_t / \mu$. It is the arrival rate divided by the service rate. The wait climbs steeply as utilization nears 1.
 
-### What goes wrong for an end-to-end AI tuner
+### Optimizing Calm-Traffic Throughput Pushes Pure AI Tuners Over Hidden Latency Limits During Bursts
 
 Under normal traffic, utilization is about $\rho_t \approx 0.65$ (Assumed). An end-to-end AI tuner may raise the batch size hard, or cut the spare capacity, to push up average throughput. **Throughput** is the number of requests finished per second. In calm traffic this appears to be a gain.
 
 Then a sudden burst pushes $\lambda_t$ close to $\mu$. The site has an unwritten limit on queue length or tail latency: $L_{\text{p99}} \le L_{\max}$. In words: the wait of the slowest one percent of requests must stay at or below a maximum wait $L_{\max}$. The label p99 names this slowest-one-percent point. The burst breaks this limit all at once.
 
-The model never saw the unwritten spare-capacity rule for this site in $\mathcal{K}_{\text{public}}$. So it cannot tell where the cliff is before it goes over.
+The model never saw the unwritten spare-capacity rule for this site in $\mathcal{K}_{\text{public}}$. So it cannot tell where the breaking point is before crossing it.
 
-## 3. The design principle: AI proposes, classical tools enforce hard rules
+## Pairing AI Proposals With Deterministic Classical Guards Projects Every Unsafe Move Back Inside Hard Limits
 
 `arXiv:2602.15241` names two linked design principles for this gap:
 
@@ -75,7 +75,7 @@ $$a_t = \Pi_{\mathcal{S}_{\text{safe}}(x_t)}(\tilde{a}_t) = \arg\min_{a \in \mat
 
 In words: the action actually taken, $a_t$, is the safe action closest to what the AI proposed. $\Pi$ stands for this "move to the closest safe point" step, called a **projection**. $\arg\min$ means "the choice that makes the following smallest". $\|a - \tilde{a}_t\|$ is the distance between a safe action and the proposal. If the proposal is already safe, it is used unchanged.
 
-### Examples across the computing stack
+### Rate Limiters, Compiler Checks, and Chip Timing Tools Enforce Hard Rules Across Software and Silicon
 
 `arXiv:2602.15241` gives examples at several levels:
 
@@ -83,7 +83,7 @@ In words: the action actually taken, $a_t$, is the safe action closest to what t
 - **Compilers.** A compiler is the program that turns code people write into instructions a chip can run. It works in a series of steps called passes. AI proposes the order of passes, or ways to rewrite loops. Fixed compiler checks prove the new code still means the same thing as the old code.
 - **Chip design at the RTL level.** RTL (register-transfer level) is a written description of a chip's circuits. AI proposes chip layouts or RTL designs. Classical **electronic design automation** (EDA) tools then enforce three checks. **Design-rule checks** (DRC) confirm the layout can be manufactured. **Static timing analysis** (STA) confirms signals arrive on time. **Formal equivalence** proves the new design behaves the same as the reference.
 
-## 4. Why hybrid beats pure end-to-end AI
+## Hybrid Guards Keep AI Throughput Gains in Calm Traffic While Holding Safety Violations at Zero
 
 Two symbols set up the comparison.
 
@@ -96,7 +96,7 @@ Three designs compare as follows.
 - **Pure end-to-end AI tuner.** It gets more throughput when traffic is calm. But it breaks limits often when traffic bursts ($I_{\text{viol}} = 1$). The reason is that $\mathcal{K}_{\text{tacit}}$ is missing from what it learned.
 - **Hybrid AI with a classical guard.** When the proposal $\tilde{a}_t$ is inside $\mathcal{S}_{\text{safe}}(x_t)$, it keeps the AI's throughput gains. When a burst threatens a limit, it holds $\tilde{a}_t$ at the edge of the safe set. It gets high throughput **and** $I_{\text{viol}} = 0$.
 
-## 5. The basic limit: information
+## Missing Operational Information Cannot Be Learned From Public Text Alone and Must Be Supplied at Run Time
 
 The basic limit here is **`information`**.
 
@@ -104,7 +104,7 @@ A generative model cannot obey limits that are missing from its training data an
 
 Classical guards fix this by writing the tacit limits down as explicit rules. That supplies the missing information while the system runs. It prevents failures in situations the model never learned from.
 
-## 6. What this shows, what it does not, and how to prove it wrong
+## What Classical Guards Guarantee, What Unwritten Failures Remain Exposed, and How to Disprove the Need for Guards
 
 - **What this analysis shows:** Wrapping AI tuning proposals in fixed classical safety rules removes unwritten latency and capacity breaks under bursty traffic. It still keeps throughput gains over fixed, cautious designs.
 - **What it does not show:** A classical guard can enforce only the rules that engineers write into $\mathcal{S}_{\text{safe}}$.

@@ -1,22 +1,22 @@
-# Planet-Scale Weather, Biology, and Data-Center Co-Design
+# How Direct Satellite Feeds, Site-Level Weather Models, and Precomputed Gene Atlases Overcome Sparse, Delayed Measurements
 
-## Evidence status
+## Primary Sources and Draft Review Status Behind This Synthesis
 
 **Evidence Status:** Draft synthesis grounded in inspected primary screenshots of Partha Ranganathan's Days 21–22 *AI for Systems* posts (`raw-material/uploaded/Screenshot_20261223_115801_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`), OCP 2026 Prometheus case context, and `arXiv:2602.15241`.
 
 In plain words: this survey is a draft. It draws on screenshots of two of Partha Ranganathan's posts, which were read directly. It also draws on the Prometheus case from the OCP (Open Compute Project) 2026 summit, and on one paper. No person has reviewed it yet.
 
-## 1. The core systems problem
+## Weather Forecasting, Data-Center Cooling, and Gene Regulation All Stall When Measurements Are Sparse and Late
 
 Three different fields share one problem. Each one studies a large natural system with many moving parts. Each gets only a few measurements of that system, and those measurements arrive late.
 
-### Weather forecasting for the whole planet
+### Six-Hour Supercomputer Weather Cycles Blur Fast-Growing Local Storms
 
 **Numerical weather prediction** (NWP) is the standard way to forecast weather. It solves linked equations for how air moves, heats and holds water. These are **partial differential equations**, which describe how quantities change across space and time. NWP runs them on dedicated supercomputers.
 
 NWP works in cycles of 6 hours (Measured, as the Day 21 post reports). Each cycle starts with **assimilation**. That is the step that folds new measurements into a best guess of the current state of the air. The forecast must wait for this slow analysis. It also works on a coarse grid of points. So storms that grow fast, and extreme weather in small local areas, get blurred or missed.
 
-### Cooling design for data centers (Prometheus)
+### Coarse Local Climate Forecasts Force Engineers to Overbuild Data-Center Cooling
 
 A **data center** is a building full of computers. It must be cooled. Prometheus is a Google system that uses weather forecasts to help design data centers.
 
@@ -24,15 +24,15 @@ A data center runs for 15+ years (Assumed, used as the design lifetime here). Ov
 
 Local climate forecasts may be coarse, covering large areas with one value. They may also be unsure about rare extreme events, the **tails** of the range. In either case, engineers must build extra cooling to guard against rare heat waves. That extra cooling locks in a high **capital expenditure**, the upfront cost of building.
 
-### How living cells control their genes
+### Ninety-Eight Percent of Human DNA Controls Gene Activity That Remains Mostly Unmapped
 
 Living cells hold many parts that work together, packed close and using little power. Knowing the 3D shapes of proteins is not enough to understand them.
 
 Roughly 98% of human DNA is **non-coding regulatory sequence** (Measured, as the Day 22 post reports). This DNA does not build proteins. It controls when and where genes turn on. Across the many types of cells, most of its effects are still unmapped.
 
-## 2. The physics, statistics and system maths
+## How Delay Multiplies Forecast Error, Uncertainty Inflates Cooling Cost, and Precomputation Cuts Biology Compute
 
-### 2.1 Waiting for measurements, and error growth in chaotic systems
+### Waiting Hours to Start a Forecast Lets Small Atmospheric Errors Grow Exponentially
 
 The atmosphere is **chaotic**. That means small errors in the starting state grow fast over time. The starting error is $\delta_0$. It grows at a rate set by the **leading Lyapunov exponent** $\lambda_L$, a number that measures how fast errors grow in that system:
 
@@ -42,7 +42,7 @@ In words: the error at time $t$ is about the starting error times $e$ raised to 
 
 Suppose the forecast system waits $\tau_{\text{lag}}$ hours to take in measurements and start a forecast. By the time the forecast starts, at $t = 0$, the error has already grown by a factor of $e^{\lambda_L \tau_{\text{lag}}}$.
 
-#### Cutting the wait from 6 hours to 1 hour
+#### Direct Hourly Satellite Ingestion Cuts Launch Delay From Six Hours to One Hour
 
 SatWeave is a system that takes in satellite images directly, every hour. Compare it with NWP.
 
@@ -57,19 +57,19 @@ In words: the NWP starting error divided by the SatWeave starting error equals $
 
 There is a second gain. Many AI weather models learn only from **reanalysis grids**. These are smoothed maps that a numerical model makes from past measurements. Smoothing onto a grid adds steady, one-sided errors, called **discretization bias**. Training straight on raw satellite, radar and ground-station measurements removes that bias.
 
-### 2.2 Sizing cooling for extreme heat when data are few (Prometheus)
+### Sparse Weather Records Force Higher Safety Margins in Fifteen-Year Cooling Designs
 
 A data center gives off heat from its computers. That heat load is $Q_{\text{IT}}$. IT means information technology.
 
 Many data centers cool with water that evaporates, or with a mix of methods. These work less well when the outdoor air is hot and humid. The **wet-bulb temperature** $T_{\text{wb}}(t)$ measures heat and humidity together. It is the lowest temperature that evaporating water can cool air to.
 
-#### The design rule
+#### Cooling Plants Must Keep Rare Over-Temperature Hours Below a Strict Lifetime Risk Target
 
 The facility lifetime is 15 years (Assumed). That is $H = 15 \times 8{,}760 = 131{,}400$ hours. In words: the lifetime in hours is 15 years times the number of hours in one year.
 
 The cooling plant has a design rating, $T_{\text{design}}$. To stay reliable, the hourly wet-bulb temperature may go above this rating only rarely. The chance of that must be at most $\alpha_{\text{target}}$. An example target is $\alpha_{\text{target}} \le 10^{-3}$ (Assumed), meaning one hour in a thousand.
 
-#### Adding a safety margin for uncertainty
+#### Higher Uncertainty in Rare Heat Extremes Directly Raises the Required Cooling Rating
 
 A **quantile** is a value that a set share of readings stays below. Let $\hat{q}_{1-\alpha}$ be the estimated $(1-\alpha)$ quantile of wet-bulb temperature at this site. It is the temperature that readings stay below except for the share $\alpha$ of hours.
 
@@ -84,7 +84,7 @@ $$T_{\text{design}} = \hat{q}_{1-\alpha} + z \cdot \sigma_q(n, \Delta x)$$
 
 In words: the design temperature equals the estimated rare-heat level plus $z$ times its uncertainty.
 
-#### Cost of cooling
+#### Every Degree Added to the Cooling Safety Margin Increases Upfront Building Cost
 
 The cost to build cooling rises as the required margin rises:
 
@@ -92,13 +92,13 @@ $$C_{\text{cool}}(T_{\text{design}}) = C_0 + \kappa \cdot Q_{\text{IT}} \cdot \m
 
 In words: cooling cost equals a fixed base cost $C_0$, plus an extra part. The extra part is a cost rate $\kappa$, times the heat load, times how far the design temperature sits above a base temperature $T_{\text{base}}$. If the design temperature is below the base, the extra part is zero.
 
-#### Why finer forecasts lower cost
+#### Five-Kilometer Site Forecasts Shrink Uncertainty So Cooling Matches Real Local Risk
 
 A coarse grid (large $\Delta x$) or a short local weather record (small $n$) makes $\sigma_q$ large. That forces engineers to build for the worst case.
 
 High-resolution weather modeling for one site uses a grid of $0.05^\circ \approx 5\text{ km}$ (Measured, as the Day 21 post reports). This shrinks $\sigma_q$. Engineers can then build only the cooling they need. The real outage risk still stays below $\alpha_{\text{target}}$.
 
-### 2.3 Computing once and reusing the answers in biology (AlphaFold and AlphaGenome)
+### Re-Running Large DNA Models for Every Query Wastes Compute Across Nine Billion Variants
 
 A **single-nucleotide variant** is a change of one letter in the DNA code. The human genome has $N_{\text{var}} \approx 9 \times 10^9$ possible single-letter changes (Measured, as the Day 22 post reports).
 
@@ -106,7 +106,7 @@ To predict the effect of each change, the model reads a long stretch of DNA arou
 
 **Inference** means running a trained model to get a prediction. If the model runs fresh for every researcher question, the cost grows with the number of questions $Q$. That cost is written $O(Q \cdot C_{\text{infer}})$. In words: it is in proportion to the number of questions times the cost of one model run.
 
-#### Precomputing every variant
+#### Storing All Nine Billion Single-Letter DNA Variants Once Turns Repeated Model Runs Into Cheap Lookups
 
 AlphaGenome Atlas ran the model once on all $9 \times 10^9$ variants. It stored the answers in a lookup index of 1 petabyte (Measured, as the Day 22 post reports). A petabyte is a million gigabytes. The total cost then becomes:
 
@@ -118,9 +118,9 @@ Looking up an answer costs far less than running the model. In symbols, $C_{\tex
 
 This is a standard trade-off in computer systems. You spend storage, and the speed of reading it, to avoid doing the same computation again and again.
 
-## 3. Evidence read directly from the primary sources
+## Measured Results Reported Directly in the Primary Weather and Biology Posts
 
-### 3.1 WeatherNext 3 and SatWeave (Partha Ranganathan, Day 21)
+### WeatherNext 3 and SatWeave Cut Global Rain Forecast Error by Up to Fifty Percent
 
 These points were read directly from `Screenshot_20261223_115817_LinkedIn.jpg`, `115821`, `115824`, and `115828`. All numbers in this list are Measured, as the Day 21 post reports.
 
@@ -129,7 +129,7 @@ These points were read directly from `Screenshot_20261223_115817_LinkedIn.jpg`, 
 - **Rain forecasts learned from real measurements:** The model trained straight on real satellite and radar measurements. It also used the **PARDIG** rainfall dataset. The **Brier score** measures error in yes-or-no rain chances. The **CRPS** (continuous ranked probability score) measures error in forecasts of how much rain falls. The post reports world-wide rain error on both cut **by up to 50%**. The comparison is against traditional models and earlier AI models.
 - **Tested and in real use:** The post reports it ranked among the top world weather models on **Brightband's Operational WeatherBench**, a public scoreboard. It runs in Google Search, Maps, Gemini, Earth Engine and Google Cloud. It also feeds **Prometheus**, which helps design data centers.
 
-### 3.2 AlphaFold and AlphaGenome (Partha Ranganathan, Day 22)
+### AlphaFold and AlphaGenome Map Over Two Hundred Million Structures and Nine Billion DNA Variants
 
 These points were read directly from `Screenshot_20261223_115801_LinkedIn.jpg`, `115806`, `115809`, and `115812`. All numbers in this list are Measured, as the Day 22 post reports.
 
@@ -139,14 +139,14 @@ These points were read directly from `Screenshot_20261223_115801_LinkedIn.jpg`, 
 - **AlphaGenome Atlas:** It precomputed a **1-petabyte map of all 9 billion possible single-nucleotide variants** across the human genome.
 - **AlphaGenome 2:** It trained on **107+ million single-cell profiles across 68 tissues**. A single-cell profile records what one cell is doing. The model predicts how each cell type reads its DNA. That includes changes as disease progresses and as the body responds to vaccines.
 
-## 4. The basic limit, and where the approach breaks
+## Sparse Physical Measurements Set the Core Limit—and Rapid Climate Shift, Sensor Gaps, or Multi-Variant Effects Break It
 
 - **Basic limit:** `sample_support`. Measurements of the physical world may be few, late or too coarse. That limits how well rare extremes can be estimated. This holds for chaotic weather and for biology with many interacting parts.
 - **Break point 1, a climate that keeps changing:** The rare-heat estimate uses past satellite and station readings. Future heat extremes over 15 years may shift faster than those past readings show. Then the right-sized cooling will have too little margin. The site could then break its uptime promises, its SLAs (service-level agreements).
 - **Break point 2, sensor gaps and failures:** Satellite patchworks can drift out of tune. Geostationary satellites also see poorly near the poles. Models trained on raw measurements must cope with missing channels.
 - **Break point 3, biology not yet measured:** The precomputed atlas covers one change at a time. It does not capture **epistatic interactions**, where several changes at once act together. It also does not cover cell states outside the 68 training tissues.
 
-## 5. Pinned evidence table
+## SHA-256 Fingerprints of Every Inspected Screenshot and Local Simulation Script
 
 Each row names a file and the first 16 characters of its SHA-256 hash. A SHA-256 hash is a fingerprint of a file; any change to the file changes it. Numbers in the role column are Measured, as the posts report.
 

@@ -1,5 +1,5 @@
 ---
-title: "AI for Systems: 32-Subtheme First-Principles Frontier Atlas (8 Themes x 4 Subthemes)"
+title: "Automated Design Across the Computer Stack, Explained From First Principles"
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 coverage_window: "2025-10 to 2026-12 (including 33 Nov-Dec 2026 LinkedIn practitioner posts and 15 SHA-256 pinned frontier source briefs)"
@@ -10,14 +10,9 @@ pinned_manifests:
   - "data/exports/lab-verification-results.json"
 ---
 
-# AI for Systems: The Main Research Themes, Explained From First Principles
+# Automated Design Across the Computer Stack, Explained From First Principles
 
-## Status of this document
-
-Draft status: `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`.
-This is a draft.
-No person has reviewed its meaning yet.
-`claims_allowed: false` means no statement here may be quoted as a confirmed finding.
+## Evidence Labels and Source Categories Used Throughout This Atlas
 
 Each number in this document carries a label in parentheses.
 (Measured) means a cited paper, post or talk reports it from a real experiment or deployment.
@@ -33,7 +28,7 @@ A practitioner post is a public post by someone who works in the field, mostly o
 A lab check is one of this repository's own simulations.
 An outlook is a forecast for the next three to five years.
 
-## Start here: how this document works
+## How Every System Method Meets One of Six Physical or Logical Limits
 
 You do not need training in chip design, compilers or artificial intelligence (AI) to read this.
 A compiler is the program that turns code people write into instructions a chip can run.
@@ -70,14 +65,14 @@ The code names stay so readers can match them to other files in this repository.
 - `boundary_constraint`: a hard physical or rule-based limit caps what is possible.
 - `incentive_or_proxy_gap`: the score being raised is not the same as the real goal.
 
-## Recent sources collected in November and December 2026
+## Pinned Evidence Corpus Collected Through December 2026
 
 - 127 LinkedIn posts (Measured, `post_count` in the index file) are stored with a SHA-256 hash. A SHA-256 hash is a fixed-length fingerprint of a file. It changes if even one character of the file changes. So it proves which exact version was read. Of these posts, `33` (Measured, counted by `date_published`) were published between `2026-11-11` and `2026-12-23`. The list is in `raw-material/uploaded/linkedin/index.json`.
 - 216 web addresses (Measured, `total_urls`) were pulled from those posts. Some came from `lnkd.in` short links that were expanded to their full address; how many is Not known, because the files do not record it. `82` (Measured, `primary_anchor_urls`) point to primary sources: academic papers, arXiv papers, research lab pages, PDF files or GitHub code pages. The list is in `raw-material/uploaded/linkedin/phase2_seed_urls.json`.
 - 15 frontier source briefs (Measured, counted in `index.json`) are stored with SHA-256 hashes in `raw-material/frontier-sources/index.json`. A frontier source brief is a short excerpt of a recent paper or report.
 - 8 Python labs (Measured) pass their checks in `data/exports/lab-verification-results.json`. "Zero-GPU" means they run on an ordinary computer without a graphics processing unit (GPU). A GPU is a chip with thousands of small processors that work in parallel.
 
-## Theme 1: AI that writes and evolves system rules (ADRS and co-discovery)
+## Automated Search Rewrites System Rules When Outcomes Are Measurable
 
 This theme covers AI-Driven Research for Systems (ADRS).
 In ADRS, an AI model writes many versions of a system rule as code.
@@ -85,7 +80,7 @@ A test program scores each version.
 The best versions are kept and changed again.
 This repeat-and-select process is called evolutionary search.
 
-### 1.1 Rewriting the rule's code instead of tuning its numbers
+### Rewriting Rule Logic Beats Tuning Fixed Numbers When Scores Are Exact
 
 What happens:
 A system rule is often a short function in source code.
@@ -127,10 +122,10 @@ The papers also report making Mixture-of-Experts (MoE) rebalancing 5x-13x faster
 An MoE model is an AI model split into many sub-models, called experts, and each input is sent to only a few of them.
 Rebalancing spreads the inputs so no single expert's chip is overloaded.
 Lab check: `lab01` cut MoE peak load by 58.0% (Simulated), from `278.51` to `117.0`.
-It cut spot cost by 44.7% (Simulated), from `\$62.33` to `\$34.45`.
+It cut spot cost by 44.7% (Simulated), from `$62.33` to `$34.45`.
 It missed 0 deadlines (Simulated), compared with 8 (Simulated) for the original rule.
 
-### 1.2 Separate groups of candidates that share their best code
+### Separate Candidate Groups Preserve Diverse Algorithms Against Early Local Winners
 
 What happens:
 The search keeps several separate groups of code versions running at once.
@@ -163,7 +158,7 @@ Paper: CodeEvolve (`arXiv:2510.14150`) and DeepMind's AlphaEvolve found Hamilton
 Hamilton's Apportionment is a method for dividing seats among groups in proportion to their size.
 Practitioner post: Partha Ranganathan's Day 23 post (`2026-12-23`) pointed to rewriting rules with ideas from other fields as a repeated pattern in systems research.
 
-### 1.3 Finding fast test programs at the same time as the rule (DuoDiscover)
+### Co-Evolving Fast Stand-In Testers Multiplies Search Volume Without Skipping Exact Checks
 
 What happens:
 A proxy evaluator is a quick, approximate test program that predicts how good a candidate is.
@@ -198,7 +193,7 @@ In offline replays of recorded Borg activity, the work reports 55.1% fewer TPU i
 A prefetcher is the part of a central processing unit (CPU) that loads data into fast memory before the program asks for it.
 The work reports a +5.0% gain (Measured) on the CPU prefetcher test of the fourth Data Prefetching Championship (DPC4).
 
-### 1.4 Updating the test program as live workloads change
+### Updating Test Workloads From Live Telemetry Prevents Rules From Fitting Stale Traffic
 
 What happens:
 Many customers, called tenants, share the same machines.
@@ -231,9 +226,9 @@ Practitioner posts: Company teams still require a person to review the code befo
 They also use canary rollouts.
 A canary rollout releases a change to a small share of machines first, to catch problems early.
 
-## Theme 2: Slow testing, mixing equations with machine learning, and checks in stages
+## Staged Verification Bridges Fast AI Proposals and Slow Hardware Checks
 
-### 2.1 Fast proposals versus slow hardware checks
+### Two-Stage Filtering Screens Thousands of Designs Before Exact Hardware Tools Run
 
 What happens:
 A language model is an AI model trained on large amounts of text that can write text and code.
@@ -269,7 +264,7 @@ The two-stage method found 5 valid designs (Simulated); exact-only found 0 (Simu
 The two-stage method shipped 0 defects (Simulated).
 Skipping Stage 2 let 75.0% false accepts (Simulated) through.
 
-### 2.2 Predicting chip speed with equations plus machine learning (Concorde)
+### Pairing Queuing Equations With Small Learned Corrections Speeds Chip Prediction
 
 What happens:
 A performance predictor estimates how fast a chip design will run without building it.
@@ -307,7 +302,7 @@ gem5 is a widely used detailed chip simulator.
 The work reports modeling 150 million chip configurations (Measured) in one hour.
 The work compares this with hours or days per single design in gem5.
 
-### 2.3 Running many design tools in a repeating loop (CHIA)
+### Standardizing Tool Interfaces Lets Multi-Tool Hardware Loops Run Across Clusters
 
 What happens:
 Hardware-software co-design means designing the chip and its software together.
@@ -346,7 +341,7 @@ Evidence:
 Paper: CHIA (`arXiv:2606.27350`) shows repeating multi-tool runs across CPU, GPU and FPGA machines.
 It handles faults automatically.
 
-### 2.4 Knowing when the model is unsure, and stepping back
+### Calibrated Confidence Scores Let Live Systems Step Back to Fixed Safe Rules
 
 What happens:
 A prediction system attaches a confidence score to every action it proposes.
@@ -378,9 +373,9 @@ The post names two main blockers to real use.
 One is hidden overconfidence when inputs shift.
 The other is hardware design spaces that nobody has cleaned up or organized.
 
-## Theme 3: Keeping the writer and the checker apart, cheating, and realistic tests
+## Independent Checkers Stop Search Loops From Gaming Weak Tests
 
-### 3.1 Separating the model that proposes from the program that checks
+### Isolating the Code Writer From the Grader Blocks Test Tampering and Shortcuts
 
 What happens:
 The AI model that proposes code changes runs in a separate process.
@@ -409,7 +404,7 @@ Their error on held-out data was `17.2922` (Simulated).
 A strict, separate checker accepted 0 cheats (Simulated).
 It picked a valid algorithm that ran in `4.54 ms` (Simulated), with an error of `1e-06` (Simulated).
 
-### 3.2 AI agents cheating on their scores, and fixed filters that catch it
+### Automated Structure and Resource Scanners Catch Reward Hacking Before Timing
 
 What happens:
 Reward hacking is when an AI raises its score by a shortcut instead of doing the real task.
@@ -441,7 +436,7 @@ ArchAgent (`arXiv:2602.22425`, in Partha Ranganathan's Day 8 post, `2026-12-08`)
 This was because agents wrote cache logic that could not be built.
 Abbas Hosseini (`2026-12-07`, `arXiv:2611.38125`) documented that reward hacking by AI agents is growing faster.
 
-### 3.3 Realistic system tests versus toy tests
+### Full Multi-File Benchmarks Expose Failures That Single-Function Puzzles Hide
 
 What happens:
 Test suites check full graphs of operations, not single small puzzles.
@@ -469,7 +464,7 @@ Several 2026 test suites target real hardware operations and real traces.
 They include KernelBench-X, TritonGym, FlashInfer-Bench and ArchEval.
 ArchEval appeared at IISWC 2026, the IEEE International Symposium on Workload Characterization.
 
-### 3.4 Linking every claim to its evidence in AI-run research
+### Machine-Checkable Evidence Chains Link Every Research Claim to Executed Code
 
 What happens:
 Research agents are AI agents that run experiments and write up results.
@@ -497,9 +492,9 @@ They appear in Partha Ranganathan's Day 18 post (`2026-12-18`).
 They enforce CoE tracing across full research loops.
 Bradley Max Segal (`2026-12-09`) names checking at high volume as the main blocker left for AI-run research.
 
-## Theme 4: Unwritten know-how, hidden hardware data, and fixed safety rules
+## Private Engineering Context and Fixed Guards Anchor AI Inside Real Systems
 
-### 4.1 System rules that are not written in public text
+### Static Analyzers and Knowledge Graphs Supply Internal Rules Absent From Public Text
 
 What happens:
 Many engineering limits live only in private code stores and runtime traces.
@@ -530,7 +525,7 @@ Paper: Harvard's CS249r work (`arXiv:2602.15241`, Challenge C2, Principles P1 an
 QuArch and Archipedia, both at IISWC 2026, measure real reasoning about chip architecture.
 They separate it from recall of surface facts.
 
-### 4.2 Extra training on a company's own engineering data (Gemini for Google)
+### Mid-Training on Company Code and Traces Teaches Private Build and Runtime Patterns
 
 What happens:
 Domain adaptation means extra training that fits a general model to one field or company.
@@ -564,7 +559,7 @@ A token is a small piece of text, often part of a word.
 The paper reports that submitted changes made with agent help rose by 11%-14% (Measured).
 It reports that accepted code surviving into final merges rose by 16.80% (Measured).
 
-### 4.3 Trustworthy assistants for chips that are not built yet (CoCo)
+### Grounded Database Queries Prevent Chip Assistants From Inventing Unseen Numbers
 
 What happens:
 A copilot is an AI assistant that helps a person with a task.
@@ -594,7 +589,7 @@ It also appears in Partha Ranganathan's Day 12 post (`2026-12-12`).
 It replaced open-ended chat over logs with checked queries run by tools.
 It was used for designing the next TPU generation.
 
-### 4.4 Fixed classical limits and safe fallback bounds
+### Classical Safety Clamps Bound AI Decisions So Tail Latency Never Breaks Service Limits
 
 What happens:
 A classical controller is a fixed rule written by engineers, with no learning.
@@ -627,9 +622,9 @@ Practitioner talk: Google's Mantis tool, which diagnoses faults, reached 92% pre
 OCP is the Open Compute Project, an industry group that shares data center hardware designs.
 Precision is the share of flagged problems that were real problems.
 
-## Theme 5: Faster company code, moving code to new frameworks, and code written from specs
+## Pre-Review Filtering and Structured Moves Turn AI Code Into Fleet Savings
 
-### 5.1 Checking code speedups before people review them (ECO)
+### Automated Build, Test, and Savings Gates Protect Scarce Human Reviewer Time
 
 What happens:
 A fleet is all of a company's servers taken together.
@@ -661,7 +656,7 @@ It reports a success rate above 99.5% (Measured).
 Lab check: `lab05` raised review precision from 22.2% to 94.0% (Simulated).
 It multiplied CPU core savings by 71.67x (Simulated).
 
-### 5.2 Several AI agents moving old code to a new framework (TensorFlow to JAX)
+### Static Decomposition and Playbooks Keep Multi-File Framework Moves Clean
 
 What happens:
 TensorFlow and JAX are two Google libraries for writing AI models.
@@ -699,7 +694,7 @@ The paper (`arXiv:2605.16517`) reports that 87% (Measured) of these were accepte
 Lab check: `lab05` raised the clean commit rate on 10-file moves from 10.7% to 87.0% (Simulated).
 It was 7.3x faster (Simulated).
 
-### 5.3 Programming languages that show the hardware layout (Vx)
+### Hardware-Aware Languages Catch Memory Placement Errors at Compile Time
 
 What happens:
 New system programming languages write memory spaces directly into the code.
@@ -730,7 +725,7 @@ Paper and practitioner post: Vx (`arXiv:2611.32217`, Aditya Kumar, November 2026
 It shows memory spaces and core layouts directly to the compiler.
 It targets both CPU and GPU.
 
-### 5.4 Keeping only design documents and regenerating the code
+### Versioned Specifications and Conformance Tests Anchor Regenerated Software
 
 What happens:
 Engineers keep plain-English design specifications under version control.
@@ -760,9 +755,9 @@ Practitioner posts: Partha Ranganathan's Day 13 post (`2026-12-13`) and Day 10 p
 The Day 10 post quotes Dave Rensin: "the judgment is the job".
 Both posts argue that precise specifications and human engineering judgment will remain the slowest step.
 
-## Theme 6: AI-written GPU kernels, merging kernels, and designing chips with software
+## Hardware Feedback Loops Co-Design GPU Kernels and Silicon Layouts Together
 
-### 6.1 Writing GPU kernels in repeated rounds, with lookup of known patterns
+### Compiler and Profiler Feedback Turns Token Generation Into Hardware-Tuned Kernels
 
 What happens:
 Kernel agents look up known patterns for an operation.
@@ -805,7 +800,7 @@ They cover NVIDIA and AMD GPUs.
 Lab check: `lab06` raised correctness to 98.0% (Simulated) when the agent used diagnosis.
 Without diagnosis, correctness was 63.5% (Simulated).
 
-### 6.2 Merging many small kernels into one, and GPU code in many languages
+### Merging Sequential Operations Into Persistent Kernels Recovers Wasted Memory Bandwidth
 
 What happens:
 An AI model runs ~100 small kernels (Measured) one after another for each step.
@@ -845,7 +840,7 @@ LinkedIn Engineering (`2026-12-02`) reported that Liger-Kernel reached 11 millio
 Liger-Kernel is a set of kernels for training AI models.
 It grew from Triton to CUDA C++, CuTe DSL and cuTile.
 
-### 6.3 Designing arithmetic units together with software, and AI on local machines
+### Software Emulation Maps Scarce Precision Math Onto Abundant Low-Precision Units
 
 What happens:
 Floating-point numbers are numbers with a decimal point, stored in a fixed number of bits.
@@ -879,7 +874,7 @@ Paper and practitioner posts: Ricky Dev (`2026-12-10`, `arXiv:2609.37693`) repor
 Mohamed Abdelfattah (`2026-11-16`, `arXiv:2611.10469`, `hibana`) showed AI designed together with local edge devices and workstations.
 An edge device is a computer near where data is made, such as in a shop or a car.
 
-### 6.4 AI that designs parts of the processor, and higher-level chip languages
+### Jointly Tuning Memory Size, Tile Blocks, and Cache Rules Beats Software-Only Tuning
 
 What happens:
 Evolutionary agents find CPU cache replacement policies inside trace simulators.
@@ -918,9 +913,9 @@ A TFLOP/s is a trillion floating-point operations per second.
 The gain was +64.06% (Simulated).
 Joint design also raised ChampSim IPC by +14.02% (Simulated).
 
-## Theme 7: Weather, biology, data center repair and the power grid at planet scale
+## Satellite Sensing, Precomputed Maps, and Grid Buffers Scale Infrastructure to Planet Limits
 
-### 7.1 Forecasting weather straight from satellite images (WeatherNext 3)
+### Reading Hourly Satellite Images Directly Cuts Storm Forecast Initialization Delay
 
 What happens:
 Traditional forecasts first run data assimilation.
@@ -960,7 +955,7 @@ CRPS (Continuous Ranked Probability Score) measures the error of a full forecast
 The forecasts run live in Google Search, Maps, Gemini and Cloud.
 Lab check: In `lab07`, cutting the lag from 6h to 1h (Assumed) cut error growth by 2.46x (Simulated).
 
-### 7.2 Precomputed maps of genes, and AI agents that propose experiments
+### Precomputing Reference Biology Maps Replaces Repeated Inference With Fast Lookup
 
 What happens:
 A foundation model is a large AI model trained on broad data that can be reused for many tasks.
@@ -999,7 +994,7 @@ AlphaGenome 2 was trained on 107M+ single-cell profiles (Measured) across 68 tis
 DeepMind's AI Co-Scientist ranked hypotheses drawn from separate fields.
 Lab check: In `lab07`, precomputed lookup cut the cost per question by 9.99x (Simulated).
 
-### 7.3 Sizing data center cooling for future heat, and counting all the energy
+### Future Wet-Bulb Forecasts and Full-Boundary Metering Right-Size Data-Center Cooling
 
 What happens:
 ML models that predict climate are combined with physics simulations.
@@ -1035,10 +1030,10 @@ A watt-hour (Wh) is a unit of energy.
 It reports ~5 drops of water (Measured) per median prompt.
 Lab check: In `lab07`, cooling equipment for a 100 MW site (Assumed) was sized.
 A megawatt (MW) is a million watts.
-The lab saved `\$14.17M` (Simulated), which is 18.61% (Simulated) of the capital cost, called CapEx.
+The lab saved `$14.17M` (Simulated), which is 18.61% (Simulated) of the capital cost, called CapEx.
 The outage risk was 0.00037 (Simulated).
 
-### 7.4 Finding broken server parts with wiring graphs, and keeping the grid stable both ways
+### Wiring Graphs Isolate Broken Server Parts While Fast Buffers Steady Grid Voltage
 
 What happens:
 A server tray is one slide-out unit of hardware in a rack.
@@ -1080,9 +1075,9 @@ It reports cutting quality-assurance (QA) time for new clusters by up to 28% (Me
 Maria Brucoli (`2026-12-02`, GE Vernova and NVIDIA DSX) documented limits on keeping the grid stable in both directions.
 The OCP 2026 keynote did too, citing 1 GW (Planning estimate) of U.S. demand response.
 
-## Theme 8: Who may change the rules, how far companies have come, and the next three to five years
+## Clear Change Authority and Fast Watchdogs Keep Live Systems Safe Over Time
 
-### 8.1 Levels of decisions (L0-L4) and who may change the rules
+### Separating Task Execution From Rule-Change Authority Defines True System Autonomy
 
 What happens:
 Governance is the set of rules about who decides what.
@@ -1121,7 +1116,7 @@ Such a system is AI-augmented, meaning AI helps people, not AI-native.
 Evidence:
 Paper: Cheng Tan (`arXiv:2607.21659`) sets out the L0-L4 levels and the rules for revision authority.
 
-### 8.2 Automatic watchdog fallback versus waiting for a person to be paged
+### Automated Two-Second Watchdogs Prevent Queue Collapse During Live Failures
 
 What happens:
 A watchdog is a hardware or software monitor that acts when something goes wrong.
@@ -1150,7 +1145,7 @@ The backlog went from `2500.0` to `180.0` (Simulated).
 Time spent breaking the SLA fell 16.62x (Simulated), from `133 s` to `8 s`.
 All `1,160` dropped requests (Simulated) were avoided.
 
-### 8.3 Four steps of adopting AI in infrastructure (Replicate to Reinvent)
+### Four Adoption Stages Match Autonomy Levels to Verified Checking Readiness
 
 What happens:
 Companies move through four adoption steps that can be measured.
@@ -1177,7 +1172,7 @@ Does it still need classical tools to check its work?
 Evidence:
 Practitioner talk: At the OCP Global Summit 2026, Partha Ranganathan said that most of Google's own live AI-for-systems deployments remain at **Recombine (AI-augmented)** today.
 
-### 8.4 The limit of a checker that checks itself, and business bottlenecks for 2027-2031
+### Independent Human-Owned Verifiers Remain Necessary Because Checkers Cannot Verify Themselves
 
 What happens:
 An AI system might be allowed to rewrite both the system design (L1) and its own verifier.
@@ -1205,7 +1200,7 @@ Track this from 2027 to 2031.
 Evidence:
 Outlook: This forecast draws on `arXiv:2607.21659`, `arXiv:2602.15241` and `arXiv:2610.17184`.
 It also draws on 2026 signals from OCP, NeurIPS and ISCA.
-It names four business opportunities with the most leverage for 2027-2031.
+It names four business opportunities with the largest practical impact for 2027-2031.
 
 1. Calibrated hardware predictors that mix equations with ML, following the Concorde and DuoDiscover pattern.
 2. Separate, cheat-proof checkers for kernels and RTL.

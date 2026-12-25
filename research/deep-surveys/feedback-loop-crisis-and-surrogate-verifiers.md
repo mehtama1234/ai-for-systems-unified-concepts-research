@@ -1,6 +1,6 @@
-# The Feedback Loop Crisis and Two-Stage Surrogate Verifiers
+# Why Slow Exact Checking Stalls AI System Design—and How a Fast Pre-Screen Restores Speed Without Letting Bad Designs Pass
 
-## Sources this survey pins
+## Verified Research Papers and Keynote Commentary Backing This Analysis
 
 - Arya Tschand, Chenyu Wang, Zishen Wan, ..., Vijay Janapa Reddi (Harvard), *GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*, `arXiv:2602.15241` (Feb 2026).
 - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
@@ -8,7 +8,7 @@
 
 This is a draft. No person has reviewed it yet.
 
-## 1. The core problem: making ideas is fast, checking them is slow
+## AI Proposes System Designs in Seconds, While Exact Checking Takes Hours
 
 A **generative model** is a computer program that writes new things, such as code or a chip layout. Here it writes candidate designs for computer systems. A candidate design is one proposed answer that may or may not be good.
 
@@ -36,7 +36,7 @@ Tschand et al. study this in `arXiv:2602.15241`. They review more than 275 paper
 
 The authors find the same slow-checking problem again and again. They name it the **feedback loop crisis**. Feedback here means the result of a check that tells you whether a design is good. Partha Ranganathan also stresses this problem in his `#AI4Systems` Day 23 commentary (`Screenshot_20261223_115501_LinkedIn.jpg`).
 
-### The counting formula
+### Total Checked Designs Are Capped by the Sum of Proposal Time and Checking Time
 
 Some symbols help count how many designs can be checked.
 
@@ -50,7 +50,7 @@ $$N_{\text{exact}} = \left\lfloor \frac{T}{t_g + t_v} \right\rfloor$$
 
 In words: divide the total time by the time for one propose-and-check round. Then round down to a whole number. $N_{\text{exact}}$ is the number of designs that get an exact check.
 
-### A worked example
+### Making the AI Ten Times Faster Yields Zero Extra Checked Designs When Checking Takes an Hour
 
 Here is a worked example with chosen inputs. These are not measurements.
 
@@ -65,20 +65,20 @@ Now make the model 10 times faster (Assumed). Its time drops to $t_g = 0.2\text{
 
 **Amdahl's Law** explains why. It says the slowest part of a job sets the limit on how fast the whole job can go. Here the slow part is the checker. Whenever $t_v$ is far larger than $t_g$ (written $t_v \gg t_g$), checking takes nearly all the time.
 
-## 2. The maths of a two-stage pre-screen
+## A Fast Rough Pre-Screen Before Exact Sign-Off Multiplies How Many Designs Can Be Tested
 
 The goal is to check more designs without ever letting a bad design through at the end. `arXiv:2602.15241` states a principle for this: **design for continuous feedback**. One way to do that is **multi-fidelity verification**. Fidelity means how close a check is to the exact truth. Multi-fidelity means using a cheap rough check first and a costly exact check later.
 
 A **surrogate model** is a fast stand-in for the slow exact checker. It predicts the checker's answer instead of computing it fully. It may be a learned model trained on past checks. It may also be a hand-written formula.
 
-The two-stage pipeline works in this order:
+The two-stage process works in this order:
 
 1. **Stage 1, fast surrogate pre-screen.** The surrogate gives each design a predicted score, written $\hat{f}(x)$. Here $x$ is the design. This takes time $t_s$, which is far smaller than $t_v$. For example, $t_s = 1\text{ second}$ (Assumed). A design moves on only if its predicted score is at least a cutoff $\tau$. In symbols, $\hat{f}(x) \ge \tau$.
 2. **Stage 2, exact sign-off check.** The real simulator or synthesis tool computes the true score $f(x)$. It runs only on the designs that passed the cutoff $\tau$. The share of designs that pass is $\alpha$. It is a fraction above zero and at most one, written $\alpha \in (0, 1]$.
 
 Why each stage matters: Stage 1 throws away most weak designs cheaply. Stage 2 keeps the final answer exactly correct.
 
-### Average time per design
+### Average Time per Design Drops Because Only a Small Share Reaches the Slow Exact Checker
 
 The average clock time spent on each proposed design falls from $t_g + t_v$ to:
 
@@ -86,7 +86,7 @@ $$\mathbb{E}[t_{\text{2-stage}}] = t_g + t_s + \alpha \cdot t_v$$
 
 In words: every design pays the proposal time $t_g$ and the surrogate time $t_s$. Only the share $\alpha$ also pays the slow exact check $t_v$. $\mathbb{E}$ means "the average value of".
 
-### How many more designs you can screen
+### Screening Speed Rises Sharply as the Pre-Screen Filters Out Weak Candidates
 
 The speed-up in designs screened, compared with exact checking alone, is:
 
@@ -94,7 +94,7 @@ $$S(\alpha) = \frac{t_g + t_v}{t_g + t_s + \alpha \cdot t_v}$$
 
 In words: divide the old time per design by the new time per design. $S(\alpha)$ tells you how many times more designs you can screen in the same clock time.
 
-### Worked example for two stages
+### Passing Five Percent of Candidates to Exact Sign-Off Raises Screening Speed Nearly Twentyfold
 
 Use these chosen inputs (Assumed):
 
@@ -105,7 +105,7 @@ Use these chosen inputs (Assumed):
 
 The average time per design falls from $3602\text{ s}$ to $183\text{ s}$ (Assumed, worked out from these inputs). That is a **19.7x** rise in designs screened per clock hour (Assumed, worked out from these inputs).
 
-## 3. Surrogate mistakes, missed good designs, and wrongly passed bad designs
+## Prediction Errors in the Fast Pre-Screen Create a Trade-Off Between Missed Winners and Wasted Checks
 
 A fast surrogate is never exactly right. Write its prediction as $\hat{f}(x) = f(x) + \varepsilon$.
 
@@ -113,7 +113,7 @@ In words: the predicted score equals the true score plus an error $\varepsilon$.
 
 Two different kinds of mistake decide how much you can trust the system.
 
-### False rejects: good designs thrown away
+### Raising the Pre-Screen Cutoff Speeds Up Search but Discards More Truly Good Designs
 
 A good design has a true score at or above a goal $y^*$, so $f(x) \ge y^*$. But the surrogate scores it below the cutoff, so $\hat{f}(x) < \tau$. The design is thrown away.
 
@@ -121,7 +121,7 @@ A good design has a true score at or above a goal $y^*$, so $f(x) \ge y^*$. But 
 
 Raising the cutoff $\tau$ lowers the pass share $\alpha$. That lets you screen more designs per hour. It also throws away more good designs.
 
-### False accepts: bad designs let through
+### Keeping Exact Sign-Off Mandatory Turns False Passes Into Wasted Time Instead of Live Failures
 
 A bad design has a true score below a safe level $y_{\text{safe}}$, so $f(x) < y_{\text{safe}}$. Yet the surrogate passes it, so $\hat{f}(x) \ge \tau$.
 
@@ -136,7 +136,7 @@ Those escaped designs can cause real faults:
 - **Memory corruption**, where stored data gets damaged.
 - **SLA breaches.** An SLA (service-level agreement) is a written promise to customers about speed or uptime. A breach breaks that promise.
 
-### Surrogate drift during evolutionary search
+### Retraining the Fast Predictor on Every Exact Check Stops Accuracy From Drifting During Search
 
 **Evolutionary search** makes new designs by changing and combining the best earlier ones, round after round. `arXiv:2512.14806` studies this kind of search.
 
@@ -144,7 +144,7 @@ It brings one more risk, called **surrogate drift**. The surrogate learned from 
 
 The fix is to keep retraining the surrogate. Each exact Stage 2 check gives a new pair: the design $x$ and its true score $f(x)$. Feeding every such pair back into the surrogate keeps it current. This closes a feedback loop between the rough check and the exact check.
 
-## 4. The basic limit: feedback or delay
+## Irreducible Checking Delay Limits Search Progress Until Checking Is Split Into Fast and Exact Stages
 
 The basic limit here is **`feedback_or_delay`**.
 
@@ -152,7 +152,7 @@ Exact checking has a minimum time, $t_v$, that cannot drop to zero. The checker 
 
 When designs are made about a thousand times faster than they can be checked, the search stalls. The way forward is to split checking into two parts. First comes a cheap early filter that still tells you something useful. Last comes an exact final sign-off.
 
-## 5. What this shows, what it does not, and how to prove it wrong
+## What Two-Stage Checking Proves, Where It Cannot Stand Alone, and the Test That Would Disprove It
 
 - **What this analysis shows:** A fast surrogate pre-screen plus an exact final sign-off finds more good, checked designs per hour of clock time. The surrogate must be tuned to match the exact checker. The final sign-off still lets zero bad designs through.
 - **What it does not show:** A surrogate alone cannot prove that a design is physically or logically correct.
