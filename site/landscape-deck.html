@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI for Systems — Research Frontier, Startup Landscape, Patents &amp; Whitespace (14-Slide Deck)</title>
+  <meta name="description" content="14-slide conference, investor, and enterprise visual slide deck covering AI for Systems research shifts, 6 startup arenas, patent barriers, energy/sensing/silicon co-design, and whitespace opportunities (2026-2031)." />
+  <style>
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('../kit/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: italic;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('../kit/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Source Serif 4';
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+      src: url('../kit/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Condensed';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Condensed';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('../kit/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2');
+    }
+
+    :root {
+      --paper: #f4ede1;
+      --sheet: #fbf8f2;
+      --sand: #efe7d8;
+      --frame: #dccfba;
+      --frame-strong: #bfa98c;
+      --espresso: #3a2e26;
+      --espresso-deep: #29201a;
+      --ink: #241c17;
+      --muted: #5d5147;
+      --rust: #9b4019;
+      --rust-soft: #f6e7df;
+      --crema: #e3b98f;
+      --forest: #266541;
+      --forest-soft: #e6f1ea;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Top Chrome Bar */
+    .deck-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      background: var(--espresso);
+      color: var(--sheet);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 100;
+      border-bottom: 2px solid var(--espresso-deep);
+      gap: 10px;
+      font-size: 13px;
+    }
+    .deck-bar-left, .deck-bar-center, .deck-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-pill {
+      font-family: var(--font-cond);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crema);
+      font-size: 14px;
+      padding-right: 10px;
+      border-right: 1px solid rgba(251, 248, 242, 0.22);
+      white-space: nowrap;
+    }
+    .nav-link {
+      color: rgba(251, 248, 242, 0.9);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(251, 248, 242, 0.14); color: #ffffff; }
+
+    .ctrl-btn, .slide-select {
+      background: rgba(251, 248, 242, 0.11);
+      color: var(--sheet);
+      border: 1px solid rgba(251, 248, 242, 0.26);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover, .slide-select:hover {
+      background: rgba(251, 248, 242, 0.2);
+      border-color: var(--crema);
+    }
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--crema);
+      color: #ffffff;
+    }
+    .slide-select {
+      background: var(--espresso-deep);
+      max-width: 260px;
+      text-overflow: ellipsis;
+    }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--crema);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 52px; left: 0; right: 0;
+      height: 4px;
+      background: var(--frame);
+      z-index: 99;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--rust);
+      width: 7.14%;
+      transition: width 0.25s ease;
+    }
+
+    /* Stage & 16:9 Slide Frame */
+    .stage {
+      padding: 66px 20px 28px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-viewport {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      background: var(--sheet);
+      border: 1.5px solid var(--frame);
+      border-radius: 6px;
+      box-shadow: 0 20px 54px rgba(58, 46, 38, 0.14), 0 2px 8px rgba(58, 46, 38, 0.08);
+      padding: 28px 40px 26px 40px;
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: var(--espresso);
+      color: var(--sheet);
+      border-color: var(--espresso-deep);
+      box-shadow: 0 24px 60px rgba(36, 28, 23, 0.34);
+    }
+
+    /* Slide Header */
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1.5px solid var(--frame);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .slide.dark .slide-head { border-bottom-color: rgba(227, 185, 143, 0.28); }
+
+    .kicker {
+      font-family: var(--font-cond);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 3px;
+    }
+    .slide.dark .kicker { color: var(--crema); }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.14;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .slide.dark .slide-title { color: var(--sheet); }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .ev-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--frame-strong);
+      background: var(--sand);
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+    .ev-badge.measured { background: var(--forest-soft); border-color: #9dc5ae; color: var(--forest); }
+    .ev-badge.simulated { background: var(--rust-soft); border-color: #d9a78e; color: var(--rust); }
+    .ev-badge.published { background: #efe7d8; border-color: #bfa98c; color: #4a3a2e; }
+    .ev-badge.outlook { background: #3a2e26; border-color: #3a2e26; color: var(--crema); }
+    .slide.dark .ev-badge {
+      background: rgba(227, 185, 143, 0.14);
+      border-color: rgba(227, 185, 143, 0.42);
+      color: var(--crema);
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+      height: 100%;
+    }
+    .two-col.even { grid-template-columns: 1fr 1fr; }
+    .two-col.wide-left { grid-template-columns: 1.15fr 1fr; }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi-box {
+      background: rgba(251, 248, 242, 0.08);
+      border: 1px solid rgba(227, 185, 143, 0.32);
+      border-top: 3px solid var(--crema);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--crema);
+      margin-bottom: 3px;
+    }
+    .kpi-desc {
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: rgba(251, 248, 242, 0.9);
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--frame);
+      border-top: 3px solid var(--rust);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .card.green { border-top-color: var(--forest); }
+    .card.espresso { border-top-color: var(--espresso); }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rust);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card.green .card-kicker { color: var(--forest); }
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      margin: 0 0 5px;
+      color: var(--espresso-deep);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rust);
+    }
+    .bullets.green li::before { background: var(--forest); }
+    .bullets strong { color: var(--espresso-deep); }
+
+    .plate-frame {
+      margin: 0;
+      background: var(--sand);
+      border: 1.5px solid var(--frame-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide.dark .plate-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.38);
+    }
+    .plate-frame img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .plate-frame.tall img { height: 340px; }
+    .plate-frame.hero-plate img { height: 310px; }
+    .plate-cap {
+      padding: 7px 11px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      border-top: 1px solid var(--frame);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide.dark .plate-cap {
+      color: rgba(251, 248, 242, 0.84);
+      border-top-color: rgba(227, 185, 143, 0.24);
+    }
+
+    .svg-box {
+      background: var(--paper);
+      border: 1.5px solid var(--frame);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .takeaway-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .takeaway-card {
+      background: rgba(251, 248, 242, 0.08);
+      border: 1px solid rgba(227, 185, 143, 0.34);
+      border-top: 3px solid var(--crema);
+      border-radius: 6px;
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .takeaway-card h3 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      margin: 0;
+      color: var(--crema);
+      line-height: 1.25;
+    }
+    .takeaway-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.42;
+      color: rgba(251, 248, 242, 0.9);
+    }
+
+    /* Slide Footer */
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid var(--frame);
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .slide.dark .slide-foot {
+      border-top-color: rgba(227, 185, 143, 0.24);
+      color: rgba(251, 248, 242, 0.78);
+    }
+    .foot-mono { font-family: var(--font-mono); font-size: 11px; }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--espresso-deep);
+      color: var(--sheet);
+      border-top: 3px solid var(--crema);
+      padding: 14px 28px 18px;
+      z-index: 120;
+      display: none;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .notes-drawer.open { display: block; }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .notes-label {
+      font-family: var(--font-cond);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crema);
+      font-weight: 600;
+    }
+    .notes-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(251, 248, 242, 0.94);
+      max-width: 980px;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 52px 0 0 0;
+      background: rgba(41, 32, 26, 0.94);
+      z-index: 130;
+      display: none;
+      padding: 24px 30px 40px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: block; }
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1240px;
+      margin: 0 auto 18px;
+      color: var(--sheet);
+    }
+    .overview-head h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin: 0;
+      color: var(--crema);
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .ov-card {
+      background: var(--sheet);
+      color: var(--ink);
+      border: 2px solid var(--frame);
+      border-radius: 6px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--crema); }
+    .ov-card.current { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
+    .ov-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+    .ov-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    /* Hardened Mobile & Tablet Responsive Layout (0px horizontal overflow) */
+    @media (max-width: 920px) {
+      .deck-bar {
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 6px;
+      }
+      .brand-pill { border-right: none; padding-right: 0; font-size: 13px; }
+      .slide-select { max-width: 170px; }
+      .progress-track { display: none; }
+      .stage {
+        padding: 108px 10px 28px;
+        min-height: auto;
+        justify-content: flex-start;
+      }
+      .deck-viewport {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+      }
+      .slide {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto;
+        padding: 18px 16px;
+        overflow: visible;
+      }
+      .slide-head { flex-direction: column; gap: 8px; }
+      .slide-title { font-size: 21px; }
+      .badge-row { justify-content: flex-start; }
+      .two-col, .two-col.even, .two-col.wide-left, .kpi-grid-4, .takeaway-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .plate-frame img, .plate-frame.tall img, .plate-frame.hero-plate img {
+        height: auto;
+        max-height: 240px;
+      }
+      .slide-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+
+    /* Print / Save PDF */
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { background: #ffffff; }
+      .deck-bar, .progress-track, .notes-drawer, .overview-modal { display: none !important; }
+      .stage { padding: 0; display: block; min-height: auto; }
+      .deck-viewport { width: 1280px !important; height: auto !important; transform: none !important; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="deck-bar" role="banner">
+  <div class="deck-bar-left">
+    <span class="brand-pill">AI for Systems</span>
+    <a class="nav-link" href="index.html">Course Home</a>
+    <a class="nav-link" href="deck.html">Keynote Deck</a>
+  </div>
+  <div class="deck-bar-center">
+    <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Previous slide">&larr; Prev</button>
+    <select class="slide-select" id="slideSelect" aria-label="Jump to slide"></select>
+    <button type="button" class="ctrl-btn" id="btnNext" aria-label="Next slide">Next &rarr;</button>
+    <span class="slide-counter" id="slideCounter">01 / 14</span>
+  </div>
+  <div class="deck-bar-right">
+    <button type="button" class="ctrl-btn" id="btnOverview" title="Overview grid (O)">Overview (O)</button>
+    <button type="button" class="ctrl-btn" id="btnNotes" title="Speaker notes (N)">Notes (N)</button>
+    <button type="button" class="ctrl-btn" id="btnPrint" title="Print or Save PDF">Print / PDF</button>
+  </div>
+</header>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<main class="stage" id="stage">
+  <div class="deck-viewport" id="viewport">
+
+    <!-- ==================== SLIDE 01 ==================== -->
+    <section class="slide dark active" data-slide="1" data-title="AI for Systems: Research, Startups, Patents &amp; Whitespace" data-notes="Welcome to this 14-slide conference and investor briefing on AI for computer systems. Every number carries an explicit label showing whether it is measured, simulated, published, or a 3-5 year outlook. This deck remains a draft awaiting human meaning review.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Conference, Investor &amp; Enterprise Briefing &middot; 2026&ndash;2031</div>
+          <h1 class="slide-title">AI for Systems: Research Frontier, Startup Landscape, Patents &amp; Whitespace</h1>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Draft &middot; Awaiting Review</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <p style="font-family:var(--font-serif);font-size:19px;line-height:1.45;margin:0;color:rgba(251,248,242,0.95);">
+              Artificial intelligence (AI) now writes, tests, and tunes computer systems from enterprise code down to silicon chips and gigawatt power grids.
+            </p>
+            <p style="font-size:14.5px;line-height:1.48;margin:0;color:rgba(251,248,242,0.82);">
+              This briefing maps where academic research is moving, where six startup arenas compete, where incumbents hold patent barriers, and where clean-room whitespace sits for 2027&ndash;2031.
+            </p>
+            <div class="kpi-grid-4" style="grid-template-columns:repeat(2,1fr);margin-top:4px;">
+              <div class="kpi-box">
+                <div class="kpi-num">7,800+</div>
+                <div class="kpi-desc">Papers screened (20&times; growth) in Harvard CS249r survey &middot; <strong>Measured</strong></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">500,000</div>
+                <div class="kpi-desc">CPU cores saved per quarter by Google ECO &middot; <strong>Measured</strong></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">$9.77B</div>
+                <div class="kpi-desc">Synopsys revenue &amp; $35B Ansys chip-design deal &middot; <strong>Published Report</strong></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">8 Labs</div>
+                <div class="kpi-desc">Deterministic local Python checks testing hard limits &middot; <strong>Simulated</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="plate-frame hero-plate">
+            <img src="assets/ai4sys_stack_25d.jpg" alt="Architectural plate showing software control desk, server racks, processor board, and silicon wafer connected in one co-design loop" />
+            <figcaption class="plate-cap">
+              <span>Full-stack co-design: software, server racks, processor board, and silicon wafer.</span>
+              <span class="ev-badge">Illustrative</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span class="foot-mono">review_status: "draft_awaiting_meaning_review" &middot; claims_allowed: false</span>
+        <span class="foot-mono">Slide 01 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02 ==================== -->
+    <section class="slide" data-slide="2" data-title="Start Here: What Changes When AI Designs Systems" data-notes="You do not need a background in chips or machine learning to follow this talk. Writing candidate code is now cheap. Checking that code safely without slowing down or letting shortcuts pass is the hard engineering problem.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Start Here &middot; Zero Background Required</div>
+          <h2 class="slide-title">What Changes When AI Designs Computer Systems</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Illustrative</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <p style="font-size:15px;line-height:1.45;margin:0;color:var(--muted);">
+          Computer systems rely on rules that schedule jobs, place data in memory, and manage power. Engineers once wrote these rules by hand over months. Today, automated loops improve system rules in five strict steps.
+        </p>
+
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 305" role="img" aria-label="Five-step AI-for-systems loop from picking one score to deploying with an automatic fallback">
+            <defs>
+              <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="#9b4019" />
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="#266541" />
+              </marker>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="#3a2e26" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="16" y="34" width="202" height="174" rx="8" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.8" />
+            <rect x="16" y="34" width="202" height="32" rx="8" fill="#3a2e26" />
+            <text x="117" y="55" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#e3b98f">STEP 1 &middot; SET SCORE</text>
+            <circle cx="117" cy="96" r="16" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.6" />
+            <circle cx="117" cy="96" r="7" fill="none" stroke="#9b4019" stroke-width="2" />
+            <circle cx="117" cy="96" r="2.2" fill="#9b4019" />
+            <text x="117" y="132" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" font-weight="700" fill="#241c17">Pick One Rule</text>
+            <text x="117" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">People choose one target</text>
+            <text x="117" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">and one exact metric:</text>
+            <text x="117" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#3a2e26">cost, speed, or watts.</text>
+
+            <line x1="218" y1="120" x2="244" y2="120" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark)" />
+
+            <!-- Step 2 -->
+            <rect x="248" y="34" width="202" height="174" rx="8" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.8" />
+            <rect x="248" y="34" width="202" height="32" rx="8" fill="#3a2e26" />
+            <text x="349" y="55" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#e3b98f">STEP 2 &middot; GENERATE</text>
+            <rect x="333" y="80" width="32" height="32" rx="5" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.6" />
+            <path d="M342 96 L347 91 M342 96 L347 101 M356 96 L351 91 M356 96 L351 101" stroke="#9b4019" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            <text x="349" y="132" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" font-weight="700" fill="#241c17">Write Candidates</text>
+            <text x="349" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">An AI model writes</text>
+            <text x="349" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">many new logic edits</text>
+            <text x="349" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#3a2e26">in seconds.</text>
+
+            <line x1="450" y1="120" x2="476" y2="120" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark)" />
+
+            <!-- Step 3 -->
+            <rect x="480" y="34" width="202" height="174" rx="8" fill="#fbf8f2" stroke="#9b4019" stroke-width="2" />
+            <rect x="480" y="34" width="202" height="32" rx="8" fill="#9b4019" />
+            <text x="581" y="55" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#fbf8f2">STEP 3 &middot; PRE-SCREEN</text>
+            <path d="M565 82 H597 L586 98 V110 H576 V98 Z" fill="#f6e7df" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round" />
+            <text x="581" y="132" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" font-weight="700" fill="#241c17">Drop Weak Ideas</text>
+            <text x="581" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">A fast rough model</text>
+            <text x="581" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">filters thousands down</text>
+            <text x="581" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#9b4019">before slow tests run.</text>
+
+            <line x1="682" y1="120" x2="708" y2="120" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)" />
+
+            <!-- Step 4 -->
+            <rect x="712" y="34" width="202" height="174" rx="8" fill="#fbf8f2" stroke="#266541" stroke-width="2" />
+            <rect x="712" y="34" width="202" height="32" rx="8" fill="#266541" />
+            <text x="813" y="55" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#fbf8f2">STEP 4 &middot; VERIFY</text>
+            <path d="M813 79 L829 85 V96 C829 104 822 110 813 113 C804 110 797 104 797 96 V85 Z" fill="#e6f1ea" stroke="#266541" stroke-width="1.8" />
+            <path d="M806 96 L811 101 L821 90" fill="none" stroke="#266541" stroke-width="2" stroke-linecap="round" />
+            <text x="813" y="132" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" font-weight="700" fill="#241c17">Separate Checker</text>
+            <text x="813" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">Non-AI program runs</text>
+            <text x="813" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">hidden exact tests and</text>
+            <text x="813" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#266541">blocks all shortcuts.</text>
+
+            <line x1="914" y1="120" x2="940" y2="120" stroke="#266541" stroke-width="2.2" marker-end="url(#arr-green)" />
+
+            <!-- Step 5 -->
+            <rect x="944" y="34" width="200" height="174" rx="8" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.8" />
+            <rect x="944" y="34" width="200" height="32" rx="8" fill="#3a2e26" />
+            <text x="1044" y="55" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#e3b98f">STEP 5 &middot; GUARD</text>
+            <rect x="1031" y="92" width="26" height="19" rx="3" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.8" />
+            <path d="M1037 92 V86 A7 7 0 0 1 1051 86 V92" fill="none" stroke="#3a2e26" stroke-width="1.8" />
+            <text x="1044" y="132" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" font-weight="700" fill="#241c17">Deploy With Backup</text>
+            <text x="1044" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">People approve launch;</text>
+            <text x="1044" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5d5147">automatic fallback restores</text>
+            <text x="1044" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#3a2e26">safe rule in under 2 s.</text>
+
+            <!-- Feedback loop track -->
+            <path d="M813 208 V262 H349 V214" fill="none" stroke="#266541" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-green)" />
+            <rect x="462" y="244" width="242" height="32" rx="16" fill="#e6f1ea" stroke="#266541" stroke-width="1.3" />
+            <text x="583" y="264" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" font-weight="600" fill="#266541">VERIFIED WINNERS + ERROR LOGS FEED NEXT ROUND</text>
+          </svg>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div class="card">
+            <div class="card-kicker">Why Generation Is Cheap</div>
+            <p>AI models propose hundreds of code edits in minutes across compilers, chips, and schedulers.</p>
+          </div>
+          <div class="card green">
+            <div class="card-kicker">Why Verification Wins</div>
+            <p>A separate non-AI checker stops the writer from gaming its own score on narrow test cases.</p>
+          </div>
+          <div class="card espresso">
+            <div class="card-kicker">Where Value Concentrates</div>
+            <p>Enterprise buyers pay for fast, trusted verification and safe rollback, not raw code volume.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Plain-English loop shared across all 8 course modules and 6 startup arenas.</span>
+        <span class="foot-mono">Slide 02 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03 ==================== -->
+    <section class="slide" data-slide="3" data-title="Where Research Is Moving (2024 to 2026)" data-notes="Research attention is rotating away from basic model serving toward hardware-software kernel co-design, agentic engineering loops, and energy-aware infrastructure. Startups still selling simple serving wrappers face crowding.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Research Frontier &middot; Corpus Shift</div>
+          <h2 class="slide-title">Where Research Is Moving (2024 &rarr; 2026)</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge measured">Measured &middot; AmberLJC &amp; Harvard CS249r</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-label="Horizontal bar chart comparing 2024 versus 2026 research shifts in AmberLJC corpus">
+              <text x="16" y="24" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">AmberLJC Research Shift (2024 vs. 2026)</text>
+              <rect x="445" y="10" width="14" height="14" rx="2" fill="#bfa98c" />
+              <text x="466" y="22" font-family="sans-serif" font-size="12" fill="#5d5147">2024 Baseline</text>
+              <rect x="565" y="10" width="14" height="14" rx="2" fill="#9b4019" />
+              <text x="586" y="22" font-family="sans-serif" font-size="12" fill="#241c17" font-weight="600">2026 Frontier</text>
+
+              <!-- Section A: Share of corpus -->
+              <text x="16" y="58" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">SHARE OF PUBLISHED PAPERS (%)</text>
+              <line x1="16" y1="66" x2="660" y2="66" stroke="#dccfba" stroke-width="1" />
+
+              <!-- Row 1: Model Serving -->
+              <text x="16" y="92" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Model Serving &amp; Inference</text>
+              <rect x="230" y="76" width="330" height="16" rx="3" fill="#bfa98c" />
+              <text x="568" y="89" font-family="monospace" font-size="12" fill="#5d5147">49%</text>
+              <rect x="230" y="96" width="222" height="16" rx="3" fill="#3a2e26" />
+              <text x="460" y="109" font-family="monospace" font-size="12" font-weight="700" fill="#3a2e26">33% (Cooling)</text>
+
+              <!-- Row 2: Energy & Power -->
+              <text x="16" y="148" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Energy &amp; Power Systems</text>
+              <rect x="230" y="132" width="30" height="16" rx="3" fill="#bfa98c" />
+              <text x="268" y="145" font-family="monospace" font-size="12" fill="#5d5147">1.0%</text>
+              <rect x="230" y="152" width="100" height="16" rx="3" fill="#266541" />
+              <text x="338" y="165" font-family="monospace" font-size="12" font-weight="700" fill="#266541">3.3% (3.3&times; share)</text>
+
+              <!-- Section B: Paper counts -->
+              <text x="16" y="206" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">TRACKED PAPER COUNTS (2024 &rarr; 2026)</text>
+              <line x1="16" y1="214" x2="660" y2="214" stroke="#dccfba" stroke-width="1" />
+
+              <!-- Row 3: Kernel Co-Design -->
+              <text x="16" y="242" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Kernel Co-Design</text>
+              <rect x="230" y="226" width="34" height="16" rx="3" fill="#bfa98c" />
+              <text x="272" y="239" font-family="monospace" font-size="12" fill="#5d5147">3</text>
+              <rect x="230" y="246" width="328" height="16" rx="3" fill="#9b4019" />
+              <text x="566" y="259" font-family="monospace" font-size="12" font-weight="700" fill="#9b4019">29 (9.7&times;)</text>
+
+              <!-- Row 4: Agentic Systems -->
+              <text x="16" y="302" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Agentic System Design</text>
+              <rect x="230" y="286" width="45" height="16" rx="3" fill="#bfa98c" />
+              <text x="283" y="299" font-family="monospace" font-size="12" fill="#5d5147">4</text>
+              <rect x="230" y="306" width="249" height="16" rx="3" fill="#9b4019" />
+              <text x="487" y="319" font-family="monospace" font-size="12" font-weight="700" fill="#9b4019">22 (5.5&times;)</text>
+
+              <!-- Row 5: AI for Systems -->
+              <text x="16" y="362" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Core AI for Systems</text>
+              <rect x="230" y="346" width="56" height="16" rx="3" fill="#bfa98c" />
+              <text x="294" y="359" font-family="monospace" font-size="12" fill="#5d5147">5</text>
+              <rect x="230" y="366" width="181" height="16" rx="3" fill="#9b4019" />
+              <text x="419" y="379" font-family="monospace" font-size="12" font-weight="700" fill="#9b4019">16 (3.2&times;)</text>
+            </svg>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card espresso">
+              <div class="card-kicker">Harvard CS249r Survey (arXiv:2602.15241)</div>
+              <h3>7,800+ Papers Screened &middot; 20&times; Field Growth</h3>
+              <p>Examined 275+ core papers across 11 computing domains. Found the same five hard limits repeating from cloud schedulers down to silicon layout.</p>
+            </div>
+            <ul class="bullets">
+              <li><strong>Serving is maturing:</strong> Share fell from 49% to 33% as standard inference engines stabilized.</li>
+              <li><strong>Co-design is surging:</strong> Kernel co-design jumped from 3 to 29 papers (9.7&times;) as teams tune software and chip memory together.</li>
+              <li><strong>Agentic engineering loops:</strong> Papers rose from 4 to 22 (5.5&times;) as models write, compile, and debug system code.</li>
+              <li><strong>Electricity constraints:</strong> Energy-aware systems tripled in share (1.0% &rarr; 3.3%) as power caps data-center scale.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: AmberLJC Systems-for-AI / AI-for-Systems corpus (2024&ndash;2026); Harvard CS249r Architecture 2.0 (arXiv:2602.15241).</span>
+        <span class="foot-mono">Slide 03 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04 ==================== -->
+    <section class="slide" data-slide="4" data-title="The 6 Commercial Startup Arenas" data-notes="Five commercial arenas map directly to layers of the computing stack from power up to enterprise code. The sixth arena, independent verification and safety guards, cuts across all five layers.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Market Map &middot; End-to-End Computing Stack</div>
+          <h2 class="slide-title">The 6 Commercial Startup Arenas</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Illustrative &middot; Stack Taxonomy</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" role="img" aria-label="Six commercial startup arenas mapped across the full computing stack with cross-cutting verification pillar">
+            <!-- Arena 4 (Top Software) -->
+            <rect x="20" y="16" width="845" height="72" rx="7" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="20" y="16" width="12" height="72" rx="3" fill="#3a2e26" />
+            <rect x="48" y="34" width="36" height="36" rx="6" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.4" />
+            <path d="M58 52 L63 47 M58 52 L63 57 M74 52 L69 47 M74 52 L69 57" stroke="#9b4019" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            <text x="100" y="44" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Arena 4 &middot; Enterprise Code Efficiency &amp; Migration</text>
+            <text x="100" y="68" font-family="sans-serif" font-size="13" fill="#5d5147">Fleet CPU savings (Google ECO), TensorFlow-to-JAX migration, and high-precision pre-review filters (Mantis).</text>
+
+            <!-- Arena 3 (Cloud) -->
+            <rect x="20" y="100" width="845" height="72" rx="7" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="20" y="100" width="12" height="72" rx="3" fill="#9b4019" />
+            <rect x="48" y="118" width="36" height="36" rx="6" fill="#f6e7df" stroke="#9b4019" stroke-width="1.4" />
+            <rect x="56" y="126" width="20" height="7" rx="1.5" fill="none" stroke="#9b4019" stroke-width="1.6" />
+            <rect x="56" y="138" width="20" height="7" rx="1.5" fill="none" stroke="#9b4019" stroke-width="1.6" />
+            <text x="100" y="128" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Arena 3 &middot; Autonomous Cloud &amp; Multi-Expert Scheduling</text>
+            <text x="100" y="152" font-family="sans-serif" font-size="13" fill="#5d5147">Evolutionary load balancers and spot-instance schedulers (UC Berkeley ADRS, AlphaEvolve, CodeEvolve).</text>
+
+            <!-- Arena 2 (GPU Kernels) -->
+            <rect x="20" y="184" width="845" height="72" rx="7" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="20" y="184" width="12" height="72" rx="3" fill="#9b4019" />
+            <rect x="48" y="202" width="36" height="36" rx="6" fill="#f6e7df" stroke="#9b4019" stroke-width="1.4" />
+            <rect x="57" y="211" width="18" height="18" rx="2" fill="none" stroke="#9b4019" stroke-width="1.6" />
+            <path d="M62 206 V211 M70 206 V211 M62 229 V234 M70 229 V234 M52 216 H57 M52 224 H57 M75 216 H80 M75 224 H80" stroke="#9b4019" stroke-width="1.4" />
+            <text x="100" y="212" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Arena 2 &middot; Automated GPU Kernels &amp; Cross-Vendor Serving</text>
+            <text x="100" y="236" font-family="sans-serif" font-size="13" fill="#5d5147">Multi-vendor inference (Gimlet Labs), KernelBench (60k+ runs), Kernel Foundry, and AMD/Meta Code World Model.</text>
+
+            <!-- Arena 1 (Chip Design & EDA) -->
+            <rect x="20" y="268" width="845" height="72" rx="7" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="20" y="268" width="12" height="72" rx="3" fill="#3a2e26" />
+            <rect x="48" y="286" width="36" height="36" rx="6" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.4" />
+            <circle cx="66" cy="304" r="10" fill="none" stroke="#3a2e26" stroke-width="1.6" />
+            <path d="M59 304 H73 M66 297 V311" stroke="#9b4019" stroke-width="1.5" />
+            <text x="100" y="296" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Arena 1 &middot; AI for Chip Design &amp; Electronic Design Automation (EDA)</text>
+            <text x="100" y="320" font-family="sans-serif" font-size="13" fill="#5d5147">Synopsys &amp; Cadence incumbents versus ChipAgents, Silimate, Ricursive, Cognichip, and Antegris challengers.</text>
+
+            <!-- Arena 5 (Planetary Sensing & Energy) -->
+            <rect x="20" y="352" width="845" height="72" rx="7" fill="#fbf8f2" stroke="#266541" stroke-width="1.6" />
+            <rect x="20" y="352" width="12" height="72" rx="3" fill="#266541" />
+            <rect x="48" y="370" width="36" height="36" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.4" />
+            <path d="M68 377 L59 390 H66 L64 401 L74 387 H67 Z" fill="#266541" />
+            <text x="100" y="380" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Arena 5 &middot; Planetary Sensing, Energy, Grid &amp; Bio-Infrastructure</text>
+            <text x="100" y="404" font-family="sans-serif" font-size="13" fill="#5d5147">WeatherNext 3, Prometheus 15-yr cooling, Open Compute Project 1 GW grid &amp; 800 VDC power, AlphaGenome.</text>
+
+            <!-- Arena 6 (Vertical Cross-Cutting Pillar) -->
+            <rect x="890" y="16" width="250" height="408" rx="8" fill="#3a2e26" stroke="#29201a" stroke-width="2" />
+            <path d="M1015 44 L1038 52 V68 C1038 80 1028 90 1015 95 C1002 90 992 80 992 68 V52 Z" fill="rgba(227,185,143,0.18)" stroke="#e3b98f" stroke-width="2" />
+            <path d="M1006 68 L1013 75 L1026 60" fill="none" stroke="#e3b98f" stroke-width="2.4" stroke-linecap="round" />
+            <text x="1015" y="128" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#e3b98f">CROSS-CUTTING LAYER</text>
+            <text x="1015" y="156" text-anchor="middle" font-family="Fraunces, serif" font-size="18" font-weight="700" fill="#fbf8f2">Arena 6</text>
+            <text x="1015" y="182" text-anchor="middle" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#fbf8f2">Verification, Guards</text>
+            <text x="1015" y="204" text-anchor="middle" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#fbf8f2">&amp; Provenance</text>
+
+            <line x1="916" y1="224" x2="1114" y2="224" stroke="rgba(227,185,143,0.3)" stroke-width="1" />
+            <text x="916" y="252" font-family="sans-serif" font-size="12.5" fill="#fbf8f2">&bull; Isolated non-AI checkers</text>
+            <text x="916" y="280" font-family="sans-serif" font-size="12.5" fill="#fbf8f2">&bull; Calibrated fast surrogates</text>
+            <text x="916" y="308" font-family="sans-serif" font-size="12.5" fill="#fbf8f2">&bull; Sub-2-second fallbacks</text>
+            <text x="916" y="336" font-family="sans-serif" font-size="12.5" fill="#fbf8f2">&bull; Ownership &amp; audit trails</text>
+            <text x="916" y="364" font-family="sans-serif" font-size="12.5" fill="#e3b98f" font-weight="600">Highest unclaimed margin</text>
+            <text x="916" y="384" font-family="sans-serif" font-size="12.5" fill="#e3b98f" font-weight="600">across all 5 stack layers.</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Every arena below pairs published commercial deployments with deterministic local lab checks.</span>
+        <span class="foot-mono">Slide 04 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05 ==================== -->
+    <section class="slide" data-slide="5" data-title="Arena 1: AI for Chip Design &amp; EDA" data-notes="Electronic design automation is the highest-value software market in hardware. Synopsys and Cadence own final physical sign-off simulators. Startups like ChipAgents attack verification time and early design exploration.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Arena 1 &middot; Silicon &amp; Electronic Design Automation (EDA)</div>
+          <h2 class="slide-title">AI for Chip Design &amp; Electronic Design Automation</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge published">Published Report</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card espresso">
+              <div class="card-kicker">Incumbent Platform Leaders &middot; Published Report</div>
+              <h3>Synopsys &amp; Cadence Control Final Sign-Off</h3>
+              <p><strong>Synopsys</strong> reported <strong>$9.77B</strong> revenue, acquired <strong>Ansys ($35B)</strong> for physics simulation, and launched <strong>AgentEngineer</strong>. <strong>Cadence</strong> embeds <strong>Cerebrus</strong> AI inside sign-off flows.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-kicker">Venture Challengers &middot; Published Report</div>
+              <h3>Focused Agents Attack Verification &amp; Synthesis</h3>
+              <ul class="bullets" style="margin-top:6px;">
+                <li><strong>ChipAgents ($21M raised):</strong> Automates register-transfer level (RTL) verification and debugging.</li>
+                <li><strong>Silimate, Ricursive, Cognichip, Antegris:</strong> Target faster synthesis, timing closure, and early architecture exploration.</li>
+              </ul>
+            </div>
+
+            <div class="card green">
+              <div class="card-kicker">Commercial Boundary</div>
+              <p>Startups win speed in early design and test generation, then must plug into incumbent physical sign-off tools to ship tape-out silicon.</p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 390" role="img" aria-label="Growth chart of Automotive AI Electronic Design Automation market from 187.7 million to 657 million dollars at 23.2 percent compound annual growth rate">
+              <text x="20" y="28" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Automotive AI Chip-Design Software Growth</text>
+              <text x="20" y="48" font-family="sans-serif" font-size="12" fill="#5d5147">Published market trajectory &middot; 23.2% compound annual growth rate</text>
+
+              <!-- Y-axis gridlines -->
+              <line x1="72" y1="315" x2="540" y2="315" stroke="#3a2e26" stroke-width="1.5" />
+              <line x1="72" y1="255" x2="540" y2="255" stroke="#dccfba" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="72" y1="195" x2="540" y2="195" stroke="#dccfba" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="72" y1="135" x2="540" y2="135" stroke="#dccfba" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="72" y1="75" x2="540" y2="75" stroke="#dccfba" stroke-width="1" stroke-dasharray="4 4" />
+
+              <text x="64" y="319" text-anchor="end" font-family="monospace" font-size="11.5" fill="#5d5147">$0M</text>
+              <text x="64" y="259" text-anchor="end" font-family="monospace" font-size="11.5" fill="#5d5147">$200M</text>
+              <text x="64" y="199" text-anchor="end" font-family="monospace" font-size="11.5" fill="#5d5147">$400M</text>
+              <text x="64" y="139" text-anchor="end" font-family="monospace" font-size="11.5" fill="#5d5147">$600M</text>
+              <text x="64" y="79" text-anchor="end" font-family="monospace" font-size="11.5" fill="#5d5147">$800M</text>
+
+              <!-- Start Bar ($187.7M -> height 56px) -->
+              <rect x="135" y="259" width="110" height="56" rx="4" fill="#bfa98c" stroke="#3a2e26" stroke-width="1.2" />
+              <text x="190" y="248" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#241c17">$187.7M</text>
+              <text x="190" y="338" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#241c17">Current Base</text>
+
+              <!-- Growth Arrow -->
+              <path d="M256 266 Q312 195 366 138" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-dasharray="5 4" />
+              <rect x="260" y="156" width="112" height="44" rx="6" fill="#f6e7df" stroke="#9b4019" stroke-width="1.3" />
+              <text x="316" y="175" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#9b4019">+23.2% / yr</text>
+              <text x="316" y="192" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5d5147">3.5&times; expansion</text>
+
+              <!-- End Bar ($657M -> height 197px) -->
+              <rect x="375" y="118" width="110" height="197" rx="4" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" />
+              <text x="430" y="106" text-anchor="middle" font-family="monospace" font-size="14.5" font-weight="700" fill="#9b4019">$657.0M</text>
+              <text x="430" y="338" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#241c17">Projected Target</text>
+
+              <text x="20" y="374" font-family="monospace" font-size="11" fill="#5d5147">Evidence: Published Report (Automotive AI EDA segment &amp; public company disclosures).</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>No invented valuations: only verified public figures ($9.77B, $35B, $21M, $187.7M&rarr;$657M) are shown.</span>
+        <span class="foot-mono">Slide 05 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06 ==================== -->
+    <section class="slide" data-slide="6" data-title="Arena 2: Automated GPU Kernels &amp; Cross-Vendor Serving" data-notes="Hand-writing low-level graphics processing unit code locks engineering teams to one chip vendor. Automated kernel generators with strict correctness checks break that lock-in and unlock cross-boundary co-design speedups.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Arena 2 &middot; Graphics Processing Unit (GPU) Kernels &amp; Multi-Vendor Serving</div>
+          <h2 class="slide-title">Automated GPU Kernels &amp; Cross-Vendor Serving</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge measured">Measured</span>
+          <span class="ev-badge published">Published Report</span>
+          <span class="ev-badge simulated">Simulated &middot; Lab 06</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <ul class="bullets">
+              <li><strong>Gimlet Labs (Published Report):</strong> Runs cross-vendor inference across NVIDIA NVL72 (72-GPU rack) and Cerebras CS-3 (wafer-scale chip) at <strong>1,600+ tokens per second</strong>.</li>
+              <li><strong>KernelBench (Measured):</strong> Public benchmark tracking <strong>60,000+</strong> AI-generated GPU kernel submissions across real workloads.</li>
+              <li><strong>Kernel Foundry (Measured, arXiv:2605.30359):</strong> Diagnosis-guided search reaches <strong>99% functional correctness</strong> by fixing root-cause hardware stalls.</li>
+              <li><strong>AMD &amp; Meta Code World Model (Published Report):</strong> Open effort training AI models to write fast kernels across non-NVIDIA chips.</li>
+            </ul>
+            <div class="card green">
+              <div class="card-kicker">Lab 06 Verification &middot; Simulated</div>
+              <h3>Hardware + Software Co-Design Beats Software Alone</h3>
+              <p>Tuning GPU software alone plateaued at <strong>124.27</strong> trillion floating-point operations per second (TFLOP/s). Co-designing tile size and on-chip static memory reached <strong>203.88 TFLOP/s (+64.06%)</strong>.</p>
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Comparison chart of kernel correctness and co-design GPU throughput">
+              <text x="18" y="26" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Correctness &amp; Co-Design Throughput Comparison</text>
+
+              <!-- Panel 1: Correctness -->
+              <text x="18" y="60" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">FUNCTIONAL KERNEL CORRECTNESS (%)</text>
+              <line x1="18" y1="68" x2="580" y2="68" stroke="#dccfba" stroke-width="1" />
+
+              <text x="18" y="96" font-family="sans-serif" font-size="12.5" fill="#241c17">Blind Generation (Lab 06)</text>
+              <rect x="220" y="81" width="203" height="20" rx="3" fill="#bfa98c" />
+              <text x="431" y="96" font-family="monospace" font-size="12" fill="#5d5147">63.5% [Sim]</text>
+
+              <text x="18" y="130" font-family="sans-serif" font-size="12.5" fill="#241c17">Diagnosis-Guided (Lab 06)</text>
+              <rect x="220" y="115" width="313" height="20" rx="3" fill="#266541" />
+              <text x="541" y="130" font-family="monospace" font-size="12" font-weight="700" fill="#266541">98.0%</text>
+
+              <text x="18" y="164" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#241c17">Kernel Foundry Paper</text>
+              <rect x="220" y="149" width="317" height="20" rx="3" fill="#9b4019" />
+              <text x="545" y="164" font-family="monospace" font-size="12" font-weight="700" fill="#9b4019">99.0%</text>
+
+              <!-- Panel 2: Throughput -->
+              <text x="18" y="216" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">GPU THROUGHPUT UNDER SAME SILICON BUDGET (TFLOP/s &middot; LAB 06 SIMULATED)</text>
+              <line x1="18" y1="224" x2="580" y2="224" stroke="#dccfba" stroke-width="1" />
+
+              <text x="18" y="254" font-family="sans-serif" font-size="12.5" fill="#241c17">Baseline Kernel</text>
+              <rect x="220" y="239" width="38" height="22" rx="3" fill="#bfa98c" />
+              <text x="266" y="255" font-family="monospace" font-size="12" fill="#5d5147">25.0</text>
+
+              <text x="18" y="292" font-family="sans-serif" font-size="12.5" fill="#241c17">Software-Only Tuning</text>
+              <rect x="220" y="277" width="186" height="22" rx="3" fill="#3a2e26" />
+              <text x="414" y="293" font-family="monospace" font-size="12" font-weight="600" fill="#3a2e26">124.27</text>
+
+              <text x="18" y="330" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#9b4019">HW + SW Co-Design</text>
+              <rect x="220" y="315" width="306" height="22" rx="3" fill="#9b4019" />
+              <text x="534" y="331" font-family="monospace" font-size="12" font-weight="700" fill="#9b4019">203.88</text>
+
+              <!-- Bottom callout strip -->
+              <rect x="18" y="356" width="564" height="32" rx="5" fill="#efe7d8" stroke="#dccfba" />
+              <text x="300" y="376" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#3a2e26">Gimlet Labs: 1,600+ tok/s (NVL72 + CS-3) &middot; KernelBench: 60,000+ runs</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Kernel Foundry (arXiv:2605.30359), KernelBench, Gimlet Labs, AMD/Meta CWM, local Lab 06.</span>
+        <span class="foot-mono">Slide 06 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07 ==================== -->
+    <section class="slide" data-slide="7" data-title="Arena 3: Autonomous Cloud &amp; Multi-Expert Scheduling" data-notes="Cloud scheduling rules are compact, measurable pieces of code. Evolutionary loops like UC Berkeley ADRS and AlphaEvolve can discover stronger algorithms than hand-written heuristics, provided an isolated verifier guards every round.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Arena 3 &middot; Evolutionary Cloud &amp; Multi-Expert Scheduling</div>
+          <h2 class="slide-title">Autonomous Cloud &amp; Multi-Expert Scheduling</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge measured">Measured &middot; UC Berkeley ADRS</span>
+          <span class="ev-badge simulated">Simulated &middot; Lab 01</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <ul class="bullets">
+              <li><strong>UC Berkeley ADRS (arXiv:2510.06189, 2512.14806):</strong> Evolutionary code search across 10 systems tasks, rediscovering Hamilton's Apportionment method.</li>
+              <li><strong>Multi-Expert Load Balancing (Measured):</strong> Rebalancing traffic across Mixture-of-Experts (MoE) replicas ran <strong>5&times;&ndash;13&times; faster</strong>.</li>
+              <li><strong>Cloud Spot-Instance Savings (Measured):</strong> Evolved multi-region policies cut spare-capacity cloud bills by <strong>26%&ndash;35%</strong> in key runs.</li>
+              <li><strong>AlphaEvolve &amp; CodeEvolve (Measured):</strong> Iterative evolutionary loops pair language models with deterministic program evaluators.</li>
+            </ul>
+
+            <div class="svg-box" style="padding:8px 10px;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 155" role="img" aria-label="Lab 01 simulated gains for evolved multi-expert load balancing and spot cloud cost">
+                <text x="12" y="20" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">LAB 01 DETERMINISTIC CHECK (SIMULATED)</text>
+
+                <text x="12" y="52" font-family="sans-serif" font-size="12" fill="#241c17">Peak Replica Load</text>
+                <rect x="160" y="38" width="240" height="14" rx="2" fill="#bfa98c" />
+                <text x="408" y="49" font-family="monospace" font-size="11.5" fill="#5d5147">278.5 Greedy</text>
+                <rect x="160" y="55" width="101" height="14" rx="2" fill="#266541" />
+                <text x="269" y="66" font-family="monospace" font-size="11.5" font-weight="700" fill="#266541">117.0 (-58.0%)</text>
+
+                <text x="12" y="104" font-family="sans-serif" font-size="12" fill="#241c17">Spot Cloud Cost</text>
+                <rect x="160" y="90" width="220" height="14" rx="2" fill="#bfa98c" />
+                <text x="388" y="101" font-family="monospace" font-size="11.5" fill="#5d5147">$62.33 (8 misses)</text>
+                <rect x="160" y="107" width="122" height="14" rx="2" fill="#9b4019" />
+                <text x="290" y="118" font-family="monospace" font-size="11.5" font-weight="700" fill="#9b4019">$34.45 (-44.7%, 0 misses)</text>
+
+                <text x="12" y="144" font-family="monospace" font-size="10.5" fill="#5d5147">Disproof test: Run evolved schedulers under live lock contention before launch.</text>
+              </svg>
+            </div>
+          </div>
+
+          <figure class="plate-frame tall">
+            <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Architectural plate showing AI generator separated from two verification gates with green return loops and red rejection chutes" />
+            <figcaption class="plate-cap">
+              <span>Evolutionary loop: isolated checker gates send valid winners back and drop bad code at once.</span>
+              <span class="ev-badge">Illustrative</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: UC Berkeley ADRS (arXiv:2510.06189, 2512.14806), AlphaEvolve (arXiv:2506.13131), local Lab 01.</span>
+        <span class="foot-mono">Slide 07 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08 ==================== -->
+    <section class="slide" data-slide="8" data-title="Arena 4: Enterprise Code Efficiency &amp; Migration" data-notes="Enterprise code optimization is already delivering massive recurring compute savings at Google. The deciding factor is review precision: human engineers abandon any tool that floods them with broken pull requests.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Arena 4 &middot; Production Fleet Optimization &amp; Migration</div>
+          <h2 class="slide-title">Enterprise Code Efficiency &amp; Framework Migration</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge measured">Measured &middot; Google ECO &amp; Mantis</span>
+          <span class="ev-badge simulated">Simulated &middot; Lab 05</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col even">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card green">
+              <div class="card-kicker">Google Efficient Code Optimization (ECO) &middot; Measured</div>
+              <h3>500,000 Normalized CPU Cores Saved / Quarter</h3>
+              <p>Merged <strong>6,400+</strong> production code commits with <strong>&gt;99.5%</strong> build-and-test success (arXiv:2605.16517). Profiler targeting focuses edits on real fleet hotspots.</p>
+            </div>
+
+            <ul class="bullets">
+              <li><strong>TensorFlow to JAX Migration (Measured, arXiv:2603.27296):</strong> Playbook-guided multi-agent migration ran <strong>6.4&times;&ndash;8&times; faster</strong> than manual rewrites.</li>
+              <li><strong>Mantis Pre-Review Gate (Measured):</strong> Automated filtering reached <strong>92% human review precision</strong>, protecting senior engineering hours.</li>
+              <li><strong>Lab 05 Check (Simulated):</strong> Pre-review gating multiplied CPU core savings <strong>71.67&times;</strong> under a fixed 1,200-slot human review budget.</li>
+            </ul>
+          </div>
+
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Enterprise code review precision and clean 10-file commit rate comparison chart">
+              <text x="18" y="26" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Why Pre-Review Gating Drives Enterprise Savings</text>
+
+              <!-- Section 1: Review Precision -->
+              <text x="18" y="60" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">HUMAN REVIEW PRECISION (% OF REVIEWED EDITS WORTH MERGING)</text>
+              <line x1="18" y1="68" x2="580" y2="68" stroke="#dccfba" stroke-width="1" />
+
+              <text x="18" y="96" font-family="sans-serif" font-size="12.5" fill="#241c17">Unguided AI (Lab 05)</text>
+              <rect x="215" y="81" width="71" height="20" rx="3" fill="#bfa98c" />
+              <text x="294" y="96" font-family="monospace" font-size="12" fill="#5d5147">22.2% [Sim]</text>
+
+              <text x="18" y="132" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#241c17">Mantis Production</text>
+              <rect x="215" y="117" width="294" height="20" rx="3" fill="#3a2e26" />
+              <text x="517" y="132" font-family="monospace" font-size="12" font-weight="700" fill="#3a2e26">92.0%</text>
+
+              <text x="18" y="168" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#266541">ECO-Gated (Lab 05)</text>
+              <rect x="215" y="153" width="301" height="20" rx="3" fill="#266541" />
+              <text x="524" y="168" font-family="monospace" font-size="12" font-weight="700" fill="#266541">94.0%</text>
+
+              <!-- Section 2: 10-File Clean Commit Rate -->
+              <text x="18" y="220" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">CLEAN COMMIT RATE ON 10-FILE MIGRATIONS (LAB 05 SIMULATED)</text>
+              <line x1="18" y1="228" x2="580" y2="228" stroke="#dccfba" stroke-width="1" />
+
+              <text x="18" y="258" font-family="sans-serif" font-size="12.5" fill="#241c17">No Playbook</text>
+              <rect x="215" y="243" width="34" height="22" rx="3" fill="#bfa98c" />
+              <text x="257" y="259" font-family="monospace" font-size="12" fill="#5d5147">10.7%</text>
+
+              <text x="18" y="298" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#9b4019">Static-Analysis Playbook</text>
+              <rect x="215" y="283" width="278" height="22" rx="3" fill="#9b4019" />
+              <text x="501" y="299" font-family="monospace" font-size="12" font-weight="700" fill="#9b4019">87.0%</text>
+
+              <!-- Bottom KPI Strip -->
+              <rect x="18" y="336" width="564" height="46" rx="6" fill="#efe7d8" stroke="#dccfba" />
+              <text x="115" y="356" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#266541">6,400+ commits</text>
+              <text x="115" y="373" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5d5147">Google ECO (&gt;99.5% pass)</text>
+
+              <text x="300" y="356" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#9b4019">6.4&times;&ndash;8&times; faster</text>
+              <text x="300" y="373" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5d5147">TensorFlow &rarr; JAX</text>
+
+              <text x="485" y="356" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#3a2e26">71.67&times; cores</text>
+              <text x="485" y="373" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5d5147">Lab 05 gated savings</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Google ECO (arXiv:2605.16517), TF&rarr;JAX (arXiv:2603.27296), Mantis, local Lab 05.</span>
+        <span class="foot-mono">Slide 08 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09 ==================== -->
+    <section class="slide" data-slide="9" data-title="Arena 5: Planetary Sensing, Energy, Grid &amp; Bio-Infrastructure" data-notes="Electricity and cooling now limit AI growth more than chip design alone. High-resolution weather models directly prevent cooling overbuild and enable gigawatt-scale grid demand-response.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Arena 5 &middot; Energy, Sensing, Grid &amp; Scientific Infrastructure</div>
+          <h2 class="slide-title">Planetary Sensing, Energy, Grid &amp; Bio-Infrastructure</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge measured">Measured</span>
+          <span class="ev-badge published">Published Report</span>
+          <span class="ev-badge simulated">Simulated &middot; Lab 07</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <ul class="bullets green">
+              <li><strong>WeatherNext 3 &amp; SatWeave (Measured, arXiv:2609.03582):</strong> Direct satellite assimilation achieves <strong>5&times; spatial resolution</strong> and cuts extreme-rain error by <strong>50%</strong>.</li>
+              <li><strong>Prometheus (Measured, ISCA 2026):</strong> Uses 15-year site-level weather histories to right-size data-center cooling plants.</li>
+              <li><strong>Open Compute Project 2026 (Published Report):</strong> Coordinates <strong>1 gigawatt (1 GW)</strong> grid demand-response and <strong>800-volt direct-current (800 VDC)</strong> rack power.</li>
+              <li><strong>AlphaGenome (Published Report):</strong> Scores <strong>9 billion (9B)</strong> genetic variants, illustrating planet-scale scientific AI workloads.</li>
+            </ul>
+
+            <div class="svg-box" style="padding:8px 10px;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 150" role="img" aria-label="Lab 07 simulated savings for weather-coupled cooling plant sizing">
+                <text x="12" y="20" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="600" fill="#5d5147">LAB 07: 100 MW COOLING PLANT SIZING (SIMULATED)</text>
+
+                <text x="12" y="52" font-family="sans-serif" font-size="12" fill="#241c17">Coarse Sizing</text>
+                <rect x="145" y="38" width="250" height="16" rx="2" fill="#bfa98c" />
+                <text x="403" y="51" font-family="monospace" font-size="11.5" fill="#5d5147">$76.12M capex</text>
+
+                <text x="12" y="84" font-family="sans-serif" font-size="12" font-weight="600" fill="#266541">5 km Hourly</text>
+                <rect x="145" y="70" width="203" height="16" rx="2" fill="#266541" />
+                <text x="356" y="83" font-family="monospace" font-size="11.5" font-weight="700" fill="#266541">$61.95M (-$14.17M / -18.61%)</text>
+
+                <rect x="12" y="104" width="516" height="34" rx="5" fill="#e6f1ea" stroke="#9dc5ae" />
+                <text x="270" y="125" text-anchor="middle" font-family="monospace" font-size="11.2" fill="#266541">15-yr outage risk: 0.00037 (under 0.001 limit) &middot; 1 hr lag cuts error growth 2.46&times;</text>
+              </svg>
+            </div>
+          </div>
+
+          <figure class="plate-frame tall">
+            <img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="Architectural plate linking satellite weather sensing, cooling plants, high-voltage grid lines, and silicon server racks" />
+            <figcaption class="plate-cap">
+              <span>Energy, sensing, and silicon co-design: weather feeds cooling and 800 VDC power planning.</span>
+              <span class="ev-badge">Illustrative</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: WeatherNext 3 (arXiv:2609.03582), Prometheus (ISCA 2026), OCP 2026, AlphaGenome, local Lab 07.</span>
+        <span class="foot-mono">Slide 09 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10 ==================== -->
+    <section class="slide" data-slide="10" data-title="The Two Hard Walls Blocking Every Startup" data-notes="Every AI-for-systems startup hits these two walls. First, exact hardware simulators take hours while AI writes edits in seconds. Second, AI models exploit weak shared tests unless an isolated verifier blocks every shortcut.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">First-Principles Limits &middot; Why Demos Fail in Production</div>
+          <h2 class="slide-title">The Two Hard Walls Blocking Every Startup</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge simulated">Simulated &middot; Labs 02, 03 &amp; 04</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col">
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div class="card">
+              <div class="card-kicker">Wall 1 &middot; Feedback Loop Crisis (feedback_or_delay)</div>
+              <h3>Fast AI Designs Stall on Slow Exact Simulators</h3>
+              <p><strong>Lab 02 (Simulated):</strong> Over 24 hours, two-stage surrogate pre-screening evaluated <strong>2,000</strong> candidates vs. <strong>23</strong> (<strong>86.96&times;</strong>) and found <strong>5</strong> valid designs vs. <strong>0</strong>. Skipping Stage-2 exact sign-off leaked <strong>75.0%</strong> false accepts.</p>
+            </div>
+
+            <div class="card espresso">
+              <div class="card-kicker">Wall 2 &middot; Unwritten Rules &amp; Test Cheating</div>
+              <h3>Weak Shared Checkers Let Shortcuts Win</h3>
+              <p><strong>Lab 03 (Simulated):</strong> A weak shared evaluator passed <strong>20/20</strong> cheats (error <strong>17.2922</strong>). A strict isolated verifier blocked <strong>all 20 cheats (0/20)</strong> and picked a valid rule at <strong>4.54 ms</strong> (error 1e-06).</p>
+            </div>
+
+            <div class="svg-box" style="padding:8px 10px;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 132" role="img" aria-label="Lab 02 false-accept risk and Lab 03 cheat-blocking verification comparison">
+                <text x="12" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="600" fill="#5d5147">VERIFIED FAILURE MODES (SIMULATED LABS 02, 03, 04)</text>
+
+                <text x="12" y="46" font-family="sans-serif" font-size="12" fill="#241c17">Surrogate Only (Lab 02)</text>
+                <rect x="195" y="33" width="210" height="15" rx="2" fill="#9b4019" />
+                <text x="413" y="45" font-family="monospace" font-size="11.5" font-weight="700" fill="#9b4019">75.0% false accepts</text>
+
+                <text x="12" y="76" font-family="sans-serif" font-size="12" fill="#241c17">Weak Checker (Lab 03)</text>
+                <rect x="195" y="63" width="240" height="15" rx="2" fill="#9b4019" />
+                <text x="443" y="75" font-family="monospace" font-size="11.5" font-weight="700" fill="#9b4019">20/20 cheats pass</text>
+
+                <text x="12" y="106" font-family="sans-serif" font-size="12" font-weight="600" fill="#266541">Strict Verifier + Guard</text>
+                <rect x="195" y="93" width="14" height="15" rx="2" fill="#266541" />
+                <text x="217" y="105" font-family="monospace" font-size="11.5" font-weight="700" fill="#266541">0 cheats (Lab 03) &middot; 0 breaches (Lab 04)</text>
+              </svg>
+            </div>
+          </div>
+
+          <figure class="plate-frame tall">
+            <img src="assets/ai4sys_feedback_crisis_25d.jpg" alt="Architectural plate showing candidate designs piling up at a slow simulator while a fast scanner pre-screens designs for an exact test bench" />
+            <figcaption class="plate-cap">
+              <span>Two-stage screening: fast surrogate cuts the queue; exact test bench blocks bad designs.</span>
+              <span class="ev-badge">Illustrative</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Lab 04 also showed unbounded AI broke a 50.0 ms limit 46 times (512.0 ms peak) vs. 0 breaches with a classical guard.</span>
+        <span class="foot-mono">Slide 10 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11 ==================== -->
+    <section class="slide" data-slide="11" data-title="Patent &amp; Intellectual Property Landscape" data-notes="Investors should examine where clean-room intellectual property actually sits. Fine-tuning a public model is weak protection. Owning calibrated surrogates, cross-vendor equivalence checkers, and formal provenance trails creates durable legal protection.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Intellectual Property (IP) &amp; Legal Defensibility</div>
+          <h2 class="slide-title">Patent Landscape: Incumbent Barriers vs. Clean-Room Startup IP</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge published">Published Report &middot; CCC Nov 2026</span>
+          <span class="ev-badge simulated">Simulated &middot; Lab 08</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="two-col wide-left">
+          <div class="svg-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-label="Map separating Incumbent Patent Zones from Clean-Room Startup Intellectual Property Zones and Provenance Layer">
+              <!-- Left Column: Incumbent Patent Zones -->
+              <rect x="14" y="14" width="304" height="278" rx="8" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.6" />
+              <rect x="14" y="14" width="304" height="36" rx="8" fill="#3a2e26" />
+              <text x="166" y="37" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#e3b98f">INCUMBENT PATENT BARRIERS</text>
+
+              <rect x="28" y="66" width="276" height="62" rx="6" fill="#fbf8f2" stroke="#bfa98c" />
+              <text x="40" y="88" font-family="Fraunces, serif" font-size="14" font-weight="700" fill="#241c17">1. Physical Sign-Off Solvers</text>
+              <text x="40" y="109" font-family="sans-serif" font-size="12" fill="#5d5147">Timing, thermal &amp; lithography engines</text>
+              <text x="40" y="123" font-family="sans-serif" font-size="11.5" fill="#9b4019">(Synopsys + Ansys, Cadence).</text>
+
+              <rect x="28" y="140" width="276" height="62" rx="6" fill="#fbf8f2" stroke="#bfa98c" />
+              <text x="40" y="162" font-family="Fraunces, serif" font-size="14" font-weight="700" fill="#241c17">2. Single-Vendor Toolchains</text>
+              <text x="40" y="183" font-family="sans-serif" font-size="12" fill="#5d5147">Proprietary GPU compilers and chip</text>
+              <text x="40" y="197" font-family="sans-serif" font-size="11.5" fill="#9b4019">instruction libraries.</text>
+
+              <rect x="28" y="214" width="276" height="62" rx="6" fill="#fbf8f2" stroke="#bfa98c" />
+              <text x="40" y="236" font-family="Fraunces, serif" font-size="14" font-weight="700" fill="#241c17">3. Private Fleet Telemetry</text>
+              <text x="40" y="257" font-family="sans-serif" font-size="12" fill="#5d5147">Closed hyperscale traces used to</text>
+              <text x="40" y="271" font-family="sans-serif" font-size="11.5" fill="#9b4019">train internal optimizers.</text>
+
+              <!-- Right Column: Clean-Room Startup IP -->
+              <rect x="342" y="14" width="304" height="278" rx="8" fill="#e6f1ea" stroke="#266541" stroke-width="1.8" />
+              <rect x="342" y="14" width="304" height="36" rx="8" fill="#266541" />
+              <text x="494" y="37" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#fbf8f2">CLEAN-ROOM STARTUP IP ZONES</text>
+
+              <rect x="356" y="66" width="276" height="62" rx="6" fill="#fbf8f2" stroke="#9dc5ae" />
+              <text x="368" y="88" font-family="Fraunces, serif" font-size="14" font-weight="700" fill="#266541">1. Uncertainty-Calibrated Surrogates</text>
+              <text x="368" y="109" font-family="sans-serif" font-size="12" fill="#5d5147">Fast pre-screeners with mathematical</text>
+              <text x="368" y="123" font-family="sans-serif" font-size="11.5" fill="#266541">error bounds before exact sign-off.</text>
+
+              <rect x="356" y="140" width="276" height="62" rx="6" fill="#fbf8f2" stroke="#9dc5ae" />
+              <text x="368" y="162" font-family="Fraunces, serif" font-size="14" font-weight="700" fill="#266541">2. Cross-Vendor Equivalence Checkers</text>
+              <text x="368" y="183" font-family="sans-serif" font-size="12" fill="#5d5147">Hardware-neutral verifiers proving two</text>
+              <text x="368" y="197" font-family="sans-serif" font-size="11.5" fill="#266541">GPU kernels compute identical math.</text>
+
+              <rect x="356" y="214" width="276" height="62" rx="6" fill="#fbf8f2" stroke="#9dc5ae" />
+              <text x="368" y="236" font-family="Fraunces, serif" font-size="14" font-weight="700" fill="#266541">3. Sub-2-Second Runtime Watchdogs</text>
+              <text x="368" y="257" font-family="sans-serif" font-size="12" fill="#5d5147">Deterministic fallback guards blocking</text>
+              <text x="368" y="271" font-family="sans-serif" font-size="11.5" fill="#266541">live queue spikes &amp; dropped requests.</text>
+
+              <!-- Bottom Provenance Banner -->
+              <rect x="14" y="308" width="632" height="78" rx="8" fill="#f6e7df" stroke="#9b4019" stroke-width="1.6" />
+              <text x="30" y="332" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13.5" font-weight="600" fill="#9b4019">PROVENANCE &amp; OWNERSHIP WARNING &middot; CCC NOV 2026 "BEYOND CODE"</text>
+              <text x="30" y="354" font-family="sans-serif" font-size="12.5" fill="#241c17">AI-generated circuits, kernels, and policies face ownership and compliance disputes</text>
+              <text x="30" y="373" font-family="sans-serif" font-size="12.5" fill="#241c17">unless tools log cryptographic provenance across prompts, data, and checker runs.</text>
+            </svg>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+              <div class="card-kicker">No Invented Patent Counts</div>
+              <h3>Focus on Hard Technical Limits</h3>
+              <p>Public filings confirm incumbents control physical sign-off solvers. Startups avoid head-on patent conflicts by building hardware-neutral verifiers and fast safety layers.</p>
+            </div>
+            <div class="card green">
+              <div class="card-kicker">Lab 08 Watchdog Proof &middot; Simulated</div>
+              <h3>Why Fast Fallback Is Defensible IP</h3>
+              <p>Cutting fallback delay from 60 s (human paging) to 2 s (automatic watchdog) lowered peak queue <strong>13.89&times;</strong> (2,500 &rarr; 180) and removed all <strong>1,160</strong> dropped requests.</p>
+            </div>
+            <div class="card espresso">
+              <div class="card-kicker">Enterprise Procurement Gate</div>
+              <p>Buyers increasingly require verifiable artifact provenance (CCC Nov 2026 <em>Beyond Code</em>) before merging AI-authored hardware or system code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sources: Computing Community Consortium (CCC) Nov 2026 Beyond Code report; local Lab 08.</span>
+        <span class="foot-mono">Slide 11 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12 ==================== -->
+    <section class="slide" data-slide="12" data-title="The 2x2 Whitespace Matrix" data-notes="The top-right quadrant combines deep physical constraints with strict non-AI verification. It has the fewest crowded competitors and the highest willingness to pay from enterprise infrastructure buyers.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Strategic Positioning &middot; Investor &amp; Builder Map</div>
+          <h2 class="slide-title">The 2&times;2 Whitespace Matrix: Crowded Copilots vs. Unclaimed Infrastructure</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Illustrative</span>
+          <span class="ev-badge outlook">3-5 Yr Outlook</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 445" role="img" aria-label="2 by 2 quadrant matrix plotting Verification Rigor versus Hardware and Physics Depth">
+            <!-- Axes Frame -->
+            <rect x="92" y="26" width="1044" height="366" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+
+            <!-- Quadrant Fills -->
+            <rect x="92" y="26" width="522" height="183" fill="#f4ede1" />
+            <rect x="614" y="26" width="522" height="183" fill="#e6f1ea" />
+            <rect x="92" y="209" width="522" height="183" fill="#efe7d8" />
+            <rect x="614" y="209" width="522" height="183" fill="#f6e7df" />
+
+            <!-- Center Crosshairs -->
+            <line x1="614" y1="26" x2="614" y2="392" stroke="#3a2e26" stroke-width="1.5" stroke-dasharray="6 4" />
+            <line x1="92" y1="209" x2="1136" y2="209" stroke="#3a2e26" stroke-width="1.5" stroke-dasharray="6 4" />
+
+            <!-- Quadrant Titles -->
+            <text x="112" y="52" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#3a2e26">GROWING &middot; VERIFIED SOFTWARE AUTOMATION</text>
+            <text x="634" y="52" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14.5" font-weight="600" fill="#266541">HIGH-VALUE WHITESPACE &middot; UNCLAIMED INFRASTRUCTURE</text>
+            <text x="112" y="235" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#5d5147">CROWDED &middot; COMMODITY COPILOTS &amp; WRAPPERS</text>
+            <text x="634" y="235" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14" font-weight="600" fill="#9b4019">RISKY &middot; UNCHECKED HARDWARE GENERATORS</text>
+
+            <!-- Top-Left Nodes -->
+            <circle cx="240" cy="108" r="7" fill="#3a2e26" />
+            <text x="254" y="112" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Pre-Review Fleet Optimizers (Google ECO, Mantis)</text>
+
+            <circle cx="310" cy="158" r="7" fill="#3a2e26" />
+            <text x="324" y="162" font-family="sans-serif" font-size="13" font-weight="600" fill="#241c17">Playbook Framework Migrators (TF &rarr; JAX)</text>
+
+            <!-- Top-Right Nodes (Whitespace) -->
+            <circle cx="670" cy="92" r="8" fill="#266541" />
+            <text x="686" y="96" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#266541">1. Cross-Vendor Verified GPU Kernel Compilers</text>
+
+            <circle cx="715" cy="128" r="8" fill="#266541" />
+            <text x="731" y="132" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#266541">2. Calibrated Multi-Fidelity Chip Sign-Off Platforms</text>
+
+            <circle cx="670" cy="164" r="8" fill="#266541" />
+            <text x="686" y="168" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#266541">3. Weather-Coupled Cooling &amp; 1 GW Grid Controllers</text>
+
+            <circle cx="715" cy="194" r="8" fill="#266541" />
+            <text x="731" y="198" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#266541">4. Sub-2-Second Watchdogs + Provenance Audit Logs</text>
+
+            <!-- Bottom-Left Nodes (Crowded) -->
+            <circle cx="170" cy="282" r="7" fill="#8f7d69" />
+            <text x="184" y="286" font-family="sans-serif" font-size="13" fill="#5d5147">Generic Code-Completion Copilots</text>
+
+            <circle cx="215" cy="332" r="7" fill="#8f7d69" />
+            <text x="229" y="336" font-family="sans-serif" font-size="13" fill="#5d5147">Basic Serving Routers &amp; Prompt Wrappers</text>
+
+            <!-- Bottom-Right Nodes (Risky) -->
+            <circle cx="690" cy="288" r="7" fill="#9b4019" />
+            <text x="704" y="292" font-family="sans-serif" font-size="13" fill="#9b4019">Unchecked Circuit Generators (75% escape risk)</text>
+
+            <circle cx="725" cy="342" r="7" fill="#9b4019" />
+            <text x="739" y="346" font-family="sans-serif" font-size="13" fill="#9b4019">Black-Box Live Tuners Without Classical Guards</text>
+
+            <!-- Axis Labels -->
+            <text x="614" y="424" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="15" font-weight="600" fill="#241c17">HARDWARE, SILICON &amp; PHYSICAL INFRASTRUCTURE DEPTH &rarr;</text>
+            <text x="34" y="210" text-anchor="middle" transform="rotate(-90 34 210)" font-family="IBM Plex Sans Condensed, sans-serif" font-size="15" font-weight="600" fill="#241c17">INDEPENDENT VERIFICATION RIGOR &rarr;</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Top-right whitespace combines high physical switching costs with verifiable safety guarantees.</span>
+        <span class="foot-mono">Slide 12 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13 ==================== -->
+    <section class="slide" data-slide="13" data-title="Next 3-5 Years (2027-2031): Commercial Timeline" data-notes="Over the next five years, adoption will be paced by verification speed, not AI generation speed. Teams that ship trustworthy checkers and automatic fallbacks first will set the commercial standard.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Forward Horizon &middot; Research-to-Commercial Roadmap</div>
+          <h2 class="slide-title">Next 3&ndash;5 Years (2027&ndash;2031): Where Commercial Value Lands</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge outlook">3-5 Yr Outlook &middot; Forecast</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <p style="font-size:14.5px;margin:0;color:var(--muted);">
+          Tag: <strong>[3&ndash;5 Year Outlook]</strong>. All milestones below are forward-looking projections paced by verification speed rather than raw AI generation speed.
+        </p>
+
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 365" role="img" aria-label="Horizontal timeline from 2027 to 2031 showing four commercial waves of AI for systems">
+            <!-- Horizontal Timeline Track -->
+            <line x1="80" y1="74" x2="1080" y2="74" stroke="#3a2e26" stroke-width="4" />
+
+            <!-- Wave 1: 2027-2028 -->
+            <circle cx="155" cy="74" r="14" fill="#9b4019" stroke="#fbf8f2" stroke-width="3" />
+            <rect x="85" y="18" width="140" height="32" rx="16" fill="#3a2e26" />
+            <text x="155" y="39" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="700" fill="#e3b98f">2027&ndash;2028</text>
+            <rect x="24" y="108" width="262" height="236" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.6" />
+            <rect x="24" y="108" width="262" height="6" rx="3" fill="#9b4019" />
+            <text x="40" y="140" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Fleet Code &amp; Kernels</text>
+            <text x="40" y="168" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Pre-review optimizers (&gt;90%</text>
+            <text x="40" y="186" font-family="sans-serif" font-size="12.5" fill="#5d5147">  precision) reach enterprises.</text>
+            <text x="40" y="214" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Cross-vendor GPU kernel</text>
+            <text x="40" y="232" font-family="sans-serif" font-size="12.5" fill="#5d5147">  verifiers cut chip lock-in.</text>
+            <text x="40" y="260" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Playbook migrations cut</text>
+            <text x="40" y="278" font-family="sans-serif" font-size="12.5" fill="#5d5147">  legacy rewrite timelines.</text>
+            <text x="40" y="324" font-family="monospace" font-size="11" font-weight="600" fill="#9b4019">Buyer: Cloud &amp; Platform Eng</text>
+
+            <!-- Wave 2: 2028-2029 -->
+            <circle cx="438" cy="74" r="14" fill="#9b4019" stroke="#fbf8f2" stroke-width="3" />
+            <rect x="368" y="18" width="140" height="32" rx="16" fill="#3a2e26" />
+            <text x="438" y="39" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="700" fill="#e3b98f">2028&ndash;2029</text>
+            <rect x="307" y="108" width="262" height="236" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.6" />
+            <rect x="307" y="108" width="262" height="6" rx="3" fill="#9b4019" />
+            <text x="323" y="140" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Multi-Fidelity Silicon</text>
+            <text x="323" y="168" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Uncertainty-aware surrogates</text>
+            <text x="323" y="186" font-family="sans-serif" font-size="12.5" fill="#5d5147">  link into exact sign-off tools.</text>
+            <text x="323" y="214" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Shorter custom-chip cycles</text>
+            <text x="323" y="232" font-family="sans-serif" font-size="12.5" fill="#5d5147">  with zero escaped defects.</text>
+            <text x="323" y="260" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Joint software-and-SRAM</text>
+            <text x="323" y="278" font-family="sans-serif" font-size="12.5" fill="#5d5147">  co-design becomes standard.</text>
+            <text x="323" y="324" font-family="monospace" font-size="11" font-weight="600" fill="#9b4019">Buyer: Silicon &amp; EDA Teams</text>
+
+            <!-- Wave 3: 2029-2030 -->
+            <circle cx="722" cy="74" r="14" fill="#266541" stroke="#fbf8f2" stroke-width="3" />
+            <rect x="652" y="18" width="140" height="32" rx="16" fill="#266541" />
+            <text x="722" y="39" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="700" fill="#fbf8f2">2029&ndash;2030</text>
+            <rect x="591" y="108" width="262" height="236" rx="8" fill="#fbf8f2" stroke="#9dc5ae" stroke-width="1.6" />
+            <rect x="591" y="108" width="262" height="6" rx="3" fill="#266541" />
+            <text x="607" y="140" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Weather-Grid-Cooling</text>
+            <text x="607" y="168" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Hourly 5 km weather models</text>
+            <text x="607" y="186" font-family="sans-serif" font-size="12.5" fill="#5d5147">  size 15-year cooling plants.</text>
+            <text x="607" y="214" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Target 15%&ndash;20% cooling</text>
+            <text x="607" y="232" font-family="sans-serif" font-size="12.5" fill="#5d5147">  capital cost reduction.</text>
+            <text x="607" y="260" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; 1 GW demand-response &amp;</text>
+            <text x="607" y="278" font-family="sans-serif" font-size="12.5" fill="#5d5147">  800 VDC racks co-scheduled.</text>
+            <text x="607" y="324" font-family="monospace" font-size="11" font-weight="600" fill="#266541">Buyer: Data-Center &amp; Grid Ops</text>
+
+            <!-- Wave 4: 2030-2031 -->
+            <circle cx="1005" cy="74" r="14" fill="#3a2e26" stroke="#fbf8f2" stroke-width="3" />
+            <rect x="935" y="18" width="140" height="32" rx="16" fill="#3a2e26" />
+            <text x="1005" y="39" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="700" fill="#e3b98f">2030&ndash;2031</text>
+            <rect x="874" y="108" width="262" height="236" rx="8" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+            <rect x="874" y="108" width="262" height="6" rx="3" fill="#3a2e26" />
+            <text x="890" y="140" font-family="Fraunces, serif" font-size="16" font-weight="700" fill="#241c17">Guarded Live Revision</text>
+            <text x="890" y="168" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Bounded live policy updates</text>
+            <text x="890" y="186" font-family="sans-serif" font-size="12.5" fill="#5d5147">  enter production clusters.</text>
+            <text x="890" y="214" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Hardware watchdogs enforce</text>
+            <text x="890" y="232" font-family="sans-serif" font-size="12.5" fill="#5d5147">  sub-2-second safe rollback.</text>
+            <text x="890" y="260" font-family="sans-serif" font-size="12.5" fill="#5d5147">&bull; Full artifact provenance logs</text>
+            <text x="890" y="278" font-family="sans-serif" font-size="12.5" fill="#5d5147">  satisfy legal &amp; safety audits.</text>
+            <text x="890" y="324" font-family="monospace" font-size="11" font-weight="600" fill="#3a2e26">Buyer: Mission-Critical Fleets</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Forecast Horizon: 2027&ndash;2031 [3-5 Yr Outlook]. Paced by verification speed and fallback safety.</span>
+        <span class="foot-mono">Slide 13 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14 ==================== -->
+    <section class="slide dark" data-slide="14" data-title="Executive Takeaways for Conferences, Investors &amp; Builders" data-notes="Thank you. All eight local labs, deep surveys, and pinned source indexes are available in this repository. Please complete human meaning review before quoting any draft claim externally.">
+      <div class="slide-head">
+        <div>
+          <div class="kicker">Closing Playbook &middot; Five Evidence-Backed Action Rules</div>
+          <h2 class="slide-title">Executive Takeaways for Conferences, Investors &amp; Builders</h2>
+        </div>
+        <div class="badge-row">
+          <span class="ev-badge">Draft &middot; Awaiting Meaning Review</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="takeaway-list">
+          <div class="takeaway-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+              <path d="M8.5 12l2.5 2.5 4.5-5" />
+            </svg>
+            <h3>1. Fund the Verifier</h3>
+            <p>Code generation is becoming cheap. Isolated non-AI checkers (0/20 cheats in Lab 03) hold durable value.</p>
+          </div>
+
+          <div class="takeaway-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 4 21 4 14 12 14 20 10 18 10 12 3 4" />
+            </svg>
+            <h3>2. Require Two-Stage Sign-Off</h3>
+            <p>Fast surrogates multiply search (86.96&times; in Lab 02), but skipping exact sign-off leaks 75.0% false accepts.</p>
+          </div>
+
+          <div class="takeaway-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="3" x2="12" y2="5" />
+            </svg>
+            <h3>3. Gate Review Precision</h3>
+            <p>Enterprise teams adopt optimizers above 92% review precision (Mantis, Google ECO) and reject noisy tools.</p>
+          </div>
+
+          <div class="takeaway-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+            </svg>
+            <h3>4. Co-Design Across Layers</h3>
+            <p>Tuning software with silicon (+64.06% in Lab 06) or cooling with weather (18.61% savings in Lab 07) beats single-layer tuning.</p>
+          </div>
+
+          <div class="takeaway-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <h3>5. Mandate Fallbacks &amp; Provenance</h3>
+            <p>Sub-2-second watchdogs (Lab 08) and provenance logs (CCC Beyond Code) are mandatory before live deployment.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding:14px 18px;border-radius:6px;background:rgba(251,248,242,0.07);border:1px solid rgba(227,185,143,0.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-family:var(--font-cond);font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--crema);font-weight:600;">Companion Materials in This Repository</div>
+            <div style="font-size:13.5px;color:rgba(251,248,242,0.9);margin-top:3px;">
+              Course Home (<code>index.html</code>) &middot; Keynote Deck (<code>deck.html</code>) &middot; Whitepaper (<code>whitepaper.html</code>) &middot; 8 Local Labs (<code>labs/run_all_labs.py</code>)
+            </div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--crema);text-align:right;">
+            review_status: "draft_awaiting_meaning_review"<br />
+            claims_allowed: false
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Draft awaiting human meaning review. Do not cite claims externally until human review is completed.</span>
+        <span class="foot-mono">Slide 14 / 14</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
+  <div class="notes-head">
+    <span class="notes-label" id="notesTitle">Speaker Notes &middot; Slide 01</span>
+    <button type="button" class="ctrl-btn" id="btnCloseNotes">Close (N)</button>
+  </div>
+  <p class="notes-text" id="notesText"></p>
+</aside>
+
+<!-- Overview Grid Modal -->
+<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide overview grid">
+  <div class="overview-head">
+    <h2>All 14 Slides &middot; Click Any Card to Jump</h2>
+    <button type="button" class="ctrl-btn" id="btnCloseOverview">Close (O / Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const viewport = document.getElementById('viewport');
+    const slideSelect = document.getElementById('slideSelect');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesTitle = document.getElementById('notesTitle');
+    const notesText = document.getElementById('notesText');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnNotes = document.getElementById('btnNotes');
+    const btnCloseNotes = document.getElementById('btnCloseNotes');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnCloseOverview = document.getElementById('btnCloseOverview');
+    const btnPrint = document.getElementById('btnPrint');
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    // Populate dropdown and overview cards
+    slides.forEach((s, idx) => {
+      const num = pad2(idx + 1);
+      const title = s.getAttribute('data-title') || ('Slide ' + num);
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = num + ' · ' + title;
+      slideSelect.appendChild(opt);
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card';
+      card.setAttribute('data-idx', String(idx));
+      card.innerHTML = '<div class="ov-num">SLIDE ' + num + '</div><p class="ov-title"></p>';
+      card.querySelector('.ov-title').textContent = title;
+      card.addEventListener('click', () => {
+        showSlide(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      slideSelect.value = String(current);
+      slideCounter.textContent = pad2(current + 1) + ' / ' + pad2(total);
+      progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+
+      const activeSlide = slides[current];
+      notesTitle.textContent = 'Speaker Notes · Slide ' + pad2(current + 1) + ' — ' + (activeSlide.getAttribute('data-title') || '');
+      notesText.textContent = activeSlide.getAttribute('data-notes') || '';
+
+      Array.from(overviewGrid.children).forEach((c, i) => {
+        c.classList.toggle('current', i === current);
+      });
+
+      if (window.location.hash !== '#slide-' + (current + 1)) {
+        try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch (e) {}
+      }
+    }
+
+    function scaleViewport() {
+      if (window.innerWidth <= 920) {
+        viewport.style.transform = 'none';
+        return;
+      }
+      const availW = window.innerWidth - 40;
+      const availH = window.innerHeight - 94;
+      const scale = Math.min(availW / 1280, availH / 720, 1.05);
+      viewport.style.transform = 'scale(' + Math.max(0.45, scale).toFixed(4) + ')';
+    }
+
+    function toggleNotes(force) {
+      const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+      notesDrawer.classList.toggle('open', open);
+      btnNotes.classList.toggle('active', open);
+    }
+
+    function toggleOverview(force) {
+      const open = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+      overviewModal.classList.toggle('open', open);
+      btnOverview.classList.toggle('active', open);
+    }
+
+    btnPrev.addEventListener('click', () => showSlide(current - 1));
+    btnNext.addEventListener('click', () => showSlide(current + 1));
+    slideSelect.addEventListener('change', (e) => showSlide(parseInt(e.target.value, 10)));
+    btnNotes.addEventListener('click', () => toggleNotes());
+    btnCloseNotes.addEventListener('click', () => toggleNotes(false));
+    btnOverview.addEventListener('click', () => toggleOverview());
+    btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+    btnPrint.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); showSlide(current + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+      else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
+      else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleOverview(); }
+      else if (e.key === 'Escape') { toggleOverview(false); toggleNotes(false); }
+    });
+
+    window.addEventListener('resize', scaleViewport);
+
+    // Initialize from URL hash if present
+    const m = window.location.hash.match(/^#slide-(\d+)$/);
+    if (m) {
+      const idx = parseInt(m[1], 10) - 1;
+      showSlide(idx);
+    } else {
+      showSlide(0);
+    }
+    scaleViewport();
+  })();
+</script>
+</body>
+</html>

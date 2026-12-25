@@ -88,6 +88,9 @@ Counts in the table below (slides, themes, papers, labs) are taken from this rep
 | Big-picture whitepaper (source) | [`whitepaper/`](whitepaper/) | The source files for the whitepaper and its 2.5D pictures. |
 | Keynote slide deck (web) | [`site/deck.html`](site/deck.html) | A 16-slide talk that opens in a web browser. |
 | Keynote slide deck (source) | [`slides/`](slides/) | The source files for the slide deck. |
+| Startup &amp; Whitespace Deck (web) | [`site/landscape-deck.html`](site/landscape-deck.html) | A 14-slide conference, investor, and enterprise deck covering research shifts, six startup arenas, patent barriers, and 2027–2031 whitespace. |
+| Startup &amp; Whitespace Deck (source) | [`slides/research-startup-whitespace-deck.md`](slides/research-startup-whitespace-deck.md) | The Markdown source and speaker notes for the 14-slide Startup &amp; Whitespace Deck. |
+| Startup landscape, patents &amp; whitespace survey | [`analysis/survey/startup-landscape-patents-and-whitespace.md`](analysis/survey/startup-landscape-patents-and-whitespace.md) | Deep survey of research shifts, six startup arenas, intellectual property barriers, and unclaimed infrastructure whitespace. |
 | Learning workbench | [`site/learn.html`](site/learn.html) | Interactive Mental-Model-Lab (MML) briefs. Each brief explains one topic in three layers of plain words. Each has a 5-Rung Why-Ladder, a chain of "why" questions that ends at a basic limit. Each has quizzes that ask you to apply the idea to a new case. |
 | Course plan, week by week | [`analysis/syllabus/unified-course-lecture-structure.md`](analysis/syllabus/unified-course-lecture-structure.md) | The lectures for each of the 8 weeks, and what to read for each. |
 | Survey from three sides | [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) | Each topic seen from university research, company research labs, and companies' live use. |
