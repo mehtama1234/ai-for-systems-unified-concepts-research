@@ -1,6 +1,6 @@
 # From Slow Checking Loops to Co-Designed AI Systems That Hold Hard Limits
 
-> **Repository:** `ai-for-systems-unified-concepts-research`  
+> **Repository:** AI for Systems Unified  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Pinned Sources:** `arXiv:2510.06189`, `arXiv:2512.14806`, `arXiv:2602.15241`, `arXiv:2602.22425`, `arXiv:2603.27296`, `arXiv:2605.16517`, `arXiv:2605.30359`, `arXiv:2607.21659`, `arXiv:2609.03582`; local artifacts `raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg` (`sha256: 7ac8ae87a7e871f5...`), `Screenshot_20261223_115501_LinkedIn.jpg` (`sha256: 9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c`), `Screenshot_20261223_115505_LinkedIn.jpg` (`sha256: d15444f0473dc255...`), and `Screenshot_20261223_115801_LinkedIn.jpg`–`115828` (`sha256: a1a1f9163c3ea62e...` to `b1532c290238e57f...`).
 
