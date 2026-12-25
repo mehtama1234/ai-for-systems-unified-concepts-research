@@ -1,121 +1,97 @@
-# ai-for-systems-unified-concepts-research — AI-Native Revision Authority and Maturity Stages
-
-# AI-Native Revision Authority and Maturity Stages
-
-> **Evidence Status:** Draft synthesis grounded in verified arXiv preprints (`arXiv:2607.21659`, `arXiv:2602.15241`, `arXiv:2609.03582`) and inspected local primary artifacts (`raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`, `Screenshot_20261223_115501_LinkedIn.jpg`, `Screenshot_20261223_115505_LinkedIn.jpg`).
-
-## 1. The Core Systems Problem
-
-Deploying AI inside production computer systems is not a binary choice between full human control and full autonomy. Different layers of a system operate on wildly different timescales and carry wildly different blast radii:
-- A bad architectural choice takes months to reverse.
-- A bad runtime scheduling decision can saturate every queue in a cluster within seconds.
-
-Without an explicit governance model that matches an AI system's authority to the speed and completeness of its verification and rollback loop, teams either stall in permanent offline demos or suffer severe production outages during out-of-distribution (OOD) workload spikes.
-
-## 2. First-Principles Control Theory and Feedback-Delay Mathematics
-
-### 2.1 The L1–L4 Revision Authority Hierarchy (`arXiv:2607.21659`)
-
-Cheng Tan's L1–L4 Revision Authority framework (`arXiv:2607.21659`) partitions what an AI system is permitted to modify into four distinct scopes, ordered by control-loop frequency and reversibility:
-
-| Level | Revision Scope | Typical Loop Timescale $\tau_k$ | Primary Verification Mechanism |
-| --- | --- | --- | --- |
-| **L1** | **Design** (architecture, interfaces, invariants) | Weeks to months | Formal models, analytical bounds, human design review |
-| **L2** | **Implementation** (source code, kernels, configs) | Minutes to hours | Compilers, unit/integration tests, profilers |
-| **L3** | **Policy** (scheduling, caching, routing heuristics) | Seconds to minutes | Trace replay, shadow traffic, canary telemetry |
-| **L4** | **Runtime** (live parameter or execution-path adaptation) | Milliseconds to seconds | Continuous invariants, watchdog timers, instant fallback |
-
-### 2.2 Stability and Bounded SLA Regret Under OOD Spikes
-
-Consider an L4 runtime controller managing service capacity $\mu(t)$ against incoming request rate $\lambda(t)$. Under normal in-distribution traffic, the learned runtime policy achieves lower tail latency $L_{\text{ai}} < L_{\text{static}}$ than a conservative deterministic fallback policy.
-
-Now suppose an out-of-distribution workload spike arrives at $t = t_0$, causing the learned policy to misallocate resources so that effective service rate drops below demand ($\rho_{\text{ai}} = \lambda / \mu_{\text{ai}} > 1$). Queue backlog $q(t)$ grows linearly during the overload window:
-$$\frac{dq}{dt} = \lambda - \mu_{\text{ai}} > 0$$
-
-Let $\tau_{\text{detect}}$ be the telemetry detection delay and $\tau_{\text{switch}}$ be the actuation delay to revert to the verified deterministic fallback policy ($\mu_{\text{safe}} > \lambda$). Total feedback delay is:
-$$\tau_{\text{fb}} = \tau_{\text{detect}} + \tau_{\text{switch}}$$
-
-Peak accumulated queue backlog at the instant of fallback is:
-$$q_{\text{peak}} = (\lambda - \mu_{\text{ai}}) \cdot \tau_{\text{fb}}$$
-and total time required for the fallback policy to drain the excess queue back to zero is:
-$$\tau_{\text{drain}} = \frac{q_{\text{peak}}}{\mu_{\text{safe}} - \lambda} = \tau_{\text{fb}} \cdot \frac{\lambda - \mu_{\text{ai}}}{\mu_{\text{safe}} - \lambda}$$
-
-The total outage/SLA-violation duration is therefore strictly linear in feedback delay:
-$$T_{\text{violation}} = \tau_{\text{fb}} \left(1 + \frac{\lambda - \mu_{\text{ai}}}{\mu_{\text{safe}} - \lambda}\right)$$
-
-This equation exposes the core safety invariant for L4 runtime authority:
-- If fallback is **automated** with sub-second watchdog detection ($\tau_{\text{fb}} \sim 1\text{–}2$ steps), $q_{\text{peak}}$ remains small and SLA violation is tightly bounded.
-- If fallback requires **human-in-the-loop paging** ($\tau_{\text{fb}} \gg \tau_{\text{spike}}$), queue buildup compounds into memory exhaustion, timeout storms, and cascading cluster failure.
-
-### 2.3 Pairing Revision Authority with the 4-Stage Adoption Ladder
-
-Partha Ranganathan's 4-stage AI-for-Systems maturity ladder (*Replicate → Recombine → Reimagine → Reinvent*) maps directly onto earned revision authority:
-1. **Replicate (L2 assisted):** Automate well-understood implementation tasks (boilerplate, test generation, mechanical refactors) behind existing compilers and unit tests.
-2. **Recombine (L2–L3 hybrid):** Compose known system policies and heuristics across components (e.g., profiler-guided code optimization, trace-verified scheduling policies) with strict generator-verifier separation.
-3. **Reimagine (L3–L4 bounded runtime):** Redesign operational loops so AI adapts policies continuously online, protected by hard invariant monitors and automatic deterministic fallback.
-4. **Reinvent (L1–L4 co-design):** Jointly redesign system architectures, interfaces, and hardware-software boundaries around AI-native verifiers and self-healing runtime loops.
-
-Advancing along the ladder without shortening $\tau_{\text{fb}}$ and strengthening independent verifiers violates control stability.
-
-## 3. Verified Empirical Evidence
-
-### 3.1 L1–L4 Revision Authority (`arXiv:2607.21659`)
-
-Cheng Tan (`arXiv:2607.21659`) formalizes revision authority across design (L1), implementation (L2), policy (L3), and runtime (L4), demonstrating that safety guarantees must be engineered specifically for the authority level granted. Granting L4 runtime mutation power while relying on L2 offline test verification leaves the system unprotected against live distribution shift.
-
-### 3.2 Objective Verifiers and Generator-Verifier Separation (`arXiv:2602.15241`, Day 23 Screenshots)
-
-Inspected directly from `Screenshot_20261223_115455_LinkedIn.jpg` and `Screenshot_20261223_115501_LinkedIn.jpg`:
-- Systems engineering provides objective verifiers (measuring latency, throughput, and cost directly on executable code), pushing human engineers upstream into problem formulation and evaluator design.
-- Across software to silicon (`arXiv:2602.15241`), reliable deployment requires **hybrid AI plus classical tools** and **strict generator-verifier separation**, directly motivating why L4 learned runtime controllers must remain wrapped inside classical deterministic safety envelopes.
-
-## 4. Fundamental Limit and Failure Boundaries
-
-- **Fundamental limit:** `feedback_or_delay` — the latency between a runtime policy failing under distribution shift and the control loop detecting the violation and restoring a verified safe state.
-- **Where the approach breaks:**
-  1. **Correlated fallback failure:** If the deterministic fallback policy shares the same corrupted state or exhausted resource pool (e.g., OOM-killed process or saturated lock) as the failed learned policy, switching policies cannot restore service.
-  2. **Oscillatory flapping:** If the system re-enables the learned policy immediately after the queue drains without hysteresis or cooldown, it oscillates between overload and recovery, amplifying tail latency.
-  3. **Silent correctness drift:** Watchdogs catch latency and throughput violations rapidly, but subtle semantic or data-corruption bugs that do not trigger latency spikes bypass fast runtime monitors and require L1/L2 formal or invariant checks.
-
-## 5. Pinned Evidence Table
-
-| Artifact / Citation | SHA-256 (first 16 hex) | Role in Synthesis |
-| --- | --- | --- |
-| `arXiv:2607.21659` | — | Cheng Tan L1–L4 Revision Authority (design, implementation, policy, runtime) |
-| `arXiv:2602.15241` | `9f054f03343e7425` (screenshot) | Hybrid AI + classical tools; strict generator-verifier separation |
-| `arXiv:2609.03582` | — | AI-for-systems governance and architectural synthesis context |
-| `raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg` | `7ac8ae87a7e871f5` | Day 23: Objective verifiers, human engineers moving upstream to evaluators |
-| `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg` | `9f054f03343e7425` | Day 23: `arXiv:2602.15241` feedback loop crisis & generator-verifier separation |
-| `raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg` | `d15444f0473dc255` | Day 23: Synthesis wrap-up of three-week AI for Systems series |
-| `labs/lab08_revision_authority_guardrails.py` | local script | Deterministic Zero-GPU L1–L4 OOD spike & automatic fallback simulation |
-
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
 ---
 
-# AI-Native Revision Authority and Maturity Stages
+# Four Levels of AI Change Authority and Live Safety in Computer Systems
 
-> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** ladder, shock, delay, fallback, guard
+This draft brief draws from `arXiv:2607.21659` (Cheng Tan, L1–L4 Revision Authority), `arXiv:2602.15241`, `arXiv:2609.03582`, and three inspected Day 23 screenshots (`raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`, `115501`, and `115505`). No human reviewer has approved it yet.
 
-## Layer 1 — Everyday Puzzle & Plain Answer
-**Puzzle:** How much live control should an automated system earn, and what stops a sudden traffic shock from turning a smart policy into an outage?
+## Why is giving AI control of a live computer system not an all-or-nothing choice?
 
-An automated system must climb a clear ladder of control instead of jumping straight to live changes. When a sudden traffic shock breaks a learned rule, total damage grows directly with detection delay. A fast automatic guard switches to a tested fallback rule before queues explode. This answer changes if the fallback shares the same broken memory or lock, because switching rules then fails to restore service.
+People often treat AI control in live computer systems as a simple switch. Either humans control everything or AI controls everything.
 
-## 5-Rung Why-Ladder (Fundamental Limit: `feedback_or_delay`)
-1. **What changed:** Cheng Tan's L1-L4 Revision Authority (arXiv:2607.21659: design, implementation, policy, runtime) paired with Partha Ranganathan's 4-stage adoption ladder (Replicate, Recombine, Reimagine, Reinvent) replaces all-or-nothing automation with scoped authority matched to independent verifiers and automatic deterministic fallback.
-2. **Why it helps:** Bounding what an AI controller can revise at each maturity stage keeps blast radius aligned with verification speed, and pairing live L4 runtime policies with sub-second watchdog detection and deterministic fallback caps queue buildup during out-of-distribution workload spikes.
-3. **Why that matters:** Under overload, queue backlog and recovery drain time scale linearly with detection-plus-rollback delay; shrinking feedback delay from human paging minutes to automated sub-second fallback prevents transient workload spikes from cascading into full outages.
-4. **Simple picture:** An airplane autopilot flies smoothly in normal air, but an instant disconnect guard hands control back to tested basic flight laws the moment a wind shear pushes sensors outside safe limits.
-5. **What would disprove it:** If an unguarded L4 runtime policy with human-only paging rollback suffers no larger queue backlog or SLA violation duration than an automated watchdog-plus-fallback loop during an out-of-distribution traffic spike, this explanation is wrong.
+That framing ignores physical reality. Different parts of a computer system change at very different speeds. Errors in each part also cause very different amounts of harm.
 
-## Layer 2 — Familiar Example, Break Point & Transfer Check
-- **Familiar situation:** A city traffic system uses smart adaptive lights during normal rush hour, but a hardware timer automatically reverts intersections to a fixed green-wave cycle within seconds if a parade or sensor fault causes queues to back up.
-- **Where the analogy breaks:** Traffic intersections are physically isolated across city blocks, whereas software microservices share memory pools, thread locks, and retry storms that can corrupt even a fixed fallback if isolation is missing.
-- **Boundary / counterexample:** If the fallback policy shares exhausted memory, deadlocked threads, or corrupted state with the failed learned policy, or if the guard re-enables the learned policy without cooldown hysteresis, service still collapses or oscillates.
-- **Transfer puzzle:** A power grid deploys an automated battery-dispatch controller that saves money during normal sunny weeks. When an unexpected substation line trips, the controller keeps draining reserve batteries for ten minutes while waiting for a human operator to click override, causing a regional blackout. *Which fundamental limit caused the blackout, and what runtime guard prevents it?*
-  - *Strong answer:* Identifies feedback-and-rollback delay during an out-of-distribution grid shock, and proposes an automated local frequency/reserve guard that switches immediately to a deterministic reserve-protection fallback with cooldown hysteresis.
-  - *Common misconception:* Assumes human-in-the-loop approval is always safer than automated deterministic fallback during fast physical shocks.
+A flawed overall system design takes months of engineering effort to undo. By contrast, a bad live scheduling choice can fill every waiting line across servers in seconds.
 
-## Layer 3 — Technical Names & Provenance
-- **Technical names:** **L1-L4 Revision Authority** (four scoped levels of permitted system modification: design, implementation, policy, and runtime (arXiv:2607.21659)), **4-Stage Adoption Ladder (Replicate -> Recombine -> Reimagine -> Reinvent)** (Partha Ranganathan's maturity progression matching verification discipline to system redesign), **Out-of-Distribution (OOD) Workload Spike** (a live traffic shock outside the learned policy's training distribution), **Automatic Deterministic Fallback with Hysteresis** (a fast guard that switches to a tested safe rule and waits for stability before re-enabling learned control)
-- **Source:** `research/deep-surveys/ai-native-revision-authority-and-maturity-stages.md` (SHA-256: `931a57e2f0b857ff…`)
-- **What proof does not establish:** Latency-watchdog fallback proofs do not establish protection against silent data corruption or subtle semantic bugs that do not trigger queue buildup.
+Engineering teams need an explicit rule governing what an AI may change. That permission must match two physical timescales.
+
+First is how quickly checks detect a mistake. Second is how quickly undoing the change restores safe operation.
+
+Without that match, teams stay stuck in offline demos or suffer severe outages when unseen traffic arrives.
+
+## Why must each level of AI permission match a different checking speed?
+
+Cheng Tan's Revision Authority framework (`arXiv:2607.21659`) separates AI permissions into four levels, L1 through L4. Each level operates on its own check-and-undo timescale:
+
+- **L1 (Design):** Overall system structure, connections between parts, and rules that must never break. One round of change and review takes weeks to months. Safety relies on formal models, worked limits, and human design review.
+- **L2 (Implementation):** Source code, small math programs, and settings files. One round takes minutes to hours. Safety relies on code translators, small unit checks, multi-part tests, and speed meters.
+- **L3 (Policy):** Rules for scheduling jobs, storing hot data in fast memory, and routing requests. One round takes seconds to minutes. Safety relies on replaying recorded traffic, copying live traffic quietly, and testing on tiny shares of users.
+- **L4 (Runtime):** Live adjustments to settings or active code paths while users are connected. One round takes milliseconds to seconds. Safety relies on continuous checks, alarm timers, and instant switchback to a known safe rule.
+
+Why does mixing levels cause outages? Suppose an AI receives L4 live control, yet the team relies only on offline L2 tests.
+
+Offline tests never see sudden live traffic shifts. The running servers stay completely unguarded.
+
+## Why does a slow switchback turn a brief traffic spike into a long outage?
+
+The physics of waiting lines explains why L4 safety depends directly on feedback delay. Consider a live controller setting how many requests servers finish per second while requests arrive continuously.
+
+During normal traffic, the AI rule beats a cautious fixed rule and keeps wait times low. Now strange, unseen traffic arrives.
+
+Because the AI has never seen this pattern, it assigns resources poorly. Its completion rate drops below the incoming arrival rate.
+
+More requests arrive each second than finish. The waiting line grows every second by arrivals minus completions.
+
+Before a safe fixed rule can take over, two delays pass. Monitoring takes time to spot the overload. The system then takes time to switch rules.
+
+Total feedback delay equals detection time plus switch time. By the moment the safe rule starts, the waiting line reaches its peak size.
+
+Peak backlog equals overload growth rate multiplied by total feedback delay. Next, the safe rule drains that backlog using its spare capacity.
+
+Clearing time equals peak backlog divided by spare capacity. Total outage time equals switch delay plus clearing time.
+
+Both peak backlog and total outage time scale directly with total feedback delay. Double the delay, and the outage lasts twice as long.
+
+This physics sets the core L4 rule:
+
+- **Automatic sub-second switchback:** A fast alarm timer triggers switchback in 1 to 2 time steps (assumed). Peak backlog stays small and service recovers rapidly.
+- **Human-paged manual switchback:** Humans must wake up, inspect logs, and switch rules manually. Delay grows far longer than the spike itself. Backlogs swell, memory runs out, requests time out, and failures spread.
+
+## Why does advancing across the four adoption stages fail unless feedback delay shrinks first?
+
+Partha Ranganathan outlines four maturity stages for AI in computer systems: Replicate, Recombine, Reimagine, and Reinvent. Moving safely through these stages requires stronger checks and shorter feedback delay at every step:
+
+1. **Replicate (L2, assisted):** Automate routine code edits, tests, and mechanical fixes. Existing code translators and unit checks verify the work.
+2. **Recombine (L2 to L3, mixed):** Combine known tuning and scheduling rules checked by speed meters and replayed traffic. Code writing stays strictly apart from checking.
+3. **Reimagine (L3 to L4, bounded live control):** Let AI adjust live rules inside strict continuous monitors. Automatic switchback to a fixed safe rule stays ready.
+4. **Reinvent (L1 to L4, joint redesign):** Redesign system structure and hardware-software splits around independent checkers and self-repairing live loops.
+
+Jumping straight to live control without shrinking feedback delay first makes the control loop unstable under unseen traffic.
+
+## Why must the program that proposes a live change never check its own safety?
+
+Inspected Day 23 notes (`Screenshot_20261223_115455_LinkedIn.jpg` and `115501`) and `arXiv:2602.15241` give two concrete reasons.
+
+First, computer systems admit objective physical checks for wait time, completed work, and cost. Human engineers move earlier into stating exact goals and building hard tests.
+
+Second, an AI checking its own live decisions repeats the exact blind spots that caused its mistakes. Safe L4 live control must stay inside fixed, classical safety monitors.
+
+## Why can even an automatic switchback fail under real-world faults?
+
+The fundamental physical limit here is feedback delay. It is the time between a live rule failing on unseen traffic and the system restoring a safe state.
+
+Even fast automatic switchback breaks in three concrete cases:
+
+- **Shared broken state:** The safe rule may share exhausted memory or a stuck resource lock with the failed AI rule. Switching rules then cannot restore service.
+- **Repeated swings without waiting:** Switching back to the AI rule too quickly triggers repeated overload cycles. Stopping swings needs a waiting period and a clear margin between switch-off and switch-on points.
+- **Silent wrong answers:** Alarm timers catch slow responses fast. Bugs that corrupt data at normal speed pass right through them. Stopping silent corruption needs L1 and L2 proofs plus strict output checks.
+
+## What this establishes and how to prove it wrong
+
+This evidence establishes that AI change authority must match checking and undo timescales, and that L4 live safety scales directly with feedback delay. It does not prove that fast switchback alone stops silent data corruption or shared-state failures.
+
+To prove this explanation wrong, compare an L4 controller using slow human-paged switchback against one using automatic sub-second switchback during unseen overload spikes.
+
+If slow manual recovery keeps peak backlogs and outage duration as small as automatic switchback, feedback delay is not the controlling limit.

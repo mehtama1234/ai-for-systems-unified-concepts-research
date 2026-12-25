@@ -1,28 +1,72 @@
-# Why does a smart automated tuner break during sudden traffic bursts unless older safety rules surround it?
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** unwritten, burst, guard, cap, margin
+# Why Smart Automated Tuners Break During Sudden Bursts Without Fixed Safety Rules
 
-## Layer 1 — Everyday Puzzle & Plain Answer
-**Puzzle:** Why does an AI tuner for computer systems break hidden delay limits during sudden traffic bursts? Why does this stop only when older, fixed safety rules cap its choices?
+An AI tuner can read huge amounts of public code and still crash a live group of servers. When traffic stays calm, the tuner pushes speed higher. When a sudden burst arrives, waiting times shoot up and the service breaks.
 
-Live computer systems depend on unwritten safety limits. These limits never appear in the public data a tuning program learns from. During calm traffic, the program trims the spare margin to push speed higher. Then a sudden burst arrives and the system breaks. A fixed guard checks each choice the program makes. It can cap unsafe moves before they run. If engineers forget to write a limit into the guard, that limit stays unprotected.
+## Why do public training records leave out critical system limits?
 
-## 5-Rung Why-Ladder (Fundamental Limit: `information`)
-1. **What changed:** Teams put fixed classical safety rules around AI-proposed changes to settings and batching. Batching means grouping requests to handle them together. Classical rules here include rate limiters, admission guards, and formal checkers. A rate limiter caps how many requests enter per second. An admission guard turns away work when the system is too full. A formal checker proves that a setting obeys written rules. The AI no longer controls live settings directly from end to end.
-2. **Why it helps:** The fixed guards move every AI proposal back inside hard limits before it runs. The limits cover response time, queue depth, and capacity. So unwritten site limits are not broken during traffic bursts. During calm periods, the AI's extra throughput stays in place. Throughput means work done per second.
-3. **Why that matters:** AI models do not know operating limits that are missing from their training data. Explicit runtime rules supply that missing information. They do it before any unsafe action runs.
-4. **Simple picture:** An AI service team uses a learned tuner to set batch size on its model servers. Bigger batches handle more requests per second but make each request wait longer. On a calm day, the tuner picks large batches and throughput rises. An admission guard sits between the tuner and the servers. It knows the response-time limit the team promised. During a burst, it rejects any batch size that would break that limit. It sets the largest safe size instead and logs the change.
-5. **What would disprove it:** Compare a pure end-to-end AI tuner with a hybrid tuner that adds a classical guard. Run both through calm traffic and through bursts. Train the pure tuner without any explicit safety limits. If it has zero tail-latency or capacity violations across all bursts, and matches the hybrid's throughput, classical guards are not needed. Tail latency means the slowest response times.
+Live computer systems obey strict physical and site-specific rules. Very few of those rules ever appear in public code or online textbooks.
 
-## Layer 2 — Familiar Example, Break Point & Transfer Check
-- **Familiar situation:** A storage team runs a learned controller that picks how many background copy jobs run at once. More jobs finish copies sooner but slow down user reads. Engineers know from past incidents that disks stall past a certain queue depth. That rule is written nowhere in the controller's training data. They add a fixed limit on queue depth in front of the controller. When the controller asks for more jobs than the limit allows, the limit holds the job count down. The team reviews a log of every capped request.
-- **Where the analogy breaks:** This example shows one limit on one setting. Large computer systems have many limits that affect each other. These include response time, memory, power, and contention for locks. The example also assumes engineers already know the limit. A limit no one has written down stays unguarded.
-- **Boundary / counterexample:** Classical guards protect only the limits that engineers write down and enforce. Failure modes left out of the guard stay exposed to unusual AI actions.
-- **Transfer puzzle:** An online store removes its fixed admission limits from the checkout service. It replaces them with a pure AI controller trained only on normal weekday traffic. *What happens during a rare holiday sales burst, and how should the AI controller be set up instead?*
-  - *Strong answer:* Predicts response-time and capacity limits breaking in a chain during the unseen burst, because the controller lacked the unwritten limits. Proposes keeping the AI's proposals inside fixed classical admission and capacity guards.
-  - *Common misconception:* Thinks a pure AI will handle rare emergencies smoothly if it is a larger model trained on more normal-day logs.
+Chips slow themselves down past an unwritten heat limit. Customer contracts cap the wait of the slowest 1 percent of replies during busy spikes.
 
-## Layer 3 — Technical Names & Provenance
-- **Technical names:** **Tacit Knowledge Problem** (unwritten know-how about systems, and site-specific failure points, that are missing from training data), **Hybrid AI + Classical Tools** (pairing an AI proposer with a fixed classical guard that caps unsafe choices), **Safe-Set Projection** (moving an out-of-bounds AI choice back to the nearest setting known to be safe, before it runs), **Tail-Latency SLO Bound** (a hard upper limit on the slowest response times during a burst; SLO stands for service-level objective, a target the team sets)
-- **Source:** `research/deep-surveys/tacit-knowledge-and-hybrid-classical-tools.md` (SHA-256: `670a5245d8abc931…`)
-- **What proof does not establish:** The source does not show that classical guards can stop failures from limits that engineers left out of the guard.
+Shared data locks jam suddenly when too many tasks wait at once. Server racks draw from fixed power caps. Real chips also carry hidden hardware quirks found only after shipping.
+
+A Harvard survey of AI for systems calls this the unwritten-knowledge gap. A pure end-to-end AI tuner learns only from public data. It has no way to know a site limit that was never written into its training records.
+
+## Why does trimming spare margin in calm traffic trigger sudden crashes?
+
+Consider a server pool handling incoming requests. Wait time depends directly on spare capacity. Spare capacity is serving speed minus incoming arrival rate.
+
+During a calm day, servers might run at 65 percent of full load (Assumed). A learned tuner tries larger request groups to finish more work per second. That trims spare margin. In calm traffic, the numbers look great.
+
+Then a sudden burst pushes incoming requests close to full capacity. Spare capacity shrinks toward zero, and waiting times explode at once.
+
+Because the tuner never knew the site's unwritten spare-margin rule, it stepped straight over the cliff.
+
+## Why does wrapping AI proposals in fixed safety guards keep both speed and safety?
+
+Instead of letting an AI control live settings directly, teams pair two layers.
+
+First, the AI layer watches live traffic and proposes an aggressive setting. It finds tuning combinations that cautious fixed rules miss.
+
+Second, a fixed classical guard sits between the AI and the servers. That guard holds hard, explicit limits on wait time, waiting-line depth, and power draw.
+
+Before any proposal runs, the guard checks it. If the setting sits inside the safe range, it runs as proposed. If it steps outside, the guard moves the setting back to the nearest safe value and logs the block.
+
+During calm periods, the team keeps the AI's extra speed. During sudden bursts, the fixed guard caps unsafe choices before they take effect.
+
+## Why does this two-layer split work across servers, code builders, and chips?
+
+Every layer of a computer system already has proven, repeatable checkers.
+
+On live servers, AI proposes grouping sizes while fixed rate limiters and intake guards turn away excess work.
+
+In code builders, AI proposes new instruction orders while fixed checkers prove the new code computes the exact same answer.
+
+In chip circuits, AI proposes layouts while fixed design tools check wiring rules and signal arrival times.
+
+In every layer, the fixed guard supplies the exact boundary information missing from public training data.
+
+## Why can a fixed guard still leave a system exposed?
+
+A classical guard only enforces the limits engineers actually write into it.
+
+Large systems have many linked limits across memory, heat, locks, and response times. If engineers forget to code a rare failure mode into the guard, an unusual AI choice can still cross that unguarded line.
+
+## Why might this explanation be wrong, and how can we test it?
+
+Compare a pure AI tuner with a hybrid tuner that adds fixed safety guards. Train the pure tuner without explicit safety limits. Run both through calm traffic and through sudden unseen bursts.
+
+If the pure tuner hits zero wait-time or capacity breaks across every burst while matching the hybrid tuner's speed, then fixed classical guards are not needed there.
+
+## Pinned Sources
+
+- Primary survey: `research/deep-surveys/tacit-knowledge-and-hybrid-classical-tools.md` (SHA-256: `670a5245d8abc931...`).
+- Harvard survey: `arXiv:2602.15241` (Feb 2026).
+- UC Berkeley paper: `arXiv:2512.14806` (Dec 2025).
+- Partha Ranganathan commentary: `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`.
+- Limits of evidence: Fixed guards cannot stop failures from site limits that engineers left out of the guard.

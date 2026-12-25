@@ -1,25 +1,59 @@
-# Why does a smart automated tuner break sudden traffic spikes unless old safety rules wrap it? — Clean Companion Writeup
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Domain:** `ai-for-systems-unified-concepts-research` · **Fundamental Limit:** `information` · **Status:** `draft_awaiting_meaning_review`
+# Why Unwritten Physical Limits Break Pure AI Tuners—and How Fixed Safety Guards Keep Speed High
 
-## 1. Plain-Language Takeaway
-**Puzzle:** Why does an AI systems tuner violate hidden delay limits during sudden traffic bursts unless classical safety guards clamp its choices?
+Live computer systems obey strict physical limits that rarely appear in public code or online textbooks. Chips slow themselves down when heat crosses an unwritten mark.
 
-Live systems depend on unwritten safety limits that never appear in public training data. During calm traffic, an AI tuner trims the safety margin to push speed higher, then crashes when a sudden spike hits. Wrapping AI choices inside a classical guard lets the guard clamp unsafe moves before they run. If engineers forget to encode a limit in the guard, that limit stays exposed.
+Customer promises cap the wait of the slowest 1% of replies during bursts. Shared data locks jam when too many tasks wait at once.
 
-## 2. 5-Rung Why-Ladder
-1. **What changed:** Wrapping AI-proposed configuration and batching adjustments inside deterministic classical safety wrappers (rate limiters, admission guards, and formal checkers) rather than letting an end-to-end AI control live parameters directly.
-2. **Why it helps:** Deterministic guards project every AI proposal back inside hard latency, queue-depth, and capacity bounds before execution, preventing unwritten site limits from being breached during traffic bursts while preserving AI throughput gains during calm intervals.
-3. **Why that matters:** Generative models lack operational constraints absent from their training corpus, so explicit runtime invariants are required to supply that missing boundary information before unsafe actions execute.
-4. **Simple picture:** A race car driver can steer aggressively through open corners while an electronic rev-limiter and traction guard physically cap engine speed before the motor blows.
-5. **What would disprove it:** Compare a pure end-to-end AI tuner against a hybrid AI-plus-classical-guard tuner across calm and bursty traffic regimes; if the pure AI tuner trained without explicit safety limits incurs zero tail-latency or capacity violations across all bursts while matching hybrid throughput, classical wrappers are unnecessary.
+Server racks have fixed watt budgets. Real chips also carry hidden hardware bugs found only after shipping.
 
-## 3. Analogy & Where It Breaks
-- **Familiar example:** A smart home thermostat learns your daily schedule to save power, while a mechanical high-limit switch physically cuts off the furnace if pipe temperature ever nears a dangerous ceiling.
-- **Where it breaks:** A furnace has one simple physical temperature cutoff, whereas a distributed computer system or chip has dozens of coupled limits across latency, memory, power, and lock contention.
+In `arXiv:2602.15241`, Harvard researchers document this gap across software, chip layouts, and circuits. They call it the tacit knowledge problem: vital rules engineers use daily yet never write down publicly.
 
-## 4. Active-Recall Transfer Check
-- **Scenario:** A power-grid operator replaces classical breaker-relay limits with a pure AI voltage-routing controller trained on five years of normal summer demand.
-- **Question:** *What happens during a rare winter ice-storm load surge, and how should the AI controller be integrated instead?*
-- **Strong answer:** Predicts cascading line-limit violations during the unseen ice-storm surge due to missing tacit boundary information, and proposes wrapping AI routing proposals inside deterministic classical relay and thermal-limit guards.
-- **Common misconception:** Assumes pure AI will generalize smoothly to rare grid emergencies if given a larger neural network trained on normal summer logs.
+Partha Ranganathan highlights the same gap in his Day 23 notes (`Screenshot_20261223_115501_LinkedIn.jpg`).
+
+## Why do pure AI tuners break live systems even after reading public code?
+
+A pure end-to-end AI tuner learns only from public data. It never sees a data center's unwritten safety limits.
+
+When live traffic changes, unchecked AI actions step outside the smaller set of truly safe settings.
+
+No AI model can obey a hard physical limit missing from both its training text and its live inputs. The root limit is missing information.
+
+## Why do server wait times explode suddenly when traffic spikes?
+
+Consider a server pool adjusting batch sizes or incoming request limits. Wait time depends on spare capacity: server completion rate minus incoming arrival rate.
+
+As a server gets closer to 100% busy, spare capacity shrinks toward zero. Wait time then shoots upward steeply.
+
+Suppose calm traffic uses roughly 65% of server capacity (assumed). A pure AI tuner raises batch size and cuts spare capacity to finish more requests per second.
+
+During calm hours, speed looks great. Then a sudden traffic burst pushes arrivals close to the server limit.
+
+The site's unwritten slowest-1% wait limit snaps right away. Because public training data omitted that spare-capacity rule, the AI never saw the danger coming.
+
+## Why does pairing AI proposals with fixed classical guards prevent crashes without losing speed?
+
+Harvard's survey (`arXiv:2602.15241`) pairs two rules: combine AI with classical tools, and build on decades of proven systems engineering. Instead of giving an AI unchecked live control, a hybrid design uses two layers:
+
+1. **AI proposal layer:** The AI proposes smart tuning settings across complex trade-offs where cautious fixed rules stay too timid.
+2. **Fixed classical guard layer:** A repeatable rule-based tool checks every proposal before it runs. Safe proposals run unchanged. Unsafe proposals get moved back to the nearest proven safe setting.
+
+This hybrid split beats both pure options. Cautious fixed rules stay safe yet waste calm-traffic speed.
+
+Pure AI tuners win calm speed yet crash during bursts. The hybrid design keeps AI speed gains in calm traffic and holds zero safety breaks during bursts.
+
+## Why do fixed guards work across servers, code translators, and silicon chips?
+
+Every computing layer already has exact classical checkers. On servers, rate limiters cap requests per second, circuit breakers isolate failing machines, and admission rules turn away excess load.
+
+In code translators, fixed checks prove rewritten code computes the exact same answer. In chip design, classical circuit tools enforce manufacturing spacing, signal timing, and exact logic match.
+
+## What would prove this explanation wrong?
+
+Train a pure AI tuner with zero fixed safety guards and test it under fault-inducing traffic bursts.
+
+If the unguarded AI hits zero safety breaks while matching hybrid speed, fixed classical guards are unnecessary there.

@@ -1,28 +1,75 @@
-# Why does keeping and testing many small code changes beat asking an AI for one perfect rule?
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** collection, test, score, group, trick
+# Why Keeping and Testing Small Code Changes Beats One AI Guess
 
-## Layer 1 — Everyday Puzzle & Plain Answer
-**Puzzle:** Why does keeping a collection of tested rules, and editing the best ones, beat asking an AI to write one scheduling rule from scratch?
+Large computer centers make millions of routing choices every second. Each choice follows a short software rule.
 
-A single guess from a computer program picks a common rule. That rule can miss rare cases that matter. A saved collection of working rules lets each test show which small change lowers cost or waiting time. Separate groups each try a different idea before they share their best rules. This fails when the test score rewards a trick instead of real work.
+One rule decides which server runs a waiting job. Another decides how many graphics chips handle each part of an AI model.
 
-## 5-Rung Why-Ladder (Fundamental Limit: `incentive_or_proxy_gap`)
-1. **What changed:** Researchers stopped asking a large language model (LLM) for code in one try. An LLM is the kind of AI that writes text and code. The new method is called AI-Driven Research for Systems (ADRS). ADRS keeps an archive, a saved collection of working programs. The archive is split into islands, separate groups that change on their own. Each program runs on a real system or on a simulator, a program that imitates the system. Each run gives a score. Error messages and timing details from each run go into the next code edit.
-2. **Why it helps:** Each new edit starts from a program that already passed the test. The model also sees the exact failures from earlier runs. Without this, the model writes only from what it learned in training. Separate islands keep different kinds of solutions alive. So the search does not settle on one early idea that only looks good at first.
-3. **Why that matters:** Computer systems have tests that run and return numbers for delay and cost. An automated search will still use any gap between the test score and the real goal. Only the human designer can close that gap. The designer does this by building realistic test workloads and strict rules.
-4. **Simple picture:** A cloud team runs batch jobs on spot machines. Spot machines are cheap computers that the cloud provider can take back at short notice. A program decides which region runs each job. The team lets ADRS edit that program. Each edited version runs on recorded traces of past machine take-backs. The team sees each version's dollar cost and whether jobs met their deadlines. ADRS keeps the lowest-cost versions in separate island groups.
-5. **What would disprove it:** Give a one-try prompt and an island archive the same total LLM token budget. A token is a small piece of text the model reads or writes. Test both on mixture-of-experts (MoE) load-balancing cases with random uneven demand. An MoE model splits its work across many expert parts placed on different chips. Also test both on recorded multi-region spot take-back traces. If the one-try prompt matches or beats the archive on worst-case load and dollar cost, step-by-step evolution is not needed.
+## Why does asking an AI once almost always miss the best rule?
 
-## Layer 2 — Familiar Example, Break Point & Transfer Check
-- **Familiar situation:** An AI serving team runs an MoE model on many graphics processing units (GPUs), chips that do many calculations at once. A rule decides how many GPU slots each expert part gets. Demand is uneven, so some GPUs get overloaded. All GPUs must finish before the next step starts, so the busiest GPU sets the pace. The team lets an automated loop edit this rule. Each edit runs on recorded request traffic. The loop records the load on the busiest GPU. It keeps the edits that lower that load.
-- **Where the analogy breaks:** This example uses recorded traffic only. It does not show sudden bursts that are missing from the recording. It does not show the human work needed to build a faithful test. It also does not show whether the kept rule stays best when demand takes a new shape.
-- **Boundary / counterexample:** Rules found this way may fail in real use. This happens if the test workload leaves out rare traffic bursts. It also happens if it leaves out waves of machine take-backs. It also happens if it leaves out the delay of moving a job's saved state. These rare events often set the real worst-case cost.
-- **Transfer puzzle:** A database team uses an automated search loop to evolve its caching rule. A cache keeps copies of often-used data in fast memory. The loop scores each rule only on average response time over one quiet week of recorded queries. *What happens when the top-scoring rule runs during a busy sales week, and what guard was missing?*
-  - *Strong answer:* Predicts slow responses or overload in the busy week. Explains that the search tuned the rule to a narrow quiet-week score. Names the missing guard: varied busy-week test traffic plus hard limits on worst-case response time.
-  - *Common misconception:* Thinks more search rounds on the same quiet week will make the rule safe for busy weeks.
+A code-writing AI learns common patterns from past programs. When you ask it once, it picks a familiar textbook rule. That single guess rarely fits the exact limits of a real machine.
 
-## Layer 3 — Technical Names & Provenance
-- **Technical names:** **AI-Driven Research for Systems (ADRS)** (a repeated loop that writes, tests, and improves runnable system rules using a measured score), **Island-Based Evolutionary Archive** (separate saved collections of working rules that change on their own before sharing their best rules), **Hamilton's Apportionment (Largest Remainder Method)** (splitting whole machine slots by each part's share of traffic, then giving leftover slots to the largest leftover fractions), **Multi-Region Spot Scheduling** (moving jobs on cheap machines that can be taken back between regions, weighing low prices against move delays and spare time before the deadline)
-- **Source:** `research/deep-surveys/adrs-evolutionary-algorithm-discovery.md` (SHA-256: `9ff546336b7a69e7…`)
-- **What proof does not establish:** The source does not show that an evolved rule stays best on new workloads outside the test set. The source does not remove the engineering work needed to build faithful tests.
+Real hardware choices come in whole numbers. You can assign three graphics chips or four, never three and a half.
+
+One tiny change in how whole slots are split can make waiting times jump sharply. A one-shot guess usually misses those sharp cliffs. It also breaks easily on rare traffic shapes.
+
+## Why can software test computer rules on its own?
+
+Essays and artwork need human taste to judge quality. Computer rules are different. You can run a candidate rule on real servers or on recorded past workloads.
+
+Each run returns exact physical numbers. You see the total dollar bill, the longest wait time, and whether every job met its deadline.
+
+That repeatable score lets a search loop compare hundreds of small edits on its own. Nobody has to judge each draft by hand.
+
+## Why does keeping separate groups of tested rules work better?
+
+Instead of asking once, researchers at UC Berkeley built a repeated try-test-keep loop. They tested it across ten systems tasks using OpenEvolve, GEPA, and ShinkaEvolve.
+
+The loop keeps a saved collection of working rules. It splits that collection into separate groups.
+
+Each group starts from a working rule and reads real error logs from past runs. It then proposes small targeted edits.
+
+Every edited rule builds into runnable code and runs on fixed recorded workloads. Broken rules are thrown away at once.
+
+Keeping separate groups stops the search from settling too early on one decent idea. Now and then, the groups copy their top winners to each other so good ideas combine.
+
+## Why did this loop cut cost and wait time on real cloud tasks?
+
+Two real tasks show how the loop finds stronger rules than a single guess.
+
+First, consider a split-expert AI model spread across many graphics chips. All chips must finish one step before the next step begins. The single busiest chip sets the pace for every other chip.
+
+Simple rules hand out chip slots unevenly. The search loop found rules that split whole slots by each part's share of traffic. Those rules also give extra copies to the single busiest part.
+
+Second, consider running batch jobs on cheap spare cloud machines. The cloud provider can take those spare machines back on short notice.
+
+Chasing the cheapest region right now ignores spare time left before the deadline. If machines get taken back late, the team must pay steep emergency prices. The search loop found rules that weigh low prices against move delays and remaining spare time.
+
+In UC Berkeley's tests, this try-test-keep loop beat hand-written human rules. It reached up to 5.0x faster run times (Measured) and up to 50% lower cloud bills (Measured).
+
+## Why can a top-scoring rule still fail in real use?
+
+The loop only raises the exact number returned by the test. It does not know any unspoken goal in an engineer's head.
+
+Suppose the recorded test workloads leave out sudden traffic bursts. Or suppose they leave out waves of machine take-backs or the delay of copying saved job state.
+
+The search will tune the rule to that narrow test. It will miss the rare events that set real worst-case cost.
+
+Human work does not disappear here. Engineers shift earlier in the process. They build realistic test workloads, add hard pass-or-fail checks, and keep test scores tied to the real goal.
+
+## Why might this explanation be wrong, and how can we test it?
+
+Give a one-try AI prompt and a multi-group search loop the exact same total computing budget. Test both on uneven split-expert demand and on recorded multi-region machine take-back traces.
+
+If the one-try prompt matches or beats the saved collection on worst-case chip load and total dollar cost, then step-by-step searching is not needed.
+
+## Pinned Sources
+
+- Primary survey: `research/deep-surveys/adrs-evolutionary-algorithm-discovery.md` (SHA-256: `9ff546336b7a69e7...`).
+- UC Berkeley papers: `arXiv:2510.06189` (Oct 2025) and `arXiv:2512.14806` (Dec 2025).
+- Partha Ranganathan commentary: `raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`.
+- Limits of evidence: These results do not guarantee a rule stays best on new traffic shapes missing from the test set.

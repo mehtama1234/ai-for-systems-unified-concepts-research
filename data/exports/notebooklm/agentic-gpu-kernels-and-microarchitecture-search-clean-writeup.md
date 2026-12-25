@@ -1,25 +1,68 @@
-# Agentic GPU Kernels and Microarchitecture Search — Clean Companion Writeup
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Domain:** `ai-for-systems-unified-concepts-research` · **Fundamental Limit:** `boundary_constraint` · **Status:** `draft_awaiting_meaning_review`
+# Why Tuning Software Alone or Chip Layout Alone Hits a Hard Physical Limit
 
-## 1. Plain-Language Takeaway
-**Puzzle:** Why does tuning software alone or chip hardware alone hit a wall, and how do targeted measurements let search agents cross that wall safely?
+Fast computing depends on four linked layers. Software schedules set the order of work. Code translators turn human programs into raw chip instructions.
 
-Every chip has a hard wall set by its local memory size, data pipes, and power budget. Tuning only software or only hardware gets stuck against that boundary. Reading a live meter shows which limit is active, and running a strict test rejects broken code before moving on. This answer changes if the test simulator omits real chip limits, because winning designs then fail on real silicon.
+Internal chip layouts set where memories and data paths sit. Silicon area and power budgets cap what fits on the chip.
 
-## 2. 5-Rung Why-Ladder
-1. **What changed:** Systems such as ArchAgent (arXiv:2602.22425) and Kernel Foundry (arXiv:2605.30359) replaced blind trial-and-error tuning with diagnosis-driven GPU kernel optimization (99% correctness) and evolutionary CPU microarchitecture search verified inside ChampSim, enabling joint software-architecture-silicon co-design.
-2. **Why it helps:** Hardware profiler counters pinpoint whether execution stalls on memory bandwidth, bank conflicts, or register spills before any edit is proposed, while automated equivalence tests and cycle-level simulators reject invalid builds and allow software schedules and hardware budgets to co-adapt across the interface.
-3. **Why that matters:** Isolated single-layer tuning cannot exceed the fixed on-chip memory, register, or bandwidth ceiling imposed by the adjacent layer; cross-boundary co-design moves the active physical constraint itself while keeping area, power, and correctness within hard limits.
-4. **Simple picture:** A delivery truck stuck under a low bridge cannot go faster by tuning its engine alone; only by measuring the exact clearance and adjusting both the cargo rack height and the loading plan together can the truck pass at full speed.
-5. **What would disprove it:** If software-only kernel tuning on fixed silicon achieves identical throughput to joint software-and-SRAM-budget co-design under the same total silicon area and power budget, or if blind unguided GPU kernel edits match diagnosis-driven 99% correctness, this explanation is wrong.
+For decades, software teams and chip teams worked apart. Software engineers tuned small math programs for fixed chips. Chip designers tuned hardware rules for fixed test programs.
 
-## 3. Analogy & Where It Breaks
-- **Familiar example:** A commercial bakery hits an output ceiling because its dough mixer outpaces its small oven. Tuning mixer speed alone adds zero extra loaves until the owner measures oven wait time and rebalances floor space between mixer capacity and oven racks together.
-- **Where it breaks:** Kitchen appliances do not suffer from non-linear thread-indexing race conditions, floating-point rounding drift, or clock-frequency timing closure failures when resized.
+Both sides hit hard limits because the frozen layer capped what the moving layer could achieve.
 
-## 4. Active-Recall Transfer Check
-- **Scenario:** A warehouse robotics team wants faster parcel sorting. Their routing software is already maxed out because the conveyor belt width only fits two lanes, while the hardware team only upgrades motor speed without changing how software batches parcels.
-- **Question:** *Why do both teams stall when working separately, and what measurement-backed co-design step breaks the ceiling?*
-- **Strong answer:** Identifies the conveyor lane width and batching interface as a shared boundary constraint, and proposes measuring where parcels stall so floor-space budget and batching rules are redesigned jointly and verified in simulation.
-- **Common misconception:** Assumes buying faster motors alone will double sorting throughput even when lane width blocks parcel flow.
+## Why does chip memory size cap how fast a math program can run?
+
+Moving bytes from outside memory takes far more time and energy than doing math on the chip. A math program that fetches many bytes for every calculation waits on outside memory.
+
+Programmers fight this limit by splitting large number tables into small square blocks. The chip loads one block into tiny, fast on-chip memory and reuses those numbers many times.
+
+Doubling the block side roughly doubles how much math each fetched byte performs. Why can you not make blocks infinitely large?
+
+Every active block must fit inside the tiny on-chip memory. Working values must also fit inside each worker's private storage slots.
+
+Push past either physical limit, and values overflow into slow outside memory. Workers also collide when reading the same memory slice at once and must take turns.
+
+## Why do blind AI edits fail on graphics chips while measured edits reach 99% correctness?
+
+Total run time on a graphics chip has four physical parts. Math time and memory-wait time overlap, so the slower one sets the base time.
+
+Memory-slice collisions and overflowed worker storage add wasted time directly on top. Blind AI rewrites break graphics chip programs often.
+
+Exact worker numbering, shared wait points, and rounding order all matter. Blind edits also change lines that are not causing the delay.
+
+The measurement-first tool in `arXiv:2605.30359` replaces guessing with hardware measurement first. It reads chip counters to see whether memory speed, collisions, or storage overflow causes the wait.
+
+It then applies targeted edits. It lines up neighboring reads, spaces data apart to stop collisions, or trims worker storage.
+
+Every edit must match a trusted reference output and stay inside memory bounds. That tool reports **99% correctness** across generated graphics chip programs (measured, reported by the paper).
+
+## Why does designing software and chip layout together beat tuning either one alone?
+
+Tuning software on a fixed chip can never beat choosing software and hardware together. Tuning a chip for fixed software hits the same physical limit.
+
+Both layers share hard physical constraints. Software blocks must fit hardware memory, and worker storage must fit hardware slots.
+
+Consider one concrete trade. Designers can give up a tiny slice of math circuits and spend that silicon area on extra fast on-chip memory.
+
+Re-blocking the software to use that extra memory reaches speeds neither side could reach alone.
+
+On general-purpose processors, ArchAgent (`arXiv:2602.22425`) pairs an automated try-test-keep loop with ChampSim, a clock-tick simulator. It drops broken code right away, runs fast early filters, and sends only survivors to full trace runs.
+
+Keeping the AI code writer separate from the simulator stops fake speed claims from surviving.
+
+## Why can a simulator winner still fail on real silicon?
+
+Physical memory size, storage counts, memory speed, chip area, and power budgets cap every fix. Even strong simulator wins break in three concrete ways.
+
+Fast traces often skip real chip heat throttling and shared memory clashes. Software tests on clean table sizes can miss odd real sizes or timing bugs.
+
+Finally, a hardware rule that wins in a simulator can still run too slow for the physical chip clock or exceed chip area limits.
+
+## What would prove this explanation wrong?
+
+Compare independent single-layer tuning against joint software-and-hardware search under the same silicon area and power budget.
+
+If tuning software on a frozen chip always matches joint design across memory-bound math workloads, joint design adds no value.

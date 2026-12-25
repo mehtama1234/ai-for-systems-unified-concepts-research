@@ -1,25 +1,70 @@
-# Enterprise Code Efficiency and Framework Migration — Clean Companion Writeup
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Domain:** `ai-for-systems-unified-concepts-research` · **Fundamental Limit:** `waiting_or_movement` · **Status:** `draft_awaiting_meaning_review`
+# Why Fast AI Code Writing Stalls Large Software Fleets Without Automatic Pre-Checks
 
-## 1. Plain-Language Takeaway
-**Puzzle:** Why can faster automatic code writing still slow down a software team, and what change keeps human reviewers from drowning in broken drafts?
+Large technology companies run hundreds of millions of lines of code across thousands of data center machines. Engineers repeat two costly jobs across these fleets.
 
-Fast code writers flood the review queue when most drafts fail hidden rules. Putting an automatic check before human eyes acts as a filter that blocks broken edits early. Targeting a busy hotspot and following a clear playbook keeps each edit small and safe. This answer changes if the automatic check misses real errors, because faulty edits then slip straight back into the human queue.
+First, they cut processor and memory use in busy code sections. Second, they move live services from older shared libraries onto newer ones.
 
-## 2. 5-Rung Why-Ladder
-1. **What changed:** Engineering teams replaced unguided single-agent rewrites with profiler-guided targeting (Google ECO, arXiv:2605.16517) and multi-agent static-analysis plus playbook migration (arXiv:2603.27296), inserting automated build, test, and benchmark gates before human code review.
-2. **Why it helps:** Automated compilation, unit tests, and profiler measurements reject broken or zero-impact diffs before they enter the human review queue, cutting reviewer arrival rate while raising the share of valid patches that reach engineers; static call graphs and explicit migration playbooks shrink per-file edit error rates so multi-file changes pass without manual rework.
-3. **Why that matters:** Human review capacity is a hard queueing bottleneck; filtering noisy drafts before review removes wasted waiting and inspection work, allowing fleets to land normalized CPU core savings and high unmodified commit rates (87% on JUnit, 6.4x-8x speedups on TensorFlow-to-JAX).
-4. **Simple picture:** A busy restaurant kitchen stops sending unbaked dishes to the head chef to taste; a line timer and thermometer reject undercooked plates first so the chef only inspects plates ready to serve.
-5. **What would disprove it:** If an unguided single-agent rewriter without pre-review build/test/profiler gating matches or exceeds the merged normalized CPU core savings and unmodified commit rate of gated ECO and playbook pipelines under identical human reviewer hours, this explanation is wrong.
+Pointing an unguided AI language model at these jobs backfires. The AI writes code edits far faster than human engineers can read them.
 
-## 3. Analogy & Where It Breaks
-- **Familiar example:** A city permit office receives five times more building plans after a drafting tool speeds up drawing. Adding an automatic checklist that rejects missing signatures and wrong dimensions before a human inspector opens the folder clears the backlog and raises approval speed.
-- **Where it breaks:** A permit checklist only verifies static form rules, whereas production code edits must preserve dynamic runtime behavior, concurrency invariants, and fleet-wide CPU profiles under live traffic.
+Instead of speeding up delivery, the human review queue clogs and progress stalls.
 
-## 4. Active-Recall Transfer Check
-- **Scenario:** A hospital deploys an automated system that drafts insurance appeal letters ten times faster than staff nurses, who must sign every letter before mailing. Most drafts cite outdated policy codes, so nurses spend all day rejecting letters and fewer appeals get sent than before.
-- **Question:** *Why did total approved appeals drop despite faster drafting, and what concrete guard fixes the bottleneck?*
-- **Strong answer:** Identifies nurse sign-off capacity as a finite queue flooded by low-precision drafts, and proposes an automated policy-code lookup and completeness check before nurses inspect any letter, prioritizing high-value claims.
-- **Common misconception:** Assumes generating even more draft letters per hour will eventually raise the number of mailed appeals.
+## Why does fast AI code writing stall human review?
+
+Human code review has a fixed physical speed limit. An unguided AI produces many neat-looking edits that break hidden build rules or subtle program behavior.
+
+Many other edits change quiet code that barely runs. Those edits save almost zero machine time.
+
+Waiting-line math shows the exact cost. When AI edits arrive faster than people can review them, the review line grows without end.
+
+Even when arrivals stay below human speed, merged good edits equal reviewed edits times the valid share. If only 20% of AI edits are valid (assumed), four out of five human reviews add zero value.
+
+## Why does an automatic pre-review filter multiply human review output?
+
+Human attention is scarce and slow. Computer checking is fast and repeatable.
+
+Placing a four-step automatic filter before human review removes most broken edits before any engineer sees them.
+
+The filter runs four checks in order. First, it turns code into a runnable program. Second, it runs small and multi-part automated tests.
+
+Third, it scans code structure without running it. Fourth, it times a speed test to confirm real savings.
+
+Consider a worked example using assumed inputs. Suppose 25% of raw edits are valid, the filter keeps 95% of good edits, and 3% of bad edits slip past (assumed).
+
+The valid share reaching engineers jumps from 25% to **91.3%** (assumed). Engineers read only 26% as many edits and approve over **3.6 times** as many good changes per hour (assumed).
+
+## Why does blind code scanning waste machine time on the wrong functions?
+
+Processor use across millions of functions is heavily uneven. A tiny handful of busy functions burn almost all fleet electricity and processor cycles. Most functions barely run.
+
+Processor cores saved equal total fleet cores times a function's work share times the fraction cut. Speeding up a quiet function saves almost nothing.
+
+Google's ECO system (`arXiv:2605.16517`) measures live machines continuously to rank functions by real processor share. It then writes, builds, tests, and times edits only on the busiest code before any human sees an edit bundle.
+
+## Why do multi-file library upgrades collapse without fixed structure checks?
+
+Upgrading a shared library touches many linked files. Every file must succeed for the upgrade to build cleanly.
+
+If one edit fails with a 20% chance across 10 linked files (assumed), clean-run odds drop to **10.7%** (assumed). Nine out of ten upgrades break.
+
+The multi-agent migration paper (`arXiv:2603.27296`) cuts errors by separating fixed structure analysis from AI editing. Classical tools extract exact function-call maps and data types first.
+
+Checked rule sheets list proven mappings. The AI edits only inside scoped boundaries, followed by automatic tests.
+
+The paper reports two measured results. Migrated TensorFlow-to-JAX programs ran **6.4x to 8x faster** (measured). In JUnit upgrades, **87%** of generated commits were accepted with zero human edits (measured).
+
+## Why can checked code still fail in live data centers?
+
+Three failure points remain even with automatic pre-checks. Weak tests let subtle bugs slip into live services.
+
+Tidy timing tests can miss messy live traffic and burn more real processor cores. Finally, old libraries often rely on unwritten side effects that engineers must document before automated upgrades are safe.
+
+## What would prove this explanation wrong?
+
+Send unguided AI edits directly to human reviewers and compare merged processor savings per reviewer hour against a profiled, test-gated pipeline.
+
+If unguided edits match or beat the gated pipeline on merged savings and clean multi-file upgrades, pre-review filtering adds no value.

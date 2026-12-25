@@ -1,28 +1,70 @@
-# Enterprise code efficiency and framework migration: why fast code writing needs checks before review
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** queue, filter, costly, guide, check
+# Why Faster AI Code Writing Stalls Large Teams Unless Automatic Checks Come First
 
-## Layer 1 — Everyday Puzzle & Plain Answer
-**Puzzle:** Why can faster automatic code writing still slow down a software team? What change keeps human reviewers from being buried in broken drafts?
+Large software companies run hundreds of millions of lines of code across huge server fleets. Pointing an unguided AI writer at that code can slow a team down instead of speeding it up.
 
-Fast code writers fill the review queue when most drafts break hidden rules. An automatic check placed before any person looks acts as a filter. It blocks broken edits early. Working on costly code first keeps each change worth the review. A clear written guide keeps each edit small and safe. This answer changes if the automatic check misses real errors. Then faulty edits come straight back to the human reviewers.
+## Why does writing code faster bury human reviewers in broken drafts?
 
-## 5-Rung Why-Ladder (Fundamental Limit: `waiting_or_movement`)
-1. **What changed:** Engineering teams stopped letting one AI agent rewrite code with no guidance. An agent is an AI program that takes actions on its own. Google ECO (arXiv:2605.16517) uses a profiler to pick what to change. A profiler is a tool that measures where machines spend their time. Another system (arXiv:2603.27296) uses several agents, static analysis, and a playbook for migration. Static analysis reads code structure without running it. A playbook is a written set of checked translation steps. Migration means moving code from an old framework to a new one. Both systems add automatic build, test, and speed checks before a person reviews the code.
-2. **Why it helps:** Automatic compiling, unit tests, and profiler measurements reject broken changes before they reach human reviewers. They also reject changes that save no time. So fewer drafts arrive per hour, and a larger share of them are valid. Static call graphs list exactly which code calls which. Together with written playbooks, they lower the error rate for each file. So changes that touch many files pass without manual rework.
-3. **Why that matters:** Human review time is a fixed limit, and drafts wait in line for it. Filtering bad drafts before review removes wasted waiting and reading. The cited results include savings in normalized CPU cores, meaning machine capacity freed across the fleet. The migration paper reports 87% (Measured) of JUnit migration commits landed with no changes. It reports 6.4x-8x (Measured) speedups for TensorFlow-to-JAX migrations.
-4. **Simple picture:** A large company runs the same code on a large fleet of servers. Its profiler shows that a few functions use a large share of all machine time. An automated system drafts faster versions of those functions. Each draft is compiled, unit-tested, and timed on a benchmark. Drafts that fail, or save no time, are thrown away. Engineers only review drafts that passed every check. They see the measured time saved next to each change.
-5. **What would disprove it:** Give both setups the same number of human reviewer hours. One is an unguided single agent with no build, test, or profiler checks before review. The other is the checked ECO and playbook pipeline. Measure merged CPU core savings and the share of commits that land unchanged. If the unguided agent matches or beats the checked pipeline, this explanation is wrong.
+Every code change must be read and approved by a human engineer before it ships. Human review time is a hard physical limit.
 
-## Layer 2 — Familiar Example, Break Point & Transfer Check
-- **Familiar situation:** A team must move many test files from an old version of JUnit, a Java testing framework, to a new version. A multi-agent system reads each file's structure and follows a written migration playbook. It builds the code and runs the tests on every changed file. Files that fail are fixed or dropped before review. Engineers open only changes that already build and pass their tests.
-- **Where the analogy breaks:** This example shows changes that tests can check. It does not show bugs that no existing test covers. It does not show behavior that only appears under live traffic, such as timing between threads. It also does not replace a person's review of overall design.
-- **Boundary / counterexample:** Automatic tests may cover only part of the code. Small speed tests may not match real production inputs. Then wrong or slower changes pass the filter. Human engineers must go back to fixing bugs by hand.
-- **Transfer puzzle:** A company uses an AI tool to write security patches ten times faster than its engineers. Every patch needs an engineer's approval before it ships. Most drafts call library functions that the company removed long ago. Engineers spend all day rejecting patches, and fewer patches ship than before. *Why did the number of shipped patches drop despite faster drafting, and what concrete guard fixes the bottleneck?*
-  - *Strong answer:* Names engineer approval time as a limited queue filled by low-quality drafts. Proposes an automatic build and test check that rejects patches calling removed functions before any engineer looks. Puts the highest-risk patches first.
-  - *Common misconception:* Thinks producing even more drafts per hour will eventually raise the number of shipped patches.
+An unguided AI writes drafts far faster than people can read them. Many drafts break hidden build rules or fail tests. Others edit quiet code that barely runs.
 
-## Layer 3 — Technical Names & Provenance
-- **Technical names:** **Google ECO (Warehouse-Scale Code Optimizer)** (choosing costly code from fleet measurements, then filtering changes with build, test, and speed checks before review (arXiv:2605.16517)), **Generator-Verifier Separation** (the rule that the program writing a draft never approves its own check (arXiv:2602.15241)), **Static-Analysis + Playbook Migration** (reading exact code structure and applying checked translation rules before testing (arXiv:2603.27296)), **Normalized CPU Core Savings** (machine capacity freed across the whole fleet by speeding up a checked piece of costly code)
-- **Source:** `research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md` (SHA-256: `ddb04e0240b66d3c…`)
-- **What proof does not establish:** The simulation and the cited results do not show that automatic checks remove the need for human design review. They do not show that the checks catch logic bugs missing from existing tests.
+Suppose only 20 percent of unguided drafts are safe and useful (Assumed). Then four out of every five human reviews add zero value to the fleet.
+
+Senior engineers spend all day rejecting broken edits. Fewer real fixes ship than before.
+
+## Why does an automatic pre-review check multiply human output?
+
+Computer checks are fast and repeatable, while human attention is scarce. Putting an independent automatic gate before human reviewers blocks broken drafts early.
+
+Google's ECO system runs four automatic steps in strict order. First, it builds the code so basic code errors stop at once. Second, it runs small and full system tests to confirm identical behavior.
+
+Third, it reads code structure without running it to flag known mistakes. Fourth, it times the code on small tests to confirm real savings.
+
+Consider an illustrative case (Assumed). Suppose 25 percent of raw drafts are valid, the gate keeps 95 percent of good drafts, and 3 percent of bad drafts slip past (Assumed).
+
+The share of valid drafts reaching engineers jumps from 25 percent to 91.3 percent (Assumed). Engineers read only 26 percent as many drafts. They approve over 3.6 times as many good changes per hour (Assumed).
+
+## Why does blind code scanning waste effort on the wrong functions?
+
+In a huge code base, machine time is never spread evenly. A tiny handful of busy functions burn most of the fleet's electricity and processor cores. Most functions barely run at all.
+
+Picking code at random lands almost every edit on quiet functions. Even a huge local speedup there frees almost zero fleet capacity.
+
+Google ECO avoids this waste by measuring live servers continuously. It ranks every function by the exact share of fleet processor cores it consumes. Automated editing targets only the busiest functions, so every approved change frees real server capacity.
+
+## Why do multi-file framework upgrades collapse without exact structure maps?
+
+Moving software from an older shared library to a newer one rarely touches one file. Suppose an upgrade spans 10 linked files, and each single file edit has a 20 percent chance of error (Assumed).
+
+Every file must succeed for the upgrade to build. The chance all 10 files pass cleanly drops to 10.7 percent (Assumed). Roughly nine out of ten upgrades fail and dump messy repairs onto engineers.
+
+A structured migration system fixes this by splitting exact analysis from AI editing. First, fixed tools map exactly which function calls which across every file. Second, engineers supply a written rule sheet of checked translation steps.
+
+Third, the AI edits only inside those strict boundaries, and automatic tests check every file.
+
+In the cited study, this structured process delivered strong measured results. Across JUnit testing upgrades, 87 percent of generated change bundles landed with zero manual edits (Measured). Across TensorFlow-to-JAX upgrades, migrated programs ran 6.4x to 8x faster (Measured).
+
+## Why can checked code still fail in live data centers?
+
+Automatic gates catch only the errors their tests actually cover.
+
+If tests miss an edge case, subtle bugs slip past the gate and return to engineers later. If small timing tests use tidy inputs unlike real fleet traffic, a change can look fast in testing and burn more cores in live use. Old libraries can also hide unwritten side effects missing from rule sheets.
+
+## Why might this explanation be wrong, and how can we test it?
+
+Give an unguided single AI writer and the checked ECO-plus-rule-sheet setup the exact same number of human reviewer hours. Measure total processor cores saved across the fleet and the share of changes that land with zero rework.
+
+If the unguided writer matches or beats the checked setup on both numbers, then pre-review automatic gates are not needed.
+
+## Pinned Sources
+
+- Primary survey: `research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md` (SHA-256: `ddb04e0240b66d3c...`).
+- Primary papers: `arXiv:2605.16517` (Google ECO), `arXiv:2603.27296` (structured framework migration), and `arXiv:2602.15241`.
+- Partha Ranganathan commentary: `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`.
+- Verification lab: `labs/lab05_enterprise_code_migration.py`.
+- Limits of evidence: Automatic checks do not replace human design review or catch logic errors missing from existing tests.

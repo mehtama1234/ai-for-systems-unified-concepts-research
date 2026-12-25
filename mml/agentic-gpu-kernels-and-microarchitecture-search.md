@@ -1,28 +1,68 @@
-# Agentic GPU kernels and microarchitecture search: tuning chip code and chip design together
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** limit, counter, budget, boundary, test
+# Why Tuning Chip Code and Chip Layout Together Beats Tuning Either Side Alone
 
-## Layer 1 — Everyday Puzzle & Plain Answer
-**Puzzle:** Why does tuning only the software, or only the chip, stop gaining speed? How do exact measurements let search programs get past that limit safely?
+For decades, software teams and chip teams worked apart. Software engineers tuned small math programs for fixed chips. Hardware designers tuned chip layouts for fixed test programs.
 
-Every chip has a hard limit. Its small fast memory, its data paths, and its power supply set that limit. Tuning only the software or only the hardware gets stuck at this boundary. A live counter shows which limit is holding things back. A strict test rejects broken code before the next step. The answer changes if the test leaves out real chip limits. Then winning designs fail on real chips.
+Both sides hit a hard physical wall set by the layer next to them.
 
-## 5-Rung Why-Ladder (Fundamental Limit: `boundary_constraint`)
-1. **What changed:** Two research systems changed how this tuning is done. A GPU kernel is a small program that runs on a graphics processing unit (GPU), a chip that does many calculations at once. Kernel Foundry (arXiv:2605.30359) first finds why a kernel is slow, and only then edits it. The paper reports 99% (Measured) correctness for the kernels it produced. ArchAgent (arXiv:2602.22425) searches over CPU microarchitecture, the internal design of a processor. It checks each design in ChampSim, a program that imitates a processor step by step. Together they let people tune the software and the chip design at the same time. This is called co-design.
-2. **Why it helps:** Hardware counters show where the program waits before any edit is proposed. A counter is a built-in tally that the chip keeps. It can show waits on memory bandwidth, the rate at which data moves from memory. It can show bank conflicts, when two requests hit the same memory section at once. It can show register spills, when working values do not fit in the fastest storage. Automatic equivalence tests check that new code gives the same answers as the old code. Cycle-level simulators replay the chip one clock tick at a time. Both reject invalid builds. This lets software plans and hardware budgets change together across the boundary.
-3. **Why that matters:** Tuning one layer alone cannot pass the fixed limits set by the layer next to it. These limits are on-chip memory size, register count, and data rate. Changing both layers together moves the limit itself. Chip area, power, and correctness still stay inside hard bounds.
-4. **Simple picture:** A performance engineer tunes a matrix-multiply kernel on a GPU. The kernel splits the work into tiles, small blocks of numbers loaded into on-chip memory. The engineer reads the profiler, the tool that reports the chip's counters. It shows the kernel waiting on memory. Bigger tiles reuse loaded data more, so the waits drop. Then the tiles fill the fixed on-chip memory. Past that point, no software change helps. Only a chip design with more on-chip memory moves the limit.
-5. **What would disprove it:** Compare two setups under the same total chip area and power budget. One tunes only the kernel software on a fixed chip. The other tunes the software and the static random-access memory (SRAM) budget together. SRAM is the fast memory on the chip. If software-only tuning reaches the same throughput, meaning work done per second, this explanation is wrong. It is also wrong if blind, unguided kernel edits match the 99% correctness of diagnosis-first editing.
+## Why does small on-chip memory cap how fast a math program can run?
 
-## Layer 2 — Familiar Example, Break Point & Transfer Check
-- **Familiar situation:** A CPU design team uses ArchAgent to improve a cache replacement policy. A cache is the processor's small fast memory. The policy decides which data stays in the cache and which data leaves. ArchAgent writes changes to the policy's C++ code. Each change runs in ChampSim on recorded program traces. The team reads instructions per cycle and cache misses for each change. Changes that break correctness or exceed the storage budget are dropped.
-- **Where the analogy breaks:** This example stops at the simulator. It does not show whether the circuit meets its clock-speed target when it is built. It does not show memory traffic between cores that the traces leave out. It does not show heat or manufacturing yield on a real chip.
-- **Boundary / counterexample:** Simulator traces may leave out real memory crowding or traffic between cores. They may also leave out circuit timing checks done at the register-transfer level (RTL), the detailed circuit description. Then designs that score well in simulation get slower, or fail when the chip is built.
-- **Transfer puzzle:** A database team wants faster queries on one server. Their query software is already tuned, but each query waits on the memory data rate. The hardware team buys processors with more cores. They do not change how the software groups data in memory. *Why do both teams stop gaining speed when working separately, and what measurement-backed step gets past the limit?*
-  - *Strong answer:* Names the memory data rate and the data layout as a shared boundary limit. Proposes reading counters to find where queries wait. Then redesigns the hardware budget and the data grouping together, and checks the result in tests.
-  - *Common misconception:* Thinks more processor cores alone will speed up queries even when every query waits on memory.
+Moving numbers from outside memory onto a graphics chip takes far more time and energy than doing math. Many programs spend most of their time waiting for data to arrive.
 
-## Layer 3 — Technical Names & Provenance
-- **Technical names:** **ArchAgent (AlphaEvolve + ChampSim)** (an evolving search over C++ processor design rules, each checked by step-by-step trace tests (arXiv:2602.22425)), **Kernel Foundry** (counter-guided rewriting of GPU kernels with automatic answer checks, reaching 99% (Measured) correctness (arXiv:2605.30359)), **Roofline & On-Chip SRAM Constraint** (the hard limit set by peak math speed, memory data rate, and the on-chip memory budget), **Feedback Loop Crisis** (fast creation of candidate designs that then waits on slow simulators, compilers, and final chip checks (arXiv:2602.15241))
-- **Source:** `research/deep-surveys/agentic-gpu-kernels-and-microarchitecture-search.md` (SHA-256: `aeba16a0e72d2cf3…`)
-- **What proof does not establish:** The math models and simulator-level co-design models do not show that the circuit meets its timing target when built. They do not show safety from hot spots on the chip. They do not show manufacturing yield on real chips.
+To wait less, engineers split large tables of numbers into small blocks. The chip loads one block into its small, fast on-chip memory and reuses those numbers many times. Larger blocks reuse each loaded byte more, so memory waits drop.
+
+That speedup stops at a hard physical wall. Every active block must fit inside the fixed on-chip memory. Working values must also fit inside each worker's fast local slots.
+
+Push block size past either limit, and extra values spill into slow memory. Parallel workers also clash over the same memory lanes and must take turns. Past that wall, no software edit can gain more speed.
+
+## Why do blind AI edits fail on graphics chips while measured edits reach 99% correctness?
+
+Low-level graphics chip code requires exact worker bounds, exact waiting points, and exact rounding order. When an AI rewrites that code blindly, it often breaks memory bounds. It also edits parts that are not causing the wait.
+
+A system called Kernel Foundry changes the order of work. First, it reads the chip's built-in hardware counters. Those counters report the exact cause of waiting, such as slow memory transfers, memory-lane clashes, or overflowing local slots.
+
+Second, it proposes a targeted edit aimed straight at that measured cause. Third, it runs automatic answer checks against a trusted reference program.
+
+Because every edit follows a real measurement and passes strict checks, Kernel Foundry reached 99 percent correctness across generated programs (Measured).
+
+## Why do slow chip simulators stall automated hardware search?
+
+On general processors, hardware rules decide which data stays in fast memory. Other rules decide which data to fetch early and which code path to guess next. Every rule must fit inside strict chip storage and timing limits.
+
+An AI can propose a new hardware rule in seconds. Testing that rule in a step-by-step chip simulator such as ChampSim takes minutes. Final circuit checks take hours.
+
+A system called ArchAgent pairs an evolving search loop with ChampSim. It drops rules that fail to build at once so zero simulator time is wasted.
+
+It screens candidates with fast checks first. Only top rules run on full recorded program traces in ChampSim. Because the simulator stays strictly separate from the AI writer, made-up speed claims cannot survive.
+
+## Why does changing software and chip layout together beat fixing either one?
+
+When hardware is frozen, software tuning stops as soon as blocks fill the fixed on-chip memory. When software is frozen, hardware tweaks cannot fix poorly ordered memory reads.
+
+Changing both layers together moves the wall itself. Designers can give up a tiny slice of math circuits and spend that chip area on extra fast on-chip memory. Re-blocking the software to use that extra memory reaches speeds neither side could reach alone.
+
+## Why can a simulator winner still fail on real silicon?
+
+A step-by-step simulator leaves out several physical realities of a real chip.
+
+Recorded traces may skip memory crowding between cores and chip heat limits. A small math program can pass tidy square tables yet fail on odd real sizes.
+
+A hardware rule that wins in ChampSim can also fail when turned into real wiring. Signals may arrive too late for the chip clock, or the circuit may exceed chip area limits.
+
+## Why might this explanation be wrong, and how can we test it?
+
+Compare two setups under the exact same total chip area and power budget. One tunes only software on a fixed chip. The other tunes software and on-chip memory budgets together.
+
+If software-only tuning matches joint tuning's work per second, or if blind edits match the 99 percent correctness of measured edits, then this explanation is wrong.
+
+## Pinned Sources
+
+- Primary survey: `research/deep-surveys/agentic-gpu-kernels-and-microarchitecture-search.md` (SHA-256: `aeba16a0e72d2cf3...`).
+- Primary papers: `arXiv:2602.22425` (ArchAgent), `arXiv:2605.30359` (Kernel Foundry), `arXiv:2602.15241`, and `arXiv:2609.03582`.
+- Partha Ranganathan commentary: `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`.
+- Verification lab: `labs/lab06_gpu_kernel_and_arch_search.py`.
+- Limits of evidence: Simulator models do not prove circuit timing closure, heat safety, or factory yield on real silicon.

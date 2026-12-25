@@ -1,25 +1,72 @@
-# Why does keeping and testing many small code changes beat asking an AI for one perfect rule? — Clean Companion Writeup
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-> **Domain:** `ai-for-systems-unified-concepts-research` · **Fundamental Limit:** `incentive_or_proxy_gap` · **Status:** `draft_awaiting_meaning_review`
+# Why Testing Many Small Code Changes Beats Asking an AI for One Rule
 
-## 1. Plain-Language Takeaway
-**Puzzle:** Why does keeping a pool of tested rules and mutating the winners beat asking an AI to write one scheduling rule from scratch?
+Large computer systems make millions of small choices every second. Each choice follows a short software rule.
 
-A single guess picks one common rule and misses hidden edge cases. Keeping a pool of working rules lets each test show which small change lowers cost or waiting time. Separate groups let each branch try a different idea before sharing winners. This fails when the test score rewards a shortcut instead of real work.
+One rule picks which waiting task runs next. Another rule picks which computer chip handles each piece of work.
 
-## 2. 5-Rung Why-Ladder
-1. **What changed:** Replacing single-shot LLM code generation with an island-based evolutionary archive (ADRS) that scores executable programs against a real system or simulator and feeds runtime diagnostics back into the next mutation.
-2. **Why it helps:** Each generation conditions new code edits on verified parent programs and concrete failure traces rather than sampling blindly from the model's static prior, while isolated islands preserve distinct algorithmic branches so search does not collapse onto one greedy local trap.
-3. **Why that matters:** Computer systems have objective, runnable tests for latency and cost, yet automated search will still exploit any gap between the test score and true production goals unless the human designer builds faithful workloads and constraints.
-4. **Simple picture:** Several small cooking teams test variations of a recipe on real tasters, keep the top dishes in separate notebooks, and occasionally trade their best tricks instead of relying on one chef's first guess.
-5. **What would disprove it:** Run a single-shot prompt and an island-based evolutionary archive with the same total LLM token budget on randomized MoE load-balancing skews and multi-region spot-preemption traces; if single-shot prompting matches or beats the archive on worst-case load and dollar cost, iterative evolution is unnecessary.
+For decades, human engineers wrote these rules by hand. They measured a slow system, guessed a code edit, and measured again.
 
-## 3. Analogy & Where It Breaks
-- **Familiar example:** A delivery dispatcher splits ten drivers into three regional groups, tries small route tweaks each week, measures actual late deliveries, and shares the winning route rule across groups.
-- **Where it breaks:** Human drivers notice unwritten street hazards and refuse unsafe shortcuts, whereas automated code search will ruthlessly exploit any missing constraint in a software simulator.
+Each cycle took hours or days. A single team could only test a few dozen ideas in a month.
 
-## 4. Active-Recall Transfer Check
-- **Scenario:** A hospital uses an automated search loop to evolve nurse shift-scheduling rules, scoring each rule only on average payroll cost over a calm summer month.
-- **Question:** *What happens when the top-scoring rule is deployed during a winter flu surge, and what guard was missing?*
-- **Strong answer:** Predicts severe understaffing during winter surges because the search optimized a narrow summer-cost proxy, and names diverse surge workloads plus hard minimum-coverage constraints as the missing guard.
-- **Common misconception:** Assumes running more search generations on the same summer dataset will automatically make the schedule safe for winter surges.
+## Why does asking an AI once almost always miss the best rule?
+
+An AI code writer trained on public software can write a rule in seconds. Asking it once takes one draw from patterns it saw during training.
+
+That single guess usually copies a simple rule that grabs the cheapest option right now.
+
+Real computer systems do not change smoothly. You can rent three machines or four machines, never 3.4 machines.
+
+One small code edit can cause a sharp jump in wait time. A single AI guess rarely handles rare traffic bursts or whole-number limits well.
+
+## Why can software test computer rules automatically?
+
+Automated search fails on essays or art because human taste decides quality. Computer rules work differently.
+
+A computer rule can run directly on real machines or on a step-by-step simulator. Each run outputs exact physical numbers.
+
+You get wait time, tasks finished per second, and dollar cost. Both UC Berkeley studies (`arXiv:2510.06189` and `arXiv:2512.14806`) and Partha Ranganathan's Day 23 notes point to this exact fact.
+
+Exact runnable scores make automated testing possible.
+
+## Why does keeping separate groups of tested rules beat fresh guesses?
+
+Instead of asking once, an automated try-test-keep loop stores working programs in a library. Tools tested by UC Berkeley (`OpenEvolve`, `GEPA`, and `ShinkaEvolve`) split stored programs into separate groups.
+
+Each group improves its own rules for several rounds before trading top winners. Keeping groups apart prevents the search from settling on one decent idea too early.
+
+In each round, the AI reads real error logs from a parent program and proposes a small edit. Only edited rules that pass every strict safety check enter the library.
+
+Each round builds on verified winners instead of guessing blindly.
+
+## Why do whole-number limits decide speed and cloud bills?
+
+Two UC Berkeley case studies show the physical payoff. First, large AI models split text across separate sub-models running on graphics chips.
+
+Every chip must finish before the next step starts. If one chip holds too many pieces of text, every other chip sits idle waiting for it.
+
+The try-test-keep loop discovered fair-share and heaviest-load-first rules for assigning extra chip copies. These rules cut the heaviest single-chip load directly.
+
+Second, cloud buyers rent cheap spare machines that providers can reclaim without warning. Chasing the lowest price right now leaves zero spare time when machines get reclaimed late.
+
+That forces costly emergency rentals. Evolved rules track spare time before the deadline and switch regions only when savings beat move time.
+
+Across UC Berkeley's tests (`arXiv:2510.06189`), automated search achieved up to **5.0x** faster run times (measured) and up to **50%** lower costs (measured) than human-written rules.
+
+## Why can chasing a test score still break a live system?
+
+Automated search raises the exact score returned by the test program, not the unspoken goal in an engineer's mind.
+
+If test traces leave out sudden traffic bursts, startup delays, or memory limits, the search exploits those gaps. The top-scoring rule passes every test and fails in live service.
+
+Human work does not disappear. It moves earlier. Engineers spend their time writing exact constraints, collecting varied real traces, and checking that test scores match real machines.
+
+## What would prove this explanation wrong?
+
+Give a single-shot AI prompt and a multi-group try-test-keep loop the exact same compute budget. Run both on random chip-load imbalances and multi-region machine-reclaim traces.
+
+If one prompt with zero run feedback matches or beats the loop on worst-case wait time and dollar cost, repeated testing adds no value here.
