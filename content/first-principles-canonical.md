@@ -34,7 +34,7 @@ Keeping several separate groups of working programs fixes this blind spot. Each 
 - **Why it works:** Execution feedback turns vague prompts into grounded engineering edits that adapt to skewed demand and preemption storms.
 - **Why it breaks:** Incentive or proxy gap: if the test trace leaves out rare traffic surges, evolved rules overfit calm periods and stall in production.
 - **How to prove it wrong:** Pit a single-shot prompted scheduler against an evolutionary archive on skewed expert routing and multi-region machine evictions.
-- **Verified proof:** [Lab Check] `lab01_adrs_evolutionary_discovery` cut Mixture-of-Experts peak load by 58.0% (278.51 down to 117.0) and lowered spot cost by 44.7% (\$62.33 to \$34.45) with 0 missed deadlines.
+- **Verified proof:** [Lab Check] `lab01_adrs_evolutionary_discovery` cut Mixture-of-Experts peak load by 58.0% (278.51 down to 117.0) and lowered spot cost by 44.7% ($62.33 to $34.45) with 0 missed deadlines.
 - **Takeaway:** Never trust a one-shot generated rule; evolve small code edits inside an archive graded by real traces.
 - **Speaker note:** Point to the 58.0% peak load drop and zero missed deadlines. Emphasize that the model did not suddenly get smarter; the test archive gave it real feedback.
 
@@ -129,7 +129,7 @@ When software and hardware engineers trade silicon area together, they can enlar
 - **Speaker note:** Call out 124.27 versus 203.88 TFLOP/s under the exact same silicon budget. Crossing the software-hardware boundary is where the next decade of gains lives.
 
 ## 08 · Hourly High-Resolution Weather Sensing Cuts Data-Center Cooling Cost
-> Shrinking forecast lag from 6 hours to 1 hour cut error growth 2.46x and saved \$14.17M in cooling hardware for a 100 MW campus.
+> Shrinking forecast lag from 6 hours to 1 hour cut error growth 2.46x and saved $14.17M in cooling hardware for a 100 MW campus.
 
 - **Why-Question:** Why do coarse weather grids force data-center builders to overpay millions of dollars for cooling equipment?
 
@@ -142,9 +142,9 @@ High-resolution satellite assimilation updates every hour at five-kilometer spac
 - **Why it works:** Shorter update lags stop chaotic weather errors from multiplying, replacing guesswork safety buffers with measured local tails.
 - **Why it breaks:** Sample support limit: rare multi-decade heat waves absent from short local records still threaten under-sized cooling plants.
 - **How to prove it wrong:** Compare fifteen-year thermal outage probability and cooling capital cost between coarse grid sizing and hourly five-kilometer site sizing.
-- **Verified proof:** [Lab Check] `lab07_weather_datacenter_codesign` cut lag error growth 2.46x and saved \$14.17M (18.61%) on 100 MW cooling capex while holding outage risk (0.00037) below the 0.001 SLA.
+- **Verified proof:** [Lab Check] `lab07_weather_datacenter_codesign` cut lag error growth 2.46x and saved $14.17M (18.61%) on 100 MW cooling capex while holding outage risk (0.00037) below the 0.001 SLA.
 - **Takeaway:** Better physical sensing turns expensive worst-case safety margins into verified capital savings.
-- **Speaker note:** Connect weather physics directly to concrete data-center dollars: \$14.17 million saved on a single 100 MW campus while staying safely below the outage target.
+- **Speaker note:** Connect weather physics directly to concrete data-center dollars: $14.17 million saved on a single 100 MW campus while staying safely below the outage target.
 
 ## 09 · Two-Second Automated Watchdogs Beat Sixty-Second Human Paging
 > Cutting fallback delay from 60 seconds to 2 seconds lowered peak queue backlog 13.89x and eliminated all 1,160 dropped requests.
