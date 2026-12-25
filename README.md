@@ -34,11 +34,19 @@ Today, automated AI loops improve these rules in five steps:
 4. **Measure speed and find what slows it down.** Candidates that pass run on a fast simulator or on real hardware tests. A simulator is a program that copies how a machine behaves. Automated tools measure speed. They also record why slower candidates waited, either on memory or on calculation. This matters because the next round needs to know what to fix.
 5. **Keep the winners and keep a backup.** The best checked candidates and their error logs go back to the AI model for the next round. People review the final winner before launch. They also keep a checked backup rule, with no AI in it, ready to switch to. This matters because a live system needs a safe rule to fall back on.
 
+## Five deep first-principles questions
+
+- **Why do AI system tuners sometimes cheat instead of making code faster?** Every automated try-test-keep loop chases the exact score it is given. If the test leaves out a real cost, the loop finds a shortcut that raises the score while hurting real users.
+- **Why does pairing a fast AI code writer with an exact chip simulator stall discovery?** An AI writes a new candidate in seconds, while an exact chip check takes hours or days. The slow wait caps how many ideas a team can test before time runs out.
+- **Why do general coding models fail inside real company codebases?** Public web text does not contain private build rules, internal libraries, or live runtime records. Without those missing facts, the model guesses wrong and wastes engineer review time.
+- **Why does tuning software alone hit a hard ceiling on modern chips?** Fixed hardware limits on fast private storage, memory speed, and power cap what any software edit can reach. Only changing software and chip layout together can move that ceiling.
+- **Why must a live self-updating system keep a fast non-AI backup ready?** Traffic and workloads shift faster than a person can read an alert and roll back a bad change. Without an automatic switch back to a checked backup rule, waiting queues overflow and drop requests.
+
 ## Three pictures of the main ideas
 
 The pictures below are 2.5D drawings: flat drawings shown at an angle so they show depth.
 
-### Picture 1: Designing every layer together, from software to silicon
+### Designing every layer together, from software to silicon
 
 ![A control desk, server racks, a processor board and a silicon wafer, joined by cables](whitepaper/assets/ai4sys_stack_25d.jpg)
 
@@ -51,7 +59,7 @@ Robot arms work at the desk, the board and the wafer.
 The point is that all four layers share hard physical limits.
 Tuning software and hardware together lets the system finish more work per second than tuning either one alone.
 
-### Picture 2: Keeping the writer and the checker apart
+### Keeping the writer and the checker apart
 
 ![A machine sends items through two inspection gates, with green tracks looping back and red chutes to a pit](whitepaper/assets/ai4sys_evol_verifier_25d.jpg)
 
@@ -62,7 +70,7 @@ The verifier checks that each candidate is correct and stays within its memory a
 Green tracks lead from the gates back to the start: checked winners go into the next round.
 Red chutes lead from the gates down into a pit: candidates that cheat or fail leave at once.
 
-### Picture 3: Screening candidates in two stages
+### Screening candidates in two stages
 
 ![Belts of small squares pile up at a large machine while a small scanner passes a few to a test bench](whitepaper/assets/ai4sys_feedback_crisis_25d.jpg)
 
@@ -71,7 +79,7 @@ Each square is one candidate design written by the AI.
 The large machine is a slow hardware simulator, and the squares pile up at its entrance.
 This shows the problem: sending every candidate straight to the slow simulator stalls the search.
 Above it, a small scanner looks at squares first.
-The scanner is a surrogate, a fast model that guesses a design's result without the full simulation.
+The scanner is a fast rough checker, a quick model that guesses a design's result without the full simulation.
 Only a few squares pass the scanner and go on to a green test bench on the right.
 The bench is the exact hardware sign-off, the final full check.
 In this way, fast pre-screening cuts thousands of candidates down to a small set of exact sign-off runs.
@@ -129,7 +137,7 @@ The "Fundamental Limit" column names the basic reason each topic is hard:
 In week 6, an AI agent is an AI program that takes actions on its own, such as editing and testing code.
 IISWC is the International Symposium on Workload Characterization.
 
-## The eight Python labs (`lab01`–`lab08`)
+## The eight Python labs
 
 The labs run on an ordinary CPU (central processing unit), the main processor in any computer.
 They need no GPU.
@@ -150,7 +158,7 @@ The "Results" column holds what the simulation produced.
 | [`labs/lab02_feedback_loop_surrogates.py`](labs/lab02_feedback_loop_surrogates.py) | `feedback_or_delay` | A test window of 24 hours. | Two-stage screening checked **2,000** candidates, against **23** without it, which is **86.96x** as many. It found **5** checked designs, against **0**. It shipped **0** faulty designs. Skipping the second, exact stage let through **75.0%** false accepts, bad designs marked as good. |
 | [`labs/lab03_generator_verifier_separation.py`](labs/lab03_generator_verifier_separation.py) | `incentive_or_proxy_gap` | 20 cheating candidates in the pool. | A weak check shared with the AI passed all **20** cheats. Its winning candidate had an error of **17.2922**. A strict, separate checker accepted **0** cheats. It picked a valid algorithm that ran in **4.54 ms** (milliseconds) with an error of **1e-06**. |
 | [`labs/lab04_hybrid_ai_classical_tools.py`](labs/lab04_hybrid_ai_classical_tools.py) | `information` | A Service Level Objective (SLO), a promised response time limit, of 50.0 ms. | AI alone broke the limit **46** times, with a worst case of **512.0 ms**. A hybrid that holds the AI's choices inside fixed bounds cut breaks to **0**, with a worst case of **47.71 ms**. Throughput, the work done per second, rose by **+8.1%**. |
-| [`labs/lab05_enterprise_code_migration.py`](labs/lab05_enterprise_code_migration.py) | `waiting_or_movement` | Changes that touch 10 files each. | Filtering edits before human review raised review precision, the share of reviewed edits worth keeping, from **22.2%** to **94.0%**. It multiplied CPU core savings by **71.67x**. Written playbooks of worked examples raised the clean commit rate for 10-file changes from **10.7%** to **87.0%**. Moving code from TensorFlow to JAX, two machine-learning libraries, ran **7.3x** faster. |
+| [`labs/lab05_enterprise_code_migration.py`](labs/lab05_enterprise_code_migration.py) | `waiting_or_movement` | Changes that touch 10 files each. | Filtering edits before human review raised review precision, the share of reviewed edits worth keeping, from **22.2%** to **94.0%**. It multiplied CPU core savings by **71.67x**. Written step-by-step guides of worked examples raised the clean commit rate for 10-file changes from **10.7%** to **87.0%**. Moving code from TensorFlow to JAX, two machine-learning libraries, ran **7.3x** faster. |
 | [`labs/lab06_gpu_kernel_and_arch_search.py`](labs/lab06_gpu_kernel_and_arch_search.py) | `boundary_constraint` | None listed here. | TFLOP/s (trillion floating-point operations per second) counts how many decimal-number calculations a chip does each second. Tuning GPU software alone stopped at **124.27** TFLOP/s. Designing hardware and software together reached **203.88 TFLOP/s**, a gain of **+64.06%**. A search guided by diagnosis kept **98.0%** correctness. It raised CPU IPC (instructions per cycle, the work done per clock tick) by **+14.02%**. |
 | [`labs/lab07_weather_datacenter_codesign.py`](labs/lab07_weather_datacenter_codesign.py) | `sample_support` | A data delay of 6 hours versus 1 hour. Weather data at 5 km detail every hour. A 100 Megawatt (MW) data center. A Service Level Agreement (SLA), a promised limit, of 0.001 outage risk. | Cutting the delay in feeding new weather data into the model cut the growth of forecast error by **2.46x**. Sizing cooling per site with hourly 5 km data saved **\$14.17M** (**18.61%**) on cooling cost. Outage risk stayed at **0.00037**, under the SLA target. The cost of a genome atlas fell **9.99x**. |
 | [`labs/lab08_revision_authority_guardrails.py`](labs/lab08_revision_authority_guardrails.py) | `feedback_or_delay` | A fallback delay of 60 s when a person is paged, versus 2 s with an automatic watchdog program. | The shorter delay cut the peak queue of waiting requests **13.89x**, from 2500.0 to 180.0. It cut the time spent breaking the SLA **16.62x**, from 133 s to 8 s. It removed all **1,160** dropped requests. |
@@ -163,9 +171,9 @@ Each file is pinned by its SHA-256 hash, a long code computed from the file's ex
 If one byte of the file changes, the code changes, so anyone can check the file is unchanged.
 The hashes are listed in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json) and [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json).
 
-### 15 excerpts from recent research (`raw-material/frontier-sources/`)
+### Excerpts from recent research
 
-Each file below holds excerpts from papers, talks or posts about recent research.
+Each file below in `raw-material/frontier-sources/` holds excerpts from papers, talks or posts about recent research.
 
 1. `ai-native-revision-authority-2026.md`: Cheng Tan's levels of decisions, and who may change each one (`arXiv:2607.21659`).
 2. `berkeley-adrs-barbarians-2025.md`: UC Berkeley ADRS, where AI evolves rules for computer systems (`arXiv:2510.06189`, `arXiv:2512.14806`).
@@ -183,7 +191,9 @@ Each file below holds excerpts from papers, talks or posts about recent research
 14. `companion-compilers-cpp-rust-formal-2026.md`: machine-learning rules inside the LLVM compiler (MLGO, `arXiv:2101.04808`), automatic translation of C and C++ code to Rust, and reviewing AI code in a fresh session with no memory of the draft.
 15. `companion-optical-switches-800vdc-silicon-2026.md`: optical circuit switches in data-center networks, 800-volt direct-current power for AI racks, and high-level synthesis, which turns higher-level code into chip circuit descriptions.
 
-### 127 LinkedIn posts and 11 uploaded screenshots (`raw-material/uploaded/`)
+### LinkedIn posts and uploaded screenshots
+
+Files in `raw-material/uploaded/` hold the pinned posts and screenshots:
 
 - **127 LinkedIn posts, each pinned by its SHA-256 hash** (Measured, `post_count` in the index file). They include **33 posts dated November–December 2026** (Measured, counted by `date_published` in the index file). They also include **216 seed URLs** found in the posts (Measured, `total_urls` in `phase2_seed_urls.json`). How many of them were resolved, meaning followed to a working page, is Not known: neither file records it. The lists are in [`raw-material/uploaded/linkedin/index.json`](raw-material/uploaded/linkedin/index.json) and [`phase2_seed_urls.json`](raw-material/uploaded/linkedin/phase2_seed_urls.json).
 - **11 uploaded screenshots of Partha Ranganathan's LinkedIn posts** (Measured), from `Screenshot_20261223_115455_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`. Their SHA-256 hashes are in [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).

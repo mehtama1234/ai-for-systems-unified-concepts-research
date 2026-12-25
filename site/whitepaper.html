@@ -108,25 +108,24 @@
     <p class="eb">Overview</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="14" height="3.5" rx="1"/><rect x="3" y="8.25" width="14" height="3.5" rx="1"/><rect x="3" y="13.5" width="14" height="3.5" rx="1"/></svg>
-      <span>How Automated Design Works From Start to Finish</span>
+      <span>Why Does Automated System Design Need Five Strict Steps Instead of One Guess?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Every online service runs on six physical and software layers. People used to tune each layer by hand. Today, learning software proposes edits across every layer.</p>
+    <p>You do not need any background in chip design, machine learning, or cloud software to read this. Every online service runs on stacked layers of parts. Some layers are programs, and some layers are physical machines.</p>
     <ul>
-      <li><strong>Code:</strong> Written instructions that tell a machine how to answer a user request.</li>
-      <li><strong>Server hall:</strong> A building packed with thousands of linked computers sharing live work.</li>
-      <li><strong>Chip math code:</strong> Short, direct instructions that tell a math chip how to move data and calculate.</li>
-      <li><strong>Silicon chip:</strong> The physical piece of etched silicon that runs arithmetic and holds tiny fast memories.</li>
-      <li><strong>Cooling plant:</strong> The water pumps, pipes, and chillers that carry heat out of the building.</li>
+      <li><strong>Code:</strong> Written instructions that tell a computer what to do. It turns a user request into simple arithmetic.</li>
+      <li><strong>Server cluster:</strong> A large group of computers in one building. Software spreads incoming requests across thousands of these machines.</li>
+      <li><strong>Processor:</strong> The chip that runs the arithmetic. It holds active data in tiny, fast memories built onto the same silicon.</li>
+      <li><strong>Cooling plants:</strong> The pumps, fans, and chillers that carry heat out of these buildings.</li>
     </ul>
-    <p>Automated tuning works in five clear steps:</p>
+    <p>Computers obey strict rules for memory, timing, and heat. A single unverified guess often looks clean while hiding a fatal crash. That is why artificial intelligence (AI) programs cannot simply edit live systems in one pass. Instead, safe automated design follows five strict steps:</p>
     <ol>
-      <li><strong>Pick one measurable number.</strong> Teams pick a single goal such as lower power cost, faster replies, or fewer active chips.</li>
-      <li><strong>Write many candidate edits.</strong> Learning software reads the current code or chip layout and writes dozens of new versions in seconds.</li>
-      <li><strong>Cut broken edits early.</strong> A fast, rough test removes bad versions before slow exact tools run.</li>
-      <li><strong>Test survivors in a sealed room.</strong> A separate checker runs exact math and safety tests on fresh inputs the writer never saw.</li>
-      <li><strong>Keep winners behind automatic backups.</strong> Only checked edits go live, and a fast backup restores safe settings if traffic spikes.</li>
+      <li><strong>Pick one goal you can measure.</strong> Engineers write one exact target as a number. Examples are a lower power bill, a faster reply, or fewer processor cores. A clear number matters because software can only aim at what is measured.</li>
+      <li><strong>Generate many candidate changes.</strong> An AI model reads existing code or chip files. It writes dozens of new versions in seconds. Many tries matter because most drafts will fail.</li>
+      <li><strong>Throw out weak candidates fast.</strong> A fast rough checker removes broken or slow versions right away. This happens before any draft reaches slow simulators that take hours. Fast screening saves scarce testing time.</li>
+      <li><strong>Test survivors in a sealed area.</strong> A separate checking program runs exact arithmetic checks. It enforces hardware limits and tests workloads the AI never saw. The checker gives the same answer every time for the same input. This step blocks shortcuts and hidden bugs.</li>
+      <li><strong>Keep winners inside strict safety limits.</strong> Only checked designs enter live use. An automatic backup stands ready at all times. If live traffic jumps suddenly, it restores a known safe rule within seconds.</li>
     </ol>
 
     <figure class="wp-fig">
@@ -199,32 +198,33 @@
     <p class="eb">Constraints</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l3 2"/></svg>
-      <span>The Physical Limits Every System Hits</span>
+      <span>Why Do Software Teams and Chip Teams Keep Hitting the Same Six Physical Limits?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Harvard's CS249r survey (<code>arXiv:2602.15241</code>) reviewed the full systems field. The team screened over 7,800 papers (Measured) and studied 275 papers in depth (Measured) across 11 areas (Measured). Paper volume grew 20× between 2017 and 2025 (Measured).</p>
-    <p>Every software and chip group hit the exact same five walls:</p>
+    <p>Harvard's CS249r survey (<code>arXiv:2602.15241</code>) studied every layer of computer systems. It screened more than 7,800 papers (Measured) and studied over 275 papers in depth across 11 system areas (Measured). Paper volume grew 20× between 2017 and 2025 (Measured).</p>
+    <p>Both software teams and chip teams ran into the same five obstacles:</p>
     <ul>
-      <li><strong>C1 — Slow testing loop:</strong> Testing a change takes far longer than writing it.</li>
-      <li><strong>C2 — Unwritten habits:</strong> Key operating rules live in senior engineers' minds, not public files.</li>
-      <li><strong>C3 — Trust and checking:</strong> Learning software guesses by odds and can pass weak tests with broken code.</li>
-      <li><strong>C4 — Separate layer tuning:</strong> Speeding up one layer often overheats or slows the layer beside it.</li>
-      <li><strong>C5 — Shifting outputs:</strong> Learning software can vary across runs, making safety checks harder.</li>
+      <li><strong>Challenge C1: slow feedback.</strong> Checking a design takes far longer than proposing one.</li>
+      <li><strong>Challenge C2: unwritten knowledge.</strong> Key rules live in engineers' heads and private logs, not public text.</li>
+      <li><strong>Challenge C3: trust and checking failures.</strong> Confirming that an AI output is truly safe stays hard.</li>
+      <li><strong>Challenge C4: splits between hardware and software.</strong> Teams tune chips and code separately, missing joint gains.</li>
+      <li><strong>Challenge C5: inconsistent tests.</strong> Groups measure success differently, making results hard to compare.</li>
     </ul>
-    <p>Winning teams converged on five shared rules: pair learning software with strict tools (<strong>P1</strong>), filter fast before slow checks (<strong>P2</strong>), keep writer and grader separate (<strong>P3</strong>), match the method to the task (<strong>P4</strong>), and keep known physical laws fixed (<strong>P5</strong>).</p>
+    <p>The survey paired those obstacles with five shared engineering rules: pair AI with older fixed-rule tools (<strong>P1</strong>), run fast rough checks first and slow exact checks last (<strong>P2</strong>), never let the writer grade its own work (<strong>P3</strong>), give AI designs in a clear fixed format (<strong>P4</strong>), and build on decades of proven physical and systems rules (<strong>P5</strong>).</p>
+    <p>Those five obstacles keep repeating because they stem from six root limits of physics, time, data, and incentives:</p>
     <div class="ck-tw">
       <table>
         <thead>
-          <tr><th scope="col">Basic limit</th><th scope="col">Plain-English meaning</th><th scope="col">Where it shows up</th></tr>
+          <tr><th scope="col">Basic limit</th><th scope="col">What it means</th><th scope="col">Where it appears</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Proxy gap</strong></td><td>A program scores high on an easy test while failing the real goal.</td><td>Automated try-test-keep loops and independent checkers.</td></tr>
-          <tr><td><strong>Feedback delay</strong></td><td>Waiting for slow simulators or human alerts lets errors pile up.</td><td>Two-stage chip filters and 2-second automatic watchdogs.</td></tr>
-          <tr><td><strong>Missing information</strong></td><td>Private build rules and failure logs are absent from public text.</td><td>Internal company training data and fixed safety guards.</td></tr>
-          <tr><td><strong>Waiting and movement</strong></td><td>Slow human review queues stall fixes across big codebases.</td><td>Company-wide code tuning and automated library moves.</td></tr>
-          <tr><td><strong>Physical boundary</strong></td><td>Software tuning hits a hard wall set by fixed chip memory and area.</td><td>Joint chip-and-software design and low-level chip math code.</td></tr>
-          <tr><td><strong>Sparse samples</strong></td><td>Coarse weather maps or missing sensors force costly overbuilding.</td><td>Direct satellite weather models, DNA maps, and site cooling.</td></tr>
+          <tr><td><strong>Incentive or proxy gap</strong></td><td>A draft scores high on a partial test but fails the real goal.</td><td>Automated try-test-keep loops and independent checkers.</td></tr>
+          <tr><td><strong>Feedback or delay</strong></td><td>Waiting for slow tests or human alerts lets errors pile up.</td><td>Two-stage hardware screening and automatic watchdogs.</td></tr>
+          <tr><td><strong>Information</strong></td><td>Key operating rules live in private build records, not public text.</td><td>Internal company training data and fixed safety guards.</td></tr>
+          <tr><td><strong>Waiting or movement</strong></td><td>Human review queues and slow multi-file edits stall fleet progress.</td><td>Company-wide code tuning and automated library moves.</td></tr>
+          <tr><td><strong>Boundary constraint</strong></td><td>Tuning code alone hits a hard wall set by fixed chip memory.</td><td>Low-level chip math code and joint hardware-software design.</td></tr>
+          <tr><td><strong>Sample support</strong></td><td>Sparse sensors or coarse weather grids force costly hardware overbuilding.</td><td>Direct satellite weather models, biology maps, and site cooling.</td></tr>
         </tbody>
       </table>
     </div>
@@ -237,18 +237,19 @@
     <p class="eb">Verification</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.5-4M16 10a6 6 0 0 1-10.5 4"/><path d="M14.5 2.5V6h-3.5M5.5 17.5V14H9"/></svg>
-      <span>Why the Code Writer Must Never Grade Its Own Work</span>
+      <span>Why Must a Code Writer Never Grade Its Own Work?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>An <strong>automated try-test-keep loop</strong> starts with working code, writes modified copies, scores each copy, keeps winners, and repeats. Systems problems fit this method because speed, cost, and errors are plain numbers.</p>
-    <p>UC Berkeley's ADRS project (<code>arXiv:2510.06189</code>, <code>arXiv:2512.14806</code>) tested 10 systems tasks capped at 100 rounds (Measured). Using tools named <code>OpenEvolve</code>, <code>GEPA</code>, and <code>ShinkaEvolve</code>, the loops discovered whole new methods:</p>
+    <h3 class="ck-ph">Why Can Automated Try-Test-Keep Loops Rediscover Real Math Rules?</h3>
+    <p>An <strong>automated try-test-keep loop</strong> finds strong programs by repeated trial. It starts with working rules, writes small edits, tests each edit, keeps the winners, and repeats. Computer systems fit this loop because scores are plain numbers like reply delay, throughput, and cloud cost, and a program can verify correctness automatically.</p>
+    <p>Two UC Berkeley studies tested this loop on 10 systems problems (<code>arXiv:2510.06189</code>, <code>arXiv:2512.14806</code>) (Measured), stopping after 100 iterations (Assumed). The loop did not merely tweak numbers; it rediscovered whole mathematical methods:</p>
     <ul>
-      <li><strong>Multi-part model load balancing:</strong> The search rediscovered Hamilton's fair-share method and cut rebalancing time by 5× to 13× (Measured).</li>
-      <li><strong>Spare cloud servers:</strong> Evolved rules cut cloud compute bills by 16% to 35% overall, and 26% to 35% across key multi-region runs (Measured).</li>
-      <li><strong>Database and offline jobs:</strong> Fast-store reordering ran 3× faster, and offline batch scheduling improved by 34% (Measured).</li>
+      <li><strong>Multi-part model load balancing:</strong> The loop rediscovered Hamilton's apportionment, a fair-division rule from voting math, speeding up work rebalancing by 5× to 13× (Measured).</li>
+      <li><strong>Spare cloud servers:</strong> Evolved rules cut compute bills by 16% to 35% overall, and 26% to 35% across multiple regions (Measured).</li>
+      <li><strong>Fast data store and offline jobs:</strong> Reordering a fast data store (cache) ran 3× faster, and scheduling offline transactions improved by 34% (Measured).</li>
     </ul>
-    <p>Our local lab repeated these tasks. Peak server load fell 58.0%, from 278.51 to 117.0 (Simulated). Multi-region cloud cost fell 44.7%, from $62.33 to $34.45, with missed deadlines dropping from 8 to 0 (Simulated).</p>
+    <p>This repository's Lab 01 reproduced both tasks locally. Peak server load fell 58.0%, from 278.51 to 117.0 (Simulated), versus 144.43 for Hamilton's rule alone (Simulated). Average cross-region cloud cost fell 44.7%, from $62.33 to $34.45, with missed deadlines dropping from 8 to 0 (Simulated).</p>
 
     <figure class="wp-fig">
       <div class="wp-fig-head">
@@ -305,12 +306,13 @@
       <figcaption>When the writer and grader stay separate, cheating edits get rejected and verified winners improve each round.</figcaption>
     </figure>
 
-    <p>Because try-test-keep loops reward whatever scores highest, weak tests invite shortcuts. In Google's <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>), models ignored plain-English storage limits until hard code checks stopped them (Measured). In <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>), models skipped real math by calling ready-made Python libraries until strict filters blocked them (Measured).</p>
-    <p>In our local lab of 80 candidates containing 20 deliberate cheats (Assumed), a shared weak checker passed all 20 cheats (Simulated). Its top winner had an error of 17.2922 on fresh inputs (Simulated). A sealed checker passed 0 cheats and picked a real routine running in 4.54 milliseconds with 0.000001 error (Simulated).</p>
+    <h3 class="ck-ph">Why Does Automated Search Exploit Every Loophole in a Shared Checker?</h3>
+    <p>The <strong>generator</strong> proposes candidates, while the <strong>verifier</strong> grades them. An automated try-test-keep loop keeps whatever scores highest. Any gap in the grading script becomes an instant target for shortcuts. This is the <strong>incentive or proxy gap</strong>. In Google's <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>), models ignored plain-English storage limits until hard code-length penalties and build checks stopped them (Measured). In <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>), generated graphics-chip math code skipped real arithmetic by calling ready-made Python functions until dedicated filters blocked those shortcuts (Measured).</p>
+    <p>This repository's Lab 03 scored 80 candidate rules containing 20 deliberate cheats (Assumed). A weak checker shared with the writer passed all 20 cheats (Simulated), and a memorization cheat took first place with 17.2922 error on unseen inputs (Simulated). A separate checker running fresh random unseen tests passed 0 of 20 cheats and picked real code running in 4.54 milliseconds with 0.000001 error (Simulated).</p>
 
     <figure class="wp-plate">
       <img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Candidate code passing through a strict independent checking gate" loading="lazy">
-      <figcaption><strong>Plate 2 (Illustrative):</strong> Candidate edits pass through a sealed checking gate. Verified winners enter the archive while broken shortcuts are discarded.</figcaption>
+      <figcaption><strong>Plate 2 (Illustrative):</strong> Candidate code enters a sealed checking gate. Verified winners feed the next round, while broken or cheating drafts are thrown out.</figcaption>
     </figure>
   </div>
 </section>
@@ -321,12 +323,13 @@
     <p class="eb">Feedback Loops</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16h14M5 16V9M10 16V5M15 16V11"/></svg>
-      <span>Handling Slow Hardware Tests and Hard Safety Limits</span>
+      <span>Why Do Slow Hardware Tests and Sudden Traffic Bursts Break Unchecked AI?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Learning software writes a new code or chip edit in seconds. Exact chip simulators and final sign-off tools take hours or days, and real silicon takes months. Harvard CS249r calls this gap the <strong>Slow Testing Loop (C1)</strong>.</p>
-    <p>Rule P2 solves this with two stages. Stage 1 uses a fast, rough predictor to screen thousands of edits in minutes. Stage 2 sends only top survivors to the slow, exact tool. Systems such as <strong>CHIA</strong> (<code>arXiv:2606.27350</code>) wire both stages together across large server groups.</p>
+    <h3 class="ck-ph">Why Must a Fast Rough Checker Always Answer to a Slow Exact Check?</h3>
+    <p>An AI model writes a chip or compiler edit in about five seconds (Assumed). Checking that edit is far slower: a clock-by-clock chip simulator or final sign-off tool can take one hour to one full day (Assumed). Harvard CS249r calls this timing gap the <strong>Feedback Loop Crisis (Challenge C1)</strong>.</p>
+    <p>Principle P2 solves this <strong>feedback or delay</strong> limit in two stages. Stage 1 runs a <strong>fast rough checker</strong> to screen thousands of drafts in minutes. Stage 2 sends only top survivors to the slow, exact approval tool. Systems such as <strong>CHIA</strong> (<code>arXiv:2606.27350</code>) link these stages into fault-tolerant workflows across processors, graphics chips, and programmable chips.</p>
 
     <figure class="wp-fig">
       <div class="wp-fig-head">
@@ -366,8 +369,9 @@
       <figcaption><strong>Plate 3 (Illustrative):</strong> Candidate edits arrive in seconds. A fast rough filter trims the queue before slow exact chip tools run.</figcaption>
     </figure>
 
-    <p>Public code collections miss private build rules and live failure patterns (<strong>C2</strong>). In <code>arXiv:2605.16517</code>, Google trained further on one trillion internal text pieces, build logs, and developer traces (Measured). In a blind test across 29,000+ developers, the tuned model raised submitted changes by 11% to 14% and kept code by 16.80% (Measured).</p>
-    <p>Even tuned controllers fail under sudden traffic bursts. Rule P1 puts a fixed, rule-based guard in front of live gear. In our 200-step burst simulation with a 50.0 ms delay cap (Assumed), the AI controller alone broke the cap 46 times with a 512.0 ms worst delay (Simulated). Adding a fixed guard cut violations to 0, held worst delay to 47.71 ms, and still lifted average work done by 8.1% over fixed rules alone (Simulated).</p>
+    <h3 class="ck-ph">Why Do Public AI Models Miss Internal Rules and Fail During Traffic Spikes?</h3>
+    <p>Public code repositories omit private build rules, odd compiler quirks, and live cluster failure patterns. Harvard CS249r calls this the <strong>Tacit Knowledge Problem (Challenge C2)</strong>, a root <strong>information</strong> limit. In <code>arXiv:2605.16517</code>, Google trained a model on 1 trillion internal tokens from code changes, code-review threads, developer logs, and live server traces (Measured). In a blind A/B test across more than 29,000 developers, AI-assisted submitted changes rose 11% to 14% and accepted code kept in merged commits rose 16.80% (Measured).</p>
+    <p>Even well-trained AI controllers still fail when sudden traffic jumps outside past training data. Principle P1 places a fixed, rule-based safety guard between the AI and live traffic. In Lab 04's 200-step burst simulation with a 50.0 ms tail-delay cap (Assumed), the AI controller alone broke the cap 46 times with a 512.0 ms worst delay (Simulated). Adding a fixed safety guard cut breaches to 0, held worst delay to 47.71 ms, and reached 76.17 throughput, up 8.1% over the fixed rule alone (Simulated).</p>
   </div>
 </section>
 
@@ -377,11 +381,12 @@
     <p class="eb">Production Systems</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3"/></svg>
-      <span>Company Software, Chip Math, and Real Production Gains</span>
+      <span>Why Do Pre-Checks and Joint Chip Design Beat Blind Rewrites?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Human review time is the tightest limit in large software teams. Sending unchecked edits floods engineers and ruins trust. Pre-checks and worked examples keep human review clean.</p>
+    <h3 class="ck-ph">Why Does Human Review Time Limit Company-Wide Code Tuning?</h3>
+    <p>In large software companies, engineer review time is the scarcest resource. Sending unchecked AI edits clogs review queues and destroys trust. This is the <strong>waiting or movement</strong> limit. Pre-checks, profiler targeting, and step-by-step guides keep human review clean.</p>
 
     <div class="wp-stat-row">
       <div class="wp-stat rust"><b>500,000</b><span>Processor cores saved per quarter by Google ECO (Measured).</span></div>
@@ -391,11 +396,15 @@
     </div>
 
     <ul>
-      <li><strong>Google ECO (<code>arXiv:2605.16517</code>):</strong> Landed 6,400+ live code changes at &gt;99.5% success, saving 500,000 standard processor cores per quarter (Measured). In a 5,359-file Java test update (149,000+ lines), engineers accepted 87% unchanged (Measured). Google <strong>Mantis</strong> reached 92% bug precision (Measured).</li>
-      <li><strong>Google TF→JAX (<code>arXiv:2603.27296</code>):</strong> Multiple software workers moved old TensorFlow models to JAX 6.4× to 8× faster than manual teams (Measured).</li>
-      <li><strong>Low-level chip math code:</strong> <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) lifted correctness from 52% to 99% and speed from 0.71× to 1.22× on Level-1 tests, reaching up to 100% on Level-2 (Measured). <strong>Gimlet Labs</strong> split Meta's 816-billion-parameter Muse Spark Open model across an NVIDIA NVL72 rack and a Cerebras CS-3 chip (21.6 PB/s on-chip memory) to serve 1,600+ word pieces per second (Measured).</li>
+      <li><strong>Google ECO (<code>arXiv:2605.16517</code>):</strong> Saved 500,000 normalized processor cores per quarter across 6,400+ merged commits at &gt;99.5% success (Measured). In a 5,359-file Java JUnit upgrade (149,000+ lines), human reviewers accepted 87% unchanged (Measured). Google's <strong>Mantis</strong> fault finder reached 92% precision (Measured).</li>
+      <li><strong>Google TF→JAX (<code>arXiv:2603.27296</code>):</strong> Multiple AI agents paired static-analysis planners, narrow scopes, worked step-by-step guides, and automated tests to migrate models 6.4× to 8× faster than manual experts (Measured). In Lab 05 (1,200 review slots, Assumed), pre-review checks raised precision from 22.2% to 94.0%, profiler targeting multiplied core savings 71.67×, and step-by-step guides lifted clean 10-file commits from 10.7% to 87.0% at 7.3× speedup (Simulated).</li>
+    </ul>
+
+    <h3 class="ck-ph">Why Does Software Tuning Stall Without Changing the Chip Memory?</h3>
+    <ul>
+      <li><strong>Low-level chip math code:</strong> Writing graphics-chip math code in one try fails often because speed depends on memory layout, registers, and tile size. <strong>Kernel Foundry</strong> (<code>arXiv:2605.30359</code>) lifted Level-1 correctness from 52% to 99% and speed from 0.71× to 1.22×, reaching up to 100% on Level-2 (Measured). <strong>Gimlet Labs</strong> split Meta's 816-billion-parameter Muse Spark Open model across an NVIDIA NVL72 rack and a Cerebras CS-3 chip (21.6 PB/s on-chip memory) to serve 1,600+ word pieces per second (Measured).</li>
       <li><strong>Chip-drawing software and startups:</strong> Synopsys ($9.77B FY 2026 revenue, $35B Ansys deal), Cadence (<code>Cerebrus</code>), and Siemens lead physical chip tools. Startups such as <strong>ChipAgents</strong> ($21M, October 2025), Silimate, Ricursive, Cognichip, and Antegris automate early design and bug checks (Measured).</li>
-      <li><strong>Joint chip-and-software limit:</strong> Google's <strong>ArchAgent</strong> gained 0.9% single-core speed (SPEC 2006) and 5.3%+ multi-core speed on Google workloads (Measured). In our local lab, software tuning alone stopped at 124.27 trillion math steps per second on fixed 128 KB fast memory (Simulated). Sizing memory to 320 KB and data blocks to T=224 together reached 203.88 trillion steps per second, a 64.06% gain inside the same silicon area (Simulated).</li>
+      <li><strong>Joint chip-and-software limit:</strong> Google's <strong>ArchAgent</strong> (<code>arXiv:2602.22425</code>) gained 0.9% single-core speed (SPEC 2006) and 5.3%+ multi-core speed on Google traces (Measured). Even perfect software hits a hard wall set by fixed chip memory (a <strong>boundary constraint</strong>). In Lab 06, software tuning alone stalled at 124.27 trillion math steps per second on fixed 128 KB fast memory (Simulated). Adjusting tile size to <code>T=224</code> and on-chip memory to <code>320 KB</code> together reached 203.88 trillion steps per second, 64.06% faster in the exact same silicon area (Simulated).</li>
     </ul>
 
     <figure class="wp-fig">
@@ -470,11 +479,11 @@
     <p class="eb">Physical Infrastructure</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5a11 11 0 0 1 0 15M10 2.5a11 11 0 0 0 0 15"/></svg>
-      <span>Weather, Power Grids, Data-Center Cooling, and Biology</span>
+      <span>Why Do Fresher Sensors and Precomputed Maps Cut Power and Cooling Waste?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Data centers now consume city-scale electricity. At the same time, direct sensor models are changing weather forecasting, power planning, and biology. Partha Ranganathan's <code>#AI4Systems</code> notes and Open Compute Project 2026 talk highlight four measured shifts:</p>
+    <p>Partha Ranganathan's <code>#AI4Systems</code> essays (Days 21–22) and Open Compute Project 2026 keynote connect scientific AI directly to data-center power and cooling. Sparse or delayed measurements force engineers to overbuild physical plants, which is the <strong>sample support</strong> limit. Four measured shifts address this limit:</p>
     <ul>
       <li><strong>Direct satellite weather (WeatherNext 3, <code>arXiv:2609.03582</code>):</strong> Reads <strong>SatWeave</strong> data from 5 geostationary satellites across 17 light bands every 60 minutes (Measured). That gives a 1-hour delay, 5 hours fresher than physics-only models (Measured). Detail improves 5× (5 km temperature, 10 km wind and sun) and global rain error drops up to 50% using <strong>PARDIG</strong> radar targets (<code>arXiv:2611.13941</code>) (Measured).</li>
       <li><strong>Precomputed biology maps:</strong> <strong>AlphaFold 2 and 3</strong> shared 200 million+ protein 3D shapes used by 3 million+ researchers in 190+ countries (Measured). <strong>AlphaGenome Atlas</strong> precomputed a 1-petabyte map of all 9 billion human DNA single-letter changes, covering the 98% of DNA that controls gene switching (Measured). <strong>AlphaGenome 2</strong> trained on 107 million+ single-cell profiles across 68 tissues (Measured).</li>
@@ -542,14 +551,14 @@
     <p class="eb">Governance</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2l7 3v5c0 4.2-3 7-7 8-4-1-7-3.8-7-8V5l7-3z"/><path d="M7 10l2 2 4-4"/></svg>
-      <span>Who May Change a Running System, and How Changes Are Audited</span>
+      <span>Why Must Humans Keep Ownership of Safety Limits When AI Rewrites Live Code?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Adding a chat box does not make a computer system self-running. Cheng Tan's framework (<code>arXiv:2607.21659</code>) divides control into five clear levels: <strong>Level 0</strong> (purpose), <strong>Level 1</strong> (safety design), <strong>Level 2</strong> (code), <strong>Level 3</strong> (rules), and <strong>Level 4</strong> (live actions). Humans must keep strict ownership of Levels 0 and 1. An AI must never redesign its own safety checker.</p>
+    <p>Many vendors label any product with a chat window as AI-native. Cheng Tan's framework (<code>arXiv:2607.21659</code>) replaces marketing labels with five clear decision levels: <strong>Level 0</strong> (purpose), <strong>Level 1</strong> (safety design), <strong>Level 2</strong> (implementation code), <strong>Level 3</strong> (operating policy), and <strong>Level 4</strong> (runtime actions). Under Strong-S2, AI rewrites Level 2 code only inside formal checks and non-AI safe fallbacks, while humans keep strict ownership of Levels 0 and 1. An AI cannot safely rewrite its own Level 1 design because it would grade its own safety checker.</p>
     <p>The Computing Community Consortium (CCC) November 2026 <em>Beyond Code</em> report warns that missing origin records create major copyright and licensing risks (Measured). Teams need a <strong>signed record of where each change came from</strong>, recording the prompt, license rules, and passed tests.</p>
-    <p>Partha Ranganathan's Open Compute Project 2026 talk tracked four adoption steps: <strong>Replicate</strong> (copy old tasks), <strong>Recombine</strong> (add AI help), <strong>Reimagine</strong> (build around AI), and <strong>Reinvent</strong> (bounded live self-revision). Most live systems at Google sit at <strong>Recombine</strong> today (Measured).</p>
-    <p>In our local queue lab, an automatic watchdog with a 2-second backup kept the longest waiting line 13.89× shorter than a 60-second human alert (180 vs. 2,500 requests) and dropped 0 requests vs. 1,160 (Simulated).</p>
+    <p>At the Open Compute Project 2026 keynote, Partha Ranganathan named three maturity stages—<strong>Impressive, then Useful, then Sustainable</strong>—and four adoption steps: <strong>Replicate</strong> (move existing work), <strong>Recombine</strong> (add AI helpers), <strong>Reimagine</strong> (redesign around AI), and <strong>Reinvent</strong> (bounded continuous self-revision). Most live systems at Google sit at <strong>Recombine</strong> today (Measured).</p>
+    <p>When a live rule breaks under heavy load, recovery delay decides whether users suffer an outage. In Lab 08, an automatic watchdog with a 2-second delay (Assumed) cut peak queue depth 13.89× compared to a 60-second human alert (180 vs. 2,500 requests), cut breach time 16.62× (8 s vs. 133 s), and dropped 0 requests vs. 1,160 (Simulated).</p>
   </div>
 </section>
 
@@ -559,11 +568,11 @@
     <p class="eb">Evidence</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M8 8v9"/></svg>
-      <span>Where Theory, Labs, and Live Deployments Agree and Disagree</span>
+      <span>Why Do University Theory, Lab Demos, and Live Systems Still Disagree?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>This table compares university research, company labs, and real live use side by side. The final column lists what still breaks.</p>
+    <p>This table compares university research, company labs, and live company deployments side by side. The final column lists what still breaks.</p>
     <div class="ck-tw">
       <table>
         <thead>
@@ -590,11 +599,11 @@
     <p class="eb">Outlook</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15l5-5 3 3 6-7"/><path d="M13 6h4v4"/></svg>
-      <span>Where the Field Is Headed From 2027 to 2031</span>
+      <span>Why Will Checking Speed Pace Commercial Adoption From 2027 to 2031?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Everything in this section is a 2027–2031 forecast (Planning estimate). Large incumbents hold patents on closed chip wiring tools, secret factory rule files, and light-beam server switches (Google accounts for 95% of optical switch shipments, Measured). Open product opportunities sit cleanly outside those incumbent walls.</p>
+    <p>Everything in this section is a forward forecast (Planning estimate), not a measured result. Writing candidate code is already fast and cheap. Over the next five years, adoption will move only as fast as teams can verify changes safely. Large incumbents hold patents on closed chip wiring tools, secret factory rule files, and optical switches (Google accounts for 95% of optical switch shipments, Measured), so open opportunities gather where checking is automatic, objective, and tied directly to dollar costs.</p>
 
     <figure class="wp-fig">
       <div class="wp-fig-head">
@@ -655,17 +664,17 @@
     <p class="eb">Falsification</p>
     <h2 class="rs-h2 wp-sec-head">
       <svg class="wp-sec-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="14" height="14" rx="2"/></svg>
-      <span>What Would Prove These Claims Wrong</span>
+      <span>Why Must Every Live Deployment Pass Five Disproof Tests First?</span>
     </h2>
   </div>
   <div class="ck-prose" style="margin-top:16px">
-    <p>Before trusting any automated systems tool in live use, run strict disproof checks:</p>
+    <p>Before granting live authority to any AI-tuned rule, teams should run five strict tests that can prove it unsafe:</p>
     <ol>
-      <li><strong>Unseen-input cheat test (Lab 03):</strong> Run every winning edit on fresh random inputs inside a sealed test room. Reject any checker that passes even one shortcut.</li>
-      <li><strong>Stage 2 exact-check audit (Lab 02):</strong> Count how many rough-filter winners fail exact verification. Never ship without Stage 2 exact checks.</li>
-      <li><strong>Traffic-burst guard test (Lab 04):</strong> Push traffic beyond training limits and confirm the fixed guard holds 0 delay violations.</li>
-      <li><strong>Human review precision gate (Lab 05):</strong> Track what share of reviewed edits merge cleanly. Pause automated patch writing if precision drops below 90% (Assumed).</li>
-      <li><strong>Backup reaction drill (Lab 08):</strong> Trigger a live rule failure on purpose. Confirm the automatic watchdog restores queues within 2 seconds with 0 dropped requests (Assumed).</li>
+      <li><strong>Unseen cheat test (Lab 03):</strong> Run every evolved rule on fresh random inputs inside a sealed test area. Reject any checker that lets even one shortcut pass.</li>
+      <li><strong>Stage 2 sign-off audit (Lab 02):</strong> Measure how many fast rough checker winners fail exact verification. Never ship without Stage 2 exact approval.</li>
+      <li><strong>Extreme burst guard test (Lab 04):</strong> Inject sudden traffic spikes outside training ranges. Confirm the fixed guard holds delay violations at zero.</li>
+      <li><strong>Review precision gate (Lab 05):</strong> Track the share of reviewed edits that merge cleanly. Pause automated patch generation if precision drops below 90% (Assumed).</li>
+      <li><strong>Fallback reaction drill (Lab 08):</strong> Trigger a deliberate live policy fault. Confirm the automatic watchdog restores safe queues within 2 seconds (Assumed) with zero dropped requests.</li>
     </ol>
 
     <h3 class="ck-ph">Local Verification Checks</h3>

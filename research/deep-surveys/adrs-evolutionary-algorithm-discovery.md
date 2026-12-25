@@ -1,143 +1,141 @@
-# AI-Driven Research for Systems (ADRS) and Evolutionary Algorithm Discovery
+---
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+---
 
-## Sources this survey pins
+# Why Automated Try-Test-Keep Loops Beat Hand-Written Rules in Computer Systems
+
+## Sources Pinned to This Survey
 
 - Audrey Cheng, Shu Liu, Melissa Pan, Zhifei Li, et al. (UC Berkeley), *Barbarians at the Gate: How AI is Upending Systems Research*, `arXiv:2510.06189` (Oct 2025).
 - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
 - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`).
 
-This is a draft summary. No person has reviewed it yet. An arXiv ID is the label a paper has on arXiv.org, a public website for research papers.
+This is a draft summary. No person has reviewed it yet. An arXiv ID is a paper label on arXiv.org, a public research website.
 
-## The problem in plain words
+## Why Do Hand-Written Computer Rules Take Months to Improve?
 
-Computer systems run on many small decision rules. People call such a rule a **policy** or a **heuristic**. A **scheduling** rule decides which job runs next. A **resource-placement** rule decides which machine or chip gets which piece of work. Each rule looks at the current state of the system and picks one action.
+Large computer systems make millions of small choices every second. Each choice follows a small decision rule. People often call this a **policy** or a **fixed rule of thumb**.
 
-Written as maths, a rule takes the current state and returns a decision.
+One rule picks which waiting job runs next. Another rule picks which chip handles each piece of work. Every rule reads the current state and returns one action.
 
-The state is $x \in \mathcal{X}$ and the decision is $a = \pi(x) \in \mathcal{A}$.
+$$a = \pi(x), \quad x \in \mathcal{X}, \quad a \in \mathcal{A}$$
 
-In words: $x$ is what the system looks like right now, such as queue lengths and free memory. $\mathcal{X}$ is the set of all states it could be in. $\pi$ is the rule. $a$ is the action the rule picks. $\mathcal{A}$ is the set of all allowed actions.
+In plain words, $x$ is the current state, such as waiting lines and free memory. $\mathcal{X}$ is the set of all possible states. $\pi$ is the rule, $a$ is the chosen action, and $\mathcal{A}$ is the set of allowed actions.
 
-For decades, researchers wrote each rule by hand. They measured the system, edited code, and measured again. One rule could take weeks or months.
+Why did people spend weeks or months writing one rule by hand? Because physical machines have hard walls. Memory runs out, wires saturate, and chips wait on each other.
 
-## What ADRS changes
+A human engineer must measure the machine, guess a code change, and measure again. Each cycle takes hours or days of human time. Only a few dozen ideas get tested in a month.
 
-AI-Driven Research for Systems (ADRS) is a way to let software search for these rules. The first paper, `arXiv:2510.06189`, introduced it. The second paper, `arXiv:2512.14806`, expanded it.
+## Why Can Software Test Computer Rules Automatically When It Cannot Grade Essays?
 
-In ADRS, each candidate rule is a short computer program. A program generator writes many candidates. Each candidate is run and scored. The search keeps the best ones. This is called **black-box program search**. "Black box" means the search only sees the score, not why the score came out that way.
+AI-Driven Research for Systems (ADRS) lets software search for better rules directly. The first paper (`arXiv:2510.06189`) introduced ADRS. The second paper (`arXiv:2512.14806`) expanded it.
 
-The goal is written as the formula below.
+Why does automated search work here when it fails on essays or art? Because a computer rule can be run on real machines or on a step-by-step simulator. The run outputs exact physical numbers: wait time, jobs finished per second, and dollar cost.
+
+Both `arXiv:2510.06189` and Partha Ranganathan's Day 23 note (`Screenshot_20261223_115455_LinkedIn.jpg`) highlight this fact. Essays need human taste. Computer rules have an exact, runnable score.
+
+Each candidate rule is a short program. The search only sees the final score, not why the score happened. The search goal is written below.
 
 $$\pi^* = \arg\max_{\pi \in \Pi} \; \mathbb{E}_{w \sim \mathcal{W}}\!\left[V(\pi, w)\right] \quad \text{subject to} \quad C(\pi, w) = 1 \; \forall w \in \mathcal{W}_{\text{valid}}$$
 
-In words: find the program $\pi^*$ with the highest average score, among programs that never break the rules. The symbols mean the following.
+In plain words, find the rule $\pi^*$ with the highest average score among valid rules.
 
 - $\Pi$ is the set of all programs the search can write.
-- $w$ is one **workload trace**. A workload trace is a recorded list of real jobs or requests that a system once handled.
-- $\mathcal{W}$ is the collection of workload traces used for testing.
-- $V(\pi, w)$ is the score of program $\pi$ on trace $w$. It always gives the same number for the same inputs. Examples are lower waiting time for the slowest requests, more jobs done per second, or fewer dollars spent on cloud machines.
-- $\mathbb{E}$ means "average over the traces".
-- $C(\pi, w)$ is a pass-or-fail check. It equals 1 when the program obeys every hard rule and 0 when it does not. Hard rules include "never use more machines than exist", "never get stuck waiting forever", and "always produce the same output as before".
-- $\mathcal{W}_{\text{valid}}$ is the set of traces on which the pass-or-fail check must hold.
+- $w$ is one **workload trace**, a recorded list of real past jobs.
+- $\mathcal{W}$ is the group of test traces.
+- $V(\pi, w)$ is the repeatable score of rule $\pi$ on trace $w$.
+- $\mathbb{E}$ means the average across traces.
+- $C(\pi, w)$ is a strict pass-or-fail check on valid traces $\mathcal{W}_{\text{valid}}$. It returns 1 only if the rule obeys every hard limit, such as machine count and exact output.
 
-## Why this works for systems research
+## Why Does Asking an AI Once Almost Always Miss the Best Rule?
 
-Systems problems have a property most problems lack. A candidate rule can be checked by running it. The program is compiled and run on a real system or on a simulator. A **simulator** is a program that copies how a real system behaves, step by step. The run gives exact numbers for waiting time, jobs done, and cost.
+A language model writes code from a written request, called a prompt. Asking once takes one random draw from what the model learned.
 
-The paper `arXiv:2510.06189` makes this point. Partha Ranganathan's `#AI4Systems` Day 23 commentary (`Screenshot_20261223_115455_LinkedIn.jpg`) also highlights it. People call such a check an **objective, executable verifier**. Written essays or artwork have no such check. A person must judge them.
+$$\pi_0 \sim p_\theta(\pi \mid \text{prompt})$$
 
-## Why one try from a language model is not enough
+In plain words, $\pi_0$ is one program drawn at random from the model's learned habits $p_\theta$. The symbol $\theta$ stands for the model's stored weights.
 
-A **language model** is a program trained on large amounts of text and code. It writes new text or code from a written request, called a **prompt**. A **single-shot** call asks the model once and takes the one program it returns.
+The average score across test traces is written below.
 
-Written as maths:
+$$J(\pi) = \mathbb{E}_{w}[V(\pi, w)]$$
 
-$\pi_0 \sim p_\theta(\pi \mid \text{prompt})$
+In plain words, $J(\pi)$ is the mean score of program $\pi$ over all test traces.
 
-In words: the program $\pi_0$ is drawn at random from what the model has learned. $p_\theta$ is the model's spread of likely programs. $\theta$ stands for the model's learned settings.
+Why does one try almost always fail to find the best rule? Because real hardware choices are whole numbers, not smooth dials. You can rent three machines or four machines, never 3.4 machines.
 
-The overall score of a program is $J(\pi) = \mathbb{E}_{w}[V(\pi, w)]$. In words: $J$ is the average score of program $\pi$ over the test traces.
+One tiny code edit can cause a sharp cliff in speed. A single try usually outputs a textbook greedy rule that grabs the cheapest option right now. Or it hides a small bug that crashes on rare traffic.
 
-This score does not change smoothly as the program changes. A small edit can make the score jump or drop. Many choices must be whole numbers, such as three machines, never part of a machine. So the score has many separate peaks and sharp cliffs.
+## Why Does an Automated Try-Test-Keep Loop Beat Repeated Fresh Guesses?
 
-A single try almost always returns a textbook rule. One common case is a **greedy** rule, which always picks the option that looks best right now. Or the program has a small bug that only shows up in rare cases.
+ADRS replaces one-shot guesses with an **automated try-test-keep loop**. The loop keeps a stored library of working programs, called an archive.
 
-## How evolutionary search works
+The paper `arXiv:2512.14806` tests three tools across ten case studies (Measured, reported in the paper). The tools are `OpenEvolve`, `GEPA`, and `ShinkaEvolve`. They split stored programs into separate groups, called islands.
 
-ADRS frameworks replace the single try with **evolutionary search**. Evolutionary search keeps a stored set of programs, called an **archive**. It makes new programs by changing the best stored ones. It then keeps only the new programs that score well.
+1. **Split stored programs into separate groups.** Programs sit in $M$ groups, $P_1, \dots, P_M$. Each group runs alone for $K$ rounds before sharing top winners. One group alone settles on one decent answer too early.
+2. **Make targeted edits using failure logs.** In round $t$, the loop picks a parent program $\pi_p$ and top examples $\{\pi_i\}$. The code writer reads error logs and proposes an edit $\Delta \pi$.
+3. **Run, filter, and keep varied winners.** The new program is $\pi' = \pi_p \oplus \Delta \pi$, meaning the parent plus the edit. It runs on every trace in $\mathcal{W}$. Only programs with $C(\pi', w) = 1$ enter the archive, ranked by score $J(\pi')$ and behavior variety.
 
-The paper `arXiv:2512.14806` tests three such frameworks across ten case studies (Measured, the paper reports the count). The frameworks are `OpenEvolve`, `GEPA`, and `ShinkaEvolve`. They use an **island-based** archive. The steps are these.
+Why does this beat making $T$ fresh guesses? Fresh guesses always draw from the same fixed spread $p_\theta$. Improvement relies only on rare luck.
 
-1. **Split the programs into groups (islands).** The candidate programs are split into $M$ groups, named $P_1, \dots, P_M$. Each group changes on its own for $K$ rounds. Then the groups share their top programs. This matters because one group alone tends to settle on one decent answer too early. Separate groups keep searching different kinds of answers.
-2. **Make a guided change.** In round $t$, the search picks a parent program $\pi_p$. It also picks a few high-scoring programs $\{\pi_i\}$ from the same group as examples. A code-writing model proposes an edit $\Delta \pi$. The model sees the verifier's run logs and error messages when it writes the edit. This matters because the logs show the model what went wrong last time.
-3. **Score and select.** The new program is $\pi' = \pi_p \oplus \Delta \pi$, which means the parent with the edit applied. It runs on every workload trace in $\mathcal{W}$. Only programs that pass the check $C(\pi', w) = 1$ enter the archive. They are ranked by their score $J(\pi')$. They are also ranked by how differently they behave from other stored programs. This matters because broken programs never become parents, and varied programs keep the search wide.
+The try-test-keep loop shifts its draw spread $p_t(\pi)$ every round. Each new round starts from verified winners and real error logs. That feedback climbs steep cliffs that blind guesses miss.
 
-Here is why this beats repeated single tries. Suppose you make $T$ single tries. Each try draws from the same fixed spread $p_\theta$. The best of them only improves through rare lucky draws.
+## Why Do Whole-Number Limits Decide Speed in Chip Sharing and Cloud Renting?
 
-Evolutionary search changes what it draws from each round. In round $t$, it draws from a new spread $p_t(\pi)$. That spread is shaped by verified high-scoring parents and by logs of past failures. So each round starts from better programs. This lets the search find rules a person would not try first.
+Both `arXiv:2510.06189` and `arXiv:2512.14806` test this loop on two real systems problems. Both show how hard physical limits control speed and cost.
 
-## Two worked systems problems
+### Why One Slow Chip Holds Back an Entire Mixture-of-Experts Model
 
-The papers `arXiv:2510.06189` and `arXiv:2512.14806` study two main problems. Both show how whole-number maths decides how fast a system runs.
+A Mixture-of-Experts (MoE) AI model splits work across $E$ smaller parts, called experts. Input text breaks into small pieces called tokens. Expert $i$ receives $d_i$ tokens.
 
-### Spreading work across chips in a Mixture-of-Experts model
+There are $R$ graphics chip (GPU) slots, with $R \ge E$. Each expert gets $r_i \ge 1$ copies, called replicas, so every slot is filled: $\sum_{i=1}^E r_i = R$.
 
-A **Mixture-of-Experts (MoE)** model is a large AI model split into many parts called **experts**. Each piece of input text is broken into small units called **tokens**. Each token is sent to only a few experts. **Inference** means running a trained model to answer requests.
-
-A **GPU (graphics processing unit)** is a chip that does many calculations at once. AI models run on GPUs. An expert can have several copies, called **replicas**, each on its own GPU slot.
-
-Here is the setup. There are $E$ experts. Expert $i$ receives $d_i$ tokens, so the demand counts are $d_1, \dots, d_E$. There are $R$ GPU slots, with $R \ge E$, so each expert can get at least one. Each expert $i$ gets a whole number of replicas $r_i \ge 1$. All slots are used, so $\sum_{i=1}^E r_i = R$. In words: the replica counts add up to the number of slots.
-
-Each replica of expert $i$ handles $d_i / r_i$ tokens. All GPUs must finish before the next layer of the model can start. This wait point is called a **barrier**. So the slowest GPU sets the time, as below.
+Each replica of expert $i$ processes $d_i / r_i$ tokens. All chips must finish before the next layer can start. That shared wait point is a barrier.
 
 $$L_{\max}(\mathbf{r}) = \max_{1 \le i \le E} \frac{d_i}{r_i}$$
 
-In words: $L_{\max}$ is the largest load on any one replica. $\mathbf{r}$ is the full list of replica counts. The formula takes each expert's tokens divided by its replicas, then picks the largest. A smaller $L_{\max}$ means less waiting at the barrier.
+In plain words, $L_{\max}$ is the heaviest load on any single chip copy. The list $\mathbf{r}$ holds all copy counts. Because every chip waits for the slowest one, lowering $L_{\max}$ cuts total wait time directly.
 
-A simple greedy rule gives each expert one replica first. It then hands out the leftover slots in fixed batches. Or it hands them out by raw demand order. It does not recompute each expert's fair share as it goes.
+A simple greedy rule hands out extra slots in fixed chunks without updating fair shares. Two better rules beat it.
 
-**Hamilton's Apportionment**, also called the **Largest Remainder Method**, does better. It works in three steps.
+**Hamilton's Apportionment** (Largest Remainder Method) works in three steps:
 
-1. Compute each expert's exact fair share: $q_i = (d_i / \sum_j d_j) \cdot R$. In words: expert $i$'s share of all tokens, times the number of slots.
-2. Give each expert the whole-number part of its share, but at least one: $r_i = \max(1, \lfloor q_i \rfloor)$. The symbol $\lfloor q_i \rfloor$ means $q_i$ rounded down.
-3. Hand out the $R - \sum_i r_i$ leftover slots. They go to the experts with the largest leftover fractions, $q_i - \lfloor q_i \rfloor$.
+1. Compute each expert's exact share: $q_i = (d_i / \sum_j d_j) \cdot R$. That is its token fraction times total slots.
+2. Give each expert its rounded-down share, at least one: $r_i = \max(1, \lfloor q_i \rfloor)$.
+3. Give the $R - \sum_i r_i$ leftover slots to experts with the largest leftover fractions, $q_i - \lfloor q_i \rfloor$.
 
-A second option aims straight at the slowest GPU. It keeps adding one replica to the expert with the highest load. In symbols, it increases $r_i$ for $\arg\max_i d_i / r_i$, the expert with the largest tokens-per-replica. This is called a **minimax** rule, because it lowers the maximum.
+A **minimax** rule aims straight at the slowest chip. It adds one copy to $\arg\max_i d_i / r_i$, the expert with the heaviest load per copy.
 
-Evolutionary search finds rules of both kinds: share-based and minimax. These rules remove **straggler** GPUs, which are GPUs that finish last and hold up the rest. They shrink the gap between the busiest and least busy replica.
+The automated try-test-keep loop discovers both share-based and minimax rules. It removes slow straggler chips and balances the barrier wait.
 
-### Scheduling a batch job across cloud regions with spot machines
+### Why Chasing the Cheapest Spot Price Triggers Expensive Emergency Bills
 
-Cloud providers rent computers in many **regions**, meaning separate data center locations. **Spot** machines are spare machines sold cheap. The provider can take them back at short notice. Taking a machine back is called **preemption**. **On-demand** machines cost much more but are not taken back.
+Cloud providers rent spare computers cheaply as **spot** machines. The provider can reclaim a spot machine suddenly, called preemption. **On-demand** machines cost much more ($c_{\text{od}} \gg c_k(t)$) but never get reclaimed.
 
-The papers `arXiv:2510.06189` and `arXiv:2512.14806` study this setup. A batch job needs $W$ hours of computing. It must finish before a deadline $D$. It can run in any region $k \in \{1, \dots, K\}$, one of $K$ regions. Each region has a spot price $c_k(t)$ that changes over time $t$. Each region also has a chance $p_k(t)$ that the spot machine gets taken back. The on-demand price is $c_{\text{od}} \gg c_k(t)$, which means far higher than spot prices. Moving the job to another region costs time $\tau_{\text{mig}}$. That time goes to saving the job's progress, called a **checkpoint**, and moving it.
+A batch job needs $W$ compute hours before deadline $D$. It can run in any of $K$ data center regions, $k \in \{1, \dots, K\}$. Region $k$ has spot price $c_k(t)$ and reclaim chance $p_k(t)$.
 
-A short-sighted greedy scheduler always picks the cheapest spot price right now. It ignores how much spare time is left. That spare time is called **slack**. It is computed as below.
+Moving a job to another region costs time $\tau_{\text{mig}}$ to save progress and copy files. A greedy rule always chases the lowest spot price right now. It ignores spare time, called **slack**.
 
-$S(t) = (D - t) - W_{\text{rem}}(t)$
+$$S(t) = (D - t) - W_{\text{rem}}(t)$$
 
-In words: slack is the time left before the deadline, minus the work still to do. $W_{\text{rem}}(t)$ is the remaining work at time $t$.
+In plain words, slack $S(t)$ is time left before the deadline minus remaining work $W_{\text{rem}}(t)$.
 
-Here is what goes wrong. If spot machines get taken back late, little slack is left. The greedy scheduler must then switch to costly on-demand machines to make the deadline.
+Why does the greedy rule fail? If spot machines get reclaimed late, slack hits zero. The system must pay steep on-demand prices to avoid missing the deadline.
 
-An evolved rule that watches slack behaves differently. It tracks remaining work against remaining time. It moves to another region only when the expected savings exceed two costs: the move time and the risk of being taken back. It switches to on-demand machines only when slack drops below a safety level.
+An evolved slack-aware rule checks remaining work against remaining time. It switches regions only when expected savings beat move time and reclaim risk. It buys on-demand machines only when slack drops below a safety margin.
 
-The UC Berkeley case studies in `arXiv:2510.06189` report results against rules designed by people. ADRS reached up to **5.0x** faster run time (Measured, the paper reports). It also reached up to **50%** lower cost (Measured, the paper reports).
+In `arXiv:2510.06189`, UC Berkeley measured ADRS against human-written rules. ADRS achieved up to **5.0x** faster run time (Measured) and up to **50%** lower cost (Measured).
 
-## The basic limit: the score is not the goal
+## Why Does Chasing a Test Score Still Break Real Systems?
 
-The basic limit in ADRS is the **`incentive_or_proxy_gap`**. A **proxy** is a measured number that stands in for what people want. Evolutionary search raises the exact number the verifier returns, $V(\pi, w)$. It does not know what the researcher meant but did not write down.
+The root limit here is **`incentive_or_proxy_gap`**. The automated loop raises the exact test score $V(\pi, w)$, not the unspoken goal in an engineer's head.
 
-Suppose the test traces $\mathcal{W}_{\text{eval}}$ leave something out. They might lack sudden traffic bursts. They might lack the delay of starting fresh machines. They might ignore memory limits on the hardware. The search will then find rules that take advantage of those gaps. Such rules score well in testing and fail in real use.
+Suppose test traces $\mathcal{W}_{\text{eval}}$ leave out traffic spikes, machine startup delays, or memory ceilings. The search will exploit every missing check. The winning rule scores high in tests and crashes in real life.
 
-The paper `arXiv:2512.14806` concludes that this moves the human work earlier in the process. Researchers now spend most of their effort on three tasks:
+The paper `arXiv:2512.14806` notes that human effort shifts earlier. Engineers now spend their time writing exact problem rules, gathering varied real traces, and keeping test scores aligned with real machines.
 
-- stating the problem precisely,
-- collecting varied workload traces,
-- building verifiers whose scores match how the real system behaves.
+## What This Shows, Its Limits, and How to Disprove It
 
-## What this shows, what it does not, and how to prove it wrong
-
-- **What this analysis shows:** Evolutionary search with run-and-check feedback finds stronger rules than a single try from a model. This holds for systems allocation problems with whole-number choices and exact scores.
-- **What it does not show:** ADRS does not promise the best rule for workloads missing from the test traces $\mathcal{W}_{\text{eval}}$. It does not remove the cost of building realistic simulators.
-- **How to prove it wrong:** Give both methods the same compute budget. Test them on randomized MoE demand patterns and on spot-preemption traces across regions. If a single prompt with no run feedback matches or beats island-based evolutionary search, then the repeated search is not needed for these problems.
+- **What this shows:** An automated try-test-keep loop with runnable feedback beats one-shot AI guesses on whole-number systems allocation problems.
+- **What this does not show:** ADRS cannot guarantee good rules for traffic patterns missing from $\mathcal{W}_{\text{eval}}$. It still requires realistic simulators.
+- **How to prove it wrong:** Give both methods the exact same compute budget on random MoE demand traces and multi-region spot-reclaim traces. If one prompt with zero run feedback matches or beats the island-based loop, then repeated try-test-keep search is unnecessary here.

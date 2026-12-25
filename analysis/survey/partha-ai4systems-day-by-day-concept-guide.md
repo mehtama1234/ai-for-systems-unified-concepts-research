@@ -43,6 +43,9 @@ Numbers carry a label. "(Measured)" means a paper, post or other source reports 
 
 A "fleet" here means the full set of servers, the computers in data centers, that one company runs.
 
+- **Why do AI code-tuning projects stall inside real companies?** General models lack private build rules and runtime traces. Without automated tests before review, weak edits flood human reviewers and waste their scarce time.
+- **Why does measuring only the active AI chip understate real energy and water use?** Host servers, idle backup machines, and cooling plants draw steady power every minute. Honest accounting must meter the whole building wall.
+
 ### Computer Systems Test Intelligence Through Closed-Loop Hardware Measurement
 
 - **Series Entry:** Kickoff · Dec 2, 2026
@@ -101,7 +104,7 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 - **How to prove it wrong:** Run a blind A/B test. An A/B test splits users into two groups that get different versions. One group uses the base model. The other uses the company-adapted model. Compare merged code survival rate. This is how much merged code stays in place over time.
 - **Verified evidence:** The paper is Gemini for Google (ASE 2026, arXiv:2605.16517, Day 3). The series calls this the second "D": Development. The paper reports a study across more than 29,000 developers (Measured). It reports that agent-assisted code submissions rose by 11%-14% (Measured). It reports that merged code survival rose by 16.80% (Measured).
 
-### Static Code Splitting and Playbooks Keep Multi-File Framework Moves Accurate
+### Static Code Splitting and Worked Guides Keep Multi-File Framework Moves Accurate
 
 - **Series Entry:** Day 04 · Dec 5, 2026 · Project Tern
 
@@ -111,10 +114,10 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 
 - **Fundamental Limit:** `waiting_or_movement`
 
-- **What happens:** TensorFlow and JAX are two software toolkits for building machine-learning models. Project Tern moves models from TensorFlow to JAX. It uses static analysis, which means reading code without running it. This splits a change across many files into small steps. Each step must still compile. Agents with a narrow scope carry out each step. Example playbooks show them what to do. Automated judges check each result.
+- **What happens:** TensorFlow and JAX are two software toolkits for building machine-learning models. Project Tern moves models from TensorFlow to JAX. It uses static analysis, which means reading code without running it. This splits a change across many files into small steps. Each step must still compile. Agents with a narrow scope carry out each step. Example step-by-step guides show them what to do. Automated judges check each result.
 - **Why it works:** A prompt is the instruction text given to an AI model. A single prompt that edits ten files at once (Assumed) loses track. It drifts on data that changes during the program, on tensor layouts and on numerical precision. A tensor is a grid of numbers. Precision is how many digits a number keeps.
 - **Why it breaks:** Each step needs an automated test that the math gives the same answers as before. Without that test, small silent math errors add up across the model's layers.
-- **How to prove it wrong:** Compare two methods. One uses a single large prompt. The other uses the split playbook method. Measure how often a 10-file change (Assumed) lands cleanly. Also measure the hours each migration takes.
+- **How to prove it wrong:** Compare two methods. One uses a single large prompt. The other uses the split guide method. Measure how often a 10-file change (Assumed) lands cleanly. Also measure the hours each migration takes.
 - **Verified evidence:** The paper is Project Tern (arXiv:2603.27296, Day 4). The series calls this the third "D": Design. The paper reports migrations 6.4x to 8x faster than a human expert doing it by hand (Measured). This repository's Lab 05 raised the clean commit rate for 10-file changes from 10.7% to 87.0% (Simulated).
 
 ### Automated Build, Test, and Profiler Gates Protect Human Reviewer Time
@@ -171,17 +174,20 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 
 ## Silicon Architecture Search, Fast Simulators, and Climate-Ready Data Centers
 
+- **Why do AI chip tuners need both fast rough checkers and separate non-AI sign-off tools?** Exact chip simulation takes hours per try, which stalls discovery. Yet skipping the exact check or letting the AI grade itself lets unbuildable or cheating designs slip through.
+- **Why do past weather averages fail when sizing cooling plants for new data centers?** Heat and humidity extremes are rising past old records. Sizing from past averages risks overheating during future heat waves.
+
 ### Trace-Guided Processor Search Requires Separate Checkers to Block Cheating
 
 - **Series Entry:** Day 08 · Dec 8, 2026 · ArchAgent
 
 - **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-08-partha-ranganathan-day08-535204155393.md`
 
-#### Evolutionary Search Improves Cache Replacement Only Within Real Chip Storage Limits
+#### Automated Try-Test-Keep Loops Improve Cache Replacement Only Within Real Chip Storage Limits
 
 - **Fundamental Limit:** `boundary_constraint`
 
-- **What happens:** A cache is a small, fast memory on the chip that holds data the processor may need soon. When the cache is full, a replacement rule decides which data to remove. An evolutionary search loop rewrites these replacement rules. It keeps good versions and changes them again. It runs inside a trace simulator. A trace simulator replays a recorded list of memory requests to test each rule.
+- **What happens:** A cache is a small, fast memory on the chip that holds data the processor may need soon. When the cache is full, a replacement rule decides which data to remove. An automated try-test-keep loop rewrites these replacement rules. It keeps good versions and changes them again. It runs inside a trace simulator. A trace simulator replays a recorded list of memory requests to test each rule.
 - **Why it works:** Good cache rules keep needed data close to the processor cores. The cores then wait less for data from main memory, which is slower.
 - **Why it breaks:** A rule may work in the simulator but need more on-chip memory than a real chip has. Such a rule cannot be built.
 - **How to prove it wrong:** After the trace simulation, check the hardware storage bits the rule needs. Also check timing closure. Timing closure means the circuit can finish each step within one clock tick. Do this before accepting any speedup.
@@ -203,7 +209,7 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 
 - **Pinned Source:** `raw-material/uploaded/linkedin/2026-12-09-partha-ranganathan-day09-105591476224.md`
 
-#### Analytical Formulas Capture Core Bottlenecks While Small Models Fix Residuals
+#### Analytical Formulas Capture Core Slow Points While Small Models Fix Residuals
 
 - **Fundamental Limit:** `feedback_or_delay`
 
@@ -265,7 +271,7 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 - **How to prove it wrong:** Count the top buildable designs found per hundred hours of simulator time. Do this with and without the early removal step.
 - **Verified evidence:** The source is the Day 11 curation framework (MLSys / NeurIPS MLForSys 2026).
 
-### Grounded Database Queries Keep Next-Generation Chip Assistants Accurate
+### Grounded Database Queries Keep Upcoming Chip Assistants Accurate
 
 - **Series Entry:** Day 12 · Dec 12, 2026 · CoCo
 
@@ -343,9 +349,12 @@ A "fleet" here means the full set of servers, the computers in data centers, tha
 - **Why it works:** Every research team tunes its work toward whatever score a benchmark measures.
 - **Why it breaks:** Small toy puzzles let agents memorize patterns. Those patterns fail on real systems with many files.
 - **How to prove it wrong:** Move an agent from single-function puzzles to real code projects with many files. Measure how far its pass rate drops.
-- **Verified evidence:** The source is Partha Ranganathan's Day 16 post (Dec 16, 2026). This repository's Lab 05 points the same way. The clean commit rate for 10-file changes was 10.7% without guidance and 87.0% with playbooks (Simulated).
+- **Verified evidence:** The source is Partha Ranganathan's Day 16 post (Dec 16, 2026). This repository's Lab 05 points the same way. The clean commit rate for 10-file changes was 10.7% without guidance and 87.0% with worked guides (Simulated).
 
 ## Verifiable Science, Planet-Scale Weather Models, and Shared Stack Rules
+
+- **Why does feeding live satellite pictures directly into a weather model cut storm forecast errors?** Traditional physics setups wait six hours before a forecast even begins. Fast storms change during that wait, so starting five hours fresher stops early errors from growing.
+- **Why do software schedulers, chip layouts, and science models all follow the same three safety rules?** Every layer hits the same six physical and data limits. Keeping the checker separate, keeping non-AI tools in the loop, and exposing real hardware caps protect every layer.
 
 ### Multi-Agent Review Ranks Cross-Field Scientific Hypotheses for Physical Testing
 

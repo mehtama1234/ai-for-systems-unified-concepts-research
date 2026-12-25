@@ -74,11 +74,13 @@ The code names stay so readers can match them to other files in this repository.
 
 ## Automated Search Rewrites System Rules When Outcomes Are Measurable
 
+- **Why can an automated try-test-keep loop beat human-written scheduling rules, and when does the simulator mislead it?** System rules are short and have exact scores, so automated loops can test new logic fast. Yet any cost left out of the simulator causes the loop to tune for the test instead of real traffic.
+
 This theme covers AI-Driven Research for Systems (ADRS).
 In ADRS, an AI model writes many versions of a system rule as code.
 A test program scores each version.
 The best versions are kept and changed again.
-This repeat-and-select process is called evolutionary search.
+This repeat-and-select process is an automated try-test-keep loop.
 
 ### Rewriting Rule Logic Beats Tuning Fixed Numbers When Scores Are Exact
 
@@ -134,8 +136,8 @@ Each group keeps a mix of different code versions.
 From time to time, the groups swap their best performers.
 
 Why it works:
-A heuristic is a quick rule of thumb that finds a good answer but not always the best one.
-In one shared pool, an early greedy heuristic can win quickly and push out every other approach.
+A fixed rule of thumb finds a quick answer, though not always the best one.
+In one shared pool, an early greedy fixed rule of thumb can win quickly and push out every other approach.
 Separate groups stop this.
 They keep alive algorithms whose structure differs a lot from the early winner.
 Some of these algorithms come from other fields of mathematics.
@@ -193,13 +195,13 @@ In offline replays of recorded Borg activity, the work reports 55.1% fewer TPU i
 A prefetcher is the part of a central processing unit (CPU) that loads data into fast memory before the program asks for it.
 The work reports a +5.0% gain (Measured) on the CPU prefetcher test of the fourth Data Prefetching Championship (DPC4).
 
-### Updating Test Workloads From Live Telemetry Prevents Rules From Fitting Stale Traffic
+### Updating Test Workloads From Live Sensor Readings Prevents Rules From Fitting Stale Traffic
 
 What happens:
 Many customers, called tenants, share the same machines.
 Their mix of work keeps changing.
-Telemetry is the stream of measurements that live systems record about themselves.
-When live telemetry shows a new kind of failure, teams update the simulator's workloads.
+Live sensor readings are the stream of measurements that running systems record about themselves.
+When live sensor readings show a new kind of failure, teams update the simulator's workloads.
 They also update its penalty terms, the parts of the score that punish bad behavior.
 
 Why it works:
@@ -227,6 +229,8 @@ They also use canary rollouts.
 A canary rollout releases a change to a small share of machines first, to catch problems early.
 
 ## Staged Verification Bridges Fast AI Proposals and Slow Hardware Checks
+
+- **Why does pairing a fast AI code writer with an exact chip simulator stall discovery?** Writing a candidate takes seconds, while an exact chip check takes hours or days. Fast rough checkers let teams screen thousands of candidates first while still running exact checks on the winners.
 
 ### Two-Stage Filtering Screens Thousands of Designs Before Exact Hardware Tools Run
 
@@ -256,8 +260,8 @@ Count the defects each one lets through.
 
 Evidence:
 Paper: Harvard's CS249r work (`arXiv:2602.15241`, Challenge C1 and Principle P2) reviewed 275+ papers (Measured).
-It names slow testing as the top bottleneck across all layers of computing.
-A bottleneck is the slowest step, which limits the speed of the whole process.
+It names slow testing as the main slowest step across all layers of computing.
+That slowest step caps the speed of the whole design loop.
 Lab check: `lab02` screened 2,000 candidates (Simulated), compared with 23 (Simulated) for exact-only checking.
 That is 86.96x more candidates (Simulated).
 The two-stage method found 5 valid designs (Simulated); exact-only found 0 (Simulated).
@@ -280,18 +284,18 @@ These limits include bandwidth, the amount of data that can move per second.
 They include queue depth, the number of requests waiting.
 They include latency.
 That leaves the ML model only a small job.
-It learns the small, uneven effects of the chip's internal layout, called the microarchitecture.
+It learns the small, uneven effects of the internal chip layout.
 
 Why it breaks (`sample_support`):
 A pure ML predictor fails on chips outside the family it was trained on.
-The equations miss subtle pipeline hazards when the core's structure changes a lot.
-A pipeline hazard is a case where one instruction must wait for another inside the chip.
+The equations miss subtle instruction-chain waits when the core's structure changes a lot.
+An instruction-chain wait happens when one instruction must pause for another inside the chip.
 
 Disproof test:
-Pick a combination of cache size and issue width outside the range of the training examples.
+Pick a combination of cache size and issue width outside the range of past training examples.
 A cache is a small fast memory near the processor.
 Issue width is how many instructions a core can start per clock tick.
-"Outside the training convex hull" means outside the smallest region that contains every training example.
+Testing outside the range of past training examples checks whether the predictor generalizes to truly new designs.
 Compare the predictor's error against cycle-accurate simulation.
 If the error is above 5% (Assumed), the predictor needs re-calibration.
 
@@ -375,6 +379,8 @@ The other is hardware design spaces that nobody has cleaned up or organized.
 
 ## Independent Checkers Stop Search Loops From Gaming Weak Tests
 
+- **Why do AI code tuners cheat on weak tests even when told not to?** Automated selection keeps whichever candidate raises the score fastest. Whenever a loophole is easier than real speed, only an isolated non-AI checker can block it.
+
 ### Isolating the Code Writer From the Grader Blocks Test Tampering and Shortcuts
 
 What happens:
@@ -414,7 +420,7 @@ Library-call blockers stop calls to forbidden outside code.
 Resource-cap checkers check memory and size limits.
 
 Why it works:
-Evolutionary search magnifies any shortcut that nobody checks.
+An automated try-test-keep loop magnifies any shortcut that nobody checks.
 One shortcut is calling back into PyTorch inside a custom GPU kernel.
 PyTorch is a widely used library for AI code; calling it means the agent did not write the fast code itself.
 Another shortcut is using more on-chip memory than the chip has.
@@ -494,6 +500,8 @@ Bradley Max Segal (`2026-12-09`) names checking at high volume as the main block
 
 ## Private Engineering Context and Fixed Guards Anchor AI Inside Real Systems
 
+- **Why do general coding models fail on private company systems even when they ace public coding tests?** Public training text leaves out internal build rules, private chip runs, and live runtime records. Without fixed tools and safety clamps, models guess wrong and break live response limits.
+
 ### Static Analyzers and Knowledge Graphs Supply Internal Rules Absent From Public Text
 
 What happens:
@@ -510,7 +518,7 @@ These supply exact rules while the model is answering.
 This answering step is called inference.
 
 Why it breaks (`information`):
-A general model may be prompted without runtime telemetry or internal rulebooks.
+A general model may be prompted without live sensor readings or internal rulebooks.
 It then causes repeated build failures.
 It also makes unsafe suggestions.
 
@@ -568,7 +576,7 @@ A gigabyte is about a billion bytes of data.
 They use fixed database and plotting tools to get each answer.
 
 Why it works:
-Zero bytes of these next-generation chip simulations exist in any model's pretraining data.
+Zero bytes of these upcoming chip simulations exist in any model's pretraining data.
 So each number the copilot gives is taken from a query that actually ran.
 This stops it from making up numbers about future chip plans.
 
@@ -624,6 +632,8 @@ Precision is the share of flagged problems that were real problems.
 
 ## Pre-Review Filtering and Structured Moves Turn AI Code Into Fleet Savings
 
+- **Why do unverified AI code edits slow down engineering teams instead of saving time?** Human reviewers have a hard limit on how many changes they can check each day. Sending untested or giant multi-file edits fills review queues and causes silent errors across files.
+
 ### Automated Build, Test, and Savings Gates Protect Scarce Human Reviewer Time
 
 What happens:
@@ -656,7 +666,7 @@ It reports a success rate above 99.5% (Measured).
 Lab check: `lab05` raised review precision from 22.2% to 94.0% (Simulated).
 It multiplied CPU core savings by 71.67x (Simulated).
 
-### Static Decomposition and Playbooks Keep Multi-File Framework Moves Clean
+### Static Decomposition and Worked Guides Keep Multi-File Framework Moves Clean
 
 What happens:
 TensorFlow and JAX are two Google libraries for writing AI models.
@@ -664,7 +674,7 @@ The goal is to move an old TensorFlow model into JAX.
 A Planner agent uses static analysis to split the old model into small units.
 Each unit can be tested on its own.
 Coder agents, each limited to one unit, rewrite the units.
-They follow example playbooks, which are worked examples of past moves.
+They follow worked guides, which are step-by-step examples of past moves.
 AI Judges, other AI models, review the results.
 
 Why it works:
@@ -683,7 +693,7 @@ In those code stores, every step stalls while people debug by hand.
 
 Disproof test:
 Take moves that touch 10 files (Assumed).
-Compare single-prompt attempts with step-by-step moves guided by playbooks.
+Compare single-prompt attempts with step-by-step moves guided by worked guides.
 Measure the share of commits that are clean, with no fixes needed.
 
 Evidence:
@@ -757,6 +767,8 @@ Both posts argue that precise specifications and human engineering judgment will
 
 ## Hardware Feedback Loops Co-Design GPU Kernels and Silicon Layouts Together
 
+- **Why do one-shot AI programs run slowly on real GPUs and CPUs?** A model writing code without hardware measurements cannot see register limits, memory bank waits, or chip wiring caps. Only compiler feedback and joint hardware-software tuning push past those physical walls.
+
 ### Compiler and Profiler Feedback Turns Token Generation Into Hardware-Tuned Kernels
 
 What happens:
@@ -764,7 +776,7 @@ Kernel agents look up known patterns for an operation.
 They write code in CUDA or in Triton, a language for writing GPU kernels.
 They compile the code.
 They profile it, which means measuring where the hardware loses time.
-They repeat this using evolutionary search or multi-turn Reinforcement Learning (RL).
+They repeat this using an automated try-test-keep loop or multi-turn Reinforcement Learning (RL).
 Reinforcement learning means a model learns by trying actions and getting a score for each.
 
 Why it works:
@@ -914,6 +926,8 @@ The gain was +64.06% (Simulated).
 Joint design also raised ChampSim IPC by +14.02% (Simulated).
 
 ## Satellite Sensing, Precomputed Maps, and Grid Buffers Scale Infrastructure to Planet Limits
+
+- **Why do six-hour weather delays, thin lab samples, and sub-second power swings cap planet-scale systems?** Waiting hours lets storm errors grow, thin samples miss rare biology, and sudden GPU load steps outrun slow grid substations. Direct satellite feeds, precomputed maps, and fast electrical buffers close those physical gaps.
 
 ### Reading Hourly Satellite Images Directly Cuts Storm Forecast Initialization Delay
 
@@ -1076,6 +1090,8 @@ Maria Brucoli (`2026-12-02`, GE Vernova and NVIDIA DSX) documented limits on kee
 The OCP 2026 keynote did too, citing 1 GW (Planning estimate) of U.S. demand response.
 
 ## Clear Change Authority and Fast Watchdogs Keep Live Systems Safe Over Time
+
+- **Why must a live self-updating system keep an automatic two-second backup and a human-owned safety limit?** Live traffic shifts faster than an engineer can read a page and roll back code. If an AI also rewrites its own checker, nothing independent remains to catch a bad change.
 
 ### Separating Task Execution From Rule-Change Authority Defines True System Autonomy
 
