@@ -135,49 +135,141 @@ def parse_canonical_md(path: Path):
     return doc_title, doc_meta, sections
 
 
+CURATED_PLATES = [
+    (
+        "assets/ai4sys_chip_eda_25d.jpg",
+        "Automated checks inspect chip layouts before anything reaches a factory.",
+    ),
+    (
+        "assets/ai4sys_gpu_kernels_25d.jpg",
+        "Fast memory lanes keep rival chips fed instead of stalling on data trips.",
+    ),
+    (
+        "assets/ai4sys_patents_ip_25d.jpg",
+        "Locked independent proof checks separate real speedups from lucky shortcuts.",
+    ),
+]
+
+
 def find_plates():
     plates = []
-    for pat in ("assets/*.jpg", "assets/*.png", "assets/*.svg"):
-        for f in sorted(glob.glob(str(SITE_DIR / pat))):
-            rel = os.path.relpath(f, SITE_DIR).replace("\\", "/")
-            if any(k in rel.lower() for k in ("25d", "plate", "roofline", "overview")):
-                plates.append(rel)
-    return plates[:3]
+    for rel, caption in CURATED_PLATES:
+        if (SITE_DIR / rel).exists():
+            plates.append((rel, caption))
+    return plates
 
 
-def build_limit_svg(labs):
-    labels = [
-        ("information", "Information"),
-        ("waiting_or_movement", "Waiting / Move"),
-        ("feedback_or_delay", "Feedback / Delay"),
-        ("sample_support", "Sample Support"),
-        ("boundary_constraint", "Boundary Wall"),
-        ("incentive_or_proxy_gap", "Proxy Gap"),
-    ]
-    counts = {k: 0 for k, _ in labels}
-    for lab in labs:
-        fl = lab.get("fundamental_limit", "information")
-        if fl in counts:
-            counts[fl] += 1
-    max_c = max(max(counts.values()), 1)
-    rows = []
-    y = 38
-    for key, label in labels:
-        c = counts[key]
-        w = int((c / max_c) * 340) if c > 0 else 10
-        fill = "#9b4019" if c == max_c and c > 0 else ("#3a2e26" if c > 0 else "#dccfba")
-        rows.append(
-            f'<text x="150" y="{y+14}" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="13" fill="#211a16">{html.escape(label)}</text>'
-            f'<rect x="164" y="{y}" width="{w}" height="20" rx="3" fill="{fill}"/>'
-            f'<text x="{164+w+10}" y="{y+14}" font-family="JetBrains Mono, monospace" font-size="12" fill="#54493f">{c} labs</text>'
-        )
-        y += 34
+def build_limit_svg(labs=None):
     return (
-        '<svg viewBox="0 0 580 250" width="100%" role="img" aria-label="Fundamental Limits Distribution" style="max-width:580px;display:block;margin:12px auto;">'
-        '<rect x="0" y="0" width="580" height="250" rx="8" fill="#fbf8f2" stroke="#dccfba"/>'
-        '<text x="20" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">VERIFIED LABS BY FUNDAMENTAL PHYSICAL LIMIT</text>'
-        + "".join(rows)
-        + "</svg>"
+        '<svg viewBox="0 0 860 326" width="100%" role="img" '
+        'aria-label="Where Computer Time Actually Goes and How Checked Loops Fix It" '
+        'style="max-width:860px;display:block;margin:14px auto;">'
+        '<defs>'
+        '<marker id="s2s-arrow-espresso" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26"/>'
+        '</marker>'
+        '<marker id="s2s-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<path d="M 0 1 L 10 5 L 0 9 z" fill="#8b7d6b"/>'
+        '</marker>'
+        '<marker id="s2s-arrow-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22"/>'
+        '</marker>'
+        '</defs>'
+        # Outer card
+        '<rect x="1" y="1" width="858" height="324" rx="10" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.5"/>'
+        # Top header
+        '<text x="24" y="28" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.08em" fill="#9a4a22" font-weight="600">'
+        'WHERE COMPUTER TIME ACTUALLY GOES &amp; HOW CHECKED LOOPS FIX IT'
+        '</text>'
+        '<line x1="24" y1="38" x2="836" y2="38" stroke="#dccfba" stroke-width="1"/>'
+        # Left Panel: Data Waiting vs Math Time
+        '<rect x="24" y="52" width="384" height="252" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1"/>'
+        '<text x="42" y="76" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#3a2e26">'
+        '1. Where Computer Time Goes'
+        '</text>'
+        '<text x="42" y="95" font-family="Inter Tight, sans-serif" font-size="12" fill="#54493f">'
+        'Fast math chips still sit idle when data travels slowly.'
+        '</text>'
+        # Bar 1: Data Waiting (Rust focal highlight)
+        '<text x="42" y="128" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" fill="#211a16">'
+        'Data Waiting'
+        '</text>'
+        '<text x="390" y="128" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9a4a22" font-weight="600">'
+        'MAIN BOTTLENECK'
+        '</text>'
+        '<rect x="42" y="136" width="348" height="28" rx="4" fill="#ece4d5" stroke="#dccfba"/>'
+        '<rect x="42" y="136" width="296" height="28" rx="4" fill="#9a4a22"/>'
+        '<text x="54" y="154" font-family="Inter Tight, sans-serif" font-size="12" fill="#fbf8f2" font-weight="500">'
+        'Moving data, cooling heat, waiting in lines'
+        '</text>'
+        # Bar 2: Math Time (Espresso)
+        '<text x="42" y="194" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" fill="#211a16">'
+        'Math Time'
+        '</text>'
+        '<text x="390" y="194" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">'
+        'SMALL SLICE'
+        '</text>'
+        '<rect x="42" y="202" width="348" height="28" rx="4" fill="#ece4d5" stroke="#dccfba"/>'
+        '<rect x="42" y="202" width="66" height="28" rx="4" fill="#3a2e26"/>'
+        '<text x="118" y="220" font-family="Inter Tight, sans-serif" font-size="12" fill="#54493f">'
+        'Actual arithmetic on the chip'
+        '</text>'
+        # Left panel takeaway note
+        '<rect x="42" y="248" width="348" height="40" rx="5" fill="#ece4d5" stroke="#dccfba"/>'
+        '<text x="54" y="265" font-family="Inter Tight, sans-serif" font-size="11.5" fill="#3a2e26">'
+        'Speeding up math barely moves the clock until you'
+        '</text>'
+        '<text x="54" y="280" font-family="Inter Tight, sans-serif" font-size="11.5" fill="#3a2e26" font-weight="600">'
+        'shorten data trips and clear backed-up lines.'
+        '</text>'
+        # Right Panel: Single Unchecked Guess vs Locked-Room Loop
+        '<rect x="424" y="52" width="412" height="252" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1"/>'
+        '<text x="442" y="76" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#3a2e26">'
+        '2. How Checked Loops Fix It'
+        '</text>'
+        '<text x="442" y="95" font-family="Inter Tight, sans-serif" font-size="12" fill="#54493f">'
+        'Real speedups come from measured loops, never blind guesses.'
+        '</text>'
+        # Top row: Single Unchecked Guess (muted dashed)
+        '<text x="442" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a6c5d" letter-spacing="0.06em">'
+        'SINGLE UNCHECKED GUESS'
+        '</text>'
+        '<rect x="442" y="130" width="110" height="34" rx="5" fill="#fbf8f2" stroke="#bfa98f" stroke-dasharray="4 3"/>'
+        '<text x="497" y="151" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="12" fill="#54493f">One Draft</text>'
+        '<line x1="552" y1="147" x2="578" y2="147" stroke="#8b7d6b" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#s2s-arrow-muted)"/>'
+        '<rect x="582" y="130" width="110" height="34" rx="5" fill="#fbf8f2" stroke="#bfa98f" stroke-dasharray="4 3"/>'
+        '<text x="637" y="151" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="12" fill="#54493f">Ship Blind</text>'
+        '<line x1="692" y1="147" x2="718" y2="147" stroke="#8b7d6b" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#s2s-arrow-muted)"/>'
+        '<rect x="722" y="130" width="98" height="34" rx="5" fill="#ece4d5" stroke="#bfa98f"/>'
+        '<text x="771" y="145" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Stalls on</text>'
+        '<text x="771" y="158" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Real Traffic</text>'
+        # Divider
+        '<line x1="442" y1="179" x2="820" y2="179" stroke="#dccfba" stroke-width="1"/>'
+        # Bottom row: Locked-Room Try-Test-Keep Loop
+        '<text x="442" y="198" font-family="JetBrains Mono, monospace" font-size="10" fill="#9a4a22" font-weight="600" letter-spacing="0.06em">'
+        'LOCKED-ROOM TRY-TEST-KEEP LOOP'
+        '</text>'
+        # Box 1: Try Small Edit
+        '<rect x="442" y="207" width="104" height="44" rx="5" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5"/>'
+        '<text x="494" y="226" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Try</text>'
+        '<text x="494" y="241" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Small Edit</text>'
+        '<line x1="546" y1="229" x2="570" y2="229" stroke="#3a2e26" stroke-width="1.6" marker-end="url(#s2s-arrow-espresso)"/>'
+        # Box 2: Locked-Room Test (Rust focal highlight)
+        '<rect x="574" y="207" width="118" height="44" rx="5" fill="#9a4a22"/>'
+        '<text x="633" y="226" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#fbf8f2">Test</text>'
+        '<text x="633" y="241" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#f4ede1">Locked Room</text>'
+        '<line x1="692" y1="229" x2="716" y2="229" stroke="#9a4a22" stroke-width="1.6" marker-end="url(#s2s-arrow-rust)"/>'
+        # Box 3: Keep Real Gains (Espresso)
+        '<rect x="720" y="207" width="100" height="44" rx="5" fill="#3a2e26"/>'
+        '<text x="770" y="226" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#fbf8f2">Keep</text>'
+        '<text x="770" y="241" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#ece4d5">Real Speedup</text>'
+        # Feedback loop arrow underneath
+        '<path d="M 770 251 L 770 274 L 494 274 L 494 256" fill="none" stroke="#3a2e26" stroke-width="1.5" marker-end="url(#s2s-arrow-espresso)"/>'
+        '<rect x="546" y="264" width="174" height="20" rx="3" fill="#f4ede1"/>'
+        '<text x="633" y="278" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#3a2e26" font-weight="500">'
+        'Real measurements guide next edit'
+        '</text>'
+        '</svg>'
     )
 
 
@@ -185,9 +277,9 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
     plate_html = ""
     if plates:
         cards = [
-            f'<figure class="s2s-plate"><img src="{html.escape(p)}" alt="Visual Diagram {idx}" loading="eager"/>'
-            f'<figcaption>Diagram {idx} · Visual overview of how software and hardware fit together</figcaption></figure>'
-            for idx, p in enumerate(plates, 1)
+            f'<figure class="s2s-plate"><img src="{html.escape(path)}" alt="{html.escape(caption)}" loading="eager"/>'
+            f'<figcaption>{html.escape(caption)}</figcaption></figure>'
+            for path, caption in plates
         ]
         plate_html = f'<section class="s2s-plates-grid">{"".join(cards)}</section>'
 
@@ -225,7 +317,9 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
   body {{ margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.62; overflow-x:hidden; }}
   .s2s-wrap {{ max-width:960px; margin:0 auto; padding:36px 24px 64px; }}
   .s2s-topbar {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }}
+  .s2s-topbar-links {{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }}
   .s2s-topbar a {{ color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; }}
+  .s2s-topbar a[aria-current="page"] {{ color:var(--s2s-espresso,#3a2e26); font-weight:700; text-decoration:underline; text-underline-offset:4px; }}
   .s2s-hero {{ padding:32px 0 24px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }}
   .s2s-hero h1 {{ font-family:"Fraunces",Georgia,serif; font-size:clamp(28px,4.2vw,44px); line-height:1.12; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }}
   .s2s-kicker {{ font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }}
@@ -234,7 +328,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
   .s2s-plates-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:28px 0; }}
   .s2s-plate {{ margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }}
   .s2s-plate img {{ width:100%; height:170px; object-fit:cover; border-radius:4px; display:block; }}
-  .s2s-plate figcaption {{ font-size:12px; color:var(--s2s-muted,#54493f); margin-top:8px; }}
+  .s2s-plate figcaption {{ font-size:12.5px; line-height:1.42; color:var(--s2s-muted,#54493f); margin-top:8px; }}
   .s2s-chapter {{ background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:26px 28px; margin:24px 0; }}
   .s2s-chapter h2 {{ font-family:"Fraunces",Georgia,serif; font-size:25px; line-height:1.2; margin:6px 0 8px; color:var(--s2s-espresso,#3a2e26); }}
   .s2s-why-box {{ background:var(--s2s-sand,#ece4d5); border-left:4px solid var(--s2s-rust,#9b4019); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0 16px; }}
@@ -256,9 +350,15 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
 </head>
 <body>
 <div class="s2s-wrap">
-  <nav class="s2s-topbar">
+  <nav class="s2s-topbar" aria-label="Primary">
     <span>FIRST-PRINCIPLES WHITEPAPER</span>
-    <span><a href="index.html">Home</a> · <a href="deck.html">Keynote Deck</a></span>
+    <div class="s2s-topbar-links">
+      <a href="index.html">Home</a>
+      <a href="whitepaper.html" aria-current="page">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="landscape-deck.html">Market &amp; Startup Deck</a>
+      <a href="atlas.html">Atlas</a>
+    </div>
   </nav>
   <header class="s2s-hero">
     <div class="s2s-kicker">PLAIN-ENGLISH GUIDE</div>
@@ -277,14 +377,18 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
 
 def render_deck(doc_title, doc_meta, sections, plates, labs):
     slides = []
-    cover_img = f'<img src="{html.escape(plates[0])}" alt="Cover Plate" class="s2s-cover-img"/>' if plates else ""
+    cover_img = (
+        f'<img src="{html.escape(plates[0][0])}" alt="{html.escape(plates[0][1])}" class="s2s-cover-img"/>'
+        if plates
+        else ""
+    )
     slides.append(
         f'<section class="slide active" data-title="Cover">'
         f'<div class="slide-kicker">KEYNOTE DECK</div>'
         f'<h1 class="cover-title">{html.escape(doc_title)}</h1>'
         f'<p class="slide-sub"><em>{html.escape(doc_meta or (sections[0]["sub"] if sections else ""))}</em></p>'
         f'{cover_img}'
-        f'<div class="slide-footer-bar">review_status: "draft_awaiting_meaning_review" · claims_allowed: false</div>'
+        f'<div class="slide-takeaway"><strong>Core Takeaway:</strong> Writing code is now cheap. Measuring real hardware and locking tests in a separate room decides what actually works.</div>'
         f'</section>'
     )
     for s in sections:
@@ -308,10 +412,10 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
             f'</section>'
         )
     slides.append(
-        f'<section class="slide" data-title="Physical Limits Summary">'
-        f'<div class="slide-kicker">VERIFIED LOCAL MEASUREMENTS</div>'
-        f'<h2>Every System Slowdown Comes Back to a Real Physical Wall</h2>'
-        f'<p class="slide-sub"><em>Each local test isolates one physical wall so teams measure the real bottleneck before changing code.</em></p>'
+        f'<section class="slide" data-title="Core Physical Mechanism">'
+        f'<div class="slide-kicker">CORE PHYSICAL MECHANISM</div>'
+        f'<h2>Where Computer Time Actually Goes &amp; How Checked Loops Fix It</h2>'
+        f'<p class="slide-sub"><em>Most delays come from moving data and waiting in lines, so real gains require small edits tested in a separate locked room.</em></p>'
         f'<div style="margin:12px 0;">{build_limit_svg(labs)}</div>'
         f'<div class="slide-takeaway"><strong>Takeaway:</strong> Measure the real physical bottleneck first before buying bigger hardware or writing more code.</div>'
         f'</section>'
@@ -326,9 +430,14 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
 <style>
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; overflow-x:hidden; }}
-  .deck-bar {{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 24px; background:var(--s2s-espresso,#3a2e26); color:var(--s2s-paper,#fbf8f2); font-family:"JetBrains Mono",monospace; font-size:12px; }}
-  .deck-bar a, .deck-bar button {{ background:var(--s2s-rust,#9b4019); color:#fbf8f2; border:none; border-radius:4px; padding:6px 12px; font-family:"JetBrains Mono",monospace; font-size:11px; cursor:pointer; text-decoration:none; }}
-  .deck-stage {{ max-width:1120px; margin:20px auto; padding:0 20px 40px; }}
+  .deck-bar {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:12px 24px; background:var(--s2s-espresso,#3a2e26); color:var(--s2s-paper,#fbf8f2); font-family:"JetBrains Mono",monospace; font-size:12px; }}
+  .deck-controls {{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }}
+  .deck-nav-links {{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-left:8px; padding-left:12px; border-left:1px solid rgba(251,248,242,0.22); }}
+  .deck-bar button {{ background:var(--s2s-rust,#9b4019); color:#fbf8f2; border:none; border-radius:4px; padding:6px 12px; font-family:"JetBrains Mono",monospace; font-size:11px; cursor:pointer; }}
+  .deck-bar a {{ color:#ece4d5; text-decoration:none; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; }}
+  .deck-bar a:hover {{ color:#fbf8f2; text-decoration:underline; text-underline-offset:4px; }}
+  .deck-bar a[aria-current="page"] {{ color:#e3b98f; font-weight:700; text-decoration:underline; text-underline-offset:4px; }}
+  .deck-stage {{ max-width:1120px; margin:20px auto 16px; padding:0 20px; }}
   .slide {{ display:none; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:10px; padding:30px 34px; min-height:610px; box-shadow:0 10px 28px rgba(58,46,38,0.08); }}
   .slide.active {{ display:block; }}
   .slide-kicker {{ font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; color:var(--s2s-rust,#9b4019); margin-bottom:8px; }}
@@ -344,25 +453,32 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
   .s-box h3 {{ margin:0 0 5px; font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; color:var(--s2s-espresso,#3a2e26); }}
   .s-box p {{ margin:0; font-size:14px; line-height:1.45; }}
   .slide-proof {{ margin-top:12px; padding:9px 14px; background:var(--s2s-sand,#ece4d5); border-radius:4px; font-size:13px; color:var(--s2s-espresso,#3a2e26); }}
-  .slide-takeaway, .slide-footer-bar {{ margin-top:10px; padding:10px 14px; background:var(--s2s-espresso,#3a2e26); color:var(--s2s-paper,#fbf8f2); border-radius:4px; font-size:13.5px; }}
+  .slide-takeaway {{ margin-top:10px; padding:11px 15px; background:var(--s2s-espresso,#3a2e26); color:var(--s2s-paper,#fbf8f2); border-radius:4px; font-size:14px; line-height:1.45; }}
   .slide-takeaway strong {{ color:var(--s2s-peach,#e3b98f); }}
   .speaker-note {{ display:none; margin-top:10px; padding:10px 14px; border:1px dashed var(--s2s-rust,#9b4019); border-radius:4px; font-size:13px; color:var(--s2s-muted,#54493f); background:var(--s2s-page,#f4ede1); }}
   body.show-notes .speaker-note {{ display:block; }}
+  .deck-colophon {{ max-width:1120px; margin:12px auto 32px; padding:12px 20px 0; border-top:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-muted,#54493f); }}
   @media print {{ .deck-bar {{ display:none; }} .slide {{ display:block !important; page-break-after:always; box-shadow:none; margin-bottom:16px; }} }}
 </style>
 </head>
 <body>
 <div class="deck-bar">
   <span id="counter">AI for Systems · Overview</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <div class="deck-controls">
     <button onclick="go(-1)">Prev</button>
     <button onclick="go(1)">Next</button>
     <button onclick="document.body.classList.toggle('show-notes')">Notes (N)</button>
-    <a href="whitepaper.html">Whitepaper</a>
-    <a href="index.html">Home</a>
+    <nav class="deck-nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html" aria-current="page">Keynote Deck</a>
+      <a href="landscape-deck.html">Market &amp; Startup Deck</a>
+      <a href="atlas.html">Atlas</a>
+    </nav>
   </div>
 </div>
 <main class="deck-stage">{"".join(slides)}</main>
+<footer class="deck-colophon">review_status: "draft_awaiting_meaning_review" · claims_allowed: false</footer>
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
   let cur = 0;
@@ -464,10 +580,10 @@ def render_derived_markdown(doc_title, doc_meta, sections):
 
 def render_landing_page(doc_title, doc_meta, sections, plates, labs):
     plate_cards = []
-    for idx, p in enumerate(plates, 1):
+    for path, caption in plates:
         plate_cards.append(
-            f'<figure class="s2s-plate"><img src="{html.escape(p)}" alt="Visual Diagram {idx}" loading="eager"/>'
-            f'<figcaption>Diagram {idx} · Visual overview of how software and hardware fit together</figcaption></figure>'
+            f'<figure class="s2s-plate"><img src="{html.escape(path)}" alt="{html.escape(caption)}" loading="eager"/>'
+            f'<figcaption>{html.escape(caption)}</figcaption></figure>'
         )
     plates_block = f'<section class="s2s-plates-grid">{"".join(plate_cards)}</section>' if plate_cards else ""
 
@@ -498,7 +614,9 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
   body {{ margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }}
   .s2s-wrap {{ max-width:1080px; margin:0 auto; padding:32px 24px 64px; }}
   .s2s-nav {{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }}
-  .s2s-nav a {{ color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; margin-left:14px; }}
+  .s2s-nav-links {{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }}
+  .s2s-nav a {{ color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; }}
+  .s2s-nav a[aria-current="page"] {{ color:var(--s2s-espresso,#3a2e26); font-weight:700; text-decoration:underline; text-underline-offset:4px; }}
   .s2s-hero {{ padding:34px 0 26px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }}
   .s2s-kicker {{ font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }}
   .s2s-hero h1 {{ font-family:"Fraunces",Georgia,serif; font-size:clamp(30px,4.5vw,48px); line-height:1.1; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }}
@@ -516,7 +634,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
   .s2s-plates-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:24px 0; }}
   .s2s-plate {{ margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }}
   .s2s-plate img {{ width:100%; height:180px; object-fit:cover; border-radius:4px; display:block; }}
-  .s2s-plate figcaption {{ font-size:12px; color:var(--s2s-muted,#54493f); margin-top:8px; }}
+  .s2s-plate figcaption {{ font-size:12.5px; line-height:1.42; color:var(--s2s-muted,#54493f); margin-top:8px; }}
   .s2s-mod-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:20px 0; }}
   .s2s-mod-card {{ display:block; text-decoration:none; color:inherit; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:18px 20px; transition:border-color 0.15s ease; }}
   .s2s-mod-card:hover {{ border-color:var(--s2s-rust,#9b4019); }}
@@ -528,11 +646,14 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
 </head>
 <body>
 <div class="s2s-wrap">
-  <nav class="s2s-nav">
+  <nav class="s2s-nav" aria-label="Primary">
     <span>PLAIN-ENGLISH GUIDE</span>
-    <div>
+    <div class="s2s-nav-links">
+      <a href="index.html" aria-current="page">Home</a>
       <a href="whitepaper.html">Whitepaper</a>
       <a href="deck.html">Keynote Deck</a>
+      <a href="landscape-deck.html">Market &amp; Startup Deck</a>
+      <a href="atlas.html">Atlas</a>
     </div>
   </nav>
   <header class="s2s-hero">
@@ -542,6 +663,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
     <div class="s2s-actions">
       <a class="s2s-btn s2s-btn-primary" href="whitepaper.html">Read Full Whitepaper</a>
       <a class="s2s-btn s2s-btn-dark" href="deck.html">Open Keynote Deck (Press N for Notes)</a>
+      <a class="s2s-btn s2s-btn-soft" href="landscape-deck.html">Market &amp; Startup Deck</a>
     </div>
   </header>
   <section class="s2s-primer">
