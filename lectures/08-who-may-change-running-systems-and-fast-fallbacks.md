@@ -3,7 +3,7 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Who May Change Running Systems and Fast Fallbacks
+# By the Time a Person Answers an Alert, a Bad Live Change Has Already Crashed the Service
 
 Putting AI inside live computer infrastructure is not an all-or-nothing choice. Teams do not pick between total human control and total AI control. Different layers of a computer system change at very different speeds. Mistakes at each layer also cause very different damage.
 
@@ -47,7 +47,7 @@ While the system waits during that delay, the backlog keeps piling up. Once the 
 
 Double the feedback delay, and peak backlog doubles. Clearing time also doubles. Total time spent breaking promised response speeds doubles right along with it.
 
-## Why do 2 seconds versus 60 seconds of switch delay change a live traffic spike?
+## Why Does Waiting for a Paged Engineer Let Request Queues Overflow Before Rollback Starts?
 
 Walk through a concrete step-by-step numerical example from our local verification script (`labs/lab08_revision_authority_guardrails.py`). The simulation runs for `300` seconds (`5` minutes) in 1-second steps. Normal traffic arrives at `85` requests per second.
 

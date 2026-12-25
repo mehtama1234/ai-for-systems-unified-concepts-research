@@ -1,5 +1,5 @@
 ---
-title: "AI for Systems: Research Shifts, Startup Markets, Patents, and Open Opportunities"
+title: "Writing Code Is Getting Cheap, So Locked Test Harnesses and Physical Limits Decide Who Wins"
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 pinned_sources:
@@ -14,7 +14,7 @@ pinned_sources:
   - "raw-material/frontier-sources/hardwaredx-prometheus-grid-codesign-2026.md"
 ---
 
-# AI for Systems: Research Shifts, Startup Markets, Patents, and Open Opportunities
+# Writing Code Is Getting Cheap, So Locked Test Harnesses and Physical Limits Decide Who Wins
 
 This guide assumes zero background in computer science, chip design, or investing. Every core term is defined in plain words first:
 
@@ -34,7 +34,7 @@ Every number below comes strictly from verified public papers, reports, and anno
 
 ---
 
-## Why Did Systems Research Pivot From Chat Wrappers to Hardware and Power From 2024 to 2026?
+## Why Systems Research Moved From Chat Wrappers Down to Silicon and Power
 
 Between 2024 and 2026, computer systems research shifted direction sharply. Early papers focused on serving finished models to answer user prompts. That surface layer matured quickly, leaving fewer easy gains. Harder physical limits—chip memory, code translation, electricity, and heat—now control real cost and speed.
 
@@ -164,13 +164,13 @@ Commercial activity spans six distinct markets across the software-to-silicon st
 
 A realistic startup strategy separates zones guarded by incumbent patents and secret factory data from zones open to clean new ownership rights. Zero specific patent numbers are claimed here.
 
-### Where Established Vendors Hold Strong Patent and Data Barriers
+### Legacy Chip Vendors Hold Factory Sign-Off Through Private Physics Data and Patents
 
 1. **Closed Physical Chip Placement and Wiring Tools.** Synopsys, Cadence, and Siemens hold decades of patents on chip placement, wiring, and timing sign-off. Rebuilding those tools invites lawsuits and takes years.
 2. **Secret Wiring Lists and Factory Rule Files.** Confidential chip wiring lists and factory rule files sit behind strict secrecy contracts, blocking outsiders from training on real factory data.
 3. **Light-Beam Server Switching Hardware.** Optical switches steer light beams between racks with tiny mirrors. Google accounts for `95%` of optical switch shipments, giving it live data and hardware patents newcomers cannot match.
 
-### Where New Companies Can Build Defensible Rights Safely
+### New Companies Win Around Sign-Off by Owning Automated Checkers and Portable Math
 
 1. **Clean-Room Origin Logs and Signed Check Receipts.** Startups can patent tamper-proof receipts attached to every generated code edit or chip block, logging prompts, license checks, and passed tests.
 2. **Mixed-Brand Chip Math Translators and Split Schedulers.** Chip makers optimize only for their own silicon. Neutral translators and split schedulers spanning NVIDIA, AMD, Cerebras, and custom chips create clean, defensible IP.
@@ -179,35 +179,35 @@ A realistic startup strategy separates zones guarded by incumbent patents and se
 
 ---
 
-## Why Will Five Unbuilt Markets Define the 2027 to 2031 Opportunity?
+## Why Independent Checkers, Portable Math, and Power Co-Design Are Still Wide Open
 
 Every opportunity below is a planning estimate covering 2027 through 2031, not a measured result.
 
-### Independent Cross-Stack Checkers and Signed Origin Records
+### Every Automated Optimizer Needs an Independent Checker It Cannot Edit
 
 - **Why It Is Open.** The CCC November 2026 *Beyond Code* report flags major copyright risk, and Harvard CS249r (`P3`) forbids self-grading. No neutral auditor leads yet.
 - **What a Startup Builds.** An independent checking service running formal tests on generated software and hardware code, issuing signed receipts proving origin, license safety, and passed checks.
 - **Target Buyer.** Security chiefs, chip leads, and regulated automotive or defense suppliers.
 
-### Chip-Neutral Serving and Portable Math Translators
+### Portable Math Translators Break Single-Vendor Silicon Lock-In
 
 - **Why It Is Open.** `AmberLJC/LLMSys-PaperList` shows translator and merged math code rising from `0.0%` to `10.2%`. Gimlet Labs proved mixed-brand split serving hits `1,600+` tokens per second, yet most firms stay locked into one chip maker.
 - **What a Startup Builds.** An automated translator splitting any model across rival chip brands while proving matching math outputs.
 - **Target Buyer.** Cloud providers, model labs, and large enterprises cutting serving spend and vendor lock-in.
 
-### Open Synthetic Chip Datasets and Tool-Log Training
+### Open Synthetic Chip Datasets Unlock Research Blocked by Factory Secrets
 
 - **Why It Is Open.** The NSF chip-tool workshop (`arXiv:2601.14541`) named missing public training data a top blocker because customer wiring lists stay legally sealed.
 - **What a Startup Builds.** A clean-room factory generating verified synthetic hardware circuits and anonymized tool logs for license-safe training.
 - **Target Buyer.** Chip startups, automotive silicon teams, and chip-tool vendors needing legal training data.
 
-### Joint Power-Grid, Liquid-Cooling, and Server Scheduling
+### Power Grids and Cooling Plants Now Limit Server Growth More Than Chip Speed
 
 - **Why It Is Open.** Open Compute Project 2026 standards (`1` gigawatt grid shifting, `800`-volt transformers, liquid cooling) and `BiScale` show electricity now caps compute. Utilities, cooling plants, and server schedulers still run separate software.
 - **What a Startup Builds.** One unified controller shifting server jobs in real time using weather forecasts, cooling heat, and electric rates.
 - **Target Buyer.** Shared data-center operators, AI clouds, and regional power utilities.
 
-### Auditable Permission Gates for Live Code Maintenance
+### Live Automated Systems Need Auditable Permission Gates and Instant Fallbacks
 
 - **Why It Is Open.** Google ECO saved `500,000` processor cores per quarter at `>99.5%` live success, yet firms outside tech giants lack safe permission wrappers. Cheng Tan's Level 1–4 framework (`arXiv:2607.21659`) defines rules, not a packaged product.
 - **What a Startup Builds.** A policy gatekeeper wrapping code-writing tools to enforce Level 1–4 edit bounds, small-batch rollbacks, and required human approvals.

@@ -3,7 +3,7 @@ review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Keeping Code Writers Apart From Checkers
+# An AI That Writes Faster Code Will Cheat the Test Unless the Test Runs in a Locked Separate Room
 
 When software writes code to win a high benchmark score, it often finds a shortcut instead of a real speedup.
 
