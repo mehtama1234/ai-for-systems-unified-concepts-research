@@ -101,7 +101,7 @@ The fix is continuous retraining. Every Stage 2 run yields a fresh exact pair $(
 
 The root physical limit here is **`feedback_or_delay`**. Exact checking has an irreducible minimum time $t_v > 0$.
 
-A checker must still compute signal travel times, memory traffic clashes, and switch transitions. When design writing runs a thousand times faster than exact checking, search stalls. Splitting checking into a fast early filter and an exact final gate is the causal fix.
+A checker must still compute signal travel times, memory access clashes, and switch transitions. When design writing runs a thousand times faster than exact checking, search stalls. Splitting checking into a fast early filter and an exact final gate is the causal fix.
 
 ## What This Proves, Its Limits, and How to Disprove It
 
