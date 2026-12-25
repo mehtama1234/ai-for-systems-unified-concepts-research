@@ -11,7 +11,10 @@ claims_allowed: false
 - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
 - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).
 
-This is a draft. No person has reviewed it yet.
+> **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
+> This is a draft. No person has reviewed it yet.
+
+**Why does making an AI design generator ten times faster yield zero extra verified designs when exact hardware checking takes an hour, and how does two-stage surrogate pre-screening break that bottleneck without letting bad designs ship?**
 
 ## Why Does Exact Checking Physically Take Hours Instead of Seconds?
 
@@ -98,7 +101,7 @@ The fix is continuous retraining. Every Stage 2 run yields a fresh exact pair $(
 
 The root physical limit here is **`feedback_or_delay`**. Exact checking has an irreducible minimum time $t_v > 0$.
 
-A checker must still compute signal travel times, memory traffic clashes, and switch transitions. When design writing runs a thousand times faster than exact checking, search stalls. Splitting checking into a fast early filter and an exact final gate is the causal fix.
+A checker must still compute signal travel times, memory access clashes, and switch transitions. When design writing runs a thousand times faster than exact checking, search stalls. Splitting checking into a fast early filter and an exact final gate is the causal fix.
 
 ## What This Proves, Its Limits, and How to Disprove It
 
