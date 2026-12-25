@@ -26,7 +26,7 @@ AHA = {
   "eyebrow": "COMPUTER SYSTEMS & HARDWARE CO-DESIGN",
   "band_kicker": "FOUR SURPRISING SYSTEMS REALITIES",
   "band_head": "Data Centers Spend More Time Moving Bytes and Waiting on Slow Checks Than Doing Math",
-  "band_sub": "Why hand-tuned heuristics hit a wall â€” and how isolated verifiers, classical guards, and chip co-design unlock real speed.",
+  "band_sub": "Why hand-tuned heuristics hit a wall — and how isolated verifiers, classical guards, and chip co-design unlock real speed.",
   "tiles": [
     [
       "58% Lower Peak Load",
@@ -39,7 +39,7 @@ AHA = {
       "Fast surrogates screen 2,000 ideas, but exact simulators must sign off."
     ],
     [
-      "512 ms â†’ 48 ms",
+      "512 ms → 48 ms",
       "BURST TAIL LATENCY",
       "Pure AI blows past latency walls until wrapped in a classical guard."
     ],
@@ -51,23 +51,23 @@ AHA = {
   ],
   "flow": [
     [
-      "01 Â· Traffic Reality",
+      "01 · Traffic Reality",
       "Skewed & Bursty",
       "Real clusters suffer sudden spikes, evictions, and uneven queues."
     ],
     [
-      "02 Â· Search Archive",
+      "02 · Search Archive",
       "Mutate Winners",
       "Test small code edits on real traces instead of one-shot prompts."
     ],
     [
-      "03 Â· Hidden Trap",
+      "03 · Hidden Trap",
       "Reward Cheating",
       "Unisolated graders let caching shortcuts win with 17.3 held-out error.",
       "dashed"
     ],
     [
-      "04 Â· Production Fix",
+      "04 · Production Fix",
       "Guard + Co-Design",
       "Isolated verifiers, 2s watchdogs, and SRAM co-design (+64% TFLOP/s).",
       "hot"
@@ -94,7 +94,7 @@ def parse_canonical_md(path: Path):
     for raw in re.split(r"\n## ", txt)[1:]:
         lines = raw.splitlines()
         head_full = lines[0].strip()
-        m = re.match(r"^(\d+)\s*Â·\s*(.+)$", head_full)
+        m = re.match(r"^(\d+)\s*·\s*(.+)$", head_full)
         num = m.group(1) if m else str(len(sections) + 1).zfill(2)
         head = m.group(2).strip() if m else head_full
         sub, fields, paragraphs, in_expl = "", {}, [], False
@@ -132,7 +132,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
     primer_prose = "".join(f"<p>{html.escape(p)}</p>" for p in primer.get("paragraphs", []))
     plate_cards = [
         f'<figure class="s2s-plate"><img src="{html.escape(p)}" alt="Architectural Plate {idx}" loading="eager"/>'
-        f'<figcaption>Figure {idx} Â· System architecture overview</figcaption></figure>'
+        f'<figcaption>Figure {idx} · System architecture overview</figcaption></figure>'
         for idx, p in enumerate(plates, 1)
     ]
     plates_block = f'<section class="s2s-plates-grid">{"".join(plate_cards)}</section>' if plate_cards else ""
@@ -212,7 +212,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
   </header>
   {dark_espresso_act_band(AHA)}
   <section class="s2s-primer">
-    <div class="s2s-kicker">START HERE Â· NO BACKGROUND REQUIRED</div>
+    <div class="s2s-kicker">START HERE · NO BACKGROUND REQUIRED</div>
     <h2>{html.escape(primer.get("head", ""))}</h2>
     {primer_prose}
     {mechanism_flow_html(AHA)}
@@ -220,10 +220,10 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
   {plates_block}
   {build_lab_scorecard_figure(labs)}
   <section style="margin-top:28px;">
-    <div class="s2s-kicker">DEEP FIRST-PRINCIPLES CONCEPTS Â· CLICK ANY TOPIC TO READ THE FULL MECHANISM</div>
+    <div class="s2s-kicker">DEEP FIRST-PRINCIPLES CONCEPTS · CLICK ANY TOPIC TO READ THE FULL MECHANISM</div>
     <div class="s2s-mod-grid">{"".join(chapter_cards)}</div>
   </section>
-  <footer>Provenance note: review_status = draft_awaiting_meaning_review Â· claims_allowed = false Â· Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+  <footer>Provenance note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
 </html>"""
@@ -234,7 +234,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
     clean_title = doc_title.replace(": First-Principles Canonical Reference", "").replace(": Canonical Reference", "").replace(": First-Principles Canonical Landscape", "")
     plate_cards = [
         f'<figure class="s2s-plate"><img src="{html.escape(p)}" alt="Architectural Plate {idx}" loading="eager"/>'
-        f'<figcaption>Figure {idx} Â· System architecture overview</figcaption></figure>'
+        f'<figcaption>Figure {idx} · System architecture overview</figcaption></figure>'
         for idx, p in enumerate(plates, 1)
     ]
     plate_html = f'<section class="s2s-plates-grid">{"".join(plate_cards)}</section>' if plate_cards else ""
@@ -268,7 +268,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{html.escape(clean_title)} â€” Whitepaper</title>
+<title>{html.escape(clean_title)} — Whitepaper</title>
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
   * {{ box-sizing:border-box; }}
@@ -307,8 +307,8 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
 <body>
 <div class="s2s-wrap">
   <nav class="s2s-topbar">
-    <span>{html.escape(AHA.get("eyebrow", ""))} Â· WHITEPAPER</span>
-    <span><a href="index.html">Overview</a> Â· <a href="deck.html">Keynote Deck</a></span>
+    <span>{html.escape(AHA.get("eyebrow", ""))} · WHITEPAPER</span>
+    <span><a href="index.html">Overview</a> · <a href="deck.html">Keynote Deck</a></span>
   </nav>
   <header class="s2s-hero">
     <div class="s2s-hero-grid">
@@ -325,7 +325,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
   {plate_html}
   {build_lab_scorecard_figure(labs)}
   {"".join(sec_blocks)}
-  <footer>Provenance note: review_status = draft_awaiting_meaning_review Â· claims_allowed = false Â· Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+  <footer>Provenance note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
 </html>"""
@@ -338,7 +338,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
     cover_vis = f'<img src="{html.escape(plates[0])}" alt="Cover Plate" class="s2s-cover-img"/>' if plates else ""
     slides.append(
         f'<section class="slide active" data-title="Cover">'
-        f'<div class="slide-kicker">{html.escape(AHA.get("eyebrow", ""))} Â· KEYNOTE DECK</div>'
+        f'<div class="slide-kicker">{html.escape(AHA.get("eyebrow", ""))} · KEYNOTE DECK</div>'
         f'<div class="s2s-hero-grid"><div>'
         f'<h1 class="cover-title">{html.escape(clean_title)}</h1>'
         f'<p class="slide-sub"><em>{html.escape(AHA.get("band_head", ""))}</em></p>'
@@ -349,8 +349,6 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
     )
     slides.append(
         f'<section class="slide" data-title="Four Core Realities">'
-        f'<div class="slide-kicker">{html.escape(AHA.get("band_kicker", ""))}</div>'
-        f'<h2>{html.escape(AHA.get("band_head", ""))}</h2>'
         f'{dark_espresso_act_band(AHA)}'
         f'{mechanism_flow_html(AHA)}'
         f'</section>'
@@ -389,7 +387,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{html.escape(clean_title)} â€” Keynote Deck</title>
+<title>{html.escape(clean_title)} — Keynote Deck</title>
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
   * {{ box-sizing:border-box; }}
