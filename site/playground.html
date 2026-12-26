@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI for Systems Unified — Interactive Lab</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+
+  :root {
+    --p2c-page:#f4ede1; --p2c-paper:#fbf8f2; --p2c-sand:#ece4d5; --p2c-line:#dccfba;
+    --p2c-ink:#211a16; --p2c-esp:#3a2e26; --p2c-esp-2:#4a3a2f; --p2c-mute:#54493f;
+    --p2c-rust:#9b4019; --p2c-peach:#e3b98f; --p2c-peach-deep:#d3a273; --p2c-tint:#f5e6d3;
+    --p2c-mid:#8f7d69; --p2c-on-dark:#f4ede1; --p2c-on-dark-mute:#c9b8a2;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--p2c-page); color:var(--p2c-ink); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:1100px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); }
+  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .s2s-nav a { color:var(--p2c-rust); text-decoration:none; font-weight:500; }
+  .s2s-nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s2s-nav a.s2s-nav-active { color:var(--p2c-esp); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:3px 9px; border-radius:999px; }
+
+  .s2s-hero { padding:26px 0 22px; border-bottom:2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,42px); line-height:1.12; margin:10px 0 10px; color:var(--p2c-esp); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute); margin:0; line-height:1.42; max-width:780px; }
+
+  .lab-grid { display:grid; grid-template-columns:minmax(285px,340px) minmax(0,1fr); gap:20px; margin-top:24px; align-items:start; }
+  .lab-panel { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:20px; }
+  .lab-panel-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; }
+  .lab-presets { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; }
+  .lab-btn { appearance:none; border-radius:6px; padding:10px 10px; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:500; cursor:pointer; transition:transform 0.1s ease, border-color 0.15s ease; text-align:center; }
+  .lab-btn:active { transform:translateY(1px); }
+  .lab-btn-fail { background:var(--p2c-tint); color:var(--p2c-rust); border:1.5px solid var(--p2c-rust); }
+  .lab-btn-fail:hover { background:var(--p2c-rust); color:var(--p2c-paper); }
+  .lab-btn-safe { background:var(--p2c-esp); color:var(--p2c-paper); border:1.5px solid var(--p2c-esp); }
+  .lab-btn-safe:hover { background:var(--p2c-esp-2); }
+
+  .lab-ctrl { padding:12px 0; border-top:1px solid var(--p2c-line); }
+  .lab-ctrl-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+  .lab-ctrl label { font-size:14px; font-weight:500; color:var(--p2c-esp); }
+  .lab-val { font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:500; color:var(--p2c-rust); background:var(--p2c-sand); padding:2px 7px; border-radius:4px; font-variant-numeric:tabular-nums; }
+  .lab-ctrl input[type="range"] { width:100%; accent-color:var(--p2c-rust); cursor:pointer; height:22px; margin:2px 0; }
+  .lab-scale { display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-mute); }
+  .lab-hint { margin:6px 0 0; font-size:12.5px; color:var(--p2c-mute); line-height:1.4; }
+
+  .lab-legend { display:flex; flex-wrap:wrap; gap:10px 18px; margin-bottom:12px; font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-ink); }
+  .lab-leg-item { display:inline-flex; align-items:center; gap:7px; }
+  .lab-swatch-esp { width:20px; height:3px; background:var(--p2c-esp); border-radius:2px; display:inline-block; }
+  .lab-swatch-rust { width:20px; height:0; border-top:3px dashed var(--p2c-rust); display:inline-block; }
+
+  .lab-svg-box { background:var(--p2c-page); border:1px solid var(--p2c-line); border-radius:8px; padding:10px 8px 6px; }
+  .lab-svg-box svg { display:block; width:100%; height:auto; }
+
+  .lab-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+  .lab-kpi { background:var(--p2c-sand); border:1px solid var(--p2c-line); border-radius:8px; padding:11px 13px; }
+  .lab-kpi-lbl { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); display:block; }
+  .lab-kpi-num { font-family:"Fraunces",Georgia,serif; font-size:22px; line-height:1.2; color:var(--p2c-esp); display:block; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .lab-kpi-num.is-rust { color:var(--p2c-rust); }
+
+  .lab-diag { margin-top:14px; padding:15px 18px; border-radius:8px; border:1px solid var(--p2c-line); border-left:4px solid var(--p2c-esp); background:var(--p2c-sand); }
+  .lab-diag.is-warn { border-left-color:var(--p2c-rust); background:var(--p2c-tint); }
+  .lab-diag-tag { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--p2c-esp); font-weight:500; }
+  .lab-diag.is-warn .lab-diag-tag { color:var(--p2c-rust); }
+  .lab-diag h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:19px; margin:4px 0 6px; color:var(--p2c-ink); line-height:1.25; }
+  .lab-diag p { margin:0; font-size:14.5px; color:var(--p2c-ink); line-height:1.5; }
+
+  .s2s-act-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:10px; padding:24px 28px; margin:28px 0 0; border:1px solid var(--p2c-esp-2); }
+  .s2s-act-band .s2s-kicker { color:var(--p2c-peach); }
+  .s2s-act-band h2 { font-family:"Fraunces",Georgia,serif; color:var(--p2c-on-dark); margin:6px 0 14px; font-size:22px; font-weight:400; line-height:1.25; }
+  .s2s-act-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .s2s-act-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.3); border-radius:8px; padding:14px 16px; }
+  .s2s-act-tile .big { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-peach); line-height:1.2; display:block; margin-bottom:6px; }
+  .s2s-act-tile small { display:block; font-size:13.5px; color:var(--p2c-on-dark-mute); line-height:1.45; }
+
+  footer { margin-top:32px; padding-top:14px; border-top:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute); line-height:1.55; }
+
+  @media (max-width:860px) {
+    .lab-grid { grid-template-columns:1fr; }
+    .lab-kpis { grid-template-columns:1fr; }
+    .s2s-wrap { padding:20px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav">
+    <span>COMPUTER SYSTEMS &amp; HARDWARE CO-DESIGN</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html" class="s2s-nav-active" aria-current="page">Interactive Lab</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">FIRST-PRINCIPLES INTERACTIVE LAB · [INTERACTIVE ILLUSTRATION]</div>
+    <h1>Chip Wire Wall &amp; Worst-Case Wait Simulator</h1>
+    <p class="s2s-sub"><em>Move the three physical controls to see why fast-looking unchecked settings stall during peak traffic while memory-aware checked rules stay steady.</em></p>
+  </header>
+
+  <main class="lab-grid">
+    <section class="lab-panel" aria-label="Simulator Controls">
+      <div class="lab-panel-head">
+        <span class="s2s-kicker">PHYSICAL CONTROLS</span>
+      </div>
+      <div class="lab-presets">
+        <button type="button" class="lab-btn lab-btn-fail" id="btn-fail">Show Failure Mode</button>
+        <button type="button" class="lab-btn lab-btn-safe" id="btn-safe">Show Safe Fix</button>
+      </div>
+
+      <div class="lab-ctrl">
+        <div class="lab-ctrl-top">
+          <label for="s-wire">Memory Wire Speed</label>
+          <span class="lab-val" id="v-wire">4.5x</span>
+        </div>
+        <input id="s-wire" type="range" min="1" max="10" step="0.5" value="4.5"/>
+        <div class="lab-scale"><span>1x narrow</span><span>10x wide</span></div>
+        <p class="lab-hint">How fast data travels from main memory to the chip math units.</p>
+      </div>
+
+      <div class="lab-ctrl">
+        <div class="lab-ctrl-top">
+          <label for="s-batch">Batch Size</label>
+          <span class="lab-val" id="v-batch">16 jobs</span>
+        </div>
+        <input id="s-batch" type="range" min="1" max="64" step="1" value="16"/>
+        <div class="lab-scale"><span>1 job</span><span>64 jobs</span></div>
+        <p class="lab-hint">Packing too many requests together stretches worst-case waiting time when wires fill up.</p>
+      </div>
+
+      <div class="lab-ctrl">
+        <div class="lab-ctrl-top">
+          <label for="s-gate">Outside Check-Gate Rigor</label>
+          <span class="lab-val" id="v-gate">75%</span>
+        </div>
+        <input id="s-gate" type="range" min="0" max="100" step="5" value="75"/>
+        <div class="lab-scale"><span>0% open</span><span>100% sealed</span></div>
+        <p class="lab-hint">How strictly every code edit is tested on burst traffic inside a sealed box before shipping.</p>
+      </div>
+    </section>
+
+    <section class="lab-panel" aria-label="Live Simulation Chart">
+      <div class="lab-panel-head">
+        <span class="s2s-kicker">LIVE RESPONSE ACROSS TRAFFIC LOAD</span>
+        <span class="s2s-kicker" style="color:var(--p2c-mute);">HIGHER SCORE = FASTER &amp; STEADIER</span>
+      </div>
+      <div class="lab-legend">
+        <span class="lab-leg-item"><i class="lab-swatch-esp"></i>Memory-Aware Checked Reliability</span>
+        <span class="lab-leg-item"><i class="lab-swatch-rust"></i>Naive Unchecked Speed</span>
+      </div>
+
+      <div class="lab-svg-box">
+        <svg id="sim-svg" viewBox="0 0 640 280" width="100%" role="img" aria-label="Dual-line chart comparing memory-aware checked reliability against naive unchecked speed across traffic load">
+          <rect x="64" y="24" width="552" height="206" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <g id="grid-lines" stroke="#ece4d5" stroke-width="1"></g>
+          <path id="gap-area" fill="#f5e6d3" fill-opacity="0.65"/>
+          <path id="line-naive" fill="none" stroke="#9b4019" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="line-safe" fill="none" stroke="#3a2e26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="dot-naive" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+          <circle id="dot-safe" r="4.5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.5"/>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">
+            <text x="56" y="28" text-anchor="end">100</text>
+            <text x="56" y="79" text-anchor="end">75</text>
+            <text x="56" y="131" text-anchor="end">50</text>
+            <text x="56" y="182" text-anchor="end">25</text>
+            <text x="56" y="234" text-anchor="end">0</text>
+            <text x="64" y="250" text-anchor="middle">10%</text>
+            <text x="202" y="250" text-anchor="middle">33%</text>
+            <text x="340" y="250" text-anchor="middle">55%</text>
+            <text x="478" y="250" text-anchor="middle">78%</text>
+            <text x="616" y="250" text-anchor="middle">100%</text>
+            <text x="340" y="271" text-anchor="middle" font-weight="500" fill="#3a2e26">TRAFFIC LOAD (% OF PEAK BURST)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="lab-kpis">
+        <div class="lab-kpi">
+          <span class="lab-kpi-lbl">Checked Score at Peak</span>
+          <span class="lab-kpi-num" id="kpi-safe">82 / 100</span>
+        </div>
+        <div class="lab-kpi">
+          <span class="lab-kpi-lbl">Unchecked Score at Peak</span>
+          <span class="lab-kpi-num is-rust" id="kpi-naive">34 / 100</span>
+        </div>
+        <div class="lab-kpi">
+          <span class="lab-kpi-lbl">Worst-Case Wait Gap</span>
+          <span class="lab-kpi-num" id="kpi-wait">48 ms vs 245 ms</span>
+        </div>
+      </div>
+
+      <div class="lab-diag" id="diag-box">
+        <div class="lab-diag-tag" id="diag-tag">LIVE DIAGNOSIS</div>
+        <h2 id="diag-title">Loading diagnosis...</h2>
+        <p id="diag-body"></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="s2s-act-band" aria-label="First-Principles Takeaway">
+    <div class="s2s-kicker">WHY THESE CURVES SEPARATE</div>
+    <h2>Calm Averages Hide the Wire Wall Until Traffic Spikes</h2>
+    <div class="s2s-act-grid">
+      <div class="s2s-act-tile">
+        <span class="big">Memory Wires Fill First</span>
+        <small>When data movement hits the wire ceiling, larger batches pile up in waiting queues instead of finishing faster.</small>
+      </div>
+      <div class="s2s-act-tile">
+        <span class="big">Unchecked Edits Break on Spikes</span>
+        <small>A code change tuned on calm days looks quick at 20% load, then drops live requests when a real burst arrives.</small>
+      </div>
+      <div class="s2s-act-tile">
+        <span class="big">Sealed Gates Keep Worst-Case Low</span>
+        <small>Sizing chunks to chip memory and gating every edit against burst replays keeps peak wait times bounded.</small>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">AI for Systems</span><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition &amp; Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models &amp; Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI &amp; Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models &amp; Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Source Tracking note: review_status: "draft_awaiting_meaning_review" · claims_allowed: false · [Interactive Illustration] — Curves are simplified mathematical illustrations of first-principles mechanisms, not published lab measurements.</footer>
+</div>
+
+<script>
+(function() {
+  var X0 = 64, X1 = 616, Y0 = 24, Y1 = 230;
+  var gridG = document.getElementById("grid-lines");
+  for (var i = 1; i <= 3; i++) {
+    var gy = Y0 + (Y1 - Y0) * (i / 4);
+    var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", X0); line.setAttribute("x2", X1);
+    line.setAttribute("y1", gy.toFixed(1)); line.setAttribute("y2", gy.toFixed(1));
+    gridG.appendChild(line);
+  }
+  for (var j = 1; j <= 3; j++) {
+    var gx = X0 + (X1 - X0) * (j / 4);
+    var vline = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    vline.setAttribute("x1", gx.toFixed(1)); vline.setAttribute("x2", gx.toFixed(1));
+    vline.setAttribute("y1", Y0); vline.setAttribute("y2", Y1);
+    gridG.appendChild(vline);
+  }
+
+  var sWire = document.getElementById("s-wire");
+  var sBatch = document.getElementById("s-batch");
+  var sGate = document.getElementById("s-gate");
+  var vWire = document.getElementById("v-wire");
+  var vBatch = document.getElementById("v-batch");
+  var vGate = document.getElementById("v-gate");
+  var pathNaive = document.getElementById("line-naive");
+  var pathSafe = document.getElementById("line-safe");
+  var gapArea = document.getElementById("gap-area");
+  var dotNaive = document.getElementById("dot-naive");
+  var dotSafe = document.getElementById("dot-safe");
+  var kpiSafe = document.getElementById("kpi-safe");
+  var kpiNaive = document.getElementById("kpi-naive");
+  var kpiWait = document.getElementById("kpi-wait");
+  var diagBox = document.getElementById("diag-box");
+  var diagTag = document.getElementById("diag-tag");
+  var diagTitle = document.getElementById("diag-title");
+  var diagBody = document.getElementById("diag-body");
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function sx(t) { return X0 + (X1 - X0) * t; }
+  function sy(val) { return Y1 - (Y1 - Y0) * (clamp(val, 0, 100) / 100); }
+
+  function render() {
+    var wire = parseFloat(sWire.value);
+    var batch = parseInt(sBatch.value, 10);
+    var gate = parseInt(sGate.value, 10);
+
+    vWire.textContent = wire.toFixed(1) + "x";
+    vBatch.textContent = batch + (batch === 1 ? " job" : " jobs");
+    vGate.textContent = gate + "%";
+
+    var steps = 18;
+    var ptsSafe = [];
+    var ptsNaive = [];
+    var endSafe = 0, endNaive = 0;
+
+    for (var k = 0; k <= steps; k++) {
+      var t = k / steps; // 0 => 10% load, 1 => 100% load
+      var load = 0.1 + 0.9 * t;
+
+      // Naive unchecked curve: looks fast early when batch is big, then hits wire wall + burst bugs
+      var naiveBase = 64 + wire * 2.4 + Math.min(14, Math.log(batch + 1) * 3.4);
+      var wireCrowd = Math.pow(load, 2.2) * (12 + batch * 0.85) / (0.35 + wire * 0.14);
+      var uncheckedRisk = Math.pow(load, 1.8) * (100 - gate) * 0.34;
+      var naiveScore = clamp(naiveBase - wireCrowd - uncheckedRisk, 6, 97);
+
+      // Memory-aware checked curve: sizes chunks to wire speed, caps queue buildup, relies on check gate
+      var gateFactor = 0.48 + 0.52 * (gate / 100);
+      var batchBalance = batch <= 24 ? (batch / 24) * 6 : Math.max(-8, 6 - (batch - 24) * 0.32);
+      var safeBase = (58 + wire * 3.1 + batchBalance) * gateFactor + 14;
+      var safeCrowd = Math.pow(load, 2.0) * (4.5 + Math.max(0, batch - 20) * 0.22) / (0.65 + wire * 0.18);
+      var safeScore = clamp(safeBase - safeCrowd, 12, 96);
+
+      ptsSafe.push([sx(t), sy(safeScore)]);
+      ptsNaive.push([sx(t), sy(naiveScore)]);
+      if (k === steps) { endSafe = safeScore; endNaive = naiveScore; }
+    }
+
+    var dSafe = ptsSafe.map(function(p, idx) { return (idx === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var dNaive = ptsNaive.map(function(p, idx) { return (idx === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var revNaive = ptsNaive.slice().reverse().map(function(p) { return "L" + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    pathSafe.setAttribute("d", dSafe);
+    pathNaive.setAttribute("d", dNaive);
+    gapArea.setAttribute("d", dSafe + " " + revNaive + " Z");
+
+    var lastS = ptsSafe[ptsSafe.length - 1];
+    var lastN = ptsNaive[ptsNaive.length - 1];
+    dotSafe.setAttribute("cx", lastS[0].toFixed(1)); dotSafe.setAttribute("cy", lastS[1].toFixed(1));
+    dotNaive.setAttribute("cx", lastN[0].toFixed(1)); dotNaive.setAttribute("cy", lastN[1].toFixed(1));
+
+    var safeWaitMs = Math.round(18 + (100 - endSafe) * 1.9);
+    var naiveWaitMs = Math.round(22 + (100 - endNaive) * 4.2);
+
+    kpiSafe.textContent = Math.round(endSafe) + " / 100";
+    kpiNaive.textContent = Math.round(endNaive) + " / 100";
+    kpiWait.textContent = safeWaitMs + " ms vs " + naiveWaitMs + " ms";
+
+    if (gate < 40 || (wire <= 3 && batch >= 36)) {
+      diagBox.className = "lab-diag is-warn";
+      diagTag.textContent = "FAILURE WARNING · WIRE WALL & UNCHECKED BURST RISK";
+      diagTitle.textContent = "Oversized batches and weak check gates collapse when traffic spikes.";
+      diagBody.textContent = "At low load the unchecked line looks fine, then stalls sharply as memory wires fill up (peak score " + Math.round(endNaive) + "/100, ~" + naiveWaitMs + " ms wait). Narrow the batch size or raise outside check-gate rigor above 70% to keep peak waits bounded.";
+    } else if (endSafe >= 76 && endSafe - endNaive >= 14) {
+      diagBox.className = "lab-diag";
+      diagTag.textContent = "SAFE REGIME · MEMORY-AWARE & CHECKED";
+      diagTitle.textContent = "Matched batch sizing and sealed check gates hold steady at peak load.";
+      diagBody.textContent = "The memory-aware checked system holds " + Math.round(endSafe) + "/100 at full burst load (~" + safeWaitMs + " ms worst-case wait), outlasting the unchecked baseline by " + Math.round(endSafe - endNaive) + " points when queues fill.";
+    } else {
+      diagBox.className = "lab-diag";
+      diagTag.textContent = "TRANSITION ZONE · WATCH QUEUE BUILDUP";
+      diagTitle.textContent = "Moderate settings keep traffic moving, but heavier bursts narrow your margin.";
+      diagBody.textContent = "Checked reliability ends at " + Math.round(endSafe) + "/100 versus " + Math.round(endNaive) + "/100 unchecked. Widening memory wires or tightening the outside check gate widens the safety cushion at peak load.";
+    }
+  }
+
+  sWire.addEventListener("input", render);
+  sBatch.addEventListener("input", render);
+  sGate.addEventListener("input", render);
+
+  document.getElementById("btn-fail").addEventListener("click", function() {
+    sWire.value = "2"; sBatch.value = "56"; sGate.value = "10"; render();
+  });
+  document.getElementById("btn-safe").addEventListener("click", function() {
+    sWire.value = "7.5"; sBatch.value = "16"; sGate.value = "90"; render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
