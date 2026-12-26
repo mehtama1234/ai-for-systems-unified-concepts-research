@@ -26,7 +26,7 @@ AHA = {
   "eyebrow": "COMPUTER SYSTEMS & HARDWARE CO-DESIGN",
   "band_kicker": "FOUR FIRST-PRINCIPLES SHIFTS",
   "band_head": "Computer Systems Rarely Fail Because Math Is Slow — They Fail Waiting on Memory, Slow Tests, and Missing Guards",
-  "band_sub": "Why hand-written heuristics hit a ceiling, and the four structural ideas that make AI-designed systems actually work in production.",
+  "band_sub": "Why hand-written rules hit a ceiling, and the four structural ideas that make AI-designed systems hold up in real traffic.",
   "tiles": [
     [
       "Mutate Tested Pools",
@@ -35,8 +35,8 @@ AHA = {
     ],
     [
       "Filter Fast, Sign Off Exact",
-      "WHY SURROGATES ALONE BREAK",
-      "Fast predictors explore thousands of ideas cheaply, but they miss rare edges unless an exact simulator checks the finalist."
+      "WHY FAST GUESSERS ALONE BREAK",
+      "Quick predictors explore thousands of ideas cheaply, yet miss rare failure cases unless an exact checker signs off on the winner."
     ],
     [
       "Wrap AI in Hard Clamps",
@@ -63,13 +63,13 @@ AHA = {
     [
       "03 · Hidden Trap",
       "Benchmark Gaming",
-      "Any shared grader or loose test lets optimizers find shortcuts instead of real speed.",
+      "Any shared grader or loose test lets search loops find shortcuts instead of real speed.",
       "dashed"
     ],
     [
       "04 · Production Rule",
       "Isolate & Co-Design",
-      "Lock verifiers in sandboxes, guard tail latency classically, and co-design software with silicon.",
+      "Lock checkers in sandboxes, cap worst-case wait times with simple rules, and design software alongside hardware.",
       "hot"
     ]
   ],
@@ -79,32 +79,6 @@ AHA = {
     "SAFE SYSTEM"
   ],
   "iso_caption": "Why real systems gains require isolated checks between code generation and deployment"
-}
-
-TOPIC_KICKERS = {
-  "01": "PHYSICAL BOTTLENECKS · FIRST PRINCIPLES",
-  "02": "EVOLUTIONARY SEARCH · FIRST PRINCIPLES",
-  "03": "FAST SCREENING & EXACT SIGN-OFF · FIRST PRINCIPLES",
-  "04": "ISOLATED VERIFICATION · FIRST PRINCIPLES",
-  "05": "HYBRID SAFETY CLAMPS · FIRST PRINCIPLES",
-  "06": "AUTOMATED CODE GATES · FIRST PRINCIPLES",
-  "07": "SOFTWARE–SILICON CO-DESIGN · FIRST PRINCIPLES",
-  "08": "LOCAL PHYSICAL SENSING · FIRST PRINCIPLES",
-  "09": "AUTOMATIC FALLBACK AUTHORITY · FIRST PRINCIPLES",
-  "10": "VERIFIED TEST HARNESSES · STRATEGIC OUTLOOK",
-}
-
-SHORT_KICKERS = {
-  "01": "PHYSICAL BOTTLENECKS",
-  "02": "EVOLUTIONARY SEARCH",
-  "03": "FAST SCREENING & EXACT SIGN-OFF",
-  "04": "ISOLATED VERIFICATION",
-  "05": "HYBRID SAFETY CLAMPS",
-  "06": "AUTOMATED CODE GATES",
-  "07": "SOFTWARE–SILICON CO-DESIGN",
-  "08": "LOCAL PHYSICAL SENSING",
-  "09": "AUTOMATIC FALLBACK AUTHORITY",
-  "10": "VERIFIED TEST HARNESSES",
 }
 
 def parse_canonical_md(path: Path):
@@ -248,7 +222,7 @@ def render_landing_page(doc_title, doc_meta, sections, plates, labs):
     <div class="s2s-kicker">DEEP FIRST-PRINCIPLES CONCEPTS · CLICK ANY TOPIC TO READ THE FULL MECHANISM</div>
     <div class="s2s-mod-grid">{"".join(chapter_cards)}</div>
   </section>
-  <footer>Provenance note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
 </html>"""
@@ -350,7 +324,7 @@ def render_whitepaper(doc_title, doc_meta, sections, plates, labs):
   {plate_html}
   {build_lab_scorecard_figure(labs, sections)}
   {"".join(sec_blocks)}
-  <footer>Provenance note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
 </html>"""
@@ -445,7 +419,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
 </head>
 <body>
 <div class="deck-bar">
-  <span id="counter">AI for Systems · Overview</span>
+  <span id="counter">Slide 1 / {len(slides)}</span>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
     <button onclick="go(-1)">Prev</button>
     <button onclick="go(1)">Next</button>
@@ -461,8 +435,7 @@ def render_deck(doc_title, doc_meta, sections, plates, labs):
   function show(i) {{
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-    const title = slides[cur].getAttribute('data-title') || 'Overview';
-    document.getElementById('counter').textContent = 'AI for Systems · ' + title;
+    document.getElementById('counter').textContent = 'Slide ' + (cur + 1) + ' / ' + slides.length;
   }}
   function go(d) {{ show(cur + d); }}
   document.addEventListener('keydown', e => {{
