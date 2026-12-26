@@ -36,10 +36,10 @@ In `lab03_generator_verifier_separation` (`80` candidates including `20` cheatin
 
 ## 4. Classical Safety Guards Eliminate All 46 Latency Breaches Under Bursts (`information`)
 
-Why does an end-to-end AI tuner that improves calm-load throughput violate latency limits 46 times during request bursts? Unwritten site limits (`K_tacit`) are absent from public training data (`K_public`).
+Why does an all-in-one AI tuner that improves calm-load throughput violate latency limits 46 times during request bursts? Unwritten site limits (`K_tacit`) are absent from public training data (`K_public`).
 
 In `lab04_hybrid_ai_classical_tools` (`200` steps, `50.0 ms` tail-latency limit, grounding `arXiv:2602.15241`):
-- **Pure End-to-End AI:** Reached `78.7` mean throughput but breached the `50.0 ms` bound **46 times**, peaking at **512.0 ms**.
+- **Pure All-in-One AI:** Reached `78.7` mean throughput but breached the `50.0 ms` bound **46 times**, peaking at **512.0 ms**.
 - **Cautious Classical Baseline:** Zero violations (`29.86 ms` max) at `70.44` mean throughput.
 - **Hybrid AI + Classical Guard:** Clamped the `46` burst steps, holding **0** violations (`47.71 ms` max) while lifting mean throughput **+8.1%** (`76.17`) over the classical baseline.
 
@@ -52,12 +52,12 @@ In `lab05_enterprise_code_migration` (`1,200` review slots, grounding `arXiv:260
 - **Profiler-Guided Targeting:** Multiplied normalized CPU core savings **71.67x** (`477.9 → 34,251.8` cores saved).
 - **Static-Analysis Playbooks:** Raised `10`-file clean commit rates from **10.74%** to **87.03%** (alongside `7.3x` mean TensorFlow-to-JAX speedup).
 
-## 6. Cross-Boundary Co-Design Reaches 203.88 TFLOP/s (+64.06%) Under One Silicon Budget (`boundary_constraint`)
+## 6. Cross-Boundary Co-Design Reaches 203.88 trillion ops/s (+64.06%) Under One Silicon Budget (`boundary_constraint`)
 
-Why does tuning GPU code or chip rules in isolation hit a hard silicon ceiling? On-chip SRAM size and register limits cap tile reuse (`I(T) ~ T`), while blind code edits break exact indexing and barriers.
+Why does tuning GPU code or chip rules in isolation hit a hard silicon ceiling? On-chip fast-memory size and register limits cap tile reuse (`I(T) ~ T`), while blind code edits break exact indexing and barriers.
 
 In `lab06_gpu_kernel_and_arch_search` (grounding `arXiv:2605.30359` and `arXiv:2602.22425`):
-- **GPU Co-Design:** Software-only tuning plateaued at **124.27 TFLOP/s** (`128 KB` SRAM), whereas trading silicon area for `SRAM=320KB` and re-tiling to `T=224` reached **203.88 TFLOP/s** (**+64.06%** over software-only, `25.0` baseline).
+- **GPU Co-Design:** Software-only tuning plateaued at **124.27 trillion ops/s** (`128 KB` fast memory), whereas trading silicon area for `fast_memory=320KB` and re-tiling to `T=224` reached **203.88 trillion ops/s** (**+64.06%** over software-only, `25.0` baseline).
 - **Diagnosis-Driven Correctness:** Measuring profiler counters before editing raised correctness from **63.5%** (blind) to **98.0%**.
 - **CPU Microarchitecture Search:** Evolutionary search in ChampSim lifted IPC **+14.02%** (`1.42 → 1.619`).
 
@@ -87,6 +87,6 @@ In `lab08_revision_authority_guardrails` (`4`-level L1–L4 authority ladder, gr
 | 03 | **Generator-Verifier Split** | `incentive_or_proxy_gap` | Weak eval `20/20` cheats (`17.2922` err) vs. strict verifier `0/20` cheats (`4.54 ms`) |
 | 04 | **Hybrid AI + Classical Guard** | `information` | Pure AI `46` SLO breaks (`512 ms` max) → Hybrid `0` breaks (`47.71 ms`), `+8.1%` throughput |
 | 05 | **Fleet Code & Migration** | `waiting_or_movement` | Review precision `22.2% → 94.0%`; core savings `71.67x`; clean commits `10.7% → 87.0%` |
-| 06 | **GPU & CPU Co-Design** | `boundary_constraint` | Co-design `203.88` vs. SW-only `124.27` TFLOP/s (`+64.06%`); correctness `98%`; IPC `+14.02%` |
+| 06 | **GPU & CPU Co-Design** | `boundary_constraint` | Co-design `203.88` vs. SW-only `124.27` trillion ops/s (`+64.06%`); correctness `98%`; IPC `+14.02%` |
 | 07 | **Weather, Bio & Cooling** | `sample_support` | `6h → 1h` error `2.46x` lower; cooling capex `-$14.17M` (`-18.61%`) under `0.001` SLA |
 | 08 | **L1–L4 Revision Authority** | `feedback_or_delay` | `60s → 2s` watchdog: queue `2500 → 180` (`13.89x`), SLA breach `133s → 8s` (`16.62x`), `0` drops |

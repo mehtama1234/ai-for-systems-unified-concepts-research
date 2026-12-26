@@ -93,7 +93,7 @@ WEEKS = [
                 "It is written for readers who have never programmed a graphics chip. "
                 "You will leave knowing where the limit sits and how a search that reads its own error reports stays correct.",
      "figure": {"panel": "Work done per second", "chart": {
-         "type": "bars", "title": "Trillions of arithmetic steps per second (TFLOP/s), four ways of tuning",
+         "type": "bars", "title": "Trillions of arithmetic steps per second (trillion ops/s), four ways of tuning",
          "desc": "Lab 6 simulation. Starting point: 25.0. Chip changes only: 25.0. Program changes only: 124.27. Both tuned together: 203.88.",
          "items": [{"label": "Starting point", "value": 25.0}, {"label": "Chip changes only", "value": 25.0}, {"label": "Program changes only", "value": 124.27},
                    {"label": "Program and chip tuned together", "value": 203.88, "em": True}]},

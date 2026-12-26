@@ -26,7 +26,7 @@ These layers set hard limits on each other. In the past, two groups worked apart
 
 Tuning one layer alone hits a ceiling.
 
-- A **GPU (graphics processing unit)** is a chip that does many calculations at once. A GPU compute routine writer cannot go past three limits fixed by the chip. The first is the size of **SRAM (static random-access memory)**, the small fast memory on the chip itself. The second is the size of the **register file**, the tiny set of storage slots each worker on the chip uses. The third is **memory bandwidth**, how many bytes per second can flow from the large memory outside the chip.
+- A **GPU (graphics processing unit)** is a chip that does many calculations at once. A GPU compute routine writer cannot go past three limits fixed by the chip. The first is the size of **on-chip fast memory (static random-access memory)**, the small fast memory on the chip itself. The second is the size of the **register file**, the tiny set of storage slots each worker on the chip uses. The third is **memory bandwidth**, how many bytes per second can flow from the large memory outside the chip.
 - A **CPU (central processing unit)** is the general-purpose chip in every computer. A CPU designer may improve three parts. **Branch prediction** guesses which way a program will go at a choice point. **Cache replacement** decides which data to drop from fast memory when it is full. **Hardware prefetching** fetches data before the program asks for it. None of these can recover lost **instruction-level parallelism** if the compiler orders memory reads badly. Instruction-level parallelism means the chip running several instructions at the same moment.
 
 Recent **agentic** systems work on both layers and on the line between them. An agentic system is an AI program that takes steps on its own: it writes code, runs tools, reads results, and tries again. Two methods stand out.
@@ -44,19 +44,19 @@ The **operational intensity** is $I = W / Q$ (FLOPs/byte). In words: how many ar
 
 The highest speed the compute routine can reach is capped, as shown below.
 
-$$P_{\text{att}} = \min\!\left(P_{\text{peak}},\; I \cdot B_{\text{HBM}}\right)$$
+$$P_{\text{att}} = \min\!\left(P_{\text{peak}},\; I \cdot B_{\text{mem}}\right)$$
 
-In words: the reachable speed $P_{\text{att}}$ is the smaller of two numbers. $P_{\text{peak}}$ is the most arithmetic the chip can do per second. $B_{\text{HBM}}$ is how many bytes per second the outside memory can deliver. **HBM (high-bandwidth memory)** is the kind of outside memory used on AI chips. $I \cdot B_{\text{HBM}}$ is how much arithmetic per second the memory can keep fed. This cap is called the **roofline** limit.
+In words: the reachable speed $P_{\text{att}}$ is the smaller of two numbers. $P_{\text{peak}}$ is the most arithmetic the chip can do per second. $B_{\text{mem}}$ is how many bytes per second the outside memory can deliver. **off-chip main memory (high-bandwidth memory)** is the kind of outside memory used on AI chips. $I \cdot B_{\text{mem}}$ is how much arithmetic per second the memory can keep fed. This cap is called the **roofline** limit.
 
 So a compute routine that moves many bytes per step waits on memory. A compute routine that reuses each byte many times waits on arithmetic.
 
-**Tiling** raises operational intensity. Tiling splits a large table of numbers into small square blocks, called **tiles**. Each tile is loaded into on-chip SRAM once and reused many times. This is used for matrix multiplication and for **attention**, a core step in modern AI language models.
+**Tiling** raises operational intensity. Tiling splits a large table of numbers into small square blocks, called **tiles**. Each tile is loaded into on-chip on-chip fast memory once and reused many times. This is used for matrix multiplication and for **attention**, a core step in modern AI language models.
 
 With tile size $T$, intensity grows roughly in step with $T$: $I(T) \propto T$. In words: double the tile side and you roughly double the reuse of each byte.
 
-But the tile must fit. It must fit in on-chip shared memory $C_{\text{SRAM}}$. Its working values must fit in each worker's register file $R_{\text{max}}$, as shown below.
+But the tile must fit. It must fit in on-chip shared memory $C_{\text{fast}}$. Its working values must fit in each worker's register file $R_{\text{max}}$, as shown below.
 
-$$c_1 T^2 \cdot s_{\text{elem}} \le C_{\text{SRAM}}, \qquad r(T) \le R_{\text{max}}$$
+$$c_1 T^2 \cdot s_{\text{elem}} \le C_{\text{fast}}, \qquad r(T) \le R_{\text{max}}$$
 
 In words: the left part says the tile's memory use must not exceed the on-chip memory size. $T^2$ is the number of entries in a square tile. $s_{\text{elem}}$ is the bytes per entry. $c_1$ is a fixed multiplier for how many such tiles are held at once. The right part says the registers the compute routine needs at tile size $T$, written $r(T)$, must not exceed the register limit.
 
@@ -109,7 +109,7 @@ $$P^*_{\text{co-design}} = \max_{(\theta_s, \theta_h) \in \mathcal{F}} P(\theta_
 
 In words: $P^*_{\text{co-design}}$ is the best speed you can get by choosing both together. $P$ is the speed for a given pair. $\mathcal{F}$ is the set of pairs that are allowed.
 
-The allowed set ties the two layers together. The software's register needs $R(\theta_s)$ must fit the hardware's registers, $R(\theta_s) \le R_{\text{max}}(\theta_h)$. The software's memory needs $M(\theta_s)$ must fit the hardware's on-chip memory, $M(\theta_s) \le C_{\text{SRAM}}(\theta_h)$.
+The allowed set ties the two layers together. The software's register needs $R(\theta_s)$ must fit the hardware's registers, $R(\theta_s) \le R_{\text{max}}(\theta_h)$. The software's memory needs $M(\theta_s)$ must fit the hardware's on-chip memory, $M(\theta_s) \le C_{\text{fast}}(\theta_h)$.
 
 Tuning one layer while the other stays fixed gets stuck at that layer's limit, as shown below.
 
@@ -117,7 +117,7 @@ $$\max_{\theta_s} P(\theta_s, \theta_h^{(0)}) \le P^*_{\text{co-design}}, \qquad
 
 In words: the left part is the best speed from tuning software alone, with hardware fixed at its starting design $\theta_h^{(0)}$. The right part is the best speed from tuning hardware alone, with software fixed at its starting version $\theta_s^{(0)}$. Neither can beat tuning both together.
 
-Here is a concrete case. The designers give up a little chip area used by **ALUs (arithmetic logic units)**, the circuits that do arithmetic. They use that area for more SRAM or more registers. At the same time, the compute routine is re-tiled to use the larger memory. That pair reaches speeds that neither layer could reach alone.
+Here is a concrete case. The designers give up a little chip area used by **ALUs (arithmetic logic units)**, the circuits that do arithmetic. They use that area for more on-chip fast memory or more registers. At the same time, the compute routine is re-tiled to use the larger memory. That pair reaches speeds that neither layer could reach alone.
 
 ## What the papers report
 
@@ -147,7 +147,7 @@ Two sources make the same point. One is `arXiv:2602.15241`, inspected in `Screen
 
 ## The basic limit and where the approach breaks
 
-- **Basic limit:** `boundary_constraint`. Hard physical and design limits cap what tuning one layer alone can do. These include on-chip SRAM size, register file size, memory bandwidth, chip area and power budgets, and the fixed line between hardware and software.
+- **Basic limit:** `boundary_constraint`. Hard physical and design limits cap what tuning one layer alone can do. These include on-chip on-chip fast memory size, register file size, memory bandwidth, chip area and power budgets, and the fixed line between hardware and software.
 - **Where it breaks, case 1: the simulator differs from the real chip.** A fast simulator trace may leave out real effects. Examples are many parts competing for memory, messages that keep copies of data in step across cores, and the chip slowing itself to save power. An evolved hardware rule can then fit the simulator and run slower on the real chip.
 - **Where it breaks, case 2: tests are incomplete.** A GPU compute routine may pass tests on tidy table sizes. It can still read past the end of memory on odd sizes seen in real use. It can also hit **race conditions**, where two workers change the same value at once and the result depends on timing.
 - **Where it breaks, case 3: the circuit cannot be built to spec.** A hardware rule may raise IPC in ChampSim. It is still unusable if its circuit is too slow for the target clock speed. Passing that test is called **timing closure**. It is also unusable if it takes more chip area than allowed when the RTL is turned into real circuits.

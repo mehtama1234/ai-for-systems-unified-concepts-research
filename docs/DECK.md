@@ -13,7 +13,7 @@ Core Thesis · Slide 01
 
 - **Fast Generator, Slow Checker (`feedback_or_delay`):** Two-stage surrogate screening screens `86.96x` more candidates (`2,000` vs. `23`) with `0` shipped defects.
 - **Unwritten Limits (`information`):** Classical safety guards clamp `46` burst spikes, holding `0` latency breaks while lifting throughput `+8.1%`.
-- **Single-Layer Ceilings (`boundary_constraint`):** Hardware-software co-design reaches `203.88 TFLOP/s` (`+64.06%` over software-only) under one silicon budget.
+- **Single-Layer Ceilings (`boundary_constraint`):** Hardware-software co-design reaches `203.88 trillion ops/s` (`+64.06%` over software-only) under one silicon budget.
 
 ---
 
@@ -65,10 +65,10 @@ Mechanism 04 · Tacit Knowledge & Guards · Slide 05
 
 ## Classical Safety Guards Eliminate All 46 Latency Breaches Under Bursts
 
-**Why does an end-to-end AI tuner violate latency limits 46 times during request bursts?**
+**Why does an all-in-one AI tuner violate latency limits 46 times during request bursts?**
 
 - **Missing Site Rules (`information`, `lab04`):** Unwritten tail-latency cliffs (`50.0 ms` SLO) are absent from public training data.
-- **Pure End-to-End AI:** Achieves `78.7` throughput but breaches `50.0 ms` **46 times** (peaking at **512.0 ms**).
+- **Pure All-in-One AI:** Achieves `78.7` throughput but breaches `50.0 ms` **46 times** (peaking at **512.0 ms**).
 - **Hybrid AI + Classical Guard:** Clamps the `46` burst steps to achieve **0** violations (`47.71 ms` max) while lifting throughput **+8.1%** (`76.17` vs. `70.44` classical).
 
 ---
@@ -91,12 +91,12 @@ Mechanism 05 · Fleet Code & Migration · Slide 06
 
 Mechanism 06 · GPU & CPU Co-Design · Slide 07
 
-## Cross-Boundary Co-Design Reaches 203.88 TFLOP/s (+64.06%) Under One Silicon Budget
+## Cross-Boundary Co-Design Reaches 203.88 trillion ops/s (+64.06%) Under One Silicon Budget
 
 **Why does tuning GPU code or chip rules in isolation hit a hard silicon ceiling?**
 
-- **Roofline & SRAM Wall (`boundary_constraint`, `lab06`):** Software-only tuning plateaus at **124.27 TFLOP/s** on `128 KB` SRAM (`25.0` baseline).
-- **Joint Co-Design:** Trading silicon area for `SRAM=320KB` and re-tiling (`T=224`) hits **203.88 TFLOP/s** (**+64.06%** over software-only).
+- **Roofline & Fast-Memory Wall (`boundary_constraint`, `lab06`):** Software-only tuning plateaus at **124.27 trillion ops/s** on `128 KB` fast memory (`25.0` baseline).
+- **Joint Co-Design:** Trading silicon area for `fast_memory=320KB` and re-tiling (`T=224`) hits **203.88 trillion ops/s** (**+64.06%** over software-only).
 - **Diagnosis & Arch Search:** Profiler-guided edits raise correctness **63.5% → 98.0%** (`arXiv:2605.30359`); ChampSim search lifts CPU IPC **+14.02%** (`1.42 → 1.619`, `arXiv:2602.22425`).
 
 ---

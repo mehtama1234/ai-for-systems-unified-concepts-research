@@ -3,29 +3,32 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>AI for Systems Unified — Whitepaper</title>
+<title>How Software Learns to Build Faster, Safer Computers — Whitepaper</title>
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--p2c-page,#f4ede1); color:var(--p2c-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.62; overflow-x:hidden; }
-  .s2s-wrap { max-width:980px; margin:0 auto; padding:36px 24px 64px; }
-  .s2s-topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--p2c-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute,#54493f); }
-  .s2s-topbar a { color:var(--p2c-rust,#9b4019); text-decoration:none; font-weight:500; }
-  .s2s-hero { padding:28px 0 22px; border-bottom:2px solid var(--p2c-esp,#3a2e26); }
-  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4.2vw,42px); line-height:1.12; margin:10px 0 12px; color:var(--p2c-esp,#3a2e26); }
-  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust,#9b4019); font-weight:500; }
-  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute,#54493f); margin:8px 0 16px; line-height:1.42; }
-  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:24px 0; }
-  .s2s-plate { margin:0; background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:8px; padding:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.62; overflow-x:hidden; }
+  .s2s-wrap { max-width:960px; margin:0 auto; padding:36px 24px 64px; }
+  .s2s-topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }
+  .s2s-topbar-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .s2s-topbar a { color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; }
+  .s2s-topbar a[aria-current="page"] { color:var(--s2s-espresso,#3a2e26); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+  .s2s-hero { padding:32px 0 24px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-size:clamp(28px,4.2vw,44px); line-height:1.12; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--s2s-muted,#54493f); margin:0 0 16px; line-height:1.42; }
+  .s2s-meta-pill { display:inline-block; background:var(--s2s-sand,#ece4d5); border:1px solid var(--s2s-line,#dccfba); padding:6px 12px; border-radius:4px; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:28px 0; }
+  .s2s-plate { margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }
   .s2s-plate img { width:100%; height:170px; object-fit:cover; border-radius:4px; display:block; }
-  .s2s-plate figcaption { font-size:12px; color:var(--p2c-mute,#54493f); margin-top:8px; }
-  .s2s-chapter { background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:10px; padding:26px 28px; margin:24px 0; }
-  .s2s-chapter h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:24px; line-height:1.2; margin:4px 0 6px; color:var(--p2c-esp,#3a2e26); }
-  .s2s-why-box { background:var(--p2c-sand,#ece4d5); border-left:4px solid var(--p2c-rust,#9b4019); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0 16px; }
-  .s2s-why-label { display:block; font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--p2c-rust,#9b4019); letter-spacing:0.08em; margin-bottom:4px; }
-  .s2s-why-box p { margin:0; font-family:"Fraunces",Georgia,serif; font-size:17px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-plate figcaption { font-size:12.5px; line-height:1.42; color:var(--s2s-muted,#54493f); margin-top:8px; }
+  .s2s-chapter { background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:26px 28px; margin:24px 0; }
+  .s2s-chapter h2 { font-family:"Fraunces",Georgia,serif; font-size:25px; line-height:1.2; margin:6px 0 8px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-why-box { background:var(--s2s-sand,#ece4d5); border-left:4px solid var(--s2s-rust,#9b4019); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0 16px; }
+  .s2s-why-label { display:block; font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--s2s-rust,#9b4019); letter-spacing:0.08em; margin-bottom:4px; }
+  .s2s-why-box p { margin:0; font-family:"Fraunces",Georgia,serif; font-size:17px; color:var(--s2s-espresso,#3a2e26); }
   .s2s-essay { margin:0 0 18px; }
-  .s2s-prose { font-size:16px; line-height:1.68; color:var(--p2c-ink,#211a16); margin:0 0 12px; }
+  .s2s-prose { font-size:16px; line-height:1.68; color:var(--s2s-ink,#211a16); margin:0 0 12px; }
   .s2s-grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
   .s2s-card { background:var(--p2c-page,#f4ede1); border:1px solid var(--p2c-line,#dccfba); border-radius:8px; padding:13px 15px; }
   .s2s-card-rust { border-left:3px solid var(--p2c-rust,#9b4019); background:var(--p2c-tint,#f5e6d3); }
@@ -103,9 +106,15 @@
 </head>
 <body>
 <div class="s2s-wrap">
-  <nav class="s2s-topbar">
-    <span>COMPUTER SYSTEMS &amp; HARDWARE CO-DESIGN · WHITEPAPER</span>
-    <span><a href="index.html">Overview</a> · <a href="deck.html">Keynote Deck</a></span>
+  <nav class="s2s-topbar" aria-label="Primary">
+    <span>FIRST-PRINCIPLES WHITEPAPER</span>
+    <div class="s2s-topbar-links">
+      <a href="index.html">Home</a>
+      <a href="whitepaper.html" aria-current="page">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="landscape-deck.html">Market &amp; Startup Deck</a>
+      <a href="atlas.html">Atlas</a>
+    </div>
   </nav>
   <header class="s2s-hero">
     <div class="s2s-hero-grid">
