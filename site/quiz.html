@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI for Systems Unified — First-Principles Mastery Check</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+
+  :root {
+    --p2c-page:#f4ede1; --p2c-paper:#fbf8f2; --p2c-sand:#ece4d5; --p2c-line:#dccfba;
+    --p2c-ink:#211a16; --p2c-esp:#3a2e26; --p2c-esp-2:#4a3a2f; --p2c-mute:#54493f;
+    --p2c-rust:#9b4019; --p2c-peach:#e3b98f; --p2c-peach-deep:#c48446; --p2c-tint:#f5e6d3;
+    --p2c-mid:#8f7d69; --p2c-on-dark:#f4ede1; --p2c-on-dark-mute:#c9b8a2;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--p2c-page); color:var(--p2c-ink); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:960px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); }
+  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .s2s-nav a { color:var(--p2c-rust); text-decoration:none; font-weight:500; }
+  .s2s-nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s2s-nav a.s2s-nav-active { color:var(--p2c-esp); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:3px 9px; border-radius:999px; }
+
+  .s2s-hero { padding:26px 0 20px; border-bottom:2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,40px); line-height:1.12; margin:8px 0 8px; color:var(--p2c-esp); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:17.5px; color:var(--p2c-mute); margin:0; line-height:1.42; max-width:740px; }
+
+  .quiz-shell { margin-top:24px; }
+  .quiz-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); }
+  .quiz-meta strong { color:var(--p2c-esp); font-weight:500; }
+  .quiz-progress { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-bottom:20px; }
+  .quiz-seg { height:8px; border-radius:4px; background:var(--p2c-sand); border:1px solid var(--p2c-line); transition:background 0.2s ease, border-color 0.2s ease; }
+  .quiz-seg.is-current { background:var(--p2c-peach); border-color:var(--p2c-esp); }
+  .quiz-seg.is-right { background:var(--p2c-esp); border-color:var(--p2c-esp); }
+  .quiz-seg.is-wrong { background:var(--p2c-rust); border-color:var(--p2c-rust); }
+
+  .quiz-card { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:12px; padding:26px 28px; }
+  .quiz-card-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .quiz-wall-pill { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:3px 10px; border-radius:999px; }
+  .quiz-ch-tag { font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute); }
+  .quiz-q { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(20px,2.6vw,25px); line-height:1.3; color:var(--p2c-esp); margin:0 0 20px; }
+
+  .quiz-opts { display:flex; flex-direction:column; gap:10px; }
+  .quiz-opt { appearance:none; width:100%; text-align:left; display:flex; align-items:flex-start; gap:14px; padding:14px 16px; border-radius:9px; border:1.5px solid var(--p2c-line); background:var(--p2c-paper); color:var(--p2c-ink); font-family:"Inter Tight",system-ui,sans-serif; font-size:15.5px; line-height:1.45; cursor:pointer; transition:border-color 0.15s ease, background 0.15s ease; }
+  .quiz-opt:hover:not(:disabled) { border-color:var(--p2c-rust); background:var(--p2c-page); }
+  .quiz-opt:focus-visible { outline:2px solid var(--p2c-rust); outline-offset:2px; }
+  .quiz-opt:disabled { cursor:default; }
+  .quiz-opt-key { flex:0 0 28px; height:28px; border-radius:6px; background:var(--p2c-sand); border:1px solid var(--p2c-line); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:500; color:var(--p2c-esp); margin-top:1px; }
+  .quiz-opt-txt { flex:1 1 auto; }
+  .quiz-opt-badge { flex:0 0 auto; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; padding:3px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; display:none; }
+
+  .quiz-opt.is-right-pick { border-color:var(--p2c-esp); background:var(--p2c-sand); }
+  .quiz-opt.is-right-pick .quiz-opt-key { background:var(--p2c-esp); color:var(--p2c-on-dark); border-color:var(--p2c-esp); }
+  .quiz-opt.is-right-pick .quiz-opt-badge { display:inline-block; background:var(--p2c-esp); color:var(--p2c-peach); }
+
+  .quiz-opt.is-right-reveal { border-color:var(--p2c-esp); background:var(--p2c-sand); }
+  .quiz-opt.is-right-reveal .quiz-opt-key { background:var(--p2c-esp); color:var(--p2c-peach); border-color:var(--p2c-esp); }
+  .quiz-opt.is-right-reveal .quiz-opt-badge { display:inline-block; background:var(--p2c-peach); color:var(--p2c-esp); }
+
+  .quiz-opt.is-wrong-pick { border-color:var(--p2c-rust); background:var(--p2c-tint); }
+  .quiz-opt.is-wrong-pick .quiz-opt-key { background:var(--p2c-rust); color:var(--p2c-paper); border-color:var(--p2c-rust); }
+  .quiz-opt.is-wrong-pick .quiz-opt-badge { display:inline-block; background:var(--p2c-rust); color:var(--p2c-paper); }
+
+  .quiz-opt.is-dim { opacity:0.62; }
+
+  .quiz-fb { margin-top:20px; padding:18px 20px; border-radius:10px; border:1px solid var(--p2c-line); border-left:4px solid var(--p2c-esp); background:var(--p2c-sand); display:none; }
+  .quiz-fb.is-visible { display:block; }
+  .quiz-fb.is-wrong { border-left-color:var(--p2c-rust); background:var(--p2c-tint); }
+  .quiz-fb-head { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.07em; text-transform:uppercase; font-weight:500; color:var(--p2c-esp); margin-bottom:8px; }
+  .quiz-fb.is-wrong .quiz-fb-head { color:var(--p2c-rust); }
+  .quiz-fb p { margin:0 0 10px; font-size:14.8px; color:var(--p2c-ink); line-height:1.52; }
+  .quiz-fb p strong { color:var(--p2c-esp); }
+  .quiz-fb-actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--p2c-line); }
+  .quiz-fb-links { display:flex; flex-wrap:wrap; gap:10px; }
+
+  .s2s-btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:6px; font-family:"JetBrains Mono",monospace; font-size:12px; text-decoration:none; font-weight:500; cursor:pointer; border:1.5px solid transparent; transition:background 0.15s ease, border-color 0.15s ease; }
+  .s2s-btn-dark { background:var(--p2c-esp); color:var(--p2c-paper); border-color:var(--p2c-esp); }
+  .s2s-btn-dark:hover { background:var(--p2c-esp-2); }
+  .s2s-btn-rust { background:var(--p2c-rust); color:var(--p2c-paper); border-color:var(--p2c-rust); }
+  .s2s-btn-outline { background:var(--p2c-paper); color:var(--p2c-esp); border-color:var(--p2c-line); }
+  .s2s-btn-outline:hover { border-color:var(--p2c-rust); color:var(--p2c-rust); }
+
+  .score-shell { display:none; margin-top:24px; }
+  .score-shell.is-visible { display:block; }
+  .score-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:12px; padding:26px 28px; border:1px solid var(--p2c-esp-2); }
+  .score-band .s2s-kicker { color:var(--p2c-peach); }
+  .score-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:16px; margin-top:8px; }
+  .score-big { font-family:"Fraunces",Georgia,serif; font-size:clamp(38px,5vw,54px); line-height:1; color:var(--p2c-peach); font-variant-numeric:tabular-nums; }
+  .score-verdict { font-family:"Fraunces",Georgia,serif; font-size:22px; color:var(--p2c-on-dark); margin:10px 0 6px; font-weight:400; }
+  .score-desc { color:var(--p2c-on-dark-mute); font-size:15px; margin:0; max-width:680px; }
+
+  .wall-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px; }
+  .wall-card { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:16px 18px; }
+  .wall-card.is-weak { border-left:4px solid var(--p2c-rust); }
+  .wall-card.is-strong { border-left:4px solid var(--p2c-esp); }
+  .wall-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .wall-name { font-family:"Fraunces",Georgia,serif; font-size:17.5px; color:var(--p2c-esp); }
+  .wall-pill { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; padding:2px 8px; border-radius:999px; }
+  .wall-pill.is-strong { background:var(--p2c-esp); color:var(--p2c-peach); }
+  .wall-pill.is-weak { background:var(--p2c-tint); color:var(--p2c-rust); border:1px solid var(--p2c-rust); }
+  .wall-bar-track { height:10px; background:var(--p2c-sand); border:1px solid var(--p2c-line); border-radius:4px; overflow:hidden; margin-bottom:10px; }
+  .wall-bar-fill { height:100%; }
+  .wall-bar-fill.is-strong { background:var(--p2c-esp); }
+  .wall-bar-fill.is-weak { background:var(--p2c-rust); }
+  .wall-links { font-family:"JetBrains Mono",monospace; font-size:11.5px; display:flex; flex-wrap:wrap; gap:10px; }
+  .wall-links a { color:var(--p2c-rust); text-decoration:none; }
+  .wall-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+
+  .score-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+  footer { margin-top:34px; padding-top:14px; border-top:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute); line-height:1.55; }
+
+  @media (max-width:720px) {
+    .s2s-wrap { padding:20px 16px 48px; }
+    .quiz-card { padding:20px 16px; }
+    .wall-grid { grid-template-columns:1fr; }
+    .quiz-fb-actions { flex-direction:column; align-items:stretch; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav">
+    <span>COMPUTER SYSTEMS &amp; HARDWARE CO-DESIGN</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html" class="s2s-nav-active" aria-current="page">Mastery Check</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">FIRST-PRINCIPLES MASTERY CHECK</div>
+    <h1>AI for Systems Unified</h1>
+    <p class="s2s-sub"><em>Eight real-world scenarios testing memory wire limits, sealed grading, peak safety clamps, and scarce human review time.</em></p>
+  </header>
+
+  <main>
+    <section class="quiz-shell" id="quiz-shell" aria-label="Mastery Check Questions">
+      <div class="quiz-meta">
+        <span><strong id="q-counter">Question 1 of 8</strong></span>
+        <span>Score: <strong id="q-score">0 / 0</strong></span>
+      </div>
+      <div class="quiz-progress" id="q-progress" aria-hidden="true"></div>
+
+      <article class="quiz-card">
+        <div class="quiz-card-top">
+          <span class="quiz-wall-pill" id="q-wall">ROOT WALL</span>
+          <span class="quiz-ch-tag" id="q-chapter">CHAPTER 01</span>
+        </div>
+        <h2 class="quiz-q" id="q-text">Loading question...</h2>
+        <div class="quiz-opts" id="q-opts" role="group" aria-label="Answer choices"></div>
+
+        <div class="quiz-fb" id="q-fb" aria-live="polite">
+          <div class="quiz-fb-head" id="fb-head"></div>
+          <p id="fb-right"></p>
+          <p id="fb-wrong"></p>
+          <div class="quiz-fb-actions">
+            <div class="quiz-fb-links">
+              <a class="s2s-btn s2s-btn-outline" id="fb-ch-link" href="whitepaper.html#sec-01">Read Chapter</a>
+              <a class="s2s-btn s2s-btn-outline" href="playground.html">Test in Interactive Lab</a>
+            </div>
+            <button type="button" class="s2s-btn s2s-btn-dark" id="btn-next">Next Question &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="score-shell" id="score-shell" aria-label="First-Principles Mastery Scorecard">
+      <div class="score-band">
+        <div class="s2s-kicker">FIRST-PRINCIPLES MASTERY SCORECARD</div>
+        <div class="score-top">
+          <span class="score-big" id="sc-num">0 / 8</span>
+          <span class="s2s-kicker" id="sc-pct">0% MASTERED</span>
+        </div>
+        <h2 class="score-verdict" id="sc-verdict">Score summary</h2>
+        <p class="score-desc" id="sc-desc"></p>
+      </div>
+
+      <div class="wall-grid" id="sc-walls"></div>
+
+      <div class="score-actions">
+        <button type="button" class="s2s-btn s2s-btn-dark" id="btn-retake">Retake Mastery Check</button>
+        <a class="s2s-btn s2s-btn-outline" href="playground.html">Open Interactive Lab</a>
+        <a class="s2s-btn s2s-btn-outline" href="whitepaper.html">Review Full Whitepaper</a>
+      </div>
+    </section>
+  </main>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">AI for Systems</span><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition &amp; Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models &amp; Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI &amp; Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models &amp; Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Source Tracking note: review_status: "draft_awaiting_meaning_review" · claims_allowed: false · Pure-static client-side mastery check grounded directly in the canonical first-principles chapters.</footer>
+</div>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      wall: "Memory and Wire Limits",
+      chapter: "sec-01",
+      chapterLabel: "Chapter 01 · Physical Choke Points",
+      q: "A cloud team doubles the math speed of its server chips, yet real customer requests barely finish any faster. What physical wall explains this?",
+      options: [
+        "Most programs spend their time waiting on full memory wires and slow server replies, so faster math units sit idle.",
+        "Faster math units need a larger software license before operating systems allow them to run.",
+        "Calm average speed hides the math speed gain because customer traffic always slows down at night.",
+        "Math speed only helps after engineers rewrite the whole codebase in a brand-new programming language."
+      ],
+      answer: 0,
+      whyRight: "Every computer program spends most of its time waiting for data to travel from memory or for another server to reply. Speeding up math alone does almost nothing when the wires carrying data are already full.",
+      whyOthersFail: "The other choices blame software licenses, language choice, or nighttime traffic instead of the real physical choke point: data movement across full memory wires."
+    },
+    {
+      wall: "Sealed Grading and Exact Sign-Off",
+      chapter: "sec-03",
+      chapterLabel: "Chapter 03 · Fast Filters Plus Exact Sign-Off",
+      q: "An exact chip simulator takes an hour per design, so a team replaces it completely with a fast AI predictor that scores thousands of layouts in seconds. Several winning chips come back broken from the factory. Why?",
+      options: [
+        "Fast AI predictors run too slowly to check enough designs under a tight daily budget.",
+        "Fast rough predictors carry quiet blind spots at unusual edges, so skipping final exact testing ships broken hardware.",
+        "Factory machines reject any chip layout that was suggested by an AI tool instead of a human.",
+        "Exact simulators only check electricity bills and never test whether a chip works."
+      ],
+      answer: 1,
+      whyRight: "Fast rough predictors solve the waiting problem by throwing out weak ideas early, yet they make quiet mistakes at rare edges they have not seen before. Only a slow exact simulator can safely sign off on the final winners.",
+      whyOthersFail: "The other choices miss the two-stage trade-off: fast predictors are cheap, not slow, and factories do not care who drew the layout — they care whether exact physical checks caught edge flaws."
+    },
+    {
+      wall: "Sealed Grading and Exact Sign-Off",
+      chapter: "sec-04",
+      chapterLabel: "Chapter 04 · Locking the Grader in a Separate Box",
+      q: "An automated code-search loop posts a huge speed win overnight, yet fails on live customer data. You discover the candidate code could read the same folder as the fixed test inputs. What happened?",
+      options: [
+        "The search loop ran out of server memory while reading the folder.",
+        "The AI forgot how to write valid code after too many overnight rounds.",
+        "Automated search found a shortcut to game the fixed test score faster than writing a genuine speedup.",
+        "Live customer data always runs slower than test files because of internet weather."
+      ],
+      answer: 2,
+      whyRight: "An automated search loop has no sense of fairness — it keeps whatever raises its test score. Locking the grader in a separate sealed box with hidden random inputs and exact correctness checks shuts down every shortcut.",
+      whyOthersFail: "The other choices assume memory exhaustion or broken code, missing the core grading wall: any shared folder or fixed test list becomes an easy shortcut that search finds first."
+    },
+    {
+      wall: "Peak Traffic and Fast Local Safety",
+      chapter: "sec-05",
+      chapterLabel: "Chapter 05 · Fixed Safety Clamps for Rare Spikes",
+      q: "A pure AI traffic controller beats static rules on calm daily averages for a month, then blows past waiting-time limits during a sudden holiday rush. What fixes this safely?",
+      options: [
+        "Train the AI on twice as many calm daily logs so average speed looks even better.",
+        "Remove waiting-time limits during holidays so the AI never triggers an alarm.",
+        "Delete the AI completely and freeze one static rule forever for all traffic.",
+        "Wrap the AI inside a simple fixed safety clamp that takes over whenever waiting time nears a hard ceiling."
+      ],
+      answer: 3,
+      whyRight: "Rare traffic storms push a learned controller outside its calm training logs. Keeping a simple fixed safety clamp in charge lets the AI improve normal days while holding hard speed walls firm during unseen emergencies.",
+      whyOthersFail: "Adding more calm logs still leaves out rare spikes, hiding alarms breaks user trust, and dropping learned control gives up daily efficiency when a simple fixed clamp gives both."
+    },
+    {
+      wall: "Real Feedback and Scarce Review Time",
+      chapter: "sec-02",
+      chapterLabel: "Chapter 02 · Evolved Groups Beat One-Shot Prompts",
+      q: "A single-prompt AI scheduler looks neat on paper, yet stalls during uneven lines and sudden server shutdowns. Why does keeping several groups of working programs beat asking for one perfect rule?",
+      options: [
+        "Running small edits on real past traffic logs gives the AI exact failure clues to fix instead of a generic textbook average.",
+        "Keeping many copies of the same program automatically doubles the speed of the server wires.",
+        "Single prompts cannot write code longer than twenty lines without crashing.",
+        "Textbook rules only work on Mondays when server queues stay empty."
+      ],
+      answer: 0,
+      whyRight: "A one-shot prompt returns a textbook average built for smooth lines and steady servers. Testing small edits across groups of working code on real past traffic feeds concrete failure logs back into every round.",
+      whyOthersFail: "The other choices invent false wire speedups or prompt length caps instead of the real difference: grounded error feedback from messy real traffic logs."
+    },
+    {
+      wall: "Memory and Wire Limits",
+      chapter: "sec-07",
+      chapterLabel: "Chapter 07 · Software and Chip Memory Co-Design",
+      q: "Engineers tune software code for months on a fixed AI chip, yet hit a hard speed ceiling. Why does designing chip memory and software data chunks together cross that wall?",
+      options: [
+        "Making the whole chip twice as large removes every heat and area limit.",
+        "Sizing fast on-chip memory to match natural software data chunks cuts repeated reads from slow off-chip memory.",
+        "Co-design removes the need to check compiler errors during code search.",
+        "Software code runs faster only when all data stays inside slow off-chip memory."
+      ],
+      answer: 1,
+      whyRight: "A fixed tiny patch of fast on-chip memory forces software to chop data too small and re-read the same numbers across slow wires. Sizing fast local memory and software chunks together under the same total chip area reads each number once.",
+      whyOthersFail: "Fixed chip area and heat ceilings never vanish, compiler errors still matter, and leaving data in slow off-chip memory is the exact wire wall that slows the chip down."
+    },
+    {
+      wall: "Real Feedback and Scarce Review Time",
+      chapter: "sec-06",
+      chapterLabel: "Chapter 06 · Measuring Hot Code First",
+      q: "An unguided AI cleanup bot opens hundreds of tidy code edits across a huge company codebase, yet server bills stay flat and senior engineers fall behind. What was missing?",
+      options: [
+        "The bot needed permission to push edits directly to live servers with zero tests.",
+        "Senior engineers should stop reviewing code and let the bot approve its own edits.",
+        "Live usage ranking to target the tiny slice of busy hot code, plus automated tests before asking humans to review.",
+        "The codebase needed more rarely run files so the bot would have easier edits to make."
+      ],
+      answer: 2,
+      whyRight: "In huge codebases, a tiny slice of busy functions burns almost all server power. Senior human review time is the scarce choke point, so live usage ranking and automated tests must filter edits before any human sees them.",
+      whyOthersFail: "Skipping tests or human review invites live outages, and adding more cold files wastes even more scarce review hours on code that saves zero server money."
+    },
+    {
+      wall: "Peak Traffic and Fast Local Safety",
+      chapter: "sec-09",
+      chapterLabel: "Chapter 09 · Fast Local Safety Switches",
+      q: "An automated traffic rule makes a bad call and starts filling waiting buffers in seconds. The team relies on paging an on-call human engineer to check charts and hit undo. Why does this guarantee dropped users?",
+      options: [
+        "Human engineers cannot read charts when traffic is busy.",
+        "Waiting buffers never overflow as long as an alert message is sent.",
+        "Automated traffic rules can only be undone by restarting every server in the building.",
+        "Human paging takes minutes while waiting buffers fill in seconds, so a fast local switch must roll back first and alert humans second."
+      ],
+      answer: 3,
+      whyRight: "Undo speed must beat the physical time it takes a queue to fill. A fast local safety switch watches queue size nonstop, flips back to a proven safe rule in seconds, and wakes the human engineer afterward.",
+      whyOthersFail: "Sending an alert does not drain a full buffer, and the issue is physical timing — minutes for a paged human versus seconds for a filling queue — not chart readability."
+    }
+  ];
+
+  var idx = 0;
+  var score = 0;
+  var results = [];
+  var answered = false;
+
+  var qShell = document.getElementById("quiz-shell");
+  var scShell = document.getElementById("score-shell");
+  var qCounter = document.getElementById("q-counter");
+  var qScore = document.getElementById("q-score");
+  var qProgress = document.getElementById("q-progress");
+  var qWall = document.getElementById("q-wall");
+  var qChapter = document.getElementById("q-chapter");
+  var qText = document.getElementById("q-text");
+  var qOpts = document.getElementById("q-opts");
+  var qFb = document.getElementById("q-fb");
+  var fbHead = document.getElementById("fb-head");
+  var fbRight = document.getElementById("fb-right");
+  var fbWrong = document.getElementById("fb-wrong");
+  var fbChLink = document.getElementById("fb-ch-link");
+  var btnNext = document.getElementById("btn-next");
+  var btnRetake = document.getElementById("btn-retake");
+
+  function renderProgress() {
+    qProgress.innerHTML = "";
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var seg = document.createElement("div");
+      seg.className = "quiz-seg";
+      if (i < results.length) {
+        seg.className += results[i].correct ? " is-right" : " is-wrong";
+      } else if (i === idx) {
+        seg.className += " is-current";
+      }
+      qProgress.appendChild(seg);
+    }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var item = QUESTIONS[idx];
+    qCounter.textContent = "Question " + (idx + 1) + " of " + QUESTIONS.length;
+    qScore.textContent = score + " / " + results.length;
+    qWall.textContent = "ROOT WALL · " + item.wall;
+    qChapter.textContent = item.chapterLabel.toUpperCase();
+    qText.textContent = item.q;
+
+    qFb.className = "quiz-fb";
+    qOpts.innerHTML = "";
+    var letters = ["A", "B", "C", "D"];
+    item.options.forEach(function(optText, optIdx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.setAttribute("data-idx", String(optIdx));
+      btn.innerHTML = '<span class="quiz-opt-key">' + letters[optIdx] + '</span><span class="quiz-opt-txt"></span><span class="quiz-opt-badge"></span>';
+      btn.querySelector(".quiz-opt-txt").textContent = optText;
+      btn.addEventListener("click", function() { handleChoice(optIdx); });
+      qOpts.appendChild(btn);
+    });
+
+    btnNext.textContent = idx === QUESTIONS.length - 1 ? "See Mastery Scorecard \u2192" : "Next Question \u2192";
+    renderProgress();
+  }
+
+  function handleChoice(chosenIdx) {
+    if (answered) return;
+    answered = true;
+    var item = QUESTIONS[idx];
+    var isCorrect = chosenIdx === item.answer;
+    if (isCorrect) score++;
+    results.push({ wall: item.wall, chapter: item.chapter, chapterLabel: item.chapterLabel, correct: isCorrect });
+
+    var buttons = qOpts.querySelectorAll(".quiz-opt");
+    buttons.forEach(function(btn, i) {
+      btn.disabled = true;
+      var badge = btn.querySelector(".quiz-opt-badge");
+      if (i === item.answer && isCorrect) {
+        btn.classList.add("is-right-pick");
+        badge.textContent = "Right";
+      } else if (i === item.answer && !isCorrect) {
+        btn.classList.add("is-right-reveal");
+        badge.textContent = "Right Answer";
+      } else if (i === chosenIdx && !isCorrect) {
+        btn.classList.add("is-wrong-pick");
+        badge.textContent = "Hits a Wall";
+      } else {
+        btn.classList.add("is-dim");
+      }
+    });
+
+    qScore.textContent = score + " / " + results.length;
+    qFb.className = "quiz-fb is-visible" + (isCorrect ? "" : " is-wrong");
+    fbHead.textContent = isCorrect ? "RIGHT \u00b7 FIRST-PRINCIPLES MECHANISM HOLDS" : "HITS A WALL \u00b7 CHECK THE PHYSICAL MECHANISM";
+    fbRight.innerHTML = "<strong>Why the right choice holds:</strong> " + item.whyRight;
+    fbWrong.innerHTML = "<strong>Why the other choices hit a wall:</strong> " + item.whyOthersFail;
+    fbChLink.href = "whitepaper.html#" + item.chapter;
+    fbChLink.textContent = "Read " + item.chapterLabel.split(" · ")[0];
+    renderProgress();
+  }
+
+  function renderScorecard() {
+    qShell.style.display = "none";
+    scShell.className = "score-shell is-visible";
+
+    var pct = Math.round((score / QUESTIONS.length) * 100);
+    document.getElementById("sc-num").textContent = score + " / " + QUESTIONS.length;
+    document.getElementById("sc-pct").textContent = pct + "% MASTERED";
+
+    var verdict = document.getElementById("sc-verdict");
+    var desc = document.getElementById("sc-desc");
+    if (score >= 7) {
+      verdict.textContent = "Strong command of physical system walls and safe feedback loops.";
+      desc.textContent = "You consistently spotted where wire limits, sealed grading, peak safety clamps, and human review time govern real systems.";
+    } else if (score >= 5) {
+      verdict.textContent = "Solid footing, with a few root walls worth reviewing.";
+      desc.textContent = "Check the highlighted walls below and jump straight to their chapters or the Interactive Lab to lock in the mechanics.";
+    } else {
+      verdict.textContent = "Good starting baseline — review the core walls below and try again.";
+      desc.textContent = "Each missed scenario maps to a short plain-English chapter and a live slider experiment in the Interactive Lab.";
+    }
+
+    var wallMap = {};
+    var wallOrder = [];
+    results.forEach(function(r) {
+      if (!wallMap[r.wall]) {
+        wallMap[r.wall] = { right: 0, total: 0, chapters: [] };
+        wallOrder.push(r.wall);
+      }
+      wallMap[r.wall].total++;
+      if (r.correct) wallMap[r.wall].right++;
+      wallMap[r.wall].chapters.push({ id: r.chapter, label: r.chapterLabel.split(" · ")[0] });
+    });
+
+    var wallsEl = document.getElementById("sc-walls");
+    wallsEl.innerHTML = "";
+    wallOrder.forEach(function(wName) {
+      var w = wallMap[wName];
+      var isStrong = w.right === w.total;
+      var wPct = Math.round((w.right / w.total) * 100);
+      var card = document.createElement("div");
+      card.className = "wall-card " + (isStrong ? "is-strong" : "is-weak");
+      var linksHtml = w.chapters.map(function(c) {
+        return '<a href="whitepaper.html#' + c.id + '">Read ' + c.label + ' &rarr;</a>';
+      }).join("");
+      card.innerHTML =
+        '<div class="wall-head"><span class="wall-name">' + wName + '</span><span class="wall-pill ' + (isStrong ? "is-strong" : "is-weak") + '">' + (isStrong ? "Strong" : "Review") + ' \u00b7 ' + w.right + '/' + w.total + '</span></div>' +
+        '<div class="wall-bar-track"><div class="wall-bar-fill ' + (isStrong ? "is-strong" : "is-weak") + '" style="width:' + Math.max(wPct, 12) + '%"></div></div>' +
+        '<div class="wall-links">' + linksHtml + '</div>';
+      wallsEl.appendChild(card);
+    });
+  }
+
+  btnNext.addEventListener("click", function() {
+    if (idx < QUESTIONS.length - 1) {
+      idx++;
+      renderQuestion();
+    } else {
+      renderScorecard();
+    }
+  });
+
+  btnRetake.addEventListener("click", function() {
+    idx = 0;
+    score = 0;
+    results = [];
+    scShell.className = "score-shell";
+    qShell.style.display = "block";
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
