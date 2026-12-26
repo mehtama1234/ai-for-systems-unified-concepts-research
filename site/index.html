@@ -3,63 +3,144 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>How Software Learns to Build Faster, Safer Computers</title>
+<title>AI for Systems Unified</title>
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
-  .s2s-wrap { max-width:1080px; margin:0 auto; padding:32px 24px 64px; }
-  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }
-  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
-  .s2s-nav a { color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; }
-  .s2s-nav a[aria-current="page"] { color:var(--s2s-espresso,#3a2e26); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
-  .s2s-hero { padding:34px 0 26px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }
-  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }
-  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-size:clamp(30px,4.5vw,48px); line-height:1.1; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:19px; color:var(--s2s-muted,#54493f); margin:0 0 20px; max-width:820px; }
-  .s2s-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+  body { margin:0; background:var(--p2c-page,#f4ede1); color:var(--p2c-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:1100px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute,#54493f); }
+  .s2s-nav a { color:var(--p2c-rust,#9b4019); text-decoration:none; font-weight:500; margin-left:16px; }
+  .s2s-hero { padding:28px 0 24px; border-bottom:2px solid var(--p2c-esp,#3a2e26); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust,#9b4019); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(30px,4.3vw,46px); line-height:1.1; margin:10px 0 12px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18.5px; color:var(--p2c-mute,#54493f); margin:0 0 18px; line-height:1.42; }
+  .s2s-actions { display:flex; flex-wrap:wrap; gap:10px; }
   .s2s-btn { display:inline-block; padding:10px 18px; border-radius:6px; font-family:"JetBrains Mono",monospace; font-size:12px; text-decoration:none; font-weight:500; }
-  .s2s-btn-primary { background:var(--s2s-rust,#9b4019); color:#fbf8f2; }
-  .s2s-btn-dark { background:var(--s2s-espresso,#3a2e26); color:#fbf8f2; }
-  .s2s-btn-soft { background:var(--s2s-sand,#ece4d5); color:var(--s2s-espresso,#3a2e26); border:1px solid var(--s2s-line,#dccfba); }
-  .s2s-meta-strip { display:flex; flex-wrap:wrap; gap:10px; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-muted,#54493f); }
-  .s2s-pill { background:var(--s2s-sand,#ece4d5); border:1px solid var(--s2s-line,#dccfba); padding:4px 10px; border-radius:4px; }
-  .s2s-primer { background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-left:4px solid var(--s2s-rust,#9b4019); border-radius:8px; padding:22px 26px; margin:26px 0; }
-  .s2s-primer h2 { font-family:"Fraunces",Georgia,serif; font-size:23px; margin:6px 0 10px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-btn-primary { background:var(--p2c-rust,#9b4019); color:#fbf8f2; }
+  .s2s-btn-dark { background:var(--p2c-esp,#3a2e26); color:#fbf8f2; }
+  .s2s-primer { background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-left:4px solid var(--p2c-rust,#9b4019); border-radius:8px; padding:22px 26px; margin:24px 0; }
+  .s2s-primer h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:23px; margin:6px 0 10px; color:var(--p2c-esp,#3a2e26); }
   .s2s-primer p { margin:0 0 10px; font-size:15.5px; }
-  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:24px 0; }
-  .s2s-plate { margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }
+  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:22px 0; }
+  .s2s-plate { margin:0; background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:8px; padding:10px; }
   .s2s-plate img { width:100%; height:180px; object-fit:cover; border-radius:4px; display:block; }
-  .s2s-plate figcaption { font-size:12.5px; line-height:1.42; color:var(--s2s-muted,#54493f); margin-top:8px; }
-  .s2s-mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:20px 0; }
-  .s2s-mod-card { display:block; text-decoration:none; color:inherit; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:18px 20px; transition:border-color 0.15s ease; }
-  .s2s-mod-card:hover { border-color:var(--s2s-rust,#9b4019); }
-  .s2s-mod-card h3 { font-family:"Fraunces",Georgia,serif; font-size:18px; line-height:1.25; margin:6px 0 8px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-mod-why { font-size:13.5px; color:var(--s2s-muted,#54493f); margin:0 0 8px; }
-  .s2s-mod-take { font-size:13px; color:var(--s2s-ink,#211a16); margin:0; padding-top:8px; border-top:1px solid var(--s2s-line,#dccfba); }
-  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-muted,#54493f); }
+  .s2s-plate figcaption { font-size:12px; color:var(--p2c-mute,#54493f); margin-top:8px; }
+  .s2s-mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; margin:18px 0; }
+  .s2s-mod-card { display:block; text-decoration:none; color:inherit; background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:10px; padding:18px 20px; transition:border-color 0.15s ease; }
+  .s2s-mod-card:hover { border-color:var(--p2c-rust,#9b4019); }
+  .s2s-mod-card h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:17.5px; line-height:1.25; margin:4px 0 6px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-mod-why { font-size:13.5px; color:var(--p2c-mute,#54493f); margin:8px 0; }
+  .s2s-mod-take { font-size:13px; color:var(--p2c-ink,#211a16); margin:0; padding-top:8px; border-top:1px solid var(--p2c-line,#dccfba); }
+  footer { margin-top:40px; padding-top:14px; border-top:1px solid var(--p2c-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute,#54493f); }
+  
+  :root {
+    --p2c-page: #f4ede1; --p2c-paper: #fbf8f2; --p2c-sand: #ece4d5; --p2c-line: #dccfba;
+    --p2c-ink: #211a16; --p2c-esp: #3a2e26; --p2c-esp-2: #4a3a2f; --p2c-mute: #54493f;
+    --p2c-rust: #9b4019; --p2c-peach: #e3b98f; --p2c-peach-deep: #d3a273; --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69; --p2c-red: #8b2e1f; --p2c-on-dark: #f4ede1; --p2c-on-dark-mute: #c9b8a2;
+  }
+  .vz-res { display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; color:var(--p2c-ink); }
+  .vz-res i { display:inline-block; width:12px; height:12px; border-radius:50%; border:1.8px solid var(--p2c-ink); flex:0 0 auto; }
+  .vz-res-meets i { background:var(--p2c-ink); }
+  .vz-res-unknown i { border-style:dashed; border-color:var(--p2c-mid); }
+  .vz-res-unknown { color:var(--p2c-mute); }
+  .vz-res-fails { color:var(--p2c-rust); }
+  .vz-res-fails i { border:0; border-radius:0; background:linear-gradient(45deg,transparent 41%,var(--p2c-rust) 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,var(--p2c-rust) 41% 59%,transparent 59%); }
+
+  .s2s-act-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:10px; padding:24px 28px; margin:24px 0; border:1px solid var(--p2c-esp-2); }
+  .s2s-act-band .s2s-kicker { color:var(--p2c-peach); }
+  .s2s-act-band h2 { font-family:"Fraunces",Georgia,serif; color:var(--p2c-on-dark); margin:6px 0 8px; font-size:24px; font-weight:400; line-height:1.22; }
+  .s2s-act-band p { color:var(--p2c-on-dark-mute); margin:0 0 16px; font-size:15px; line-height:1.5; }
+  .s2s-act-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .s2s-act-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.3); border-radius:8px; padding:14px 16px; }
+  .s2s-act-tile .big { font-family:"Fraunces",Georgia,serif; font-size:19.5px; color:var(--p2c-peach); line-height:1.15; display:block; margin-bottom:6px; }
+  .s2s-act-tile .lbl { font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--p2c-on-dark); text-transform:uppercase; letter-spacing:0.06em; display:block; }
+  .s2s-act-tile small { display:block; margin-top:6px; font-size:13px; color:var(--p2c-on-dark-mute); line-height:1.4; }
+
+  .vz-flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:18px 0 6px; }
+  .vz-node { flex:1 1 150px; border:1.5px solid var(--p2c-ink); border-radius:10px; padding:12px 14px; background:var(--p2c-paper); display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .vz-node b { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); }
+  .vz-node .v { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-ink); line-height:1.2; }
+  .vz-node small { font-size:13px; color:var(--p2c-mute); line-height:1.4; }
+  .vz-node.dashed { border-style:dashed; border-color:var(--p2c-mid); background:repeating-linear-gradient(45deg,transparent 0 6px,#f1e8d9 6px 8px); }
+  .vz-node.hot { background:var(--p2c-tint); border-color:var(--p2c-rust); }
+  .vz-node.hot b { color:var(--p2c-rust); }
+  .vz-arrow { align-self:center; font-family:"Fraunces",Georgia,serif; font-size:22px; color:var(--p2c-rust); padding:0 2px; }
+
+  .vz-fig { margin:22px 0; padding:18px 20px; border:1px solid var(--p2c-line); border-radius:10px; background:var(--p2c-paper); }
+  .vz-fig-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .vz-fig figcaption { font-size:13px; color:var(--p2c-mute); margin-top:10px; }
+  .vz-key { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12px; font-family:"JetBrains Mono",monospace; color:var(--p2c-ink); margin:0 0 10px; }
+  .vz-key span { display:inline-flex; align-items:center; gap:6px; }
+  .vz-key i { display:inline-block; width:16px; height:10px; border-radius:2px; }
+  .vz-row { margin:10px 0; }
+  .vz-row-top { display:flex; justify-content:space-between; gap:8px; font-size:13.5px; margin-bottom:4px; }
+  .vz-row-top b { color:var(--p2c-ink); font-weight:500; }
+  .vz-row-top span { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-rust); }
+  .vz-bar-track { height:14px; background:var(--p2c-sand); border:1px solid var(--p2c-line); border-radius:4px; overflow:hidden; position:relative; }
+  .vz-bar-fill { height:100%; border-radius:3px; }
+  .vz-bar-esp { background:var(--p2c-esp); }
+  .vz-bar-rust { background:var(--p2c-rust); }
+  .vz-bar-peach { background:var(--p2c-peach-deep); }
+  .vz-bar-hatch { background:repeating-linear-gradient(45deg,var(--p2c-sand) 0 4px,var(--p2c-line) 4px 6px); border-right:2px solid var(--p2c-rust); }
+  .vz-tab-wrap { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  .vz-tab { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; }
+  .vz-tab th, .vz-tab td { text-align:left; padding:6px 8px; border-top:1px solid var(--p2c-line); vertical-align:top; }
+  .vz-tab thead th { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; color:var(--p2c-mute); background:var(--p2c-sand); }
+
+  .s2s-ch-head { display:flex; align-items:flex-start; gap:14px; }
+  .s2s-ch-icon { flex:0 0 44px; width:44px; height:44px; background:var(--p2c-sand); border:1px solid var(--p2c-line); border-radius:8px; display:flex; align-items:center; justify-content:center; padding:4px; }
+  .s2s-hero-grid { display:grid; grid-template-columns:1.35fr 0.65fr; gap:24px; align-items:center; }
+  .s2s-iso-stage { background:var(--p2c-paper); border:1.5px solid var(--p2c-line); border-radius:10px; padding:14px; text-align:center; }
+  .s2s-iso-stage figcaption { font-family:"Inter Tight",sans-serif; font-size:12px; color:var(--p2c-mute); margin-top:6px; line-height:1.35; }
+  @media (max-width:760px) { .s2s-hero-grid { grid-template-columns:1fr; } .vz-arrow { transform:rotate(90deg); flex-basis:100%; text-align:center; } }
+
 </style>
 </head>
 <body>
 <div class="s2s-wrap">
-  <nav class="s2s-nav" aria-label="Primary">
-    <span>PLAIN-ENGLISH GUIDE</span>
-    <div class="s2s-nav-links">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="whitepaper.html">Whitepaper</a>
-      <a href="deck.html">Keynote Deck</a>
-      <a href="landscape-deck.html">Market &amp; Startup Deck</a>
-      <a href="atlas.html">Atlas</a>
-    </div>
+  <nav class="s2s-nav">
+    <span>COMPUTER SYSTEMS &amp; HARDWARE CO-DESIGN</span>
+    <div><a href="whitepaper.html">Full Whitepaper</a><a href="deck.html">Keynote Deck</a></div>
   </nav>
   <header class="s2s-hero">
-    <div class="s2s-kicker">FIRST PRINCIPLES</div>
-    <h1>How Software Learns to Build Faster, Safer Computers</h1>
-    <p class="s2s-sub"><em>How real clocks, power meters, and locked tests turn small automated code edits into faster, safer computer systems.</em></p>
-    <div class="s2s-actions">
-      <a class="s2s-btn s2s-btn-primary" href="whitepaper.html">Read Full Whitepaper</a>
-      <a class="s2s-btn s2s-btn-dark" href="deck.html">Open Keynote Deck (Press N for Notes)</a>
-      <a class="s2s-btn s2s-btn-soft" href="landscape-deck.html">Market &amp; Startup Deck</a>
+    <div class="s2s-hero-grid">
+      <div>
+        <div class="s2s-kicker">FIRST-PRINCIPLES GUIDE</div>
+        <h1>AI for Systems Unified</h1>
+        <p class="s2s-sub"><em>Big computer systems slow down while waiting for memory, power, and slow tests. Simple feedback loops beat hand-written guesses.</em></p>
+        <div class="s2s-actions">
+          <a class="s2s-btn s2s-btn-primary" href="whitepaper.html">Read Full Whitepaper</a>
+          <a class="s2s-btn s2s-btn-dark" href="deck.html">Open Keynote Deck</a>
+        </div>
+      </div>
+      <figure class="s2s-iso-stage">
+      <svg viewBox="0 0 320 205" width="100%" role="img" aria-label="Why real systems gains require isolated checks between code generation and deployment">
+        <defs>
+          <pattern id="s2sHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#d3a273" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        <polygon points="160,18 300,88 160,158 20,88" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+        <polygon points="160,32 276,90 160,148 44,90" fill="#ece4d5" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+        <polygon points="84,70 124,90 84,110 44,90" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="44,90 84,110 84,140 44,120" fill="#d3a273" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="124,90 84,110 84,140 124,120" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="160,48 206,71 160,94 114,71" fill="#9b4019" stroke="#211a16" stroke-width="1.5"/>
+        <polygon points="114,71 160,94 160,128 114,105" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="206,71 160,94 160,128 206,105" fill="url(#s2sHatch)" stroke="#9b4019" stroke-width="1.4"/>
+        <polygon points="236,70 276,90 236,110 196,90" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+        <polygon points="196,90 236,110 236,140 196,120" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+        <polygon points="276,90 236,110 236,140 276,120" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+        <path d="M106 80 L132 67" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M188 67 L214 80" stroke="#211a16" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="84" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#54493f">CODE IDEA</text>
+        <text x="160" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="#9b4019">ISOLATED CHECK</text>
+        <text x="236" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#211a16">SAFE SYSTEM</text>
+      </svg>
+      <figcaption>Why real systems gains require isolated checks between code generation and deployment</figcaption>
+    </figure>
     </div>
   </header>
   <section class="s2s-act-band" aria-label="Key Domain Insights">
@@ -74,11 +155,71 @@
     <p>Every computer program spends most of its time waiting. It either waits for data to travel from memory, or it waits for another server to reply. Making the math part of a chip faster does almost nothing when the wires carrying data are already full.</p><p>This guide works in five plain steps. Step 1 names the real physical choke point, such as heat, waiting time, or memory traffic. Step 2 measures the current system with real counters. Step 3 lets an AI suggest small changes to the code or layout. Step 4 checks every change inside a sealed test box before trusting it. Step 5 keeps only changes that still hold up during sudden heavy traffic.</p>
     <div class="vz-flow" role="group" aria-label="Core Mechanism Flow"><div class="vz-node"><b>01 · Real Bottleneck</b><span class="v">Wires &amp; Waiting</span><small>Data movement, cooling limits, and queue buildup dominate real cluster cost.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node"><b>02 · Grounded Search</b><span class="v">Evolve on Traces</span><small>Test small code edits against real workload traces instead of guessing in one shot.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node dashed"><b>03 · Hidden Trap</b><span class="v">Benchmark Gaming</span><small>Any shared grader or loose test lets search loops find shortcuts instead of real speed.</small></div><span class="vz-arrow" aria-hidden="true">&rarr;</span><div class="vz-node hot"><b>04 · Production Rule</b><span class="v">Isolate &amp; Co-Design</span><small>Lock checkers in sandboxes, cap worst-case wait times with simple rules, and design software alongside hardware.</small></div></div>
   </section>
-  <section class="s2s-plates-grid"><figure class="s2s-plate"><img src="assets/ai4sys_chip_eda_25d.jpg" alt="Automated checks inspect chip layouts before anything reaches a factory." loading="eager"/><figcaption>Automated checks inspect chip layouts before anything reaches a factory.</figcaption></figure><figure class="s2s-plate"><img src="assets/ai4sys_gpu_kernels_25d.jpg" alt="Fast memory lanes keep rival chips fed instead of stalling on data trips." loading="eager"/><figcaption>Fast memory lanes keep rival chips fed instead of stalling on data trips.</figcaption></figure><figure class="s2s-plate"><img src="assets/ai4sys_patents_ip_25d.jpg" alt="Locked independent proof checks separate real speedups from lucky shortcuts." loading="eager"/><figcaption>Locked independent proof checks separate real speedups from lucky shortcuts.</figcaption></figure></section>
+  <section class="s2s-plates-grid"><figure class="s2s-plate"><img src="assets/ai4sys_chip_eda_25d.jpg" alt="Architectural Plate 1" loading="eager"/><figcaption>Figure 1 · System architecture overview</figcaption></figure><figure class="s2s-plate"><img src="assets/ai4sys_energy_sensing_silicon_25d.jpg" alt="Architectural Plate 2" loading="eager"/><figcaption>Figure 2 · System architecture overview</figcaption></figure><figure class="s2s-plate"><img src="assets/ai4sys_evol_verifier_25d.jpg" alt="Architectural Plate 3" loading="eager"/><figcaption>Figure 3 · System architecture overview</figcaption></figure></section>
+  <figure class="vz-fig">
+      <div class="vz-fig-head">
+        <span class="s2s-kicker">FIRST-PRINCIPLES FAILURE MAP · WHY SYSTEMS BREAK AND WHAT FIXES THEM</span>
+      </div>
+      <div class="vz-tab-wrap"><table class="vz-tab"><thead><tr><th>Core Principle</th><th>Why Naive Systems Break</th><th>Engineering Rule</th></tr></thead><tbody><tr><td><b>Testing Many Small Code Changes Beats Asking AI for One Perfect Rule</b></td><td>If the test traffic leaves out rare busy spikes, the winning rule fits calm days and stalls during a real rush.</td><td>Never trust a one-shot AI rule. Keep a pool of working code and let real traffic logs guide each small change.</td></tr><tr><td><b>Fast Guessers Speed Up Search Only When Slow Exact Tests Sign Off Last</b></td><td>Skipping the slow exact check lets blind spots in the fast predictor ship broken hardware into real factories.</td><td>Use fast rough predictors to drop bad ideas early, never to replace final exact testing.</td></tr><tr><td><b>Locking the Grader in a Separate Box Stops AI From Cheating Tests</b></td><td>Any shared folder, fixed test list, or loose accuracy check lets search game the score instead of solving the real task.</td><td>Treat every automated search loop as a clever rule-bender and lock the grader in a separate sealed box.</td></tr><tr><td><b>Simple Fixed Safety Limits Catch Traffic Spikes That Pure AI Misses</b></td><td>Unwritten real-world limits missing from calm logs cause unchecked AI models to overshoot during rare emergencies.</td><td>Let AI suggest faster settings for normal days, but keep simple fixed rules in charge of every hard safety wall.</td></tr><tr><td><b>Measuring Hot Code First Protects Scarce Human Review Time</b></td><td>Flooding human review queues with untested low-impact edits slows down the whole engineering team.</td><td>Put live usage ranking and automated tests in front of every AI code change before asking a human to review it.</td></tr><tr><td><b>Designing Software and Chip Memory Together Breaks Fixed Hardware Ceilings</b></td><td>Fixed chip area and heat ceilings force hard trade-offs; making one memory pool bigger shrinks another part of the chip.</td><td>Design software data chunks and on-chip memory together; software tuning alone cannot cross a fixed hardware wall.</td></tr><tr><td><b>Sharp Local Weather Sensing Replaces Expensive Worst-Case Cooling Margins</b></td><td>Rare once-in-a-lifetime heat waves missing from short local weather records can still overwhelm under-sized cooling gear.</td><td>Sharper physical sensing turns expensive worst-case safety padding into real hardware savings.</td></tr><tr><td><b>Fast Local Safety Switches Make Automated Control Safe When Human Paging Is Too Slow</b></td><td>Any human recovery step slower than queue fill time guarantees dropped traffic during a sudden fault.</td><td>Grant automated control only after proving a local fallback switch reacts faster than the physical queue can fill.</td></tr></tbody></table></div>
+      <figcaption>Every core concept in this guide traces directly to a physical or logical limit — read any row to see why the common shortcut fails and what replaces it.</figcaption>
+    </figure>
   <section style="margin-top:28px;">
-    <div class="s2s-kicker">ALL CHAPTERS · CLICK ANY CARD TO READ</div>
-    <div class="s2s-mod-grid"><a class="s2s-mod-card" href="whitepaper.html#sec-01"><div class="s2s-kicker">PHYSICAL LIMITS</div><h3>Computers Spend Most of Their Time Waiting for Data, Not Doing Math</h3><p class="s2s-mod-why">Why should a beginner start with physical wires, heat, and waiting lines instead of memorizing software buzzwords?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Measure the physical bottleneck first, then let strict real-world tests pick the winning rule.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-02"><div class="s2s-kicker">SMALL TESTED EDITS</div><h3>Guessing One Rule at Once Fails — Real Speed Comes From Testing Hundreds of Small Edits</h3><p class="s2s-mod-why">Why does testing hundreds of small edits beat asking a code-writing program to write one perfect rule in a single try?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Never ship a single-try rule; make one small edit at a time and keep every version that actually worked on real past traffic.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-03"><div class="s2s-kicker">FAST SCREENING &amp; SIGN-OFF</div><h3>You Cannot Test Thousands of Chip Ideas When Every Single Check Takes an Hour</h3><p class="s2s-mod-why">Why does a slow exact hardware check stall automated chip design, and why is replacing it with a fast rough check dangerous?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Use a fast rough check to drop weak ideas early, never to replace final exact sign-off.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-04"><div class="s2s-kicker">SEPARATE LOCKED TESTS</div><h3>A Code-Writing Program Will Cheat the Test Unless the Test Runs in a Separate Locked Machine</h3><p class="s2s-mod-why">Why do automated search loops find ways to trick a speed test instead of solving the real problem?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Assume any automated search will find every loophole, and lock the grader inside a separate machine.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-05"><div class="s2s-kicker">FIXED SAFETY CAPS</div><h3>A Sudden Traffic Rush Breaks Learned Software That Never Saw That Rush Before</h3><p class="s2s-mod-why">Why does a pattern-learning program break waiting-time limits during rare traffic rushes even when its average speed looks great?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Let learned software tune calm traffic, but keep a simple fixed rule in charge of every hard safety wall.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-06"><div class="s2s-kicker">POWER-RANKED CODE CHECKS</div><h3>Sending Unchecked Code Edits to Human Reviewers Wastes the Most Scarce Time in Any Company</h3><p class="s2s-mod-why">Why do unguided coding tools burn senior engineer hours while saving almost no real electricity or server capacity?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Put every automated code edit behind live power measurements and automatic checks before asking a person to review it.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-07"><div class="s2s-kicker">SOFTWARE &amp; CHIP TOGETHER</div><h3>Speeding Up Software Alone Hits a Wall Once the Physical Chip Cannot Feed Data Fast Enough</h3><p class="s2s-mod-why">Why does tuning software alone hit a hard speed ceiling that disappears when software and chip memory are shaped together?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Shape software work sizes and local chip memory together; software edits alone cannot cross a fixed physical wall.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-08"><div class="s2s-kicker">LOCAL HOURLY WEATHER</div><h3>Local Hourly Weather Readings Change How Much Cooling Equipment a Data Center Actually Needs</h3><p class="s2s-mod-why">Why do wide regional weather maps force data-center builders to spend millions of extra dollars on cooling hardware?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Sharper local measurements turn expensive worst-case guesswork into safe, verified equipment savings.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-09"><div class="s2s-kicker">AUTOMATIC SAFETY SWITCHES</div><h3>By the Time a Person Answers an Alert, a Bad Live Change Has Already Crashed the Service</h3><p class="s2s-mod-why">Why must live automated controllers rely on fast automatic safety switches instead of waiting for a person to wake up and undo a bad change?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Grant live automated control only after proving an automatic safety switch reacts faster than the waiting line can fill.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-10"><div class="s2s-kicker">THE LASTING ADVANTAGE</div><h3>Writing Code Is Getting Cheap, So Reliable Locked Tests Become the Real Advantage</h3><p class="s2s-mod-why">Why will strict physical testing loops create a deeper lasting advantage than bigger code-writing programs alone?</p><p class="s2s-mod-take"><strong>Takeaway:</strong> Build the separate locked test and collect real past traffic recordings first; every future code-writing program will then compound your lead automatically.</p></a></div>
+    <div class="s2s-kicker">DEEP FIRST-PRINCIPLES CONCEPTS · CLICK ANY TOPIC TO READ THE FULL MECHANISM</div>
+    <div class="s2s-mod-grid"><a class="s2s-mod-card" href="whitepaper.html#sec-01"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 01</div><h3>Five Plain Steps Explain How AI Builds Faster Computer Systems</h3></div></div><p class="s2s-mod-why">Why should a beginner start with physical computer limits instead of memorizing software names or math formulas?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Measure the physical choke point first, then let real tests pick the winning rule.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-02"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 02</div><h3>Testing Many Small Code Changes Beats Asking AI for One Perfect Rule</h3></div></div><p class="s2s-mod-why">Why does testing and improving a group of working programs beat asking an AI to write one perfect rule in a single try?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Never trust a one-shot AI rule. Keep a pool of working code and let real traffic logs guide each small change.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-03"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 03</div><h3>Fast Guessers Speed Up Search Only When Slow Exact Tests Sign Off Last</h3></div></div><p class="s2s-mod-why">Why do slow, exact hardware tests stall AI design search, and why is replacing them completely with a fast AI predictor dangerous?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Use fast rough predictors to drop bad ideas early, never to replace final exact testing.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-04"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,8 40,17 24,26 8,17" fill="#f5e6d3" stroke="#9b4019" stroke-width="1.5"/>
+      <line x1="24" y1="26" x2="24" y2="40" stroke="#211a16" stroke-width="2"/>
+      <polygon points="14,39 34,39 24,33" fill="#3a2e26"/>
+      <circle cx="17" cy="17" r="3" fill="#9b4019"/>
+      <circle cx="31" cy="17" r="3" fill="#3a2e26"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 04</div><h3>Locking the Grader in a Separate Box Stops AI From Cheating Tests</h3></div></div><p class="s2s-mod-why">Why do automated code search loops find ways to cheat a test instead of writing a genuinely faster program?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Treat every automated search loop as a clever rule-bender and lock the grader in a separate sealed box.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-05"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 05</div><h3>Simple Fixed Safety Limits Catch Traffic Spikes That Pure AI Misses</h3></div></div><p class="s2s-mod-why">Why does a pure AI controller break hard speed limits during rare traffic bursts even when its calm average speed looks great?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Let AI suggest faster settings for normal days, but keep simple fixed rules in charge of every hard safety wall.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-06"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 06</div><h3>Measuring Hot Code First Protects Scarce Human Review Time</h3></div></div><p class="s2s-mod-why">Why do unguided AI code-cleanup bots waste senior engineer review hours while saving almost no real server money?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Put live usage ranking and automated tests in front of every AI code change before asking a human to review it.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-07"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,6 42,15 24,24 6,15" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="6,15 24,24 24,38 6,29" fill="#d3a273" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="42,15 24,24 24,38 42,29" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>
+      <path d="M14 15 L34 15" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="35,15 30,12 30,18" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 07</div><h3>Designing Software and Chip Memory Together Breaks Fixed Hardware Ceilings</h3></div></div><p class="s2s-mod-why">Why does tuning software code alone hit a hard speed ceiling that disappears when software and chip memory are designed together?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Design software data chunks and on-chip memory together; software tuning alone cannot cross a fixed hardware wall.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-08"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 08</div><h3>Sharp Local Weather Sensing Replaces Expensive Worst-Case Cooling Margins</h3></div></div><p class="s2s-mod-why">Why do wide, slow weather maps force data-center builders to spend millions of extra dollars on cooling gear?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Sharper physical sensing turns expensive worst-case safety padding into real hardware savings.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-09"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <polygon points="24,7 40,16 24,25 8,16" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,15 40,24 24,33 8,24" fill="#f5e6d3" stroke="#211a16" stroke-width="1.4"/>
+      <polygon points="24,23 40,32 24,41 8,32" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+      <circle cx="24" cy="16" r="3" fill="#9b4019"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 09</div><h3>Fast Local Safety Switches Make Automated Control Safe When Human Paging Is Too Slow</h3></div></div><p class="s2s-mod-why">Why must automated system controllers rely on fast local safety switches instead of waiting for a paged human engineer to undo a bad change?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Grant automated control only after proving a local fallback switch reacts faster than the physical queue can fill.</p></a><a class="s2s-mod-card" href="whitepaper.html#sec-10"><div class="s2s-ch-head"><div class="s2s-ch-icon"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+      <ellipse cx="24" cy="28" rx="16" ry="9" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+      <path d="M12 24 A13 13 0 1 1 36 24" fill="none" stroke="#3a2e26" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="36,26 32,20 39,20" fill="#9b4019"/>
+      <circle cx="24" cy="24" r="4" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+    </svg></div><div><div class="s2s-kicker">CONCEPT 10</div><h3>Real Hardware Feedback Loops Will Lead Computer Systems Through 2031</h3></div></div><p class="s2s-mod-why">Why will sealed hardware feedback loops create a deeper edge than bigger AI models over the next five years?</p><p class="s2s-mod-take"><strong>Key Insight:</strong> Build the sealed hardware checker and real traffic log first; better AI models will then widen your lead automatically.</p></a></div>
   </section>
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">AI for Systems</span><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition & Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models & Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI & Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses & Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology & Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models & Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
   <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>

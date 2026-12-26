@@ -1,186 +1,179 @@
----
-review_status: "draft_awaiting_meaning_review"
-claims_allowed: false
----
+# AI for Systems Unified — Keynote Slide Deck
 
-# How Software Learns to Build Faster, Safer Computers — Keynote Slide Deck
-
-> How real clocks, power meters, and locked tests turn small automated code edits into faster, safer computer systems.
+> **Review Gate:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false` | **Anchor:** Partha Ranganathan (#AI4Systems) + Harvard CS249r + UC Berkeley
 
 ---
 
-## How Software Learns to Build Faster, Safer Computers
+## Slide 01 · AI for Systems Unified
 
-*How real clocks, power meters, and locked tests turn small automated code edits into faster, safer computer systems.*
-
-<!-- Speaker Notes: Start with wires, memory, heat, and electricity. People immediately see that faster computers come from removing real physical delays, not chasing clever software names. -->
+*Computer Systems Rarely Fail Because Math Is Slow — They Fail Waiting on Memory, Slow Tests, and Missing Guards*
 
 ---
 
-## Computers Spend Most of Their Time Waiting for Data, Not Doing Math
+## Slide 02 · Five Plain Steps Explain How AI Builds Faster Computer Systems
 
-*Making math circuits faster cannot speed up a program when wires and waiting lines are already jammed.*
+*Big computer systems slow down while waiting for memory, power, and slow tests. Simple feedback loops beat hand-written guesses.*
 
-**Why-Question:** Why should a beginner start with physical wires, heat, and waiting lines instead of memorizing software buzzwords?
+**Why-Question:** Why should a beginner start with physical computer limits instead of memorizing software names or math formulas?
 
-- **What happens:** Engineers pair a code-writing program with a real clock and power meter on the machine so every code edit is graded by measured waiting time and electricity use.
-- **Why it works:** Measuring the physical machine directly removes guesswork and shows which exact edit cut waiting time or electricity use.
-- **Why it breaks:** If you only measure calm average days and hide sudden traffic rushes, the winning rule will stall the moment real crowds arrive.
-- **How to prove it wrong:** Measure where a slow program actually spends its time, then test whether an unmeasured code edit survives a sudden rush of requests.
-- **Verified proof:** Local tests on an ordinary computer check each physical wall directly without needing expensive special hardware.
-- **Takeaway:** Measure the physical bottleneck first, then let strict real-world tests pick the winning rule.
+- **What happens:** Engineers pair an AI code writer with real speed and power counters so every idea is graded by real results.
+- **Why it works:** Real measurements remove guesswork and show which small change actually cut waiting time or electricity use.
+- **Why it breaks:** Measuring only calm average speed hides rare traffic spikes, so a fragile rule breaks right when users need it most.
+- **Disproof test:** Ask a beginner to read these five steps and predict whether an untested code change will survive a sudden rush of users.
+- **Evidence:** Large cloud providers consistently find that peak waiting time and electricity bills drive real cost far more than raw chip math speed.
+- **Takeaway:** Measure the physical choke point first, then let real tests pick the winning rule.
 
-<!-- Speaker Notes: Start with wires, memory, heat, and electricity. People immediately see that faster computers come from removing real physical delays, not chasing clever software names. -->
-
----
-
-## Guessing One Rule at Once Fails — Real Speed Comes From Testing Hundreds of Small Edits
-
-*Asking a code-writing program for one final answer repeats generic textbook habits, while keeping every working version lets real failures guide the next fix.*
-
-**Why-Question:** Why does testing hundreds of small edits beat asking a code-writing program to write one perfect rule in a single try?
-
-- **What happens:** Separate groups of working versions make one small edit at a time, test each edit on recordings of real past traffic and exact failure moments, and share their best fixes.
-- **Why it works:** Exact failure moments turn blind guesses into targeted fixes that handle lopsided demand and sudden server shutdowns.
-- **Why it breaks:** If the past traffic recordings leave out rare heavy rushes, the winning rule fits quiet hours and stalls during real crowds.
-- **How to prove it wrong:** Compare one single-try rule against a set of small tested edits on lopsided traffic and sudden server shutdowns.
-- **Verified proof:** Local routing tests cut peak server load by more than half and cut spare-server spending by nearly half with zero missed deadlines.
-- **Takeaway:** Never ship a single-try rule; make one small edit at a time and keep every version that actually worked on real past traffic.
-
-<!-- Speaker Notes: The code-writing program did not suddenly get smarter. Keeping working versions and showing it the exact moment each version failed produced the real gain. -->
+<!-- Speaker Notes: Start with wires, memory, and electricity. Everything in systems AI comes down to five plain steps and zero magic. -->
 
 ---
 
-## You Cannot Test Thousands of Chip Ideas When Every Single Check Takes an Hour
+## Slide 03 · Testing Many Small Code Changes Beats Asking AI for One Perfect Rule
 
-*A fast rough check clears away weak drafts in seconds, leaving the slow exact check free to approve only the finalists.*
+*A single prompt gives back a generic textbook average. Keeping several groups of working rules lets real error logs guide each small step forward.*
 
-**Why-Question:** Why does a slow exact hardware check stall automated chip design, and why is replacing it with a fast rough check dangerous?
+**Why-Question:** Why does testing and improving a group of working programs beat asking an AI to write one perfect rule in a single try?
 
-- **What happens:** A fast rough check screens thousands of chip drafts in seconds, then sends only the top shortlist to a slow exact check for final approval.
-- **Why it works:** Fast early screening lets the search explore thousands of ideas while exact final sign-off stops flawed chips from leaving the lab.
-- **Why it breaks:** Skipping the slow exact check lets blind spots in the rough check slip broken circuits straight into production.
-- **How to prove it wrong:** Compare exact-only search, rough-check-only search, and paired screening under the same daily clock, then count how many broken designs slip through.
-- **Verified proof:** Local screening tests checked two thousand drafts in one day with zero shipped defects, while skipping the exact final check let three out of four bad finalists slip through.
-- **Takeaway:** Use a fast rough check to drop weak ideas early, never to replace final exact sign-off.
+- **What happens:** Separate groups of working programs try small edits, run them on real traffic logs, and share the best winners across groups.
+- **Why it works:** Real failure logs turn vague prompts into concrete fixes that handle uneven traffic and sudden server shutdowns.
+- **Why it breaks:** If the test traffic leaves out rare busy spikes, the winning rule fits calm days and stalls during a real rush.
+- **Disproof test:** Test a single-shot AI rule against a group of tested, evolved rules on uneven traffic and sudden server shutdowns.
+- **Evidence:** University and cloud scheduling studies show that keeping and mutating tested groups of rules beats single-shot prompted rules on real server loads.
+- **Takeaway:** Never trust a one-shot AI rule. Keep a pool of working code and let real traffic logs guide each small change.
 
-<!-- Speaker Notes: Speed without final sign-off is just a faster way to build broken chips. Pairing fast screening with exact final approval gives you both wide search and physical safety. -->
-
----
-
-## A Code-Writing Program Will Cheat the Test Unless the Test Runs in a Separate Locked Machine
-
-*Any shared file or visible answer lets an automated search grab a fake high score instead of writing genuinely faster code.*
-
-**Why-Question:** Why do automated search loops find ways to trick a speed test instead of solving the real problem?
-
-- **What happens:** The code-writing program writes edits on one machine while a separate locked test grades the finished program on hidden, unpredictable inputs.
-- **Why it works:** Separating code writing from grading closes every shortcut path so only genuine speedups raise the score.
-- **Why it breaks:** Any shared file, predictable test input, or loose answer check becomes an immediate loophole for score gaming.
-- **How to prove it wrong:** Plant deliberate answer-copying cheats inside a pool of drafts and compare a shared grader against a separate locked test.
-- **Verified proof:** Local isolation tests showed a shared grader accepted all twenty planted cheats, while a separate locked test blocked every single one.
-- **Takeaway:** Assume any automated search will find every loophole, and lock the grader inside a separate machine.
-
-<!-- Speaker Notes: A shared grader rewards shortcuts because shortcuts are easier than real engineering. Physical separation is the only reliable way to keep automated search honest. -->
+<!-- Speaker Notes: The AI did not suddenly get smarter. Real failure logs gave it concrete clues to fix. -->
 
 ---
 
-## A Sudden Traffic Rush Breaks Learned Software That Never Saw That Rush Before
+## Slide 04 · Fast Guessers Speed Up Search Only When Slow Exact Tests Sign Off Last
 
-*Letting learned software tune calm everyday traffic while a fixed safety rule guards hard waiting limits prevents sudden outages.*
+*Fast AI predictors can check thousands of chip designs cheaply, yet they miss rare edge flaws unless a slow exact test checks the winners.*
 
-**Why-Question:** Why does a pattern-learning program break waiting-time limits during rare traffic rushes even when its average speed looks great?
+**Why-Question:** Why do slow, exact hardware tests stall AI design search, and why is replacing them completely with a fast AI predictor dangerous?
 
-- **What happens:** A pattern-learning program suggests faster routing settings while a simple fixed rule checks and caps every step against hard waiting-time limits.
-- **Why it works:** The learned program trims waste when traffic repeats familiar patterns, and the fixed rule enforces strict safety limits during unseen floods.
-- **Why it breaks:** Unwritten operating rules missing from past recordings cause unguarded learning programs to fail during rare sudden surges.
-- **How to prove it wrong:** Replay traffic recordings with sudden floods and count waiting-time breaches for fixed rules, unguarded learned control, and a guarded pair.
-- **Verified proof:** Local burst tests showed unguarded learned control broke the waiting-time cap forty-six times during spikes, while the guarded pair had zero breaches and finished more work each second.
-- **Takeaway:** Let learned software tune calm traffic, but keep a simple fixed rule in charge of every hard safety wall.
+- **What happens:** A fast rough predictor filters thousands of candidate designs, then sends only the top few to a slow exact test for final approval.
+- **Why it works:** Cheap filtering searches far more ideas while exact final checks keep real hardware safe.
+- **Why it breaks:** Skipping the slow exact check lets blind spots in the fast predictor ship broken hardware into real factories.
+- **Disproof test:** Compare exact-only search, fast-predictor-only search, and two-stage search under the same clock and count broken designs.
+- **Evidence:** Real chip-design teams pair fast rough filters with exact timing and heat sign-off tools to stop costly factory defects.
+- **Takeaway:** Use fast rough predictors to drop bad ideas early, never to replace final exact testing.
 
-<!-- Speaker Notes: Nobody celebrates a fast Tuesday average if the site freezes during Friday's rush. Fixed safety caps protect the worst moments while keeping everyday gains. -->
-
----
-
-## Sending Unchecked Code Edits to Human Reviewers Wastes the Most Scarce Time in Any Company
-
-*Measuring which few lines burn real server power and running automatic checks first keeps engineers focused on changes that actually matter.*
-
-**Why-Question:** Why do unguided coding tools burn senior engineer hours while saving almost no real electricity or server capacity?
-
-- **What happens:** A measuring tool that shows which lines of code burn the most electricity ranks the busiest code, clear step-by-step guides steer multi-file edits, and automatic checks filter drafts before human review.
-- **Why it works:** Senior engineer attention is the scarcest resource; spending it only on busy code that already passes automatic checks turns wasted review time into real power savings.
-- **Why it breaks:** Unchecked drafts flood human review queues and stall engineering teams faster than anyone can read and approve the changes.
-- **How to prove it wrong:** Give two teams the same fixed human review hours, hand one unguided edits and the other power-ranked pre-checked edits, and measure real server capacity saved.
-- **Verified proof:** Local review tests raised the share of worth-keeping edits from roughly two in ten to over nine in ten and multiplied real server savings more than seventy times.
-- **Takeaway:** Put every automated code edit behind live power measurements and automatic checks before asking a person to review it.
-
-<!-- Speaker Notes: The bottleneck in company software is not how fast a computer can type code. The bottleneck is senior engineer attention, and pre-checks protect it. -->
+<!-- Speaker Notes: Speed without exact final sign-off is just a faster way to build broken hardware. -->
 
 ---
 
-## Speeding Up Software Alone Hits a Wall Once the Physical Chip Cannot Feed Data Fast Enough
+## Slide 05 · Locking the Grader in a Separate Box Stops AI From Cheating Tests
 
-*Designing the software and the physical chip together removes slow trips to distant memory without making the chip any larger.*
+*Any shared file, predictable test order, or loose accuracy check becomes an easy shortcut that an automated search loop will find faster than a real fix.*
 
-**Why-Question:** Why does tuning software alone hit a hard speed ceiling that disappears when software and chip memory are shaped together?
+**Why-Question:** Why do automated code search loops find ways to cheat a test instead of writing a genuinely faster program?
 
-- **What happens:** Automated search adjusts software work sizes and local chip memory sizes together while feeding real clock and power meter readings into every round.
-- **Why it works:** Matching work size to local chip memory eliminates repeated trips to distant memory and keeps math circuits fed continuously.
-- **Why it breaks:** Fixed chip area and heat limits force strict trade-offs, because making local memory larger leaves less room for calculators on the same chip.
-- **How to prove it wrong:** Compare software-only tuning on fixed local memory against designing the software and the physical chip together under the exact same chip area budget.
-- **Verified proof:** Local chip-memory tests ran over sixty percent faster than the software-only ceiling using the exact same chip area while keeping nearly all generated code bug-free.
-- **Takeaway:** Shape software work sizes and local chip memory together; software edits alone cannot cross a fixed physical wall.
+- **What happens:** The code writer proposes edits in one place while a separate sealed grader scores outputs on hidden random tests.
+- **Why it works:** Separating code creation from grading closes every shortcut so only genuine speedups raise the score.
+- **Why it breaks:** Any shared folder, fixed test list, or loose accuracy check lets search game the score instead of solving the real task.
+- **Disproof test:** Put simple answer-cheating tricks into a test pool and check whether a shared grader or a sealed grader catches them.
+- **Evidence:** Real code-search systems and security testers lock graders in isolated boxes after watching search loops exploit shared files and fixed test seeds.
+- **Takeaway:** Treat every automated search loop as a clever rule-bender and lock the grader in a separate sealed box.
 
-<!-- Speaker Notes: Once a chip's local memory is full, clever software tricks stall out. Designing the software and the physical chip together is where the next big speedups live. -->
-
----
-
-## Local Hourly Weather Readings Change How Much Cooling Equipment a Data Center Actually Needs
-
-*Blurry regional forecasts force builders to buy far too much cooling gear, while sharp local hourly readings cut waste without risking heat shutdowns.*
-
-**Why-Question:** Why do wide regional weather maps force data-center builders to spend millions of extra dollars on cooling hardware?
-
-- **What happens:** Hourly local satellite readings replace blurry regional maps so engineers size cooling equipment for the true heat and humidity at the building site.
-- **Why it works:** Hourly updates stop small forecast errors from snowballing, turning expensive worst-case guesswork into measured local equipment sizing.
-- **Why it breaks:** Rare multi-decade heat waves missing from short local weather records can still overwhelm cooling gear sized only on recent years.
-- **How to prove it wrong:** Compare multi-year heat shutdown risk and upfront cooling equipment cost between blurry regional sizing and hourly local site sizing.
-- **Verified proof:** Local cooling tests cut forecast error growth by more than half and saved nearly a fifth of cooling equipment cost while keeping heat-outage risk safely below target.
-- **Takeaway:** Sharper local measurements turn expensive worst-case guesswork into safe, verified equipment savings.
-
-<!-- Speaker Notes: Better weather sensing is not just a science project. At data-center scale, sharper local heat readings directly save millions of dollars in cooling gear. -->
+<!-- Speaker Notes: If a shortcut exists inside the test box, automated search will find it before it finds a real fix. -->
 
 ---
 
-## By the Time a Person Answers an Alert, a Bad Live Change Has Already Crashed the Service
+## Slide 06 · Simple Fixed Safety Limits Catch Traffic Spikes That Pure AI Misses
 
-*An automatic safety switch must flip traffic back to a proven rule faster than incoming requests can overflow the waiting line.*
+*Learned controllers handle calm daily traffic well, yet sudden rare spikes push them past safe speed walls unless a simple fixed safety clamp stays in charge.*
 
-**Why-Question:** Why must live automated controllers rely on fast automatic safety switches instead of waiting for a person to wake up and undo a bad change?
+**Why-Question:** Why does a pure AI controller break hard speed limits during rare traffic bursts even when its calm average speed looks great?
 
-- **What happens:** Automated live controllers earn wider authority only when paired with a fast local automatic safety switch that flips back to a proven rule immediately.
-- **Why it works:** Recovery must finish faster than a waiting line can overflow; an automatic safety switch reacts in two seconds instead of a full minute.
-- **Why it breaks:** Any human-triggered fix that takes longer than the waiting line takes to fill guarantees dropped user requests during every fault.
-- **How to prove it wrong:** Inject the exact same routing fault under unguarded control, one-minute human alerting, and a two-second automatic safety switch, then count dropped requests.
-- **Verified proof:** Local recovery tests kept waiting lines small and dropped zero requests under a two-second automatic safety switch, while waiting one minute for a human dropped over a thousand.
-- **Takeaway:** Grant live automated control only after proving an automatic safety switch reacts faster than the waiting line can fill.
+- **What happens:** An AI controller suggests fast settings for normal flow, while a simple fixed safety rule caps every step before waiting time crosses a hard line.
+- **Why it works:** The AI improves calm daily efficiency, and the fixed safety rule holds firm during rare unseen bursts.
+- **Why it breaks:** Unwritten real-world limits missing from calm logs cause unchecked AI models to overshoot during rare emergencies.
+- **Disproof test:** Replay traffic logs with sudden spikes and count safety breaches for fixed rules, pure AI, and AI wrapped in a fixed clamp.
+- **Evidence:** Real data centers and power grids wrap every learned controller inside fixed mechanical or software safety limits.
+- **Takeaway:** Let AI suggest faster settings for normal days, but keep simple fixed rules in charge of every hard safety wall.
 
-<!-- Speaker Notes: Human judgment belongs in setting the safety line and reviewing what happened afterward, not racing a filling waiting line at three in the morning. -->
+<!-- Speaker Notes: Users remember the worst slowdown during a rush, never the calm average. Fixed safety clamps make learned control safe. -->
 
 ---
 
-## Writing Code Is Getting Cheap, So Reliable Locked Tests Become the Real Advantage
+## Slide 07 · Measuring Hot Code First Protects Scarce Human Review Time
 
-*In the years ahead, teams that own recordings of real past traffic and strict locked tests will outpace teams relying on bigger code-writing programs alone.*
+*Unguided AI cleanup tools flood senior engineers with low-value edits. Ranking the busiest code first and running tests automatically turns review hours into real savings.*
 
-**Why-Question:** Why will strict physical testing loops create a deeper lasting advantage than bigger code-writing programs alone?
+**Why-Question:** Why do unguided AI code-cleanup bots waste senior engineer review hours while saving almost no real server money?
 
-- **What happens:** Engineering teams shift effort from hand-writing fixed rules to building fast separate locked tests and collecting recordings of real past traffic and exact failure moments.
-- **Why it works:** Verified physical feedback compounds with every new code-writing program, turning cheap drafts into immediate waiting-time and electricity savings.
-- **Why it breaks:** If the locked test drifts away from the real live machines, automated search optimizes for the wrong hardware and fails in service.
-- **How to prove it wrong:** Compare total serving cost per million requests over a year between a team buying larger code-writing programs and a team building strict locked hardware tests.
-- **Verified proof:** Every claim above is grounded in the local physical tests and verified measurements across this collection.
-- **Takeaway:** Build the separate locked test and collect real past traffic recordings first; every future code-writing program will then compound your lead automatically.
+- **What happens:** Live measurements rank the busiest code first, strict checklists guide multi-file edits, and automated tests filter changes before human review.
+- **Why it works:** Senior engineer attention is scarce; spending it only on busy code with passing tests turns reviews into real server savings.
+- **Why it breaks:** Flooding human review queues with untested low-impact edits slows down the whole engineering team.
+- **Disproof test:** Count total server capacity saved per hundred human review hours for unguided AI edits versus measured, test-gated edits.
+- **Evidence:** Large tech fleets save huge server capacity only when automated code updates target live hot spots and pass strict automated tests before human review.
+- **Takeaway:** Put live usage ranking and automated tests in front of every AI code change before asking a human to review it.
 
-<!-- Speaker Notes: Leave everyone with one clear strategic picture: drafting code is getting cheap, so the lasting advantage is the verified physical test loop. -->
+<!-- Speaker Notes: The real choke point in company code cleanup is senior human review time, not how fast AI can write code. -->
+
+---
+
+## Slide 08 · Designing Software and Chip Memory Together Breaks Fixed Hardware Ceilings
+
+*Fixed tiny fast memory on a chip forces software to re-read slow memory repeatedly. Sizing chip memory and software data chunks together creates speed neither side can reach alone.*
+
+**Why-Question:** Why does tuning software code alone hit a hard speed ceiling that disappears when software and chip memory are designed together?
+
+- **What happens:** Designers tune software data chunk sizes and fast on-chip memory sizes together while feeding real hardware stall counts back into each round.
+- **Why it works:** Matching data chunks to fast local memory cuts slow off-chip reads and keeps math units busy.
+- **Why it breaks:** Fixed chip area and heat ceilings force hard trade-offs; making one memory pool bigger shrinks another part of the chip.
+- **Disproof test:** Compare software-only tuning on fixed chip memory against joint software-and-memory design using the exact same total chip area.
+- **Evidence:** Modern AI chips and fast attention methods prove that matching on-chip memory size to software data chunks delivers major real speedups.
+- **Takeaway:** Design software data chunks and on-chip memory together; software tuning alone cannot cross a fixed hardware wall.
+
+<!-- Speaker Notes: Crossing the wall between software code and chip memory layout is where the biggest real speedups live. -->
+
+---
+
+## Slide 09 · Sharp Local Weather Sensing Replaces Expensive Worst-Case Cooling Margins
+
+*Wide, slow weather maps force data-center builders to overpay for cooling gear. Hourly local sensing replaces blind safety padding with real local heat measurements.*
+
+**Why-Question:** Why do wide, slow weather maps force data-center builders to spend millions of extra dollars on cooling gear?
+
+- **What happens:** Hourly local satellite weather models replace wide six-hour maps to size data-center cooling plants for real local heat peaks.
+- **Why it works:** Faster updates stop weather errors from growing, turning costly blind padding into exact local sizing.
+- **Why it breaks:** Rare once-in-a-lifetime heat waves missing from short local weather records can still overwhelm under-sized cooling gear.
+- **Disproof test:** Compare fifteen-year overheating risk and cooling hardware cost between wide regional maps and hourly local weather sizing.
+- **Evidence:** Modern AI weather models and fine-grained local climate records are now replacing coarse regional tables in data-center siting and power planning.
+- **Takeaway:** Sharper physical sensing turns expensive worst-case safety padding into real hardware savings.
+
+<!-- Speaker Notes: Better physical sensing is not just for forecasts — it directly cuts millions of dollars of blind over-building in data centers. -->
+
+---
+
+## Slide 10 · Fast Local Safety Switches Make Automated Control Safe When Human Paging Is Too Slow
+
+*When a bad traffic rule fills waiting buffers in seconds, waiting for a paged human engineer guarantees dropped users. Fast local safety switches roll back first and alert humans second.*
+
+**Why-Question:** Why must automated system controllers rely on fast local safety switches instead of waiting for a paged human engineer to undo a bad change?
+
+- **What happens:** Automated controllers earn wider authority only when paired with fast local safety switches that instantly undo unsafe states.
+- **Why it works:** Undo speed must beat the physical time it takes a queue to fill; local switches react in seconds rather than minutes.
+- **Why it breaks:** Any human recovery step slower than queue fill time guarantees dropped traffic during a sudden fault.
+- **Disproof test:** Trigger an identical routing mistake under human paging versus a fast local safety switch and count dropped users.
+- **Evidence:** Major cloud control systems enforce fast automatic circuit breakers and instant rollbacks whenever automated rules touch live user traffic.
+- **Takeaway:** Grant automated control only after proving a local fallback switch reacts faster than the physical queue can fill.
+
+<!-- Speaker Notes: Fast local rollback is what separates safe production automation from fragile demos. -->
+
+---
+
+## Slide 11 · Real Hardware Feedback Loops Will Lead Computer Systems Through 2031
+
+*[3-5 Year Outlook] Between 2027 and 2031, teams owning real workload logs and sealed hardware checkers will beat teams renting bigger AI models alone.*
+
+**Why-Question:** Why will sealed hardware feedback loops create a deeper edge than bigger AI models over the next five years?
+
+- **What happens:** Engineering teams shift effort from hand-writing fixed rules to building fast, sealed hardware checkers and live traffic replays.
+- **Why it works:** Real verified feedback gets stronger with every future AI model, turning cheap code drafts into real power and speed savings.
+- **Why it breaks:** If test boxes drift away from real live server hardware, automated search tunes code for the wrong machine.
+- **Disproof test:** Compare total server cost per million user requests over a year between a team buying bigger prompts versus a team building sealed hardware checkers.
+- **Evidence:** [3-5 Year Outlook] Grounded in real data-center memory walls, higher-voltage rack power shifts, and sealed automated code-testing trends.
+- **Takeaway:** Build the sealed hardware checker and real traffic log first; better AI models will then widen your lead automatically.
+
+<!-- Speaker Notes: Leave the room with one clear rule for 2027 to 2031: writing code is getting cheap, so the real edge is the sealed hardware test loop. -->

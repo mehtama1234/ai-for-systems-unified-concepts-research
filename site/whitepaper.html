@@ -3,32 +3,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>How Software Learns to Build Faster, Safer Computers — Whitepaper</title>
+<title>AI for Systems Unified — Whitepaper</title>
 <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--s2s-page,#f4ede1); color:var(--s2s-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.62; overflow-x:hidden; }
-  .s2s-wrap { max-width:960px; margin:0 auto; padding:36px 24px 64px; }
-  .s2s-topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--s2s-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--s2s-muted,#54493f); }
-  .s2s-topbar-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
-  .s2s-topbar a { color:var(--s2s-rust,#9b4019); text-decoration:none; font-weight:500; }
-  .s2s-topbar a[aria-current="page"] { color:var(--s2s-espresso,#3a2e26); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
-  .s2s-hero { padding:32px 0 24px; border-bottom:2px solid var(--s2s-espresso,#3a2e26); }
-  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-size:clamp(28px,4.2vw,44px); line-height:1.12; margin:10px 0 12px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--s2s-rust,#9b4019); font-weight:500; }
-  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--s2s-muted,#54493f); margin:0 0 16px; line-height:1.42; }
-  .s2s-meta-pill { display:inline-block; background:var(--s2s-sand,#ece4d5); border:1px solid var(--s2s-line,#dccfba); padding:6px 12px; border-radius:4px; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:28px 0; }
-  .s2s-plate { margin:0; background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:6px; padding:10px; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--p2c-page,#f4ede1); color:var(--p2c-ink,#211a16); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.62; overflow-x:hidden; }
+  .s2s-wrap { max-width:980px; margin:0 auto; padding:36px 24px 64px; }
+  .s2s-topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--p2c-line,#dccfba); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute,#54493f); }
+  .s2s-topbar a { color:var(--p2c-rust,#9b4019); text-decoration:none; font-weight:500; }
+  .s2s-hero { padding:28px 0 22px; border-bottom:2px solid var(--p2c-esp,#3a2e26); }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4.2vw,42px); line-height:1.12; margin:10px 0 12px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust,#9b4019); font-weight:500; }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute,#54493f); margin:8px 0 16px; line-height:1.42; }
+  .s2s-plates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:24px 0; }
+  .s2s-plate { margin:0; background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:8px; padding:10px; }
   .s2s-plate img { width:100%; height:170px; object-fit:cover; border-radius:4px; display:block; }
-  .s2s-plate figcaption { font-size:12.5px; line-height:1.42; color:var(--s2s-muted,#54493f); margin-top:8px; }
-  .s2s-chapter { background:var(--s2s-paper,#fbf8f2); border:1px solid var(--s2s-line,#dccfba); border-radius:8px; padding:26px 28px; margin:24px 0; }
-  .s2s-chapter h2 { font-family:"Fraunces",Georgia,serif; font-size:25px; line-height:1.2; margin:6px 0 8px; color:var(--s2s-espresso,#3a2e26); }
-  .s2s-why-box { background:var(--s2s-sand,#ece4d5); border-left:4px solid var(--s2s-rust,#9b4019); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0 16px; }
-  .s2s-why-label { display:block; font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--s2s-rust,#9b4019); letter-spacing:0.08em; margin-bottom:4px; }
-  .s2s-why-box p { margin:0; font-family:"Fraunces",Georgia,serif; font-size:17px; color:var(--s2s-espresso,#3a2e26); }
+  .s2s-plate figcaption { font-size:12px; color:var(--p2c-mute,#54493f); margin-top:8px; }
+  .s2s-chapter { background:var(--p2c-paper,#fbf8f2); border:1px solid var(--p2c-line,#dccfba); border-radius:10px; padding:26px 28px; margin:24px 0; }
+  .s2s-chapter h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:24px; line-height:1.2; margin:4px 0 6px; color:var(--p2c-esp,#3a2e26); }
+  .s2s-why-box { background:var(--p2c-sand,#ece4d5); border-left:4px solid var(--p2c-rust,#9b4019); padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0 16px; }
+  .s2s-why-label { display:block; font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--p2c-rust,#9b4019); letter-spacing:0.08em; margin-bottom:4px; }
+  .s2s-why-box p { margin:0; font-family:"Fraunces",Georgia,serif; font-size:17px; color:var(--p2c-esp,#3a2e26); }
   .s2s-essay { margin:0 0 18px; }
-  .s2s-prose { font-size:16px; line-height:1.68; color:var(--s2s-ink,#211a16); margin:0 0 12px; }
+  .s2s-prose { font-size:16px; line-height:1.68; color:var(--p2c-ink,#211a16); margin:0 0 12px; }
   .s2s-grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
   .s2s-card { background:var(--p2c-page,#f4ede1); border:1px solid var(--p2c-line,#dccfba); border-radius:8px; padding:13px 15px; }
   .s2s-card-rust { border-left:3px solid var(--p2c-rust,#9b4019); background:var(--p2c-tint,#f5e6d3); }
@@ -106,15 +103,9 @@
 </head>
 <body>
 <div class="s2s-wrap">
-  <nav class="s2s-topbar" aria-label="Primary">
-    <span>FIRST-PRINCIPLES WHITEPAPER</span>
-    <div class="s2s-topbar-links">
-      <a href="index.html">Home</a>
-      <a href="whitepaper.html" aria-current="page">Whitepaper</a>
-      <a href="deck.html">Keynote Deck</a>
-      <a href="landscape-deck.html">Market &amp; Startup Deck</a>
-      <a href="atlas.html">Atlas</a>
-    </div>
+  <nav class="s2s-topbar">
+    <span>COMPUTER SYSTEMS &amp; HARDWARE CO-DESIGN · WHITEPAPER</span>
+    <span><a href="index.html">Overview</a> · <a href="deck.html">Keynote Deck</a></span>
   </nav>
   <header class="s2s-hero">
     <div class="s2s-hero-grid">
@@ -219,6 +210,7 @@
       <polygon points="36,26 32,20 39,20" fill="#9b4019"/>
       <circle cx="24" cy="24" r="4" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
     </svg></div><div><div class="s2s-kicker">CONCEPT 10</div><h2>Real Hardware Feedback Loops Will Lead Computer Systems Through 2031</h2></div></div><p class="s2s-sub"><em>[3-5 Year Outlook] Between 2027 and 2031, teams owning real workload logs and sealed hardware checkers will beat teams renting bigger AI models alone.</em></p><div class="s2s-why-box"><span class="s2s-why-label">THE CORE WHY-QUESTION</span><p>Why will sealed hardware feedback loops create a deeper edge than bigger AI models over the next five years?</p></div><div class="s2s-essay"><p class='s2s-prose'>Writing raw code with AI is rapidly becoming cheap and common. Any team can ask an AI to draft a scheduler, a chip routine, or a code cleanup patch. What stays rare is the sealed test box, the live usage log, and the real power meter that proves whether a change actually works.</p><p class='s2s-prose'>Over the next three to five years, the strongest engineering teams will build those sealed hardware checkers as their core asset. Every time an AI suggests a faster rule, the checker logs a real verified win. Teams without strict checking will drown in hidden slowdowns and wasted human review time.</p></div><div class="s2s-grid-2"><div class="s2s-card"><h3>What Happens</h3><p>Engineering teams shift effort from hand-writing fixed rules to building fast, sealed hardware checkers and live traffic replays.</p></div><div class="s2s-card"><h3>Why It Works</h3><p>Real verified feedback gets stronger with every future AI model, turning cheap code drafts into real power and speed savings.</p></div><div class="s2s-card s2s-card-rust"><h3>Why It Breaks</h3><p>If test boxes drift away from real live server hardware, automated search tunes code for the wrong machine.</p></div><div class="s2s-card"><h3>How To Prove It Wrong</h3><p>Compare total server cost per million user requests over a year between a team buying bigger prompts versus a team building sealed hardware checkers.</p></div></div><div class="s2s-proof"><strong>Evidence:</strong> [3-5 Year Outlook] Grounded in real data-center memory walls, higher-voltage rack power shifts, and sealed automated code-testing trends.</div><div class="s2s-takeaway"><strong>Takeaway:</strong> Build the sealed hardware checker and real traffic log first; better AI models will then widen your lead automatically.</div></article>
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">AI for Systems</span><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition & Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models & Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI & Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses & Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology & Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models & Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
   <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
 </div>
 </body>
