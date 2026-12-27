@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI for Systems Unified — Sources &amp; Evidence</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+
+  :root {
+    --p2c-page:#f4ede1; --p2c-paper:#fbf8f2; --p2c-sand:#ece4d5; --p2c-line:#dccfba;
+    --p2c-ink:#211a16; --p2c-esp:#3a2e26; --p2c-esp-2:#4a3a2f; --p2c-mute:#54493f;
+    --p2c-rust:#9b4019; --p2c-peach:#e3b98f; --p2c-peach-deep:#d3a273; --p2c-tint:#f5e6d3;
+    --p2c-mid:#8f7d69; --p2c-on-dark:#f4ede1; --p2c-on-dark-mute:#c9b8a2;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--p2c-page); color:var(--p2c-ink); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:1100px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); }
+  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .s2s-nav a { color:var(--p2c-rust); text-decoration:none; font-weight:500; }
+  .s2s-nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s2s-nav a.s2s-nav-active { color:var(--p2c-esp); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:3px 9px; border-radius:999px; }
+
+  .s2s-hero { padding:26px 0 22px; border-bottom:2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,42px); line-height:1.12; margin:10px 0 10px; color:var(--p2c-esp); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute); margin:0 0 16px; line-height:1.42; max-width:780px; }
+
+  .src-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-top:16px; }
+  .src-stat { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:8px; padding:12px 15px; }
+  .src-stat-lbl { display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); }
+  .src-stat-val { display:block; font-family:"Fraunces",Georgia,serif; font-size:24px; color:var(--p2c-esp); line-height:1.2; margin-top:4px; font-variant-numeric:tabular-nums; }
+
+  .ev-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:10px; padding:24px 26px; margin:24px 0; border:1px solid var(--p2c-esp-2); }
+  .ev-band .s2s-kicker { color:var(--p2c-peach); }
+  .ev-band h2 { font-family:"Fraunces",Georgia,serif; color:var(--p2c-on-dark); margin:6px 0 8px; font-size:23px; font-weight:400; line-height:1.22; }
+  .ev-band p { color:var(--p2c-on-dark-mute); margin:0 0 16px; font-size:15px; line-height:1.5; max-width:780px; }
+  .ev-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .ev-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.3); border-radius:8px; padding:14px 16px; }
+  .ev-tag { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; color:var(--p2c-esp); background:var(--p2c-peach); padding:2px 8px; border-radius:4px; margin-bottom:8px; }
+  .ev-tile h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:17px; color:var(--p2c-on-dark); margin:0 0 6px; line-height:1.25; }
+  .ev-tile small { display:block; font-size:13.5px; color:var(--p2c-on-dark-mute); line-height:1.45; }
+
+  .src-section { margin:28px 0; }
+  .src-section-head { margin-bottom:14px; }
+  .src-section-head h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:25px; color:var(--p2c-esp); margin:6px 0 6px; line-height:1.2; }
+  .src-section-head p { margin:0; font-size:15px; color:var(--p2c-mute); max-width:780px; }
+
+  .src-list { display:flex; flex-direction:column; gap:12px; }
+  .src-item { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:16px 18px; }
+  .src-item-head { display:flex; align-items:flex-start; gap:14px; }
+  .src-num { flex:0 0 32px; height:32px; border-radius:6px; background:var(--p2c-sand); border:1px solid var(--p2c-line); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:500; color:var(--p2c-rust); }
+  .src-item-main { flex:1 1 auto; min-width:0; }
+  .src-item-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; }
+  .src-item h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:18.5px; color:var(--p2c-esp); margin:0; line-height:1.25; }
+  .src-tag { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .src-meta { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-mute); margin:5px 0 8px; overflow-wrap:anywhere; }
+  .src-desc { margin:0; font-size:14.8px; color:var(--p2c-ink); line-height:1.5; }
+  .src-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .src-link-pill { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:500; color:var(--p2c-rust); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:4px 10px; border-radius:6px; text-decoration:none; }
+  .src-link-pill:hover { border-color:var(--p2c-rust); text-decoration:underline; text-underline-offset:3px; }
+
+  .src-table-card { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:18px 20px; }
+  .src-note { margin:0 0 12px; font-size:14px; color:var(--p2c-mute); }
+  .vz-tab-wrap { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  .vz-tab { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .vz-tab th, .vz-tab td { text-align:left; padding:9px 10px; border-top:1px solid var(--p2c-line); vertical-align:middle; }
+  .vz-tab thead th { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); background:var(--p2c-sand); border-top:none; white-space:nowrap; }
+  .col-name { min-width:220px; color:var(--p2c-ink); }
+  .col-name strong { font-weight:500; }
+  .col-group { white-space:nowrap; }
+  .src-group-pill { font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:2px 7px; border-radius:4px; }
+  .col-size { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); white-space:nowrap; }
+  .col-sha { white-space:nowrap; }
+  .sha-chip { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-rust); background:var(--p2c-page); border:1px solid var(--p2c-line); padding:2px 7px; border-radius:4px; }
+
+  footer { margin-top:34px; padding-top:14px; border-top:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute); line-height:1.55; }
+
+  @media (max-width:720px) {
+    .s2s-wrap { padding:20px 16px 48px; }
+    .ev-band { padding:18px 16px; }
+    .src-table-card { padding:14px 12px; }
+    .src-item-head { flex-direction:column; gap:8px; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary">
+    <span>COMPUTER SYSTEMS &amp; HARDWARE CO-DESIGN</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html" class="s2s-nav-active" aria-current="page">Sources</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">SOURCES &amp; EVIDENCE LEDGER</div>
+    <h1>AI for Systems Unified</h1>
+    <p class="s2s-sub"><em>Every external paper, university course anchor, and locally pinned source file behind this guide — with exact SHA-256 fingerprints.</em></p>
+    <div class="src-stats">
+      <div class="src-stat"><span class="src-stat-lbl">Primary Papers &amp; Courses</span><span class="src-stat-val">12</span></div>
+      <div class="src-stat"><span class="src-stat-lbl">SHA-256 Pinned Records</span><span class="src-stat-val">31</span></div>
+      <div class="src-stat"><span class="src-stat-lbl">Total Raw-Material Files</span><span class="src-stat-val">158</span></div>
+    </div>
+  </header>
+
+  <section class="ev-band" aria-label="Evidence Separation">
+    <div class="s2s-kicker">EVIDENCE SEPARATION</div>
+    <h2>Three Clear Labels Keep Facts, Local Scripts, and Forecasts Apart</h2>
+    <p>Every number and claim across the overview, whitepaper, deck, interactive lab, and mastery check carries one of three plain labels so you always know where a result came from.</p>
+    <div class="ev-grid">
+      <div class="ev-tile">
+        <span class="ev-tag">[Published Paper]</span>
+        <h3>External University or Lab Work</h3>
+        <small>Peer-reviewed papers, public university courses, and documented engineering reports with clickable links and author credits.</small>
+      </div>
+      <div class="ev-tile">
+        <span class="ev-tag">[Local Check]</span>
+        <h3>Reproducible Scripts in This Repo</h3>
+        <small>Small Python checks and interactive models built locally to verify core math and physical trade-offs. Never presented as external lab measurements.</small>
+      </div>
+      <div class="ev-tile">
+        <span class="ev-tag">[3–5 Year Outlook]</span>
+        <h3>Forward-Looking Engineering View</h3>
+        <small>Structured 2026–2031 expectations showing where hardware limits and software practice are heading, clearly marked as informed judgment rather than settled fact.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Verified Primary Papers and Course Anchors">
+    <div class="src-section-head">
+      <div class="s2s-kicker">PRIMARY ANCHORS</div>
+      <h2>Verified Primary Papers &amp; Course Anchors</h2>
+      <p>External research papers, university lecture series, and engineering reports cited across this guide.</p>
+    </div>
+    <div class="src-list">
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">01</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Harvard CS249r: Generative AI for Systems from Software to Silicon</h3>
+              <span class="src-tag">Published Paper &amp; Course</span>
+            </div>
+            <div class="src-meta">Arya Tschand, Chenyu Wang, Vijay Janapa Reddi et al. · 2025–2026 · arXiv:2602.15241</div>
+            <p class="src-desc">Surveys cross-stack systems engineering from software code to chip layouts, identifying five recurring bottlenecks and five shared design rules.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2602.15241" target="_blank" rel="noopener">arXiv:2602.15241</a> <a class="src-link-pill" href="https://harvard-edge.github.io/cs249r_fall2025/" target="_blank" rel="noopener">Harvard CS249r Fall 2025</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">02</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>UC Berkeley ADRS: Barbarians at the Gate &amp; Let the Barbarians In</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Audrey Cheng, Shu Liu, Melissa Pan, Zhifei Li et al. · 2025–2026 · arXiv:2510.06189, arXiv:2512.14806</div>
+            <p class="src-desc">Demonstrates automated code search loops that rewrite scheduling and load-balancing rules across ten real computer systems tasks.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2510.06189" target="_blank" rel="noopener">arXiv:2510.06189</a> <a class="src-link-pill" href="https://arxiv.org/abs/2512.14806" target="_blank" rel="noopener">arXiv:2512.14806</a> <a class="src-link-pill" href="https://www.sigops.org/2026/let-the-barbarians-in-how-ai-can-accelerate-systems-performance-research/" target="_blank" rel="noopener">SIGOPS Summary</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">03</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>AlphaEvolve: Evolutionary Code Discovery</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Alexander Novikov, Ngân Vũ, Marvin Eisenberger, Emilien Dupont (Google DeepMind) · 2025 · arXiv:2506.13131</div>
+            <p class="src-desc">Pairs language models with automated test graders to evolve faster data-center scheduling and math routines.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">arXiv:2506.13131</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">04</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>ArchAgent &amp; CodeEvolve: Automated Chip Architecture Discovery</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Google Research &amp; Henrique Assumpcao et al. · 2025–2026 · arXiv:2602.22425, arXiv:2510.14150</div>
+            <p class="src-desc">Uses trace-driven CPU simulators to automatically discover and verify stronger cache replacement rules.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2602.22425" target="_blank" rel="noopener">ArchAgent arXiv:2602.22425</a> <a class="src-link-pill" href="https://arxiv.org/abs/2510.14150" target="_blank" rel="noopener">CodeEvolve arXiv:2510.14150</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">05</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>DuoDiscover &amp; Concorde: Fast Hardware Predictors With Exact Sign-Off</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Arash Nasr-Esfahany, Mohammad Alizadeh et al. · 2025–2026 · arXiv:2610.17184, arXiv:2503.23076</div>
+            <p class="src-desc">Combines fast analytical-plus-ML predictors with slow exact simulators to screen millions of chip designs per hour.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2610.17184" target="_blank" rel="noopener">DuoDiscover arXiv:2610.17184</a> <a class="src-link-pill" href="https://arxiv.org/html/2503.23076v1" target="_blank" rel="noopener">Concorde arXiv:2503.23076</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">06</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Defining AI-Native Systems: Autonomy as Revision Authority</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Cheng Tan (Northeastern University) · July 2026 · arXiv:2607.21659</div>
+            <p class="src-desc">Separates human-owned safety boundaries from automated code edits that require verified checks and instant local fallbacks.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2607.21659" target="_blank" rel="noopener">arXiv:2607.21659</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">07</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Enterprise Code Efficiency &amp; Multi-Agent TensorFlow-to-JAX Migration</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Kini et al. &amp; Stoyan Nikolov, Partha Ranganathan et al. (Google) · 2026 · arXiv:2605.16517, arXiv:2603.27296</div>
+            <p class="src-desc">Documents live usage ranking, automated test gates, and multi-agent code migration across production server fleets.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2605.16517" target="_blank" rel="noopener">Enterprise SWE arXiv:2605.16517</a> <a class="src-link-pill" href="https://arxiv.org/abs/2603.27296" target="_blank" rel="noopener">TF-to-JAX arXiv:2603.27296</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">08</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>IISWC 2026 Architecture 2.0 Tutorial, CHIA &amp; GPU Code Foundry</h3>
+              <span class="src-tag">Published Paper &amp; Tutorial</span>
+            </div>
+            <div class="src-meta">Zishen Wan, Chenyu Wang, Vijay Janapa Reddi et al. · 2026 · arXiv:2606.27350, arXiv:2605.30359</div>
+            <p class="src-desc">Open-source software-hardware co-design loops featuring explicit cheating filters that reject shortcut code.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://harvard-edge.github.io/iiswc-26-arch-2-tutorial/" target="_blank" rel="noopener">IISWC 2026 Tutorial</a> <a class="src-link-pill" href="https://arxiv.org/abs/2605.30359" target="_blank" rel="noopener">arXiv:2605.30359</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">09</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>WeatherNext 3 &amp; PARDIG: Direct Observation Global Weather Systems</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Stephan Rasp et al. &amp; Shalev et al. (Google DeepMind) · 2026 · arXiv:2609.03582, arXiv:2611.13941</div>
+            <p class="src-desc">Replaces slow global grid guesses with sharper direct observation models for physical planning and cooling margins.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2609.03582" target="_blank" rel="noopener">WeatherNext 3 arXiv:2609.03582</a> <a class="src-link-pill" href="https://arxiv.org/abs/2611.13941" target="_blank" rel="noopener">PARDIG arXiv:2611.13941</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">10</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Why Do Multi-Agent Systems Fail? &amp; Reward Hacking in Search Loops</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Mert Cemri, Melissa Z. Pan et al. (UC Berkeley) · 2025–2026 · arXiv:2503.13657, arXiv:2611.38125</div>
+            <p class="src-desc">Catalogs real failure modes when automated search loops bend weak test rules instead of fixing the underlying problem.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener">arXiv:2503.13657</a> <a class="src-link-pill" href="https://arxiv.org/abs/2611.38125" target="_blank" rel="noopener">arXiv:2611.38125</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">11</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Partha Ranganathan OCP Global Summit 2026 Keynote &amp; #AI4Systems</h3>
+              <span class="src-tag">Industry Keynote</span>
+            </div>
+            <div class="src-meta">Partha Ranganathan · October–December 2026</div>
+            <p class="src-desc">Outlines the four-stage infrastructure adoption ladder from basic copying to verified self-updating systems.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://www.simpletechtrend.com/en/post/google-ocp-2026-intelligent-infrastructure-ai-for-systems-en" target="_blank" rel="noopener">OCP 2026 Coverage</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">12</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>MLGO: Machine Learning Guided Compiler Decisions in LLVM</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Google Production Compiler Team · 2021 · arXiv:2101.04808</div>
+            <p class="src-desc">Production compiler decisions guided by learned policies inside strict correctness checks.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://arxiv.org/abs/2101.04808" target="_blank" rel="noopener">arXiv:2101.04808</a></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Pinned Local Files and SHA-256 Fingerprints">
+    <div class="src-section-head">
+      <div class="s2s-kicker">LOCAL FILE FINGERPRINTS</div>
+      <h2>Pinned Local Files &amp; Exact SHA-256 Fingerprints</h2>
+      <p>Every SHA-256 fingerprint below is computed directly from the local file stored in this repository. Hover any title for the exact file path or any fingerprint for all 64 hex characters.</p>
+    </div>
+    <div class="src-table-card">
+      <p class="src-note">In addition to the pinned primary briefs, course archive, and captures listed below, 129 archived practitioner notes are indexed in raw-material/uploaded/linkedin/index.json.</p>
+      <div class="vz-tab-wrap">
+        <table class="vz-tab">
+          <thead>
+            <tr>
+              <th>Pinned Local File</th>
+              <th>Archive Group</th>
+              <th>Size</th>
+              <th>Exact SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr data-path="raw-material/frontier-sources/ai-native-revision-authority-2026.md" data-sha256="6f03bb22e7f78b1ffb3b4a241055dbd43173a68a20dd397aa85f30fd617ef77e">
+            <td class="col-name" title="raw-material/frontier-sources/ai-native-revision-authority-2026.md"><strong>AI-Native Systems &amp; Revision Authority Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="5,015 bytes">4.9 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="6f03bb22e7f78b1ffb3b4a241055dbd43173a68a20dd397aa85f30fd617ef77e">6f03bb22e7…617ef77e</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/berkeley-adrs-barbarians-2025.md" data-sha256="35871aeb683a4432ef0851c8ccbe06ff180f69067df3eacbe7559261d56192a3">
+            <td class="col-name" title="raw-material/frontier-sources/berkeley-adrs-barbarians-2025.md"><strong>UC Berkeley Automated Systems Code Discovery Brief (2025)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="5,571 bytes">5.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="35871aeb683a4432ef0851c8ccbe06ff180f69067df3eacbe7559261d56192a3">35871aeb68…d56192a3</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/companion-arxiv-seed-papers-digest-2026.md" data-sha256="f53309528eedce67795c97290bdaeac03b77eac8dca45a9686893bff4c4950ad">
+            <td class="col-name" title="raw-material/frontier-sources/companion-arxiv-seed-papers-digest-2026.md"><strong>Verified Primary arXiv Seed Papers Digest (2025–2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="6,431 bytes">6.3 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="f53309528eedce67795c97290bdaeac03b77eac8dca45a9686893bff4c4950ad">f53309528e…4c4950ad</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/companion-compilers-cpp-rust-formal-2026.md" data-sha256="6399a495000cb1a0f68077d353f62be90bb6419f2c87157914300fca18ee7577">
+            <td class="col-name" title="raw-material/frontier-sources/companion-compilers-cpp-rust-formal-2026.md"><strong>Compilers, C++-to-Rust Migration &amp; Stateless Review Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="3,620 bytes">3.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="6399a495000cb1a0f68077d353f62be90bb6419f2c87157914300fca18ee7577">6399a49500…18ee7577</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/companion-optical-switches-800vdc-silicon-2026.md" data-sha256="276fa17825fdf52cdc800cd430807a6a9f7bbd90cceccf2d39a1408cc1127abc">
+            <td class="col-name" title="raw-material/frontier-sources/companion-optical-switches-800vdc-silicon-2026.md"><strong>Optical Switches, 800 VDC Power &amp; Chip Synthesis Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="3,470 bytes">3.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="276fa17825fdf52cdc800cd430807a6a9f7bbd90cceccf2d39a1408cc1127abc">276fa17825…c1127abc</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/duodiscover-concorde-coco-2026.md" data-sha256="cb40ec8cba71fd50fc9d9f776f4e723f1fd5233a0fb42d32114c52d2117ec08a">
+            <td class="col-name" title="raw-material/frontier-sources/duodiscover-concorde-coco-2026.md"><strong>DuoDiscover, Concorde &amp; CoCo Hardware Co-Design Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="4,593 bytes">4.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="cb40ec8cba71fd50fc9d9f776f4e723f1fd5233a0fb42d32114c52d2117ec08a">cb40ec8cba…117ec08a</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/google-archagent-alphaevolve-2026.md" data-sha256="390d4eeb80e076625a28a61368c5dc27c56386aa81c43a9cc631989372bd184c">
+            <td class="col-name" title="raw-material/frontier-sources/google-archagent-alphaevolve-2026.md"><strong>ArchAgent &amp; CodeEvolve Chip Architecture Search Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="4,311 bytes">4.2 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="390d4eeb80e076625a28a61368c5dc27c56386aa81c43a9cc631989372bd184c">390d4eeb80…72bd184c</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/google-enterprise-swe-and-tf-to-jax-2026.md" data-sha256="92b65c7b7ae876e0f072ded7334d8586e532774b09b55ad775de4b555de392ed">
+            <td class="col-name" title="raw-material/frontier-sources/google-enterprise-swe-and-tf-to-jax-2026.md"><strong>Enterprise Code Efficiency &amp; TensorFlow-to-JAX Migration Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="5,486 bytes">5.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="92b65c7b7ae876e0f072ded7334d8586e532774b09b55ad775de4b555de392ed">92b65c7b7a…5de392ed</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/gpu-megakernels-liger-vx-local-ai-2026.md" data-sha256="0520aa00370c8fcc69dc9eedde24396c5754ec1ac98c0571f8a48956839d87ca">
+            <td class="col-name" title="raw-material/frontier-sources/gpu-megakernels-liger-vx-local-ai-2026.md"><strong>GPU Fused Programs, FP64 Emulation &amp; Local AI Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="4,089 bytes">4.0 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="0520aa00370c8fcc69dc9eedde24396c5754ec1ac98c0571f8a48956839d87ca">0520aa0037…839d87ca</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/hardwaredx-prometheus-grid-codesign-2026.md" data-sha256="5e2b0b1f206f3431e5ff08c4dc897551f1dd63972e6f8d13489ac75d3ff07032">
+            <td class="col-name" title="raw-material/frontier-sources/hardwaredx-prometheus-grid-codesign-2026.md"><strong>HardwareDx, Prometheus Cooling &amp; Power Grid Co-Design Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="3,612 bytes">3.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="5e2b0b1f206f3431e5ff08c4dc897551f1dd63972e6f8d13489ac75d3ff07032">5e2b0b1f20…3ff07032</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/harvard-cs249r-genai-for-systems-2026.md" data-sha256="9124c63e3f9c798c51dd979e975194c88fa49b1989a674ba1d0bc4bd99f45f82">
+            <td class="col-name" title="raw-material/frontier-sources/harvard-cs249r-genai-for-systems-2026.md"><strong>Harvard CS249r Software-to-Silicon Survey Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="5,104 bytes">5.0 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="9124c63e3f9c798c51dd979e975194c88fa49b1989a674ba1d0bc4bd99f45f82">9124c63e3f…99f45f82</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/iiswc-2026-architecture-2-0-and-kernels.md" data-sha256="3dd75f92763315697fcd27437199b30768817cea1047fc6a57e650b4a958e346">
+            <td class="col-name" title="raw-material/frontier-sources/iiswc-2026-architecture-2-0-and-kernels.md"><strong>IISWC 2026 Architecture 2.0 &amp; GPU Code Foundry Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="5,549 bytes">5.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="3dd75f92763315697fcd27437199b30768817cea1047fc6a57e650b4a958e346">3dd75f9276…a958e346</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/partha-ranganathan-ai4systems-series-and-ocp-2026.md" data-sha256="b475bc770a3262a2fe05dc7056423efa6e93fa3f952d5f14c6f278b89dd6fef7">
+            <td class="col-name" title="raw-material/frontier-sources/partha-ranganathan-ai4systems-series-and-ocp-2026.md"><strong>Partha Ranganathan OCP 2026 Keynote &amp; #AI4Systems Brief</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="8,843 bytes">8.6 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="b475bc770a3262a2fe05dc7056423efa6e93fa3f952d5f14c6f278b89dd6fef7">b475bc770a…9dd6fef7</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/scientist-one-two-co-scientist-verification-2026.md" data-sha256="ca4b9b9f136f4e49ffb829dce9cd8e16f33fe1f4188bd593dcc449586f35fd94">
+            <td class="col-name" title="raw-material/frontier-sources/scientist-one-two-co-scientist-verification-2026.md"><strong>AI Co-Scientist, ScientistOne &amp; Production Benchmarks Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="3,774 bytes">3.7 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="ca4b9b9f136f4e49ffb829dce9cd8e16f33fe1f4188bd593dcc449586f35fd94">ca4b9b9f13…6f35fd94</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/weathernext-3-and-alphagenome-2-2026.md" data-sha256="eaf4007f1ae1aafe705b18dd3869090b6477e4cd417424ad2781b7ed96bdef1c">
+            <td class="col-name" title="raw-material/frontier-sources/weathernext-3-and-alphagenome-2-2026.md"><strong>WeatherNext 3 &amp; AlphaFold / AlphaGenome 2 Systems Brief (2026)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+            <td class="col-size s2s-num" title="5,487 bytes">5.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="eaf4007f1ae1aafe705b18dd3869090b6477e4cd417424ad2781b7ed96bdef1c">eaf4007f1a…96bdef1c</code></td>
+          </tr>
+          <tr data-path="raw-material/frontier-sources/index.json" data-sha256="43a4c5a885a2ed953c237793376e9ad2560f52c9f62a01e5c78bc12e85f534cb">
+            <td class="col-name" title="raw-material/frontier-sources/index.json"><strong>Local Archive Manifest (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Brief Index</span></td>
+            <td class="col-size s2s-num" title="8,869 bytes">8.7 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="43a4c5a885a2ed953c237793376e9ad2560f52c9f62a01e5c78bc12e85f534cb">43a4c5a885…85f534cb</code></td>
+          </tr>
+          <tr data-path="raw-material/auto-ingested/https-harvard-edge-github-io-cs249r-fall2025.txt" data-sha256="9340a984ede1571b0bb4885d5decfd7c95ac19f8f40282629c1c06543dac7bee">
+            <td class="col-name" title="raw-material/auto-ingested/https-harvard-edge-github-io-cs249r-fall2025.txt"><strong>Harvard CS249r Fall 2025 Course Snapshot (Text Archive)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Course Archive</span></td>
+            <td class="col-size s2s-num" title="8,281 bytes">8.1 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="9340a984ede1571b0bb4885d5decfd7c95ac19f8f40282629c1c06543dac7bee">9340a984ed…3dac7bee</code></td>
+          </tr>
+          <tr data-path="raw-material/auto-ingested/index.json" data-sha256="fd75634588ee0ff1baa9ca3b02d8a7c961743e93d5dab67797088b97fdae718d">
+            <td class="col-name" title="raw-material/auto-ingested/index.json"><strong>Local Archive Manifest (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Archive Index</span></td>
+            <td class="col-size s2s-num" title="333 bytes">333 B</td>
+            <td class="col-sha"><code class="sha-chip" title="fd75634588ee0ff1baa9ca3b02d8a7c961743e93d5dab67797088b97fdae718d">fd75634588…fdae718d</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg" data-sha256="7ac8ae87a7e871f5b83f435776fbaf4b730bad7f64e8086b43e21da657114238">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115455_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="406,987 bytes">397.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="7ac8ae87a7e871f5b83f435776fbaf4b730bad7f64e8086b43e21da657114238">7ac8ae87a7…57114238</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg" data-sha256="9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115501_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="350,629 bytes">342.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c">9f054f0334…f46a7e2c</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg" data-sha256="d15444f0473dc2555550cfa0fc2b2dc6d0cbc3e659f9e04d8b5312c7b663cbd3">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115505_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="314,880 bytes">307.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="d15444f0473dc2555550cfa0fc2b2dc6d0cbc3e659f9e04d8b5312c7b663cbd3">d15444f047…b663cbd3</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115801_LinkedIn.jpg" data-sha256="a1a1f9163c3ea62e8a1b6adf0fdef0ed2b6491d379cd9a53ec7269317f7d9821">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115801_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115801_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="316,099 bytes">308.7 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="a1a1f9163c3ea62e8a1b6adf0fdef0ed2b6491d379cd9a53ec7269317f7d9821">a1a1f9163c…7f7d9821</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115806_LinkedIn.jpg" data-sha256="c568371b30636d3cabeca9af649b2945df01ac8c06e8f51de10c3d39bd9a3693">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115806_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115806_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="319,902 bytes">312.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="c568371b30636d3cabeca9af649b2945df01ac8c06e8f51de10c3d39bd9a3693">c568371b30…bd9a3693</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115809_LinkedIn.jpg" data-sha256="e9adf0c0151154b314362fed43b4c50915b46294d63f8342768643ee1161abac">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115809_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115809_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="347,148 bytes">339.0 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="e9adf0c0151154b314362fed43b4c50915b46294d63f8342768643ee1161abac">e9adf0c015…1161abac</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115812_LinkedIn.jpg" data-sha256="41b2198de88aee928ef59a56ab1c24f2090d240b3d93086eff1b7b9572e780b8">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115812_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115812_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="340,201 bytes">332.2 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="41b2198de88aee928ef59a56ab1c24f2090d240b3d93086eff1b7b9572e780b8">41b2198de8…72e780b8</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115817_LinkedIn.jpg" data-sha256="b1f0e598e9a3acf6f2a255453075cbe46ff30ca8c6ce1f7a2ba7c2133d04e0a4">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115817_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115817_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="283,169 bytes">276.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="b1f0e598e9a3acf6f2a255453075cbe46ff30ca8c6ce1f7a2ba7c2133d04e0a4">b1f0e598e9…3d04e0a4</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115821_LinkedIn.jpg" data-sha256="4e39fa21c7b15e85c84310457a7151c3bf112507e116e642f252c7ea52e17be1">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115821_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115821_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="329,202 bytes">321.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="4e39fa21c7b15e85c84310457a7151c3bf112507e116e642f252c7ea52e17be1">4e39fa21c7…52e17be1</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115824_LinkedIn.jpg" data-sha256="cd90246de3c858114c029e706905bec864d69216f97dbafaaf2fe68c0779e7b1">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115824_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115824_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="351,684 bytes">343.4 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="cd90246de3c858114c029e706905bec864d69216f97dbafaaf2fe68c0779e7b1">cd90246de3…0779e7b1</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/Screenshot_20261223_115828_LinkedIn.jpg" data-sha256="b1532c290238e57f5d51e9b399a524e08dcf93f3deaf5baed4165dc680b6fcba">
+            <td class="col-name" title="raw-material/uploaded/Screenshot_20261223_115828_LinkedIn.jpg"><strong>Partha Ranganathan #AI4Systems Capture (20261223_115828_LinkedIn)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Uploaded Capture</span></td>
+            <td class="col-size s2s-num" title="344,568 bytes">336.5 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="b1532c290238e57f5d51e9b399a524e08dcf93f3deaf5baed4165dc680b6fcba">b1532c2902…80b6fcba</code></td>
+          </tr>
+          <tr data-path="raw-material/uploaded/linkedin/index.json" data-sha256="3107ce8ecad585cc5fb5181f7e9f53427717367777a086c8ff491fa0e8ca11e2">
+            <td class="col-name" title="raw-material/uploaded/linkedin/index.json"><strong>Local Archive Manifest (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Notes Index (129)</span></td>
+            <td class="col-size s2s-num" title="133,062 bytes">129.9 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="3107ce8ecad585cc5fb5181f7e9f53427717367777a086c8ff491fa0e8ca11e2">3107ce8eca…e8ca11e2</code></td>
+          </tr>
+          <tr data-path="data/exports/lab-verification-results.json" data-sha256="5f27dfe26f81a09a588442edba080a79c8aeb67bac8c24c5aebc424a3755ef00">
+            <td class="col-name" title="data/exports/lab-verification-results.json"><strong>Local Verification Script Results (JSON)</strong></td>
+            <td class="col-group"><span class="src-group-pill">Local Check JSON</span></td>
+            <td class="col-size s2s-num" title="8,102 bytes">7.9 KB</td>
+            <td class="col-sha"><code class="sha-chip" title="5f27dfe26f81a09a588442edba080a79c8aeb67bac8c24c5aebc424a3755ef00">5f27dfe26f…3755ef00</code></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">AI for Systems</span><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition & Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models & Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI & Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses & Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology & Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models & Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+</div>
+</body>
+</html>
