@@ -11,7 +11,10 @@
 - Local file `Screenshot_20261223_115501_LinkedIn.jpg`.
 - Local file `Screenshot_20261223_115505_LinkedIn.jpg`.
 
-**Evidence status:** Draft synthesis grounded in verified arXiv preprints and inspected local primary artifacts. A preprint is a paper posted publicly before formal review. An arXiv ID is the label a paper has on arXiv.org. This is a draft; no person has reviewed it yet.
+> **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
+> **Evidence status:** Draft synthesis grounded in verified arXiv preprints and inspected local primary artifacts. A preprint is a paper posted publicly before formal review. An arXiv ID is the label a paper has on arXiv.org. This is a draft; no person has reviewed it yet.
+
+**Why does granting an AI live runtime control without fast automated watchdogs turn a minor request spike into a cascading cluster outage, and how do four revision-authority levels prevent it?**
 
 ## The core problem
 
@@ -24,7 +27,7 @@ The parts of a system change at different speeds. A mistake in each part also do
 
 Teams need a clear rule for how much an AI may change. That rule should match two things: how fast and how fully its changes can be checked, and how fast they can be undone. Undoing a change is called **rollback**.
 
-Without such a rule, teams fail in one of two ways. Some never move past offline demos. Others suffer serious breakdowns when traffic arrives that looks unlike anything the AI was trained on. Such traffic is called **out-of-distribution (OOD)** traffic.
+Without such a rule, teams fail in one of two ways. Some never move past offline demos. Others suffer serious breakdowns when requests arrive that looks unlike anything the AI was trained on. Such requests is called **out-of-distribution (OOD)** requests.
 
 ## The levels of authority and the maths of delay
 
@@ -35,29 +38,29 @@ Cheng Tan's Revision Authority framework (`arXiv:2607.21659`) splits what an AI 
 | Level | What the AI may change | Typical time for one round of change and check, $\tau_k$ | Main way the change is checked |
 | --- | --- | --- | --- |
 | **L1** | **Design**: overall structure, the connections between parts, and rules that must always hold | Weeks to months | Formal models, worked-out limits on paper, human design review |
-| **L2** | **Implementation**: source code, kernels, and settings files | Minutes to hours | Compilers, unit and integration tests, profilers |
-| **L3** | **Policy**: rules for scheduling, caching, and routing | Seconds to minutes | Replaying recorded traffic, copied live traffic, early-release measurements |
+| **L2** | **Implementation**: source code, compute routines, and settings files | Minutes to hours | Compilers, unit and integration tests, profilers |
+| **L3** | **Policy**: rules for scheduling, caching, and routing | Seconds to minutes | Replaying recorded requests, copied live requests, early-release measurements |
 | **L4** | **Runtime**: live changes to settings or to which code path runs | Milliseconds to seconds | Rules checked all the time, watchdog timers, instant fallback |
 
 In the table, $\tau_k$ is the time for one round at level $k$. Some terms in the table need a plain meaning.
 
-- A **kernel** is a small, heavily used program that runs on a chip.
+- A **compute routine** is a small, heavily used program that runs on a chip.
 - A **compiler** turns code people write into instructions a chip can run.
 - A **unit test** checks one small piece of code. An **integration test** checks that pieces work together.
 - A **profiler** records where a program spends its time.
 - **Caching** keeps copies of often-used data in fast memory. **Routing** decides where each request goes.
-- **Replaying recorded traffic** means feeding old real requests into the new rule. **Copied live traffic**, also called **shadow traffic**, sends a copy of real requests to the new rule without using its answers.
-- An **early-release measurement**, also called a **canary**, means trying a change on a small share of real traffic first and watching the numbers.
+- **Replaying recorded requests** means feeding old real requests into the new rule. **Copied live request loads**, also called **shadow requests**, sends a copy of real requests to the new rule without using its answers.
+- An **early-release measurement**, also called a **canary**, means trying a change on a small share of real requests first and watching the numbers.
 - A **watchdog timer** is a timer that raises an alarm if the system stops responding in time.
 - **Fallback** means switching back to a known safe rule.
 
-### How long a breakdown lasts when strange traffic arrives
+### How long a breakdown lasts when unusual request bursts arrives
 
 Take an L4 runtime controller. It sets the system's serving capacity $\mu(t)$, meaning requests it can finish per second at time $t$. Requests arrive at rate $\lambda(t)$, meaning requests per second at time $t$.
 
-On normal traffic, the learned AI rule gives lower waiting time for the slowest requests than a cautious fixed rule. In symbols, $L_{\text{ai}} < L_{\text{static}}$. Here $L_{\text{ai}}$ is that waiting time under the AI rule. $L_{\text{static}}$ is that waiting time under the fixed rule.
+On normal request loads, the learned AI rule gives lower waiting time for the slowest requests than a cautious fixed rule. In symbols, $L_{\text{ai}} < L_{\text{static}}$. Here $L_{\text{ai}}$ is that waiting time under the AI rule. $L_{\text{static}}$ is that waiting time under the fixed rule.
 
-Now strange traffic arrives at time $t = t_0$. The AI rule puts resources in the wrong place. Its serving capacity falls below demand. In symbols, $\rho_{\text{ai}} = \lambda / \mu_{\text{ai}} > 1$. In words: the load ratio $\rho_{\text{ai}}$ is arrivals divided by capacity under the AI rule, and it is above one. More requests arrive than leave.
+Now unusual request bursts arrives at time $t = t_0$. The AI rule puts resources in the wrong place. Its serving capacity falls below demand. In symbols, $\rho_{\text{ai}} = \lambda / \mu_{\text{ai}} > 1$. In words: the load ratio $\rho_{\text{ai}}$ is arrivals divided by capacity under the AI rule, and it is above one. More requests arrive than leave.
 
 So the waiting line $q(t)$ grows at a steady rate during the overload, as shown below.
 
@@ -99,7 +102,7 @@ This gives the core safety rule for L4 runtime authority.
 Partha Ranganathan describes a four-stage maturity ladder for AI for Systems: *Replicate → Recombine → Reimagine → Reinvent*. Each stage fits a level of authority the AI has earned.
 
 1. **Replicate (L2, assisted):** Automate well-understood coding tasks. Examples are routine code, writing tests, and simple mechanical restructuring. Existing compilers and unit tests check the work.
-2. **Recombine (L2 to L3, mixed):** Combine known system rules across parts. Examples are code tuning guided by a profiler and scheduling rules checked on recorded traffic. The part that writes changes is kept strictly apart from the part that checks them.
+2. **Recombine (L2 to L3, mixed):** Combine known system rules across parts. Examples are code tuning guided by a profiler and scheduling rules checked on recorded requests. The part that writes changes is kept strictly apart from the part that checks them.
 3. **Reimagine (L3 to L4, limited runtime):** Redesign how the system runs so AI adjusts rules continuously while live. Hard monitors guard rules that must always hold. Automatic fallback to a fixed rule is always ready.
 4. **Reinvent (L1 to L4, joint design):** Redesign the system's structure, its connections, and the line between hardware and software. The new design is built around checkers made for AI and around live loops that repair themselves.
 
@@ -109,7 +112,7 @@ Moving up the ladder is unsafe unless two things also happen. The delay $\tau_{\
 
 ### Four levels of revision authority (`arXiv:2607.21659`)
 
-Cheng Tan (`arXiv:2607.21659`) defines revision authority across design (L1), implementation (L2), policy (L3), and runtime (L4). The paper shows that safety protections must be built for the specific level granted. Suppose an AI may make live L4 changes, but it is only checked by offline L2 tests. Then nothing protects the system when live traffic shifts.
+Cheng Tan (`arXiv:2607.21659`) defines revision authority across design (L1), implementation (L2), policy (L3), and runtime (L4). The paper shows that safety protections must be built for the specific level granted. Suppose an AI may make live L4 changes, but it is only checked by offline L2 tests. Then nothing protects the system when live request loads shifts.
 
 ### Objective checkers and keeping the writer apart from the checker (`arXiv:2602.15241`, Day 23 screenshots)
 
@@ -120,7 +123,7 @@ These points were read directly from `Screenshot_20261223_115455_LinkedIn.jpg` a
 
 ## The basic limit and where the approach breaks
 
-- **Basic limit:** `feedback_or_delay`. This is the time between a live rule failing on strange traffic and the system noticing and returning to a checked safe state.
+- **Basic limit:** `feedback_or_delay`. This is the time between a live rule failing on unusual request bursts and the system noticing and returning to a checked safe state.
 - **Where it breaks, case 1: the fallback fails too.** The fixed fallback rule may share the broken state of the failed AI rule. It may also depend on the same used-up resource. Examples are a process killed for running out of memory, or a lock that every request is waiting on. A **lock** is a marker that lets only one task use a resource at a time. Switching rules then cannot restore service.
 - **Where it breaks, case 2: switching back and forth.** The system may turn the AI rule back on as soon as the line clears. If there is no waiting period, it swings between overload and recovery. The slowest requests then wait even longer. The waiting period is called a **cooldown**. A gap between the switch-off and switch-on points is called **hysteresis**.
 - **Where it breaks, case 3: quiet wrong answers.** Watchdogs catch slow responses and drops in work done quickly. But some bugs give wrong answers or damage data without slowing anything. Fast live monitors miss these. Catching them needs L1 or L2 checks, such as formal proofs or checks of rules that must always hold.
@@ -137,7 +140,7 @@ The second column shows the first 16 characters of each file's SHA-256 fingerpri
 | `raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg` | `7ac8ae87a7e871f5` | Day 23: objective verifiers; human engineers move earlier, to designing tests |
 | `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg` | `9f054f03343e7425` | Day 23: `arXiv:2602.15241` feedback loop crisis and generator-verifier separation |
 | `raw-material/uploaded/Screenshot_20261223_115505_LinkedIn.jpg` | `d15444f0473dc255` | Day 23: closing summary of the three-week AI for Systems series |
-| `labs/lab08_revision_authority_guardrails.py` | local script | Simulation in this repo of L1–L4 strange-traffic spikes and automatic fallback; it gives the same result every run and needs no GPU |
+| `labs/lab08_revision_authority_guardrails.py` | local script | Simulation in this repo of L1–L4 strange-requests spikes and automatic fallback; it gives the same result every run and needs no GPU |
 
 ---
 
