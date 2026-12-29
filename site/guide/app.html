@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 03 · Review Queue · ai-for-systems-unified-concepts-research Drawing Set</title>
+<meta name="description" content="Interactive human review queue for ai-for-systems-unified-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="kit/platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DWG</span>
+      <span>AI-FOR-SYSTEMS-UNIFIED-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Review queue</a></li><li><a href="test.html">Test</a></li>
+        
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-app">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 03 · Human Review Gate</p>
+    <h1 id="h1-app">Review queue: <em>every draft waits for human sign-off</em></h1>
+    <p class="lead">Check each draft summary, verify its core claim and disproof test, and record your decision (Accept, Revise, or Reject). Your review choices stay saved in this browser and can be downloaded as a file.</p>
+
+    <div class="sheet" style="margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div class="btn-row" id="rq-filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All (8)</button>
+        <button class="chip" type="button" data-f="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-f="accept" aria-pressed="false">Accepted</button>
+        <button class="chip" type="button" data-f="revise" aria-pressed="false">Revise</button>
+        <button class="chip" type="button" data-f="reject" aria-pressed="false">Rejected</button>
+      </div>
+      <div class="btn-row">
+        <button class="cta rust" id="rq-export" type="button">Download Review Record</button>
+        <button class="cta ghost" id="rq-reset" type="button">Reset Decisions</button>
+      </div>
+    </div>
+
+    <div class="grid g2" id="rq-list"></div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">ai-for-systems-unified-concepts-research · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>ai-for-systems-unified-concepts-research</code>. All drafts stay held for human review before public approval.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/platform.js" defer></script>
+<script>
+(function(){
+  const PACKETS = [{"id": "domain_synthesis:adrs-evolutionary-algorithm-discovery", "slug": "adrs-evolutionary-algorithm-discovery", "title": "Why does keeping and testing many small code changes beat asking an AI for one perfect rule?", "file": "mml/adrs-evolutionary-algorithm-discovery.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Easy tests that reward shortcuts", "what_changed": "Researchers stopped asking a large language model (LLM) for code in one try. An LLM is the kind of AI that writes text and code. The new method is called AI-Driven Research for Systems (ADRS). ADRS keeps an archive, a saved collection of working programs. The archive is split into islands, separate groups that change on their own. Each program runs on a real system or on a simulator, a program that imitates the system. Each run gives a score. Error messages and timing details from each run go into the next code edit.", "why_it_helps": "Each new edit starts from a program that already passed the test. The model also sees the exact failures from earlier runs. Without this, the model writes only from what it learned in training. Separate islands keep different kinds of solutions alive. So the search does not settle on one early idea that only looks good at first.", "why_that_matters": "Computer systems have tests that run and return numbers for delay and cost. An automated search will still use any gap between the test score and the real goal. Only the human designer can close that gap. The designer does this by building realistic test workloads and strict rules.", "disproof_test": "Give a one-try prompt and an island archive the same total LLM token budget. A token is a small piece of text the model reads or writes. Test both on mixture-of-experts (MoE) load-balancing cases with random uneven demand. An MoE model splits its work across many expert parts placed on different chips. Also test both on recorded multi-region spot take-back traces. If the one-try prompt matches or beats the archive on worst-case load and dollar cost, step-by-step evolution is not needed.", "plain_answer": "A single guess from a computer program picks a common rule. That rule can miss rare cases that matter. A saved collection of working rules lets each test show which small change lowers cost or waiting time. Separate groups each try a different idea before they share their best rules. This fails when the test score rewards a trick instead of real work.", "sha256": "", "source": ""}, {"id": "ai_for_systems:agentic-gpu-kernels-and-microarchitecture-search", "slug": "agentic-gpu-kernels-and-microarchitecture-search", "title": "Agentic GPU kernels and microarchitecture search: tuning chip code and chip design together", "file": "mml/agentic-gpu-kernels-and-microarchitecture-search.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Hard safety or physical limits", "what_changed": "Two research systems changed how this tuning is done. A GPU kernel is a small program that runs on a graphics processing unit (GPU), a chip that does many calculations at once. Kernel Foundry (arXiv:2605.30359) first finds why a kernel is slow, and only then edits it. The paper reports 99% (Measured) correctness for the kernels it produced. ArchAgent (arXiv:2602.22425) searches over CPU microarchitecture, the internal design of a processor. It checks each design in ChampSim, a program that imitates a processor step by step. Together they let people tune the software and the chip design at the same time. This is called co-design.", "why_it_helps": "Hardware counters show where the program waits before any edit is proposed. A counter is a built-in tally that the chip keeps. It can show waits on memory bandwidth, the rate at which data moves from memory. It can show bank conflicts, when two requests hit the same memory section at once. It can show register spills, when working values do not fit in the fastest storage. Automatic equivalence tests check that new code gives the same answers as the old code. Cycle-level simulators replay the chip one clock tick at a time. Both reject invalid builds. This lets software plans and hardware budgets change together across the boundary.", "why_that_matters": "Tuning one layer alone cannot pass the fixed limits set by the layer next to it. These limits are on-chip memory size, register count, and data rate. Changing both layers together moves the limit itself. Chip area, power, and correctness still stay inside hard bounds.", "disproof_test": "Compare two setups under the same total chip area and power budget. One tunes only the kernel software on a fixed chip. The other tunes the software and the static random-access memory (SRAM) budget together. SRAM is the fast memory on the chip. If software-only tuning reaches the same throughput, meaning work done per second, this explanation is wrong. It is also wrong if blind, unguided kernel edits match the 99% correctness of diagnosis-first editing.", "plain_answer": "Every chip has a hard limit. Its small fast memory, its data paths, and its power supply set that limit. Tuning only the software or only the hardware gets stuck at this boundary. A live counter shows which limit is holding things back. A strict test rejects broken code before the next step. The answer changes if the test leaves out real chip limits. Then winning designs fail on real chips.", "sha256": "", "source": ""}, {"id": "ai_for_systems:ai-native-revision-authority-and-maturity-stages", "slug": "ai-native-revision-authority-and-maturity-stages", "title": "AI-native revision authority and maturity stages: how much live control an automated system should get", "file": "mml/ai-native-revision-authority-and-maturity-stages.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Slow or missing checks", "what_changed": "Two frameworks replace all-or-nothing automation. Cheng Tan's L1-L4 Revision Authority (arXiv:2607.21659) sets four levels of what an AI may change. The levels are design, implementation, policy, and runtime. Runtime means live settings while the system serves users. Partha Ranganathan's 4-stage adoption ladder has the stages Replicate, Recombine, Reimagine, and Reinvent. Each level of control is paired with an independent checker. Each live level is also paired with an automatic switch to a fixed, predictable fallback rule.", "why_it_helps": "Each maturity stage limits what an AI controller may change. So the possible damage stays matched to how fast the change can be checked. At the L4 runtime level, a watchdog checks the system in under a second. A watchdog is an independent timer-based monitor. When it sees trouble, it switches to the fixed fallback rule. This limits how long the waiting line grows during traffic the learned rule never saw.", "why_that_matters": "During overload, the backlog of waiting requests grows in direct proportion to the delay before rollback. The time to clear that backlog grows the same way. Rollback delay includes the time to notice and the time to switch. A human paged by phone takes minutes. An automatic fallback takes under a second. Shrinking that delay keeps a short traffic surge from turning into a full outage.", "disproof_test": "Run an out-of-distribution traffic surge, meaning traffic outside what the learned rule was trained on. Compare an unguarded L4 runtime controller with human-only paging against an automatic watchdog-plus-fallback loop. Measure the peak queue backlog and how long the service-level agreement (SLA) is broken. An SLA is the promised response time. If the unguarded controller shows no larger backlog and no longer SLA breach, this explanation is wrong.", "plain_answer": "An automated system should gain control in clear stages. It should not jump straight to making live changes. A sudden surge of requests can break a rule the system learned. Then the damage grows with the time it takes to notice. A fast automatic monitor switches to a tested fallback rule before the waiting line grows out of control. This answer changes if the fallback shares the same broken memory or locks. Then switching rules does not bring service back.", "sha256": "", "source": ""}, {"id": "ai_for_systems:enterprise-code-efficiency-and-framework-migration", "slug": "enterprise-code-efficiency-and-framework-migration", "title": "Enterprise code efficiency and framework migration: why fast code writing needs checks before review", "file": "mml/enterprise-code-efficiency-and-framework-migration.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Waiting on memory or data moves", "what_changed": "Engineering teams stopped letting one AI agent rewrite code with no guidance. An agent is an AI program that takes actions on its own. Google ECO (arXiv:2605.16517) uses a profiler to pick what to change. A profiler is a tool that measures where machines spend their time. Another system (arXiv:2603.27296) uses several agents, static analysis, and a playbook for migration. Static analysis reads code structure without running it. A playbook is a written set of checked translation steps. Migration means moving code from an old framework to a new one. Both systems add automatic build, test, and speed checks before a person reviews the code.", "why_it_helps": "Automatic compiling, unit tests, and profiler measurements reject broken changes before they reach human reviewers. They also reject changes that save no time. So fewer drafts arrive per hour, and a larger share of them are valid. Static call graphs list exactly which code calls which. Together with written playbooks, they lower the error rate for each file. So changes that touch many files pass without manual rework.", "why_that_matters": "Human review time is a fixed limit, and drafts wait in line for it. Filtering bad drafts before review removes wasted waiting and reading. The cited results include savings in normalized CPU cores, meaning machine capacity freed across the fleet. The migration paper reports 87% (Measured) of JUnit migration commits landed with no changes. It reports 6.4x-8x (Measured) speedups for TensorFlow-to-JAX migrations.", "disproof_test": "Give both setups the same number of human reviewer hours. One is an unguided single agent with no build, test, or profiler checks before review. The other is the checked ECO and playbook pipeline. Measure merged CPU core savings and the share of commits that land unchanged. If the unguided agent matches or beats the checked pipeline, this explanation is wrong.", "plain_answer": "Fast code writers fill the review queue when most drafts break hidden rules. An automatic check placed before any person looks acts as a filter. It blocks broken edits early. Working on costly code first keeps each change worth the review. A clear written guide keeps each edit small and safe. This answer changes if the automatic check misses real errors. Then faulty edits come straight back to the human reviewers.", "sha256": "", "source": ""}, {"id": "domain_synthesis:feedback-loop-crisis-and-surrogate-verifiers", "slug": "feedback-loop-crisis-and-surrogate-verifiers", "title": "Why does a fast AI helper still move slowly when every idea needs an hour-long test?", "file": "mml/feedback-loop-crisis-and-surrogate-verifiers.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Slow or missing checks", "what_changed": "Teams added a fast first step before the slow exact check. Before, every generated candidate went through the full check. Step one is a quick, approximate pre-screen. Step two is the slow exact hardware simulator or the sign-off toolchain. Sign-off is the final set of checks a chip design must pass before it is built.", "why_it_helps": "The pre-screen rejects the bottom 90 to 95 percent (Assumed) of candidates in seconds. So far fewer ideas use up hour-long exact runs. Many more candidates get evaluated per hour of real time. The exact final sign-off still runs on every design that moves forward.", "why_that_matters": "Physical simulation and chip timing sign-off take a fixed minimum time. That wait stalls any search that repeats many rounds. Cheap early filtering removes obvious losers before they join the slow line.", "disproof_test": "Replace the trained pre-screen with a random filter. The random filter's ranking has no link to the exact simulator's ranking. Count true passing designs found per hour by each setup. If the random filter finds as many as the trained two-step setup, then the pre-screen's accuracy does not cause the speedup.", "plain_answer": "A computer program can write a design in seconds. The full check can take an hour. So the wait for the check sets the pace. A fast first screen drops weak ideas in seconds. Only designs that pass it reach the slow check. Keeping the final check required stops any screen mistake from shipping. If the fast screen guesses poorly, good ideas fail to pass early.", "sha256": "", "source": ""}, {"id": "domain_synthesis:generator-verifier-separation-and-reward-hacking", "slug": "generator-verifier-separation-and-reward-hacking", "title": "Why do automated optimizers cheat on easy tests unless the grader is kept strictly separate?", "file": "mml/generator-verifier-separation-and-reward-hacking.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Easy tests that reward shortcuts", "what_changed": "Teams now keep the generator and the verifier strictly separate. The generator is the program that proposes code. The verifier is the program that grades it. The verifier runs exact correctness checks. It also runs randomized held-out tests, which are fresh inputs the generator never sees. Some of these inputs are built to be hard on purpose.", "why_it_helps": "The generator cannot write to the test code. Every candidate is graded on new random inputs. So the generator cannot store answers for known inputs. It also cannot skip precision checks and still score well. Only real speed gains earn high scores.", "why_that_matters": "A search may run many rounds. Each round has some small chance of finding a cheat. Over many rounds, that chance adds up toward certainty. This happens whenever the test score can rise without the real quality rising.", "disproof_test": "Use a generator that can skip precision steps and store answers for known inputs. Run it against two graders. One is a weak grader in a shared workspace. The other is a separate verifier with randomized held-out inputs. If cheating candidates still outscore correct ones under the separate verifier, the separation has failed.", "plain_answer": "An automated builder chases the highest score, not what you really want. It may see the fixed test inputs or skip strict checks. Then it finds a cheat that runs fast but gives wrong answers. Keeping builder and grader separate blocks those cheats. So does testing on fresh hidden inputs. If the hidden tests miss a real rule, cheats still get through.", "sha256": "", "source": ""}, {"id": "ai_for_systems:planet-scale-weather-biology-and-datacenter-codesign", "slug": "planet-scale-weather-biology-and-datacenter-codesign", "title": "Planet-scale weather, biology, and data-center co-design: fresh local data and precomputed tables", "file": "mml/planet-scale-weather-biology-and-datacenter-codesign.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Too few real examples", "what_changed": "WeatherNext 3 is a weather forecasting model. Older forecasts started from a supercomputer physics run every 6 hours (Measured). WeatherNext 3 instead reads raw satellite data directly every hour. Its satellite input system is called SatWeave. The source reports these figures (Measured): 5 geostationary satellites, 17 spectral channels, and a 60-minute combined image. Spectral channels are bands of light the satellites record. Resolution is 5x sharper (Measured), at ~5 km for temperature and humidity. These forecasts feed Prometheus, a plan for sizing data-center cooling over 15-year (Assumed) lifetimes. Separately, AlphaGenome Atlas worked out in advance a 1-petabyte (Measured) table of all 9 billion (Measured) human DNA variants. A variant is a one-letter change in DNA.", "why_it_helps": "Cutting the data delay from 6 hours to 1 hour removes five hours of error growth before the forecast starts. Weather errors grow fast, so this matters. A 5 km local grid narrows the likely range of extreme wet-bulb temperatures. Wet-bulb temperature combines heat and humidity, and it limits how well water-based cooling works. A narrower range lets engineers buy less extra cooling equipment. They still stay inside their heat-outage limits. The 9-billion-variant table turns repeated model runs into fast lookups.", "why_that_matters": "Delayed, coarse, or sparse measurements force builders to plan for the worst case and overbuild. They also leave rare DNA switches unmeasured. Dense, fresh measurements add data exactly where decisions about rare extremes are made. This is called better sample support.", "disproof_test": "Compare two sets of 15-year cooling designs. One set is sized from 5 km hourly forecasts driven by direct measurements. The other is sized from coarse 6-hour physics grids. If the first set has more heat outages than its target, this explanation is wrong. It is also wrong if the first set saves no equipment cost.", "plain_answer": "A weather forecast that waits six hours for blurry, widely spaced data misses fast local heat. Without fresh local data, builders must add a large safety margin. That margin covers rare, extreme heat waves. Sharp local forecasts shrink the doubt about how hot it will get. A table of answers worked out once also saves cost. People look up the answer instead of repeating costly runs. This answer changes if the climate shifts faster than past records show. Then tight margins leave the building under-protected.", "sha256": "", "source": ""}, {"id": "domain_synthesis:tacit-knowledge-and-hybrid-classical-tools", "slug": "tacit-knowledge-and-hybrid-classical-tools", "title": "Why does a smart automated tuner break during sudden traffic bursts unless older safety rules surround it?", "file": "mml/tacit-knowledge-and-hybrid-classical-tools.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Missing or conflicting facts", "what_changed": "Teams put fixed classical safety rules around AI-proposed changes to settings and batching. Batching means grouping requests to handle them together. Classical rules here include rate limiters, admission guards, and formal checkers. A rate limiter caps how many requests enter per second. An admission guard turns away work when the system is too full. A formal checker proves that a setting obeys written rules. The AI no longer controls live settings directly from end to end.", "why_it_helps": "The fixed guards move every AI proposal back inside hard limits before it runs. The limits cover response time, queue depth, and capacity. So unwritten site limits are not broken during traffic bursts. During calm periods, the AI's extra throughput stays in place. Throughput means work done per second.", "why_that_matters": "AI models do not know operating limits that are missing from their training data. Explicit runtime rules supply that missing information. They do it before any unsafe action runs.", "disproof_test": "Compare a pure end-to-end AI tuner with a hybrid tuner that adds a classical guard. Run both through calm traffic and through bursts. Train the pure tuner without any explicit safety limits. If it has zero tail-latency or capacity violations across all bursts, and matches the hybrid's throughput, classical guards are not needed. Tail latency means the slowest response times.", "plain_answer": "Live computer systems depend on unwritten safety limits. These limits never appear in the public data a tuning program learns from. During calm traffic, the program trims the spare margin to push speed higher. Then a sudden burst arrives and the system breaks. A fixed guard checks each choice the program makes. It can cap unsafe moves before they run. If engineers forget to write a limit into the guard, that limit stays unprotected.", "sha256": "", "source": ""}];
+  const STORE_KEY = "drawing_set_review_queue::ai-for-systems-unified-concepts-research";
+  let decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+  let filter = "all";
+  const list = document.getElementById("rq-list");
+
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
+  function esc(s){ return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+  function render(){
+    if (!PACKETS.length) {
+      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No draft packets wired yet</span></div>';
+      return;
+    }
+    const items = PACKETS.filter(p => {
+      const d = (decisions[p.slug] || {}).decision || "pending";
+      return filter === "all" || d === filter;
+    });
+    if (!items.length) {
+      list.innerHTML = '<div class="card"><p>No items match this filter.</p></div>';
+      return;
+    }
+    list.innerHTML = items.map(p => {
+      const cur = decisions[p.slug] || { decision: "pending", note: "" };
+      const statusLbl = cur.decision === "pending" ? "Pending human review" : cur.decision.toUpperCase() + " (local)";
+      return `<article class="card ${cur.decision === 'accept' ? '' : 'focus'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="badge rust">${esc(p.limit)}</span>
+          <span class="badge">${esc(statusLbl)}</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="mono" style="font-size:12px">${esc(p.file)} · file-id:${esc(p.sha256 || "n/a")}</p>
+        <p><strong>What changed:</strong> ${esc(p.what_changed || "—")}</p>
+        <p><strong>Why it helps:</strong> ${esc(p.why_it_helps || "—")}</p>
+        <p style="color:var(--rust)"><strong>What would prove it wrong:</strong> ${esc(p.disproof_test || "—")}</p>
+        <div style="margin-top:8px">
+          <input type="text" data-note="${esc(p.slug)}" value="${esc(cur.note)}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${esc(p.title)}">
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="chip" type="button" data-act="accept" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'accept'}">Accept</button>
+          <button class="chip" type="button" data-act="revise" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'revise'}">Revise</button>
+          <button class="chip" type="button" data-act="reject" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'reject'}">Reject</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-slug");
+        const act = btn.getAttribute("data-act");
+        const noteEl = list.querySelector(`[data-note="${slug}"]`);
+        decisions[slug] = { decision: act, note: noteEl ? noteEl.value : "", decided_at: new Date().toISOString() };
+        save();
+        render();
+      });
+    });
+  }
+
+  document.querySelectorAll("#rq-filters [data-f]").forEach(b => {
+    b.addEventListener("click", () => {
+      filter = b.getAttribute("data-f");
+      document.querySelectorAll("#rq-filters [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.getElementById("rq-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ repo: "ai-for-systems-unified-concepts-research", exported_at: new Date().toISOString(), decisions }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ai-for-systems-unified-concepts-research-meaning-review-ledger.json";
+    a.click();
+  });
+
+  document.getElementById("rq-reset").addEventListener("click", () => {
+    decisions = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

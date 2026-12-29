@@ -9,13 +9,16 @@
 - `arXiv:2602.15241` (*GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon*).
 - Local file `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`, SHA-256 `9f054f03343e7425982cb5dc37bbd1e99dcf433ea39d0b49950f9f25f46a7e2c`.
 
-**Evidence status:** Draft synthesis grounded in verified arXiv preprints and inspected local primary artifacts. A preprint is a paper posted publicly before formal review. An arXiv ID is the label a paper has on arXiv.org. The SHA-256 value is a fingerprint of the screenshot file. If the file changed by even one byte, the fingerprint would change. This is a draft; no person has reviewed it yet.
+> **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
+> **Evidence status:** Draft synthesis grounded in verified arXiv preprints and inspected local primary artifacts. A preprint is a paper posted publicly before formal review. An arXiv ID is the label a paper has on arXiv.org. The SHA-256 value is a fingerprint of the screenshot file. If the file changed by even one byte, the fingerprint would change. This is a draft; no person has reviewed it yet.
+
+**Why does pointing an unguided AI code writer at a large warehouse-scale codebase flood senior engineers with broken diffs while saving almost no fleet compute, and how do profiler targeting plus pre-review verification multiply real CPU core savings?**
 
 ## The core problem
 
 Large software companies run hundreds of millions of lines of code. That code runs on **warehouse-scale fleets**: many thousands of machines in large data centers. Two tasks come up again and again. Both use a lot of computer time and a lot of engineer time.
 
-1. **Ongoing code tuning across the fleet:** finding the parts of the code that run most often, called **hot code paths**. Then fixing those parts so they use fewer processor cycles or less memory traffic across thousands of machines.
+1. **Ongoing code tuning across the fleet:** finding the parts of the code that run most often, called **hot code paths**. Then fixing those parts so they use fewer processor cycles or less memory movement across thousands of machines.
 2. **Large-scale framework migration:** moving working services and machine-learning pipelines off old **frameworks** onto newer ones. A framework is a shared library of code that many programs are built on. Examples of old ones are TensorFlow, a machine-learning library, and older versions of JUnit, a testing library for the Java language. Examples of new targets are JAX, a newer machine-learning library, and modern testing frameworks.
 
 Teams have tried pointing a single AI **language model** straight at their code with no guidance. A language model is a program trained on large amounts of text and code that writes new code from a request. It writes code fast. But human **code review**, where an engineer reads and approves each change, becomes the hard limit.

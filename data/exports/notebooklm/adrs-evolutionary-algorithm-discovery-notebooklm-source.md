@@ -8,11 +8,14 @@
 - Audrey Cheng, Shu Liu, Melissa Pan, et al. (UC Berkeley), *Let the Barbarians In: How AI Can Accelerate Systems Performance Research*, `arXiv:2512.14806` (Dec 2025).
 - Partha Ranganathan (Google), *Intelligent Infrastructure for the Intelligence Era*, OCP Global Summit 2026 Keynote (Oct 2026) and `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg`).
 
-This is a draft summary. No person has reviewed it yet. An arXiv ID is the label a paper has on arXiv.org, a public website for research papers.
+> **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
+> This is a draft summary. No person has reviewed it yet. An arXiv ID is the label a paper has on arXiv.org, a public website for research papers.
+
+**Why does a single prompt to a language model stall on textbook greedy rules for chip and cloud scheduling, and how does island-based evolutionary search with an executable verifier discover stronger rules?**
 
 ## The problem in plain words
 
-Computer systems run on many small decision rules. People call such a rule a **policy** or a **heuristic**. A **scheduling** rule decides which job runs next. A **resource-placement** rule decides which machine or chip gets which piece of work. Each rule looks at the current state of the system and picks one action.
+Computer systems run on many small decision rules. People call such a rule a **policy** or a **rule of thumb**. A **scheduling** rule decides which job runs next. A **resource-placement** rule decides which machine or chip gets which piece of work. Each rule looks at the current state of the system and picks one action.
 
 Written as maths, a rule takes the current state and returns a decision.
 
@@ -82,29 +85,29 @@ Evolutionary search changes what it draws from each round. In round $t$, it draw
 
 The papers `arXiv:2510.06189` and `arXiv:2512.14806` study two main problems. Both show how whole-number maths decides how fast a system runs.
 
-### Spreading work across chips in a Mixture-of-Experts model
+### Spreading work across chips in a specialist-routed model
 
-A **Mixture-of-Experts (MoE)** model is a large AI model split into many parts called **experts**. Each piece of input text is broken into small units called **tokens**. Each token is sent to only a few experts. **Inference** means running a trained model to answer requests.
+A **specialist-routed model** is a large AI model split into many parts called **experts**. Each piece of input text is broken into small **input pieces**. Each input piece is sent to only a few experts. **Inference** means running a trained model to answer requests.
 
 A **GPU (graphics processing unit)** is a chip that does many calculations at once. AI models run on GPUs. An expert can have several copies, called **replicas**, each on its own GPU slot.
 
-Here is the setup. There are $E$ experts. Expert $i$ receives $d_i$ tokens, so the demand counts are $d_1, \dots, d_E$. There are $R$ GPU slots, with $R \ge E$, so each expert can get at least one. Each expert $i$ gets a whole number of replicas $r_i \ge 1$. All slots are used, so $\sum_{i=1}^E r_i = R$. In words: the replica counts add up to the number of slots.
+Here is the setup. There are $E$ experts. Expert $i$ receives $d_i$ input pieces, so the demand counts are $d_1, \dots, d_E$. There are $R$ GPU slots, with $R \ge E$, so each expert can get at least one. Each expert $i$ gets a whole number of replicas $r_i \ge 1$. All slots are used, so $\sum_{i=1}^E r_i = R$. In words: the replica counts add up to the number of slots.
 
-Each replica of expert $i$ handles $d_i / r_i$ tokens. All GPUs must finish before the next layer of the model can start. This wait point is called a **barrier**. So the slowest GPU sets the time, as below.
+Each replica of expert $i$ handles $d_i / r_i$ input pieces. All GPUs must finish before the next layer of the model can start. This wait point is called a **barrier**. So the slowest GPU sets the time, as below.
 
 $$L_{\max}(\mathbf{r}) = \max_{1 \le i \le E} \frac{d_i}{r_i}$$
 
-In words: $L_{\max}$ is the largest load on any one replica. $\mathbf{r}$ is the full list of replica counts. The formula takes each expert's tokens divided by its replicas, then picks the largest. A smaller $L_{\max}$ means less waiting at the barrier.
+In words: $L_{\max}$ is the largest load on any one replica. $\mathbf{r}$ is the full list of replica counts. The formula takes each expert's input pieces divided by its replicas, then picks the largest. A smaller $L_{\max}$ means less waiting at the barrier.
 
 A simple greedy rule gives each expert one replica first. It then hands out the leftover slots in fixed batches. Or it hands them out by raw demand order. It does not recompute each expert's fair share as it goes.
 
 **Hamilton's Apportionment**, also called the **Largest Remainder Method**, does better. It works in three steps.
 
-1. Compute each expert's exact fair share: $q_i = (d_i / \sum_j d_j) \cdot R$. In words: expert $i$'s share of all tokens, times the number of slots.
+1. Compute each expert's exact fair share: $q_i = (d_i / \sum_j d_j) \cdot R$. In words: expert $i$'s share of all input pieces, times the number of slots.
 2. Give each expert the whole-number part of its share, but at least one: $r_i = \max(1, \lfloor q_i \rfloor)$. The symbol $\lfloor q_i \rfloor$ means $q_i$ rounded down.
 3. Hand out the $R - \sum_i r_i$ leftover slots. They go to the experts with the largest leftover fractions, $q_i - \lfloor q_i \rfloor$.
 
-A second option aims straight at the slowest GPU. It keeps adding one replica to the expert with the highest load. In symbols, it increases $r_i$ for $\arg\max_i d_i / r_i$, the expert with the largest tokens-per-replica. This is called a **minimax** rule, because it lowers the maximum.
+A second option aims straight at the slowest GPU. It keeps adding one replica to the expert with the highest load. In symbols, it increases $r_i$ for $\arg\max_i d_i / r_i$, the expert with the largest input-pieces-per-replica. This is called a **minimax** rule, because it lowers the maximum.
 
 Evolutionary search finds rules of both kinds: share-based and minimax. These rules remove **straggler** GPUs, which are GPUs that finish last and hold up the rest. They shrink the gap between the busiest and least busy replica.
 
@@ -130,7 +133,7 @@ The UC Berkeley case studies in `arXiv:2510.06189` report results against rules 
 
 The basic limit in ADRS is the **`incentive_or_proxy_gap`**. A **proxy** is a measured number that stands in for what people want. Evolutionary search raises the exact number the verifier returns, $V(\pi, w)$. It does not know what the researcher meant but did not write down.
 
-Suppose the test traces $\mathcal{W}_{\text{eval}}$ leave something out. They might lack sudden traffic bursts. They might lack the delay of starting fresh machines. They might ignore memory limits on the hardware. The search will then find rules that take advantage of those gaps. Such rules score well in testing and fail in real use.
+Suppose the test traces $\mathcal{W}_{\text{eval}}$ leave something out. They might lack sudden request bursts. They might lack the delay of starting fresh machines. They might ignore memory limits on the hardware. The search will then find rules that take advantage of those gaps. Such rules score well in testing and fail in real use.
 
 The paper `arXiv:2512.14806` concludes that this moves the human work earlier in the process. Researchers now spend most of their effort on three tasks:
 
@@ -142,7 +145,7 @@ The paper `arXiv:2512.14806` concludes that this moves the human work earlier in
 
 - **What this analysis shows:** Evolutionary search with run-and-check feedback finds stronger rules than a single try from a model. This holds for systems allocation problems with whole-number choices and exact scores.
 - **What it does not show:** ADRS does not promise the best rule for workloads missing from the test traces $\mathcal{W}_{\text{eval}}$. It does not remove the cost of building realistic simulators.
-- **How to prove it wrong:** Give both methods the same compute budget. Test them on randomized MoE demand patterns and on spot-preemption traces across regions. If a single prompt with no run feedback matches or beats island-based evolutionary search, then the repeated search is not needed for these problems.
+- **How to prove it wrong:** Give both methods the same compute budget. Test them on randomized specialist-routing demand patterns and on spot-preemption traces across regions. If a single prompt with no run feedback matches or beats island-based evolutionary search, then the repeated search is not needed for these problems.
 
 ---
 

@@ -4,9 +4,12 @@
 
 ## Evidence status
 
+**Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 **Evidence Status:** Draft synthesis grounded in inspected primary screenshots of Partha Ranganathan's Days 21–22 *AI for Systems* posts (`raw-material/uploaded/Screenshot_20261223_115801_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`), OCP 2026 Prometheus case context, and `arXiv:2602.15241`.
 
 In plain words: this survey is a draft. It draws on screenshots of two of Partha Ranganathan's posts, which were read directly. It also draws on the Prometheus case from the OCP (Open Compute Project) 2026 summit, and on one paper. No person has reviewed it yet.
+
+**Why do planet-scale weather forecasting, 15-year data-center cooling design, and genome-wide variant prediction all hit the same sample-support wall, and how do hourly satellite assimilation, fine-grained local grids, and one-time precomputation solve them?**
 
 ## 1. The core systems problem
 
